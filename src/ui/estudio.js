@@ -1,5 +1,5 @@
 // ── Aprender: lista de secciones y sesión de estudio (bocetos 2, 3 y 4) ────
-import { escapeHtml as esc } from './messages.js';
+import { escapeHtml as esc } from './html.js';
 import { validarSeccion } from '../domain/contenido.js';
 import { corregir, separarEscrito } from '../domain/ejercicios.js';
 import { seccionCompleta, NOMBRES_PARTE, PARTES_V1 } from '../domain/avance.js';

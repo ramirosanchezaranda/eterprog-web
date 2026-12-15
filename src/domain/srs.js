@@ -1,4 +1,4 @@
-// ── Spaced repetition (simplified SM-2) for saved vocabulary ───────────────
+// ── Spaced repetition (simplified SM-2) para las tarjetas de repaso (Fase 2) ──
 // Each word carries an `srs` object: { due, interval, ease, reps, lapses }.
 // Words without it are new and due immediately.
 

@@ -1,6 +1,9 @@
 // ── IndexedDB persistence layer ──────────────────────
 const DB_NAME = 'eterProg';
-const DB_VERSION = 4;
+const DB_VERSION = 5;
+
+// Stores de eterIng que eterProg ya no usa; la v5 los borra al actualizar.
+const STORES_VIEJOS = ['sessions', 'vocabulary', 'errors', 'exercises', 'saved_lessons'];
 
 let dbInstance = null;
 
@@ -13,24 +16,12 @@ function open() {
     req.onupgradeneeded = (e) => {
       const db = e.target.result;
 
-      // Sessions store
-      if (!db.objectStoreNames.contains('sessions')) {
-        const sessions = db.createObjectStore('sessions', { keyPath: 'id', autoIncrement: true });
-        sessions.createIndex('date', 'date');
-      }
-
-      // Vocabulary store
-      if (!db.objectStoreNames.contains('vocabulary')) {
-        const vocab = db.createObjectStore('vocabulary', { keyPath: 'word' });
-        vocab.createIndex('dateAdded', 'dateAdded');
-        vocab.createIndex('timesReviewed', 'timesReviewed');
-      }
-
-      // Frequent errors store
-      if (!db.objectStoreNames.contains('errors')) {
-        const errors = db.createObjectStore('errors', { keyPath: 'id', autoIncrement: true });
-        errors.createIndex('category', 'category');
-        errors.createIndex('date', 'date');
+      if (e.oldVersion < 5) {
+        for (const name of STORES_VIEJOS) {
+          if (db.objectStoreNames.contains(name)) db.deleteObjectStore(name);
+        }
+        // La clave de Groq que guardaba eterIng ya no se usa: no se deja huérfana en el navegador.
+        if (db.objectStoreNames.contains('settings')) e.target.transaction.objectStore('settings').delete('groq_api_key');
       }
 
       // User settings store
@@ -38,21 +29,7 @@ function open() {
         db.createObjectStore('settings', { keyPath: 'key' });
       }
 
-      // Exercises store
-      if (!db.objectStoreNames.contains('exercises')) {
-        const exercises = db.createObjectStore('exercises', { keyPath: 'id' });
-        exercises.createIndex('sessionId', 'sessionId');
-        exercises.createIndex('type', 'type');
-        exercises.createIndex('date', 'date');
-      }
-
-      // Tiny Lessons saved for offline use (v3)
-      if (!db.objectStoreNames.contains('saved_lessons')) {
-        const saved = db.createObjectStore('saved_lessons', { keyPath: 'id' });
-        saved.createIndex('savedAt', 'savedAt');
-      }
-
-      // Respuestas a los ejercicios del manual (v4)
+      // Respuestas a los ejercicios del manual y al profe
       if (!db.objectStoreNames.contains('intentos')) {
         const intentos = db.createObjectStore('intentos', { keyPath: 'id', autoIncrement: true });
         intentos.createIndex('fecha', 'fecha');
@@ -122,18 +99,6 @@ async function get(storeName, key) {
   });
 }
 
-async function getByIndex(storeName, indexName, key) {
-  const db = await open();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(storeName, 'readonly');
-    const store = tx.objectStore(storeName);
-    const index = store.index(indexName);
-    const req = index.getAll(key);
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
-
 async function putMany(storeName, list) {
   const db = await open();
   return new Promise((resolve, reject) => {
@@ -154,112 +119,11 @@ async function putMany(storeName, list) {
 
 // ── Specific DB operations ───────────────────────────
 
-/** Save a completed session */
-export async function saveSession(session) {
-  return add('sessions', {
-    ...session,
-    date: new Date().toISOString(),
-  });
-}
-
-/** Get all past sessions (for history) */
-export async function getSessions() {
-  return getAll('sessions');
-}
-
-/** Save derived turn exercises */
-export async function saveExercises(exercises = []) {
-  if (!Array.isArray(exercises) || !exercises.length) return [];
-
-  const now = new Date().toISOString();
-  const payload = exercises.map(ex => ({
-    ...ex,
-    date: ex.date || now,
-  }));
-
-  return putMany('exercises', payload);
-}
-
-/** Get exercises by session */
-export async function getExercisesBySession(sessionId) {
-  if (!sessionId) return [];
-  return getByIndex('exercises', 'sessionId', sessionId);
-}
-
-/** Vocabulary key: English words keep their bare key (older data); others are prefixed. */
-export function vocabularyKey(word, lang = 'en') {
-  const base = word.trim().toLowerCase();
-  return lang === 'en' ? base : `${lang}:${base}`;
-}
-
-/** Add or update vocabulary word */
-export async function upsertWord(word, context, translation, { lang = 'en', reading = '' } = {}) {
-  const key = vocabularyKey(word, lang);
-  const existing = await get('vocabulary', key);
-  if (existing) {
-    existing.timesReviewed += 1;
-    if (context) existing.contexts.push(context);
-    if (existing.contexts.length > 5) existing.contexts.shift();
-    if (!existing.translation && translation) existing.translation = translation;
-    if (!existing.context && context) existing.context = context;
-    if (!existing.reading && reading) existing.reading = reading;
-    return put('vocabulary', existing);
-  }
-  return put('vocabulary', {
-    word: key,
-    term: word.trim(),
-    lang,
-    reading,
-    context,
-    translation,
-    timesReviewed: 1,
-    contexts: context ? [context] : [],
-    dateAdded: new Date().toISOString(),
-  });
-}
-
-/** Store the spaced-repetition state of a word (see domain/srs.js). */
-export async function saveWordSrs(key, srs) {
-  const existing = await get('vocabulary', key);
-  if (!existing) return null;
-  return put('vocabulary', { ...existing, srs });
-}
-
-export async function deleteWord(key) {
-  const db = await open();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('vocabulary', 'readwrite');
-    const req = tx.objectStore('vocabulary').delete(key);
-    req.onsuccess = () => resolve();
-    req.onerror = () => reject(req.error);
-  });
-}
-
-/** Get all vocabulary */
-export async function getVocabulary() {
-  return getAll('vocabulary');
-}
-
-/** Save errors from a session */
-export async function saveErrors(errors) {
-  for (const err of errors) {
-    await add('errors', {
-      ...err,
-      date: new Date().toISOString(),
-    });
-  }
-}
-
-/** Get all errors */
-export async function getErrors() {
-  return getAll('errors');
-}
-
 const PRACTICE_ID = 'practice';
 
 /**
  * Mark a calendar day as practiced. One record per local date; each
- * qualifying activity (session, review…) is appended to it.
+ * qualifying activity (estudio, charla con el profe…) is appended to it.
  */
 export async function recordPracticeDay(dateKey, activity) {
   const id = `${PRACTICE_ID}_${dateKey}`;
@@ -322,33 +186,12 @@ export async function getSetting(key) {
   return result?.value ?? null;
 }
 
-// ── Saved lessons (offline) ──────────────────────────
-
-export async function saveLesson(lesson) {
-  return put('saved_lessons', { ...lesson, savedAt: new Date().toISOString() });
-}
-
-export async function getSavedLessons() {
-  const all = await getAll('saved_lessons');
-  return all.sort((a, b) => String(b.savedAt).localeCompare(String(a.savedAt)));
-}
-
-export async function deleteSavedLesson(id) {
-  const db = await open();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('saved_lessons', 'readwrite');
-    const req = tx.objectStore('saved_lessons').delete(id);
-    req.onsuccess = () => resolve();
-    req.onerror = () => reject(req.error);
-  });
-}
-
 // ── Backup (export / import) ─────────────────────────
 
-const BACKUP_STORES = ['sessions', 'vocabulary', 'errors', 'exercises', 'challenge_days', 'saved_lessons', 'intentos', 'settings'];
+const BACKUP_STORES = ['intentos', 'challenge_days', 'settings'];
 // Key each record must carry (null = auto-increment store, key optional).
-const BACKUP_KEYS = { sessions: null, vocabulary: 'word', errors: null, exercises: 'id', challenge_days: 'id', saved_lessons: 'id', intentos: null, settings: 'key' };
-// Secrets never leave the device (the encryption key is per device anyway).
+const BACKUP_KEYS = { intentos: null, challenge_days: 'id', settings: 'key' };
+// Secrets never leave the device, y una copia vieja de eterIng puede traer la clave de Groq: no se importa.
 const PRIVATE_SETTINGS = new Set(['groq_api_key']);
 
 /** Everything the student has built up, as a plain JSON-able object. */
@@ -363,11 +206,12 @@ export async function exportAll() {
 
 /**
  * Merge a backup into this browser. Records with the same key are replaced;
- * everything else is kept. Returns the number of records written per store.
+ * everything else is kept. Las claves que no sean de BACKUP_STORES se ignoran.
+ * Returns the number of records written per store.
  */
 export async function importAll(backup) {
   if (!backup || backup.app !== 'eterProg' || typeof backup.stores !== 'object') {
-    throw new Error("This file isn't an eterProg backup.");
+    throw new Error('Ese archivo no es una copia de eterProg.');
   }
   const counts = {};
   for (const name of BACKUP_STORES) {
