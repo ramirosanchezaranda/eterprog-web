@@ -99,6 +99,28 @@ function initBackup() {
 function showScreen(screen) {
   [setupScreen, estudioScreen].forEach(s => s.classList.remove('active'));
   screen.classList.add('active');
+  // En el estudio, el header muestra cronómetro, volver al chat y terminar (bocetos 2 a 4).
+  document.getElementById('app').classList.toggle('en-estudio', screen === estudioScreen);
+}
+
+// Cronómetro de la sesión: corre desde que se abre la primera sección hasta que se termina.
+let inicioSesion = null;
+let reloj = null;
+function pintarCronometro() {
+  const seg = Math.floor((Date.now() - inicioSesion) / 1000);
+  document.getElementById('session-timer').textContent =
+    `${String(Math.floor(seg / 60)).padStart(2, '0')}:${String(seg % 60).padStart(2, '0')}`;
+}
+function arrancarCronometro() {
+  if (inicioSesion) return;
+  inicioSesion = Date.now();
+  pintarCronometro();
+  reloj = setInterval(pintarCronometro, 1000);
+}
+function pararCronometro() {
+  clearInterval(reloj);
+  inicioSesion = null;
+  document.getElementById('session-timer').textContent = '00:00';
 }
 
 function initTabs() {
@@ -140,13 +162,18 @@ async function init() {
     speak: (text) => speak(text, ttsSpeed),
     stop: stopTTS,
     onPracticeDay: () => recordPracticeDay(toDateKey(), { type: 'estudio' }),
-    abrir: () => showScreen(estudioScreen),
-    cerrar: () => {
+    abrir: () => { arrancarCronometro(); showScreen(estudioScreen); },
+    // Provisorio hasta la Tarea 7: sin chat todavía, cada salida vuelve a la lista.
+    alSalir: (evento) => {
+      console.log('salida del estudio', evento);
+      if (evento.tipo === 'terminar' || evento.tipo === 'progreso') pararCronometro();
       showScreen(setupScreen);
       // Vuelve a dibujar la pestaña abierta (Progreso o Aprender) con lo recién estudiado.
       document.querySelector('#setup-nav button.active').click();
     },
   });
+  document.getElementById('btn-chat').addEventListener('click', () => estudio.volver());
+  document.getElementById('btn-terminar').addEventListener('click', () => estudio.terminarSesion());
   estudio.refresh();
 }
 

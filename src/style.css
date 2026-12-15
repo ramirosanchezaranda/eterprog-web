@@ -144,16 +144,23 @@ body {
   gap: 10px;
 }
 
+/* Cronómetro de la sesión: texto simple en el header, como en los bocetos 2 a 4. */
 #session-timer {
-  font-family: 'Inter Tight', 'SF Mono', 'JetBrains Mono', monospace;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-dim);
-  background: var(--surface-2);
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  letter-spacing: 0.02em;
+  margin-right: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
+
+/* Controles del header que solo existen durante el estudio; ahí se esconden el tema y la configuración. */
+.solo-estudio { display: none; }
+#app.en-estudio .solo-estudio { display: flex; }
+#app.en-estudio #session-timer { display: block; }
+#app.en-estudio #btn-theme, #app.en-estudio #btn-settings { display: none; }
+#app.en-estudio .header-actions { gap: 2px; }
+#app.en-estudio .icon-btn.solo-estudio { position: relative; width: 40px; height: 40px; border-radius: 10px; border: none; background: transparent; box-shadow: none; color: var(--text); }
+#app.en-estudio .icon-btn.solo-estudio::after { content: ''; position: absolute; inset: -2px; } /* área táctil de 44 px */
 
 /* ── Icon buttons ────────────────────────────────── */
 .icon-btn {
@@ -507,7 +514,6 @@ body {
 @media (max-width: 480px) {
   #header { padding: 10px 14px; margin: max(8px, env(safe-area-inset-top)) 8px 0; }
   #header h1 { font-size: 1.1rem; }
-  #session-timer { font-size: 0.76rem; padding: 3px 8px; }
   .icon-btn { width: 34px; height: 34px; }
 
   #setup-screen { padding: 14px 14px max(14px, env(safe-area-inset-bottom)); }
@@ -563,7 +569,6 @@ body {
     top: max(4px, env(safe-area-inset-top));
   }
   #header h1 { font-size: 0.95rem; }
-  #session-timer { font-size: 0.72rem; padding: 2px 8px; }
   .icon-btn { width: 28px; height: 28px; }
   .icon-btn svg { width: 14px; height: 14px; }
 
@@ -827,7 +832,8 @@ body {
 .estudio-esperado { font-weight: 600; }
 .estudio-panel > .btn-primary, .estudio-panel-botones { margin-top: 8px; }
 .estudio-panel-botones { display: flex; gap: 10px; }
-.estudio-panel-botones .btn-secondary { min-height: 48px; padding: 0 18px; }
+.estudio-panel-botones .btn-secondary, .estudio-acciones .btn-secondary { min-height: 48px; padding: 0 18px; white-space: nowrap; }
+.estudio-acciones .btn-secondary { flex-shrink: 0; }
 .estudio-panel-botones .btn-primary { flex: 1; }
 
 .estudio-fin { display: flex; flex-direction: column; gap: 12px; margin: 24px 16px; padding: 28px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); }
