@@ -1,0 +1,123 @@
+II.4 · Conocimiento y KCS
+
+
+
+
+La base de conocimiento es la memoria del área de soporte. KCS (Knowledge-Centered Service) es la metodología más
+usada para construirla mientras se trabaja, en lugar de dejarla para «cuando haya tiempo», que nunca llega.
+
+
+La idea central de KCS                               P
+
+
+KCS, creada por el Consortium for Service Innovation, parte de una observación simple: el conocimiento se genera al
+resolver casos, así que hay que capturarlo en ese momento y mejorarlo cada vez que se reutiliza. No hay un equipo aparte que
+escribe documentación: la escribe quien resuelve.
+
+          Principio KCS                            Qué significa
+
+          Abundancia                               El conocimiento compartido vale más que el guardado; cuanto más se usa, más vale
+
+          Crear valor                              Lo que importa es el valor para quien lo usa, no la cantidad de artículos
+
+          Guiado por la demanda                    Se escribe lo que la gente pide, en sus palabras, cuando lo pide
+
+          Confianza                                Se confía en quien resuelve para que publique y mejore
+
+
+
+Los dos ciclos                         P
+
+
+          • Ciclo Resolver (Solve): capturar el problema en palabras del usuario mientras se atiende; estructurar el contenido con una
+            plantilla; reutilizar buscando antes de escribir («buscá temprano, buscá seguido»); mejorar el artículo cada vez que se usa
+                      («arreglalo o marcalo»).
+          • Ciclo Evolucionar (Evolve): salud del contenido, integración con el proceso, evaluación del desempeño y liderazgo y
+                      comunicación. Es el trabajo de mejora a nivel de equipo.
+
+           I D E A C L AV E
+
+           «Reutilizar es revisar»: cada vez que alguien usa un artículo y le funciona, el artículo queda validado; si algo está mal,
+           se corrige en el momento. Por eso los artículos que más se usan son los más confiables.
+
+
+
+Cómo escribir un artículo que se encuentra y se entiende                                                   T
+
+
+          1. Título con las palabras del usuario, no las del técnico: «No puedo entrar a la VPN desde casa», no «Error de autenticación
+             del túnel IPsec».
+          2. Un problema por artículo. Si hay dos causas distintas, son dos artículos enlazados.
+          3. Entorno explícito: sistema, versión, tipo de usuario. Lo que funciona en Windows puede no servir en macOS.
+          4. Resolución en pasos numerados, cada uno con una sola acción y su resultado esperado.
+          5. Causa al final, si se conoce. Al usuario le sirve primero la solución.
+          6. Fecha y estado. Un artículo viejo sin revisar es una fuente de errores.
+
+           P L A N T I L L A T- 0 3
+
+           Artículo de conocimiento (formato KCS)
+           §t-T-03§
+
+
+
+
+                      Sección              Contenido
+
+                      Problema             Lo que ve o dice el usuario, con el mensaje de error textual
+
+                      Entorno              Sistema, versión, dispositivo, tipo de cuenta, red
+
+                      Resolución           Pasos numerados, con el resultado esperado de cada uno
+
+                      Causa                Por qué pasa, si se conoce
+
+                      Notas internas       Lo que el usuario no necesita ver: accesos, riesgos, a quién escalar
+
+                      Metadatos            Etiquetas, estado (en progreso, no validado, validado, archivado), fecha de revisión, autor
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                     72
+Métricas de conocimiento                           T
+
+
+ Métrica                               Qué mide                                      Cuidado con
+
+ Tasa de vinculación                   % de tickets cerrados con un artículo         Vincular por obligación artículos que no se usaron
+                                       vinculado
+
+ Reutilización                         Cuántas veces se usó cada artículo            Artículos genéricos que «sirven para todo» y no resuelven
+                                                                                     nada
+
+ Éxito del autoservicio                % de visitas al portal que no terminan en     Usuarios que abandonan frustrados y no se cuentan
+                                       ticket
+
+ Tiempo hasta la                       Cuánto tarda alguien nuevo en resolver solo   Medirlo sin contar la calidad
+ autonomía
+
+
+   CON IA
+   La base de conocimiento es el combustible de la IA
+   Los asistentes y chatbots de soporte responden con lo que encuentran en la base de conocimiento: es la misma técnica
+   que vas a ver en VII.5 (p. 249). Una base desordenada produce un bot que inventa. Escribir buenos artículos hoy es
+   preparar el terreno para automatizar mañana.
+
+
+   EJERCICIO
+
+   Diez artículos de punta a punta
+   Escribí diez artículos con la plantilla T-03 sobre problemas que hayas resuelto vos (a amigos, a tu familia, en tu trabajo):
+   impresora que no imprime, Wi-Fi que conecta sin internet, Outlook que no sincroniza, contraseña bloqueada. Pedile a
+   otra persona que siga uno sin ayuda y anotá dónde se trabó. Corregí el artículo.
+
+
+  E V I D E N C I A PA R A E L P O R T F O L I O
+  Repositorio de conocimiento público
+  Publicá los diez artículos en un repositorio o en un espacio de Confluence de prueba, anonimizados. En el README
+  explicá el formato KCS que usaste y mostrá un antes y después de un artículo mejorado con feedback.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                             73

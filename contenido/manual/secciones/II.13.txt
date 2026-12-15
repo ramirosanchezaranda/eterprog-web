@@ -1,0 +1,158 @@
+II.13 · PowerShell y Bash para soporte
+
+
+
+
+Un script de diez líneas puede ahorrarte horas cada semana y es una de las evidencias de portfolio más convincentes
+para soporte. Este capítulo enseña lo justo para leer, modificar y escribir scripts útiles sin poner en riesgo ningún
+equipo.
+
+
+PowerShell: objetos, no texto                      P
+
+
+La idea que distingue a PowerShell es que los comandos (cmdlets) devuelven objetos con propiedades, no texto. Por eso se
+pueden filtrar, ordenar y exportar sin recortar cadenas. Los cmdlets se nombran Verbo-Sustantivo: Get-Service , Restart-
+Service , Export-Csv .
+
+         Para                                          Usá
+
+         Pedir ayuda y ejemplos                        Get-Help Get-Service -Examples
+
+         Encontrar comandos                            Get-Command *Dns*
+
+         Ver las propiedades de un objeto              Get-Service | Get-Member
+
+         Filtrar                                       Where-Object Status -eq 'Stopped'
+
+         Elegir columnas                               Select-Object Name, Status
+
+         Ordenar                                       Sort-Object CPU -Descending
+
+         Exportar                                      Export-Csv salida.csv -NoTypeInformation -Encoding UTF8
+
+         Simular sin ejecutar                          Agregar -WhatIf
+
+         Pedir confirmación                            Agregar -Confirm
+
+
+                # Servicios detenidos
+                Get-Service | Where-Object Status -eq 'Stopped' | Select-Object Name, DisplayName
+
+                # Los 5 procesos que más CPU usan
+                Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name, CPU, WorkingSet
+
+                # Sistema operativo y último arranque
+                Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, LastBootUpTime
+
+                # Errores del registro Sistema en las últimas 24 horas
+                Get-WinEvent -FilterHashtable @{ LogName = 'System'; Level = 2; StartTime = (Get-Date).AddDays(-1) } |
+                  Select-Object -First 20 TimeCreated, Id, ProviderName, Message
+
+                # ¿Llego al puerto 443 del servidor?
+                Test-NetConnection intranet.empresa.local -Port 443
+
+                # Reiniciar la cola de impresión, primero en modo simulación
+                Restart-Service -Name Spooler -WhatIf
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                     102
+  E J E M P LO
+  Un script de inventario documentado
+
+     # inventario.ps1 · Genera un CSV con los datos básicos del equipo.
+     # Uso: powershell -ExecutionPolicy Bypass -File .\inventario.ps1
+     # Solo lee información; no modifica nada.
+
+     $cs         = Get-CimInstance Win32_ComputerSystem
+     $os   = Get-CimInstance Win32_OperatingSystem
+     $bios = Get-CimInstance Win32_BIOS
+     $disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+
+     [pscustomobject]@{
+         Equipo       = $env:COMPUTERNAME
+           Usuario          = $cs.UserName
+           Fabricante       = $cs.Manufacturer
+           Modelo           = $cs.Model
+           Serie            = $bios.SerialNumber
+           SO               = $os.Caption
+           Version          = $os.Version
+           RAM_GB       = [math]::Round($cs.TotalPhysicalMemory / 1GB, 1)
+           DiscoLibreGB = [math]::Round($disk.FreeSpace / 1GB, 1)
+         UltimoInicio = $os.LastBootUpTime
+     } | Export-Csv -Path "inventario_$($env:COMPUTERNAME).csv" -NoTypeInformation -Encoding UTF8
+
+
+
+
+Política de ejecución y versiones       H · 2026-12
+
+Windows trae Windows PowerShell 5.1; PowerShell 7 ( pwsh ) es la versión multiplataforma actual y se instala aparte. La
+política de ejecución ( Get-ExecutionPolicy ) puede impedir correr scripts; en equipos propios de práctica se suele usar
+ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned . En equipos de la empresa, seguí la política de Seguridad.
+
+
+
+Bash para leer servidores y logs                 P
+
+
+Aunque la mesa de ayuda sea Windows, application support suele leer logs en servidores Linux. Estos comandos cubren casi
+todo:
+
+  pwd; ls -la; cd /var/log                      # dónde estoy, qué hay, ir a los logs
+  df -h                                         # espacio en disco por partición
+  du -sh * | sort -h | tail                     # qué ocupa más en esta carpeta
+  free -h; uptime                               # memoria y carga
+  ps aux | grep nginx                           # procesos de un servicio
+  systemctl status nginx                        # estado de un servicio
+  sudo systemctl restart nginx                  # reiniciarlo (con permiso y ticket)
+  journalctl -u nginx --since "1 hour ago"   # logs del servicio
+  tail -f /var/log/syslog             # seguir un log en vivo
+  grep -i "error" app.log | tail -n 20                 # últimos errores
+  grep -c " 500 " access.log                           # cuántas respuestas 500
+  awk '{print $9}' access.log | sort | uniq -c | sort -rn | head   # códigos HTTP más frecuentes
+  ss -tulpn                           # qué puertos están escuchando
+  curl -I https://sistema.empresa.com # encabezados de la respuesta
+  ssh usuario@servidor                # conectarse por SSH
+
+
+  N O TA
+
+   awk '{print $9}' toma el noveno campo de cada línea; en el formato de log estándar de Nginx y Apache, ese campo es el
+  código HTTP. Si tu servidor usa otro formato, mirá primero una línea completa y contá los campos.
+
+
+Reglas para scripts seguros                 P
+
+
+ 1. Leé todo script antes de ejecutarlo, aunque venga de un foro, de un colega o de una IA.
+ 2. Simulá primero: -WhatIf en PowerShell; en Bash, imprimí con echo lo que harías antes de hacerlo.
+ 3. Probá en un equipo de prueba antes de correrlo en muchos.
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                       103
+ 4. Que sea idempotente: correrlo dos veces no debería romper nada.
+ 5. Registrá lo que hace en un archivo de log con fecha y resultado.
+ 6. Usá el mínimo privilegio necesario; no corras todo como administrador «por las dudas».
+ 7. Versioná tus scripts en Git, con un README que diga qué hacen y cómo se usan.
+
+   CON IA
+
+   Scripts escritos con IA
+   Pedirle a una IA un script es razonable; ejecutarlo sin entenderlo, no. Usá este pedido: «Escribí un script de PowerShell
+   que haga X. Explicá cada línea en un comentario, agregá soporte para -WhatIf y decime qué podría salir mal». Después
+   corrélo con -WhatIf en una máquina de prueba y verificá cada línea contra la documentación.
+
+
+  E V I D E N C I A PA R A E L P O R T F O L I O
+
+  Repositorio de scripts de soporte
+  Un repositorio con tres scripts (inventario, limpieza de temporales con simulación, reporte de cuentas inactivas), cada
+  uno con README, ejemplo de salida y una sección «qué no hace y por qué». Es corto, verificable y muestra criterio.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                           104

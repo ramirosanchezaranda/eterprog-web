@@ -1,0 +1,197 @@
+III.5 · Casos de uso
+
+
+
+
+Un caso de uso describe, paso a paso, cómo un actor logra un objetivo con el sistema, incluido lo que pasa cuando algo
+sale mal. Es más detallado que una historia de usuario y sigue siendo habitual en banca, sector público, licitaciones y
+sistemas con reglas complejas.
+
+
+Historias y casos de uso                        P
+
+
+                          Historia de usuario                                        Caso de uso
+
+        Detalle           Bajo: se completa conversando                              Alto: flujos y excepciones escritos
+
+        Formato           Una frase y criterios de aceptación                        Plantilla con flujo principal y alternativos
+
+        Ideal para        Equipos que conversan seguido con el negocio               Contextos con contrato, auditoría o reglas complejas
+
+        Riesgo            Quedarse corto en las excepciones                          Documentos largos que nadie lee
+
+
+Muchos equipos combinan ambos: la historia vive en el backlog y, para lo complejo, enlaza un caso de uso.
+
+
+Elementos de un caso de uso                             P
+
+
+        Elemento                           Qué define
+
+        Actor primario                     Quien persigue el objetivo (una persona o un sistema)
+
+        Actores secundarios                Quienes participan para que se cumpla (otros sistemas, otros roles)
+
+        Precondiciones                     Lo que debe ser cierto antes de empezar
+
+        Disparador                         El evento que inicia el caso de uso
+
+        Flujo principal                    El camino feliz, en pasos numerados
+
+        Flujos alternativos                Caminos válidos distintos del principal
+
+        Excepciones                        Errores y cómo termina el caso en cada uno
+
+        Postcondiciones                    Qué queda garantizado al terminar con éxito y qué se garantiza aunque falle
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                       130
+Un ejemplo completo              T
+
+
+  E J E M P LO
+
+  CU-07 · Solicitar la devolución de un producto
+  Actor primario: cliente registrado. Actores secundarios: sistema de logística, pasarela de pagos.
+
+  Precondiciones: el cliente inició sesión y tiene al menos una compra entregada.
+
+  Disparador: el cliente elige «Devolver» en el detalle de una compra.
+
+  Flujo principal
+
+    1. El sistema muestra los productos de la compra que admiten devolución.
+    2. El cliente elige el producto, la cantidad y el motivo.
+    3. El sistema verifica que la compra esté dentro del plazo de devolución (RN-04).
+    4. El cliente elige el método de reintegro.
+    5. El sistema registra la solicitud con estado «Pendiente de revisión» y muestra su número.
+    6. El sistema envía un correo de confirmación.
+
+  Flujos alternativos
+
+    • 2a. El motivo es «producto dañado»: el sistema pide al menos una foto (caso de uso «Adjuntar fotos»).
+    • 4a. La compra se pagó en efectivo: el único método disponible es la nota de crédito.
+
+  Excepciones
+
+    • 3a. Fuera de plazo: el sistema informa el vencimiento y ofrece contactar a atención. Termina el caso de uso.
+    • 5a. Falla al registrar: el sistema muestra un mensaje con código de error y no envía el correo.
+
+  Postcondiciones. Éxito: existe una solicitud «Pendiente de revisión» asociada a la compra. Mínima: no se modifican el
+  stock ni los pagos.
+
+  Reglas. RN-04: plazo de devolución según la política comercial (por ejemplo, 30 días desde la entrega).
+
+
+
+El diagrama de casos de uso               T
+
+
+
+
+                                                            Sistema de devoluciones
+
+
+                                                                   «include»
+                                        Solicitar devolución                          Validar identidad
+
+
+
+                                                                    «extend»
+
+                 Cliente                                                               Adjuntar fotos
+
+
+                                         Consultar estado
+
+                                                                                                          Operador de atención
+                                                                                 Aprobar devolución
+
+
+
+                                                                                                                «sistema»
+                                                                                  Reintegrar el pago        Pasarela de pagos
+
+
+
+
+Los actores quedan fuera del límite del sistema y los casos de uso, adentro. «include» marca un comportamiento obligatorio
+que se reutiliza (toda solicitud valida la identidad); «extend» marca un comportamiento opcional que se agrega en ciertas
+condiciones (adjuntar fotos solo si el producto llegó dañado). Mermaid no tiene diagramas de casos de uso; en PlantUML el
+mismo diagrama se escribe así:
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                            131
+  @startuml
+  left to right direction
+  actor Cliente
+  actor "Operador de atención" as Op
+  actor "Pasarela de pagos" as PP <<sistema>>
+  rectangle "Sistema de devoluciones" {
+    usecase "Solicitar devolución" as UC1
+             usecase "Validar identidad" as UC2
+             usecase "Adjuntar fotos" as UC3
+             usecase "Consultar estado" as UC4
+             usecase "Aprobar devolución" as UC5
+             usecase "Reintegrar el pago" as UC6
+  }
+  Cliente --> UC1
+  Cliente --> UC4
+  UC1 ..> UC2 : <<include>>
+  UC3 ..> UC1 : <<extend>>
+  Op --> UC5
+  Op --> UC6
+  UC6 --> PP
+  @enduml
+
+
+
+  P L A N T I L L A T- 1 4
+  Caso de uso
+  §t-T-14§
+
+
+
+
+             Campo                           Qué escribir
+
+             ID y nombre                     CU-xx · verbo y objeto
+
+             Actores                         Primario y secundarios
+
+             Objetivo                        Qué logra el actor primario
+
+             Precondiciones                  Lo que debe ser cierto antes de empezar
+
+             Disparador                      Qué inicia el caso de uso
+
+             Flujo principal                 Pasos numerados, alternando actor y sistema
+
+             Flujos alternativos             Numerados según el paso donde se desvían (3a, 3b)
+
+             Excepciones                     Errores y cómo termina el caso en cada uno
+
+             Postcondiciones                 De éxito y mínimas
+
+             Reglas de negocio               Referencias RN-xx
+
+             Requisitos especiales           No funcionales que aplican a este caso
+
+             Preguntas abiertas              Lo que falta confirmar y con quién
+
+
+
+     EJERCICIO
+     Completar el sistema de devoluciones
+     Escribí el caso de uso «Aprobar devolución» del operador con T-14 (p. 132), con al menos dos flujos alternativos y dos
+     excepciones, y agregalo al diagrama en PlantUML.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                         132

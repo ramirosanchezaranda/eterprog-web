@@ -1,0 +1,94 @@
+II.17 · Certificaciones para soporte
+
+
+
+
+Una certificación ayuda a pasar los filtros de RR. HH. y de los sistemas de selección automática (ATS); lo que cierra una
+contratación es mostrar que sabés hacer el trabajo. Este capítulo ordena las opciones por costo y retorno para el
+mercado argentino y el remoto latinoamericano.
+
+
+Cómo elegir                    P
+
+
+        1. Primero, lo gratuito que deja evidencia: cursos oficiales sin costo y un laboratorio propio.
+        2. Después, lo que los avisos nombran: ITIL y Jira Service Management aparecen seguido en búsquedas de mesa de ayuda;
+           CompTIA A+ pesa más en multinacionales.
+        3. Antes de pagar, verificá en el sitio oficial el precio, el idioma, la modalidad (online supervisado o en un centro) y la vigencia.
+        4. Una certificación sin práctica se nota en la entrevista técnica.
+
+
+Mapa de certificaciones                          H · 2026-12
+
+
+    H · verificado 2026-12-04 · sitios oficiales de cada emisor; precios orientativos en USD
+
+
+         Certificación                  Emisor            Para qué sirve                     Costo orientativo                Nota
+
+         Cursos de Jira y JSM           Atlassian         Usar y administrar Jira y JSM      Gratis                           El punto de partida
+
+         ACA-925 · JSM Agent            Atlassian         Trabajar como agente en JSM        Verificá (se informa alrededor   Examen online
+         Essentials                                                                          de 100)
+
+         ACH-815 · JSM con IA           Atlassian         Reemplazó a ACA-910                Verificá                         Revisá el temario actual
+
+         ITIL Foundation (versión       PeopleCert        Vocabulario y prácticas de ges-    Varía según el proveedor         ITIL 4 Foundation sigue
+         5)                                               tión de servicios                                                   siendo válida
+
+         CompTIA A+ (220-1201 y         CompTIA           Hardware, sistemas, redes, se-     Alrededor de 274 por             Muy pedida en
+         220-1202)                                        guridad, procedimientos            examen (son dos)                 multinacionales
+
+         CompTIA Network+ (N10-         CompTIA           Redes                              Alrededor de 399                 Después de A+ o con
+         009)                                                                                                                 experiencia
+
+         Google IT Support Profes-      Google, en        Introducción completa al           Suscripción mensual; hay         Bueno si empezás de
+         sional Certificate             Coursera          soporte                            ayuda económica                  cero
+
+         Cisco CCST (IT Support,        Cisco             Nivel inicial de soporte y redes   Verificá                         Alternativa a A+ y
+         Networking)                                                                                                          Network+
+
+         Microsoft (MD-102, SC-         Microsoft         Endpoints, seguridad, Micro-       Verificá; a veces hay vouchers   El catálogo cambia
+         900 y otras)                                     soft 365                           gratuitos en eventos             seguido
+
+               N O TA
+
+                H · verificado 2026-12-04 · learn.microsoft.com Microsoft retiró el examen MS-900 (Microsoft 365 Fundamentals) el 31
+               de marzo de 2026 sin anunciar un reemplazo directo, y anunció el retiro de MS-102 para noviembre de 2026. Su catálogo
+               se está reorientando a exámenes con foco en IA. Antes de estudiar para un examen de Microsoft, confirmá en
+               learn.microsoft.com que siga vigente.
+
+
+Orden recomendado para entrar a soporte                                      T
+
+
+        1. Cursos gratuitos de Atlassian y el laboratorio de JSM de II.6 (p. 76): evidencia propia, sin costo.
+        2. ACA-925 si los avisos que te interesan lo piden o si querés un sello verificable de Jira.
+        3. ITIL Foundation cuando tengas presupuesto o te la pague la empresa.
+        4. CompTIA A+ si apuntás a multinacionales o a puestos que la exigen.
+        5. Network+ o CCST si querés crecer hacia infraestructura.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                116
+  I D E A C L AV E
+  En muchos avisos de soporte L1 las certificaciones figuran como deseables, no como excluyentes; pesan más la
+  experiencia demostrable, el inglés y el manejo de herramientas. Usalas como desempate y no esperes a tenerlas para
+  empezar a postularte.
+
+
+
+Cómo preparar un examen                 T
+
+
+ • Descargá el temario oficial (los objetivos del examen) y convertí cada objetivo en una tarjeta de repaso.
+ • Practicá con laboratorios, no solo con preguntas.
+ • Hacé simulacros cronometrados y analizá cada error.
+ • Reservá el examen con fecha: sin fecha no hay plan.
+ • Si es online supervisado, probá el día anterior la cámara, la conexión y el escritorio despejado.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                   117

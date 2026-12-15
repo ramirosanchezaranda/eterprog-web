@@ -1,0 +1,105 @@
+VII.11 · Costos, latencia y límites
+
+
+
+
+En producción, un sistema con IA también se juzga por cuánto cuesta y cuánto tarda cada tarea. Calcularlo desde el
+principio evita sorpresas en la factura y en la experiencia.
+
+
+Cómo se cobra                       P
+
+
+Los proveedores cobran por millón de tokens, con precios distintos para entrada y salida (la salida suele ser varias veces más
+cara). Hay descuentos por caché y por procesamiento en lotes, y algunas herramientas del lado del servidor, como la búsqueda
+web, tienen costo propio.
+
+
+El costo de una tarea                     T
+
+
+                 def costo_usd(tokens_in, tokens_out, precio_in, precio_out, cache_leidos=0, precio_cache=None):
+                     """Precios en USD por millón de tokens."""
+                     precio_cache = precio_in * 0.1 if precio_cache is None else precio_cache
+                     return (tokens_in * precio_in + cache_leidos * precio_cache + tokens_out * precio_out) / 1_000_000
+
+                 print(costo_usd(3000, 500, 3, 15))                             # 0.0165
+                 print(costo_usd(500, 500, 3, 15, cache_leidos=2500))           # 0.00975
+
+
+Con precios hipotéticos de USD 3 por millón de tokens de entrada y USD 15 de salida, una tarea con 3000 tokens de entrada y
+500 de salida cuesta USD 0,0165; diez mil tareas por mes, USD 165. Si 2500 de esos tokens de entrada son instrucciones fijas
+en caché, el costo baja a USD 0,00975 por tarea. Consultá siempre los precios vigentes de tu proveedor.
+
+
+Palancas para bajar costo y latencia                           T
+
+
+         Palanca                                  Efecto
+
+         Modelo más chico donde alcanza           Mucho menos costo y latencia
+
+         Caché de prompt                          Instrucciones y documentos repetidos se cobran a una fracción y responden antes
+
+         Procesamiento en lotes                   Descuento grande en tareas que no son urgentes
+
+         Contexto mínimo                          Menos tokens de entrada
+
+         Salidas cortas y estructuradas           Menos tokens de salida, que son los más caros
+
+             max_tokens razonable                 Un tope a respuestas desbocadas
+
+         Respuesta progresiva                     No baja el costo, pero mejora la latencia percibida
+
+         Caché propia de respuestas               Preguntas repetidas no vuelven a llamar al modelo
+
+
+ H · verificado 2026-12-04 · docs.claude.com En la API de Anthropic, al cierre: escribir en la caché cuesta un 25 % más que la
+entrada normal, leer de ella cuesta un 10 % y el procesamiento en lotes tiene un 50 % de descuento.
+
+                 resp = client.messages.create(
+                     model="claude-sonnet-5-5",
+                     max_tokens=600,
+                     system=[{"type": "text", "text": MANUAL_DE_PROCEDIMIENTOS,
+                              "cache_control": {"type": "ephemeral"}}],
+                     messages=[{"role": "user", "content": pregunta}],
+                 )
+                 print(resp.usage.cache_creation_input_tokens, resp.usage.cache_read_input_tokens)
+
+
+
+
+Latencia                   P
+
+
+         • Distinguí el tiempo hasta la primera palabra del tiempo total.
+         • Los modelos grandes y el razonamiento extendido tardan más.
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                             263
+ • Cada uso de herramienta suma una vuelta completa del modelo.
+ • Paralelizá lo que es independiente.
+ • Mostrá progreso: texto progresivo y estados intermedios («Buscando en la base de conocimiento…»).
+
+
+Límites y errores          T
+
+
+ Situación                                     Qué hacer
+
+ 429: límite de uso                            Reintentar con espera exponencial, respetando retry-after
+
+ 529: servicio sobrecargado (Anthropic)        Reintentar con espera; tener un modelo o proveedor alternativo
+
+ 500 y tiempos de espera                       Reintentos limitados y operaciones idempotentes
+
+ Costo que se dispara                          Presupuestos y alertas por usuario, por función y por día
+
+
+  client = Anthropic(max_retries=4, timeout=60.0)        # el SDK reintenta con espera exponencial
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                         264

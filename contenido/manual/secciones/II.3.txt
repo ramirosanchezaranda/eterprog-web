@@ -1,0 +1,195 @@
+II.3 · Prioridad, SLA y escalamiento
+
+
+
+
+Priorizar es decidir qué se atiende primero cuando todo parece urgente. Este capítulo te da las herramientas para
+hacerlo con criterio y explicarlo: la matriz de prioridad, los acuerdos de servicio y las reglas de escalamiento.
+
+
+Impacto, urgencia y prioridad                               P
+
+
+          • Impacto: cuánto daño hace el caso. Se mide por cantidad de personas o procesos afectados y por la criticidad del servicio.
+          • Urgencia: qué tan rápido el daño crece o se vuelve irreversible.
+          • Prioridad: el resultado de combinar los dos. Decide el orden de atención y el objetivo de tiempo.
+
+           REFERENCIA RÁPIDA
+
+           Matriz de prioridad (ejemplo)
+
+            Impacto \ Urgencia                                             Alta                     Media                  Baja
+
+            Alto (muchos usuarios o servicio crítico)                      P1 · Crítica             P2 · Alta              P3 · Media
+
+            Medio (un área o una degradación)                              P2 · Alta                P3 · Media             P4 · Baja
+
+            Bajo (una persona, hay workaround)                             P3 · Media               P4 · Baja              P5 · Planificada
+
+
+           N O TA
+
+           Cada organización define su propia matriz y sus nombres (P1–P4, Crítica–Baja, Highest–Lowest en Jira). Lo que no cambia
+           es la lógica: la prioridad no la decide quién grita más fuerte, sino el impacto y la urgencia.
+
+
+Severidad no es prioridad                  P
+
+La severidad describe el impacto técnico de una falla; la prioridad, el orden en que el negocio necesita resolverla. Suelen ir
+juntas, pero no siempre.
+
+          Caso                                                           Severi-          Priori-      Por qué
+                                                                         dad              dad
+
+          Error de ortografía en el nombre de la empresa en la home      Baja             Alta         Daño de imagen visible para todos los clientes
+
+          El reporte anual de un módulo que nadie usa cierra la          Alta             Baja         Falla grave, pero casi sin impacto en el
+          aplicación                                                                                   negocio
+
+          No se pueden cobrar ventas con tarjeta                         Alta             Crítica      Falla grave con impacto directo en ingresos
+
+
+
+SLA, OLA y contratos de soporte                                 P
+
+
+          Acuerdo                        Entre quiénes                  Qué fija                                 Ejemplo
+
+          SLA (Service Level             Proveedor y cliente            Objetivos de servicio medibles           «Respuesta a P1 en 15 minutos»
+          Agreement)
+
+          OLA (Operational Level         Equipos internos               Lo que cada equipo aporta para           «Redes atiende escalamientos P1 en
+          Agreement)                                                    cumplir el SLA                           10 minutos»
+
+          UC (Underpinning               La organización y un provee-   Lo que el tercero garantiza              «El ISP restablece el enlace en 4
+          Contract)                      dor externo                                                             horas»
+
+
+En equipos de desarrollo vas a escuchar además SLI (el indicador que se mide, por ejemplo el porcentaje de requests exitosos)
+y SLO (el objetivo interno para ese indicador, por ejemplo 99,9 % por mes). Un SLA suele ser un SLO con consecuencias
+contractuales.
+
+Cómo se mide el tiempo de un SLA                        T
+
+          • Primera respuesta: desde que se crea el ticket hasta que un humano responde de verdad (una respuesta automática no
+            cuenta en la mayoría de las organizaciones).
+          • Resolución: desde la creación hasta que se resuelve.
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                  69
+ • Calendario: horario hábil (por ejemplo de lunes a viernes de 9 a 18) o 24×7. Un P3 creado el viernes a las 17:50 con 4
+   horas hábiles vence el lunes a media mañana.
+ • Pausas: el reloj suele detenerse mientras se espera al usuario o a un tercero. Por eso el estado «Esperando cliente» existe
+             y hay que usarlo con honestidad.
+
+  REFERENCIA RÁPIDA
+
+  SLA de ejemplo por prioridad
+
+             Prioridad         Primera respuesta           Resolución objetivo              Calendario               Actualizaciones al usuario
+
+             P1 · Crítica      15 min                      4h                               24×7                     Cada 30 min
+
+             P2 · Alta         30 min                      8h                               24×7 o extendido         Cada 2 h
+
+             P3 · Media        4 h hábiles                 3 días hábiles                   Hábil                    Diaria
+
+             P4 · Baja         1 día hábil                 10 días hábiles                  Hábil                    Al cambiar de estado
+
+
+
+
+Escalamiento                      P
+
+
+Escalar no es pasarle el problema a otro: es sumar a quien puede resolverlo sin perder lo que ya se sabe.
+
+ Tipo                       Hacia dónde                                        Cuándo
+
+ Funcional                  A quien sabe más (L2, L3, proveedor)               No hay procedimiento, faltan permisos o conocimiento
+
+ Jerárquico                 A quien decide (supervisor, gerente)               Hay que priorizar, autorizar, negociar o el SLA está en riesgo
+
+
+Escalá cuando: se agotó lo que tu nivel puede hacer; el caso necesita accesos que no tenés; el impacto crece; se repite el
+mismo incidente (posible problema); o el reloj del SLA no da para seguir probando. No escales sin haber buscado en la base de
+conocimiento y sin el paquete completo.
+
+  P L A N T I L L A T- 0 7
+
+  Paquete de escalamiento L1 → L2
+  §t-T-07§
+
+
+
+
+             Campo                               Qué escribir
+
+             Resumen                             Qué falla, dónde y a quién, en una línea
+
+             Impacto y urgencia                  Cuántas personas, qué proceso, desde cuándo, prioridad asignada
+
+             Reproducción                        Pasos exactos, frecuencia (siempre / a veces / una vez)
+
+             Esperado vs. obtenido               Qué debería pasar y qué pasa, con el mensaje de error textual
+
+             Entorno                             Usuario, equipo, sistema operativo, navegador, versión de la app, red
+
+             Evidencia                           Capturas, ID de request, extracto de log, hora exacta (con zona horaria)
+
+             Ya probé                            Lista de lo que hiciste y el resultado de cada cosa
+
+             Hipótesis                           Qué creés que pasa y por qué (si no tenés, decilo)
+
+             Workaround                          Si existe y si el usuario lo está usando
+
+             Próximo paso pedido                 Qué necesitás de L2 y para cuándo
+
+
+
+
+Incidentes mayores                           T
+
+
+Un incidente mayor es uno con impacto tan alto que necesita un procedimiento propio: más gente, comunicación frecuente y
+una sola persona coordinando.
+
+ Rol                                                               Qué hace
+
+ Comandante del incidente                                          Coordina, decide, no se pone a diagnosticar
+
+ Responsable de comunicación                                       Mantiene informados a usuarios, gerentes y clientes
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                              70
+ Rol                                               Qué hace
+
+ Escriba                                           Anota la línea de tiempo: quién hizo qué y cuándo
+
+ Especialistas                                     Diagnostican y aplican la solución
+
+
+  P L A N T I L L A T- 0 8
+
+  Actualización de incidente mayor
+  §t-T-08§
+
+
+
+
+  Asunto: [P1] [ABIERTO] Falla en {servicio} · actualización {n}
+
+  Qué pasa: {síntoma visible para el usuario, sin jerga}. A quién afecta: {usuarios, sedes o clientes}. Desde: {hora y zona
+  horaria}. Qué estamos haciendo: {acción actual}. Workaround: {si existe, cómo usarlo}. Próxima actualización: {hora}, o
+  antes si hay novedades.
+
+
+     EJERCICIO
+     Priorizá una cola real
+     Armá una lista de 12 casos (mezclá: impresoras, VPN, un sistema de ventas caído, accesos, un pedido del gerente, un
+     error de ortografía en la web). Asignales impacto, urgencia y prioridad con la matriz, y ordenalos. Después escribí en dos
+     líneas por qué el pedido del gerente quedó donde quedó. Esa justificación es lo que se evalúa en una entrevista.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                              71

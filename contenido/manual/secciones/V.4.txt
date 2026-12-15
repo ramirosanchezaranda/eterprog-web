@@ -1,0 +1,167 @@
+V.4 · CSS moderno para interfaces creativas
+
+
+
+
+CSS resuelve hoy mucho de lo que antes exigía JavaScript: animaciones ligadas al scroll, transiciones entre vistas,
+posicionamiento relativo a otro elemento y variables animables. Saber qué está disponible, y desde cuándo, evita
+librerías innecesarias.
+
+
+Mapa de disponibilidad                            H · 2026-12
+
+
+   H · verificado 2026-12-04 · web.dev/baseline · caniuse.com
+
+
+             REFERENCIA RÁPIDA
+
+             Funciones de CSS para motion y su estado
+
+                  Función                                           Para qué                                             Estado
+
+                  transition y @keyframes                           Lo básico                                            Universal
+
+                  @property                                         Animar variables CSS, como el ángulo de un           Baseline 2024
+                                                                    gradiente
+
+                  linear()                                          Curvas complejas: resortes y rebotes                 Baseline 2023
+
+                  @starting-style y transition-behavior:            Animar la aparición de elementos y display:          Baseline 2024
+                  allow-discrete                                    none
+
+                  View Transitions en un documento                  Transiciones entre estados con                       Baseline 2025
+                                                                    document.startViewTransition()
+
+                  View Transitions entre documentos                 Transiciones entre páginas de un sitio multipágina   Soporte parcial: verificá
+
+                  Animaciones ligadas al scroll                     animation-timeline: scroll() y view() sin            Baseline desde octubre
+                                                                    JavaScript                                           de 2026
+
+                  Anchor positioning                                Tooltips y menús anclados a otro elemento            Baseline desde enero de
+                                                                                                                         2026
+
+                  Popover                                           Capas superiores sin JavaScript                      Baseline 2024
+
+                  :has()                                            Estilar según hijos o hermanos                       Baseline 2023
+
+                  Container queries                                 Componentes que se adaptan a su contenedor           Baseline 2023
+
+                  Anidamiento de CSS                                Reglas anidadas sin preprocesador                    Baseline 2023
+
+
+
+«Baseline» significa que la función anda en las versiones actuales de Chrome, Edge, Firefox y Safari. Una función que alcanzó
+Baseline hace poco todavía puede fallar en dispositivos sin actualizar: usá mejora progresiva.
+
+
+Apariciones con @starting-style                                 T
+
+
+             .toast {
+                  opacity: 1;
+                  translate: 0 0;
+                  transition: opacity 250ms ease-out, translate 250ms ease-out,
+                              display 250ms allow-discrete;
+             }
+             .toast[hidden] { display: none; opacity: 0; translate: 0 1rem; }
+
+             @starting-style {
+                  .toast { opacity: 0; translate: 0 1rem; }
+             }
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                             193
+Variables animables con @property                 T
+
+
+  @property --angulo {
+    syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+  }
+  .borde-animado {
+      background: conic-gradient(from var(--angulo), #ff3d00, #6a00ff, #ff3d00);
+      animation: girar 4s linear infinite;
+  }
+  @keyframes girar { to { --angulo: 360deg; } }
+
+
+
+
+Animaciones ligadas al scroll              T
+
+
+  /* Barra de progreso de lectura */
+  .progreso {
+      position: fixed; inset: 0 0 auto; height: 3px; transform-origin: left;
+      animation: crecer linear both;
+      animation-timeline: scroll(root);
+  }
+  @keyframes crecer { from { scale: 0 1; } to { scale: 1 1; } }
+
+  /* Elementos que aparecen al entrar en pantalla */
+  .revelar {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+  }
+  @keyframes aparecer { from { opacity: 0; translate: 0 2rem; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .revelar { animation: none; }
+  }
+
+
+Si el navegador no soporta animation-timeline , la animación queda sin duración y el elemento se muestra en su estado
+final: el contenido nunca queda oculto. Para efectos que dependen del scroll, comprobá el soporte con @supports
+(animation-timeline: view()) .
+
+
+View Transitions         T
+
+
+  function cambiarVista(actualizarDOM) {
+    const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || reducido) {
+        actualizarDOM();
+          return;
+      }
+      document.startViewTransition(() => actualizarDOM());
+  }
+
+
+
+  /* El mismo nombre en la vista vieja y en la nueva: el navegador interpola entre ambas */
+  .foto-producto { view-transition-name: foto-producto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; }
+
+
+Cada view-transition-name tiene que ser único en la página en el momento de la transición. Para sitios multipágina, la regla
+@view-transition { navigation: auto; } en ambas páginas activa la transición entre documentos donde está soportada.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                 194
+Anchor positioning          T
+
+
+  .boton-ayuda { anchor-name: --ayuda; }
+  .tooltip {
+    position: absolute;
+    position-anchor: --ayuda;
+      position-area: top;
+      margin-bottom: 0.5rem;
+      position-try-fallbacks: flip-block;    /* si no entra arriba, va abajo */
+  }
+
+
+Combinado con popover , permite menús y tooltips accesibles sin librerías de posicionamiento.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                        195

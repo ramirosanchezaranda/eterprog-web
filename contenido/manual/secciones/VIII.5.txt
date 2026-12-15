@@ -1,0 +1,100 @@
+VIII.5 · Currículum y sistemas ATS
+
+
+
+
+Un ATS (sistema de seguimiento de postulantes) es el software con el que las empresas reciben y filtran postulaciones.
+No hay un robot misterioso que rechaza currículums: hay filtros configurados por personas, búsquedas por palabras
+clave y reclutadores que leen rápido. El CV tiene que funcionar para los dos.
+
+
+Formato que funciona                         P
+
+
+         • Una página para puestos junior; dos como máximo.
+         • Una sola columna, sin tablas ni gráficos, con fuentes estándar.
+         • PDF con texto seleccionable, o Word si lo piden.
+         • Secciones con nombres estándar: Experiencia, Proyectos, Educación, Habilidades, Certificaciones, Idiomas.
+         • Fechas con un formato consistente (mm/aaaa).
+         • Para búsquedas internacionales, sin foto ni datos personales innecesarios; en Argentina la foto es habitual, pero no
+           obligatoria.
+         • Nombre del archivo: Nombre-Apellido-Rol.pdf.
+
+
+Logros, no tareas                    T
+
+
+La fórmula: verbo + qué + cómo + resultado medible. Reemplazá los corchetes con tus datos reales:
+
+         Tarea (débil)                Logro (fuerte)
+
+         Atendía tickets de           Resolví unos [N] tickets diarios de hardware, red y accesos en [herramienta], con [X] % de resolución en el pri-
+         usuarios                     mer contacto
+
+         Hacía páginas web            Desarrollé [N] sitios para clientes con Next.js y Vercel, con [resultado: tiempo de carga, consultas, ventas]
+
+         Usaba n8n                    Automaticé [proceso] con n8n y la API de [servicio], ahorrando [X] horas por semana
+
+         Daba soporte a clientes      Capacité a [N] usuarios en [sistema] y documenté [N] procedimientos que redujeron las consultas repetidas
+
+
+
+Palabras clave por rol                      T
+
+
+             REFERENCIA RÁPIDA
+
+             Palabras clave frecuentes en avisos
+
+              Rol                Palabras clave
+
+              Soporte IT y       Soporte técnico, help desk, mesa de ayuda, tickets, Jira Service Management, ITIL, SLA, Active Directory, Micro-
+              mesa de ayuda      soft 365, Entra ID, Windows 11, redes, TCP/IP, DNS, DHCP, VPN, hardware, impresoras, PowerShell, inglés
+
+              Application        Soporte de aplicaciones, troubleshooting, logs, SQL, APIs REST, Postman, HTTP, monitoreo, incidentes, postmor-
+              support            tem, runbooks, Linux
+
+              Soporte y análi-   Análisis funcional, relevamiento, requisitos, historias de usuario, casos de uso, UML, BPMN, ERP, WMS, TMS,
+              sis funcional      UAT, testing funcional, Jira, Confluence
+
+              Web y UI junior    HTML, CSS, JavaScript, TypeScript, React, Next.js, Figma, responsive, accesibilidad, design system, Git
+
+              Creative           GSAP, ScrollTrigger, Three.js, WebGL, shaders, animación, motion design, Blender, rendimiento
+              frontend
+
+              AI engineer        LLM, prompts, RAG, embeddings, agentes, tool use, MCP, evaluaciones, Python, FastAPI, TypeScript
+
+
+
+Usá las palabras exactas del aviso, y si el término tiene dos formas habituales, incluí ambas («mesa de ayuda» y «help desk»).
+
+
+Adaptar el CV a cada aviso                          T
+
+
+        1. Copiá el aviso y marcá lo excluyente, lo deseable y las tareas.
+        2. Para cada punto, buscá tu evidencia.
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                                        282
+ 3. Reordená logros y habilidades según lo que pide ese aviso.
+ 4. Ajustá el título y el resumen al rol.
+ 5. Revisá que todo siga siendo verdad.
+
+   CON IA
+
+   Comparar CV y aviso con IA
+   Pegá el aviso y tu CV (sin datos personales) y pedí: «Listá las palabras clave del aviso que faltan en mi CV y las brechas
+   reales de mi perfil; no inventes experiencia». Después decidís vos qué agregar, siempre con evidencia que lo respalde.
+
+
+  AT E N C I Ó N
+
+  Nunca inventes
+  Ni experiencia, ni títulos, ni certificaciones. Las referencias y las pruebas técnicas lo detectan, y en un mercado chico la
+  reputación te sigue.
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                283

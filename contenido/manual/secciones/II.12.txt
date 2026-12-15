@@ -1,0 +1,373 @@
+II.12 · Windows, identidad y Microsoft 365
+
+
+
+
+La mayoría de los puestos de soporte en Argentina piden Windows como requisito excluyente, y casi todos suman
+Active Directory o Microsoft 365. Este capítulo cubre las herramientas y tareas que vas a usar todos los días.
+
+
+Windows 11: herramientas del oficio                             T
+
+
+              REFERENCIA RÁPIDA
+
+              Comandos de Ejecutar (Win + R)
+
+               Comando                   Abre                                          Para qué
+
+                msinfo32                 Información del sistema                       Modelo, BIOS, RAM, versión exacta
+
+                winver                   Versión de Windows                            Saber la compilación
+
+                devmgmt.msc              Administrador de dispositivos                 Drivers y hardware con errores
+
+                eventvwr.msc             Visor de eventos                              Errores del sistema y las aplicaciones
+
+                services.msc             Servicios                                     Iniciar, detener y reiniciar servicios
+
+                compmgmt.msc             Administración de equipos                     Discos, usuarios locales, eventos y servicios en un
+                                                                                       lugar
+
+                diskmgmt.msc             Administración de discos                      Particiones y discos
+
+                taskmgr / resmon         Administrador de tareas / Monitor de          CPU, memoria, disco y red por proceso
+                                         recursos
+
+                perfmon /rel             Monitor de confiabilidad                      Línea de tiempo de fallas y cambios
+
+                appwiz.cpl               Programas y características                   Desinstalar software
+
+                ncpa.cpl                 Conexiones de red                             Adaptadores de red
+
+                control printers         Dispositivos e impresoras                     Impresoras y colas
+
+                sysdm.cpl                Propiedades del sistema                       Nombre del equipo, dominio, rendimiento
+
+                gpedit.msc /             Directivas y usuarios locales (Pro)           Configuración local
+                lusrmgr.msc
+
+                mstsc                    Escritorio remoto                             Conectarse a otro equipo
+
+                certmgr.msc              Certificados del usuario                      Errores de certificados
+
+
+
+              REFERENCIA RÁPIDA
+              Atajos de teclado de Windows para soporte
+
+               Atajo                      Acción
+
+               Win + R                    Ejecutar
+
+               Win + X                    Menú de herramientas de administración
+
+               Ctrl + Shift + Esc         Administrador de tareas
+
+               Win + Shift + S            Captura de una región de la pantalla
+
+               Win + V                    Historial del portapapeles
+
+               Win + L                    Bloquear el equipo
+
+               Win + .                    Emojis y símbolos
+
+               Shift + Reiniciar          Opciones avanzadas de inicio (modo seguro, recuperación)
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                         97
+Reparación del sistema          T
+
+
+ Herramienta             Comando o ruta                                                                       Cuándo usarla
+
+ Comprobador de             sfc /scannow (consola como administrador)                                         Archivos de sistema dañados
+ archivos
+
+ Reparación de              DISM /Online /Cleanup-Image /RestoreHealth                                        Antes de sfc si este no logra reparar
+ imagen
+
+ Revisión de disco          chkdsk C: /f                                                                      Errores del sistema de archivos (pide
+                                                                                                              reiniciar)
+
+ Modo seguro             Shift + Reiniciar → Solucionar problemas → Opciones avanzadas → Con-                 Drivers o programas que impiden
+                         figuración de inicio                                                                 arrancar
+
+ Restaurar sistema          rstrui                                                                            Volver a un punto anterior a un
+                                                                                                              cambio
+
+ Restablecer este        Configuración → Sistema → Recuperación                                               Último recurso, conservando archivos
+ equipo
+
+ Instalar software          winget install --id Nombre.Programa                                               Instalaciones rápidas y repetibles
+
+
+  REFERENCIA RÁPIDA
+
+  Eventos de Windows que conviene reconocer
+
+    ID                Registro                                          Significado
+
+    4624 / 4625       Seguridad                                         Inicio de sesión correcto / fallido
+
+    4740              Seguridad (controlador de dominio)                Cuenta bloqueada
+
+    4767              Seguridad (controlador de dominio)                Cuenta desbloqueada
+
+    41                Sistema (Kernel-Power)                            Reinicio sin apagado correcto (corte de energía, cuelgue)
+
+    6008              Sistema                                           El apagado anterior fue inesperado
+
+    1000              Aplicación                                        Una aplicación se cerró con error
+
+
+  N O TA
+   H · verificado 2026-12-04 · support.microsoft.com Windows 10 dejó de recibir soporte general el 14 de octubre de 2025
+
+  (existen actualizaciones extendidas pagas). Muchas empresas siguen migrando a Windows 11, que exige TPM 2.0 y
+  arranque seguro: es una fuente frecuente de tickets y una buena historia de proyecto si participás.
+
+
+BitLocker      T
+
+BitLocker cifra el disco. Si cambia el hardware, el firmware o el arranque, Windows puede pedir la clave de recuperación de
+48 dígitos. La clave suele estar en la cuenta Microsoft del usuario, en Entra ID o en Active Directory. Nunca la dictes sin
+verificar la identidad de quien la pide: es la llave de todos los datos del equipo.
+
+
+Active Directory            P
+
+
+Active Directory Domain Services (AD DS) es el directorio de las redes Windows con servidores propios: guarda usuarios,
+equipos y grupos, y aplica políticas.
+
+ Concepto                                  Qué es
+
+ Dominio                                   El conjunto de objetos administrados juntos (por ejemplo empresa.local )
+
+ Controlador de dominio (DC)               Servidor que autentica y guarda el directorio
+
+ Unidad organizativa (OU)                  Carpeta para ordenar objetos y aplicarles políticas
+
+ Grupo de seguridad                        Se usa para dar permisos
+
+ Grupo de distribución                     Solo para listas de correo
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                  98
+ Concepto                                Qué es
+
+ GPO (directiva de grupo)                Configuración que se aplica a usuarios o equipos de una OU
+
+ Kerberos                                El protocolo de autenticación (por eso la hora de los equipos importa)
+
+ DNS                                     Imprescindible: sin DNS, los equipos no encuentran al DC
+
+
+Las directivas se aplican en orden local, sitio, dominio, OU (la última gana). gpupdate /force fuerza la actualización y
+gpresult /r muestra cuáles se aplicaron.
+
+
+Tareas diarias en AD        T
+
+Desde la consola Usuarios y equipos de Active Directory ( dsa.msc ) o con PowerShell:
+
+  # Estado de una cuenta
+  Get-ADUser jperez -Properties LockedOut, Enabled, LastLogonDate, PasswordLastSet
+
+  # Desbloquear y resetear contraseña (con verificación de identidad previa)
+  Unlock-ADAccount -Identity jperez
+  Set-ADAccountPassword -Identity jperez -Reset -NewPassword (Read-Host -AsSecureString "Nueva contraseña")
+  Set-ADUser -Identity jperez -ChangePasswordAtLogon $true
+
+  # Cuentas bloqueadas y cuentas sin uso hace 90 días
+  Search-ADAccount -LockedOut | Select-Object Name, SamAccountName
+  Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly | Select-Object Name, LastLogonDate
+
+  # Grupos
+  Get-ADGroupMember -Identity "Compras" | Select-Object Name
+  Add-ADGroupMember -Identity "Compras" -Members jperez
+
+  # Baja: deshabilitar, no borrar
+  Disable-ADAccount -Identity jperez
+
+
+
+  AT E N C I Ó N
+  En una baja de personal, la cuenta se deshabilita y se mueve a una OU de bajas; no se borra el primer día. Borrarla elimina
+  el historial y puede romper accesos a archivos y buzones que todavía se necesitan. El borrado definitivo sigue la política
+  de retención de la empresa.
+
+
+
+Microsoft Entra ID              T
+
+
+Microsoft Entra ID (llamado Azure AD hasta 2023) es el directorio en la nube de Microsoft 365. En muchas empresas convive
+con AD: los usuarios se sincronizan desde AD hacia Entra con Entra Connect.
+
+ Función               Qué hace                                          Lo que te toca en soporte
+
+ MFA                   Segundo factor de autenticación                   Registrar o restablecer métodos cuando el usuario cambia de
+                                                                         teléfono
+
+ Acceso condicional    Reglas: «solo desde equipos de la empresa»,       Explicar por qué un acceso fue bloqueado
+                       «MFA fuera de la oficina»
+
+ SSPR                  Autoservicio de reseteo de contraseña             Que el usuario lo use (es L0)
+
+ Roles                 Permisos delegados por tarea                      Usar el rol mínimo: administrador del departamento de soporte
+ administrativos                                                         técnico, no administrador global
+
+ Registros de inicio   Cada intento con su resultado y su código de      Diagnosticar por qué alguien no puede entrar
+ de sesión             error
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                     99
+  REFERENCIA RÁPIDA
+  Códigos de error de inicio de sesión de Entra frecuentes
+
+    Código                          Significado habitual
+
+    AADSTS50126                     Usuario o contraseña incorrectos
+
+    AADSTS50053                     Cuenta bloqueada por intentos fallidos o inicio de sesión bloqueado
+
+    AADSTS50076                     Se requiere MFA (por ubicación o por un cambio de configuración)
+
+    AADSTS50079                     El usuario debe registrar un método de MFA
+
+    AADSTS53003                     Bloqueado por una directiva de acceso condicional
+
+
+
+ H · verificado 2026-12-04 · learn.microsoft.com Los módulos de PowerShell MSOnline y AzureAD fueron retirados; para
+automatizar Entra y Microsoft 365 se usa Microsoft Graph PowerShell ( Connect-MgGraph , Get-MgUser ).
+
+
+Microsoft 365: tareas frecuentes                           T
+
+
+ Tarea                                      Dónde                                Nota
+
+ Crear usuario y asignar licencia           Centro de administración de Mi-      Sin licencia no hay buzón ni Office
+                                            crosoft 365
+
+ Bloquear el inicio de sesión               Centro de administración o           Primer paso ante una cuenta comprometida o una baja
+                                            Entra
+
+ Buzón compartido                           Centro de administración de          No necesita licencia hasta cierto tamaño; se accede con los
+                                            Exchange                             permisos de los miembros
+
+ Permisos de buzón                          Exchange                             Acceso total (leer), Enviar como y Enviar en nombre de son
+                                                                                 distintos
+
+ Lista de distribución vs. grupo de         Exchange / Centro de                 La lista solo reparte correo; el grupo trae buzón, calendario, ar-
+ Microsoft 365                              administración                       chivos y Teams
+
+ Seguimiento de mensajes                    Exchange → Flujo de correo           Saber si un correo llegó, se rechazó o se demoró
+
+ Permisos de OneDrive y SharePoint          Configuración del sitio o del        La mayoría de los «no puedo abrir el archivo» son permisos o
+                                            archivo                              enlaces vencidos
+
+
+ H · verificado 2026-12-04 · admin.microsoft.com Los nombres de los centros de administración y de algunas opciones
+cambian con frecuencia (por ejemplo, el «nuevo Outlook» frente al clásico). Aprendé qué hay que hacer; el dónde lo confirmás
+en la documentación del momento.
+
+
+Intune y gestión de dispositivos                       T
+
+
+Intune es la solución de Microsoft para administrar equipos y celulares desde la nube (MDM). Conceptos clave: inscripción (el
+equipo pasa a ser administrado, por ejemplo con Autopilot en equipos nuevos), directivas de cumplimiento (por ejemplo,
+exigir BitLocker y una versión mínima de Windows), perfiles de configuración, distribución de aplicaciones y acciones
+remotas (sincronizar, reiniciar, retirar, borrar). Combinado con el acceso condicional, un equipo que no cumple no puede abrir
+el correo: eso genera tickets que vas a poder explicar.
+
+
+macOS básico            T
+
+
+ Herramienta                                     Para qué
+
+ Ajustes del Sistema                             Configuración general, red, usuarios
+
+ Monitor de Actividad                            Procesos, CPU, memoria, energía
+
+ Consola                                         Logs del sistema
+
+ Utilidad de Discos → Primera ayuda              Reparar el disco
+
+ Acceso a Llaveros                               Contraseñas y certificados guardados
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                             100
+ Herramienta                                   Para qué
+
+ FileVault                                     Cifrado del disco (equivalente a BitLocker), con su clave de recuperación
+
+ Modo de recuperación                          En equipos con Apple silicon: mantener presionado el botón de encendido
+
+ Terminal                                       sw_vers (versión), softwareupdate -l (actualizaciones), networksetup (red)
+
+
+
+
+Altas y bajas de personal                 T
+
+
+  P L A N T I L L A T- 0 9
+
+  Checklist de alta de usuario (onboarding)
+  §t-T-09§
+
+
+
+
+             ☐ Pedido aprobado por el responsable del área (ticket con aprobación)
+             ☐ Cuenta creada con el estándar de nombres, en la OU o grupo correcto
+             ☐ Licencias asignadas según el puesto
+             ☐ Grupos y permisos del puesto (copiar de un modelo, no de un compañero con permisos acumulados)
+             ☐ Equipo preparado: inscripto, cifrado, actualizado, con el software estándar
+             ☐ MFA registrado con el usuario presente o por un canal verificado
+             ☐ Credenciales entregadas por un canal seguro, con cambio obligatorio en el primer ingreso
+             ☐ Bienvenida: cómo pedir ayuda, portal, normas de seguridad
+             ☐ Ticket cerrado con el detalle de lo entregado
+
+
+  P L A N T I L L A T- 1 0
+  Checklist de baja de usuario (offboarding)
+  §t-T-10§
+
+
+
+
+             ☐ Pedido formal de RR. HH. o del responsable, con fecha y hora efectivas
+             ☐ Inicio de sesión bloqueado y sesiones revocadas a la hora indicada
+             ☐ Cuenta deshabilitada (no borrada) y movida a la OU de bajas
+             ☐ Contraseñas de cuentas compartidas o de servicio que conocía, rotadas
+             ☐ Buzón convertido o delegado según la política (por ejemplo, al jefe directo)
+             ☐ Archivos de OneDrive transferidos según la política de retención
+             ☐ Equipo y dispositivos recuperados; borrado remoto si corresponde
+             ☐ Licencias liberadas
+             ☐ Accesos a sistemas fuera del directorio (SaaS, VPN, sistemas propios) dados de baja
+             ☐ Registro de todo lo hecho en el ticket
+
+
+     EJERCICIO
+
+     Laboratorio de dominio
+     Descargá la versión de evaluación de Windows Server, creá una máquina virtual y armá un dominio de prueba con dos
+     OU, cinco usuarios y dos grupos. Uní una segunda máquina virtual al dominio. Practicá bloqueo y desbloqueo de cuentas,
+     reseteo de contraseña, una GPO que cambie el fondo de pantalla y gpresult /r para comprobarla.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                         101

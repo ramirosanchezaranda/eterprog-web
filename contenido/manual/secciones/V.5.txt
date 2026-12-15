@@ -1,0 +1,58 @@
+V.5 · Web Animations API
+
+
+
+
+La Web Animations API es el motor de animación nativo del navegador expuesto a JavaScript: el mismo motor que usa
+CSS, con control programático para pausar, invertir, cambiar la velocidad o esperar a que una animación termine.
+Librerías como Motion se apoyan en ella.
+
+
+Lo esencial                 T
+
+
+            const tarjeta = document.querySelector('.tarjeta');
+
+            const anim = tarjeta.animate(
+              [
+                { transform: 'translateY(16px)', opacity: 0 },
+                    { transform: 'translateY(0)', opacity: 1 }
+                 ],
+                 { duration: 400, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' }
+            );
+
+            anim.pause();                // pausar
+            anim.playbackRate = 2;       // doble velocidad
+            anim.reverse();              // invertir
+            await anim.finished;         // esperar a que termine (promesa)
+            anim.commitStyles();         // fijar el estado final como estilo
+            anim.cancel();               // liberar la animación
+
+
+
+Las animaciones de scroll también existen en JavaScript: new ScrollTimeline({ source: document.documentElement })
+o new ViewTimeline({ subject: elemento }) , y se pasan como timeline en las opciones de animate() . Tienen el
+mismo estado de soporte que su versión en CSS.
+
+
+Qué herramienta usar                     P
+
+
+        Herramienta                           Conviene para
+
+        Transiciones y animaciones CSS        Estados simples, hover, apariciones
+
+        Web Animations API                    Control programático sin dependencias
+
+        Motion                                React, gestos, resortes y animaciones de layout con poco peso (V.7 (p. 201))
+
+        GSAP                                  Líneas de tiempo complejas, scroll, SVG y texto, con máximo control (V.6 (p. 197))
+
+        Lottie y Rive                         Animaciones ilustradas creadas en herramientas de motion (V.16 (p. 220))
+
+        Canvas, WebGL y WebGPU                Miles de elementos, partículas y 3D (V.10 (p. 208))
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                           196

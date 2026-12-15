@@ -1,0 +1,160 @@
+III.9 · Testing funcional y UAT
+
+
+
+
+Probar es comparar lo que el sistema hace con lo que se acordó. El analista funcional prueba antes que nadie, con los
+criterios que escribió, y acompaña a los usuarios en la prueba final: la UAT.
+
+
+Niveles y tipos de prueba                                   P
+
+
+        Nivel o tipo                                   Quién                                 Qué verifica
+
+        Unitarias                                      Desarrollo                            Funciones y componentes aislados (I.17 (p. 58))
+
+        Integración                                    Desarrollo o QA                       Que las partes y los sistemas se comuniquen bien
+
+        Funcionales o de sistema                       QA o analista                         El sistema completo contra los requisitos
+
+        Regresión                                      QA, idealmente automatizada           Que lo que funcionaba siga funcionando después de un cambio
+
+        Humo (smoke)                                   QA o soporte                          Lo crítico anda después de un despliegue
+
+        Exploratorias                                  QA o analista                         Descubrir lo que los casos no previeron, en sesiones con objetivo
+
+        No funcionales                                 Especialistas                         Rendimiento, seguridad, accesibilidad, usabilidad
+
+        Aceptación de usuarios (UAT)                   Usuarios clave                        Que sirve para su trabajo real
+
+
+
+Técnicas para diseñar casos                                     P
+
+
+        Técnica                                Idea                                                                  Ejemplo
+
+        Partición de                           Agrupar valores que se comportan igual y probar uno de cada           Cantidades válidas, cero, negativas, no
+        equivalencia                           grupo                                                                 numéricas
+
+        Valores límite                         Los errores se esconden en los bordes                                 Si el máximo es 100: probar 99, 100 y 101
+
+        Tablas de decisión                     Un caso por combinación de condiciones                                La tabla de descuentos de III.3 (p. 125)
+
+        Transición de estados                  Transiciones válidas e inválidas                                      Cancelar un pedido despachado debe fallar
+
+        Casos de uso                           Flujo principal, alternativos y excepciones                           CU-07 de III.5 (p. 130)
+
+        Adivinación de errores                 La experiencia dice dónde suele fallar                                Doble clic en «Pagar», volver atrás en el
+                                                                                                                     navegador
+
+
+
+Casos de prueba y defectos                                      T
+
+
+             P L A N T I L L A T- 1 5
+
+             Caso de prueba
+             §t-T-15§
+
+
+
+
+                        Campo                                       Qué escribir
+
+                        ID y título                                 CP-xx · qué se prueba
+
+                        Requisito o historia                        Trazabilidad: RF-xx, HU-xx
+
+                        Precondiciones                              Estado y datos necesarios
+
+                        Datos de prueba                             Valores concretos
+
+                        Pasos                                       Numerados, una acción por paso
+
+                        Resultado esperado                          Observable y verificable
+
+                        Resultado obtenido                          Lo que pasó realmente
+
+                        Estado                                      Aprobado, fallido, bloqueado o no ejecutado
+
+                        Evidencia                                   Captura, video o ID del defecto (T-02 (p. 86))
+
+                        Ambiente y versión                          Dónde y sobre qué versión se probó
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                                            148
+Severidad y prioridad no son lo mismo. La severidad mide el impacto técnico del defecto; la prioridad, la urgencia para el
+negocio. Un error de ortografía en la página de inicio tiene severidad baja y prioridad alta; una falla en un reporte que se usa
+una vez al año puede tener severidad alta y prioridad media.
+
+
+UAT: pruebas de aceptación de usuarios                               T
+
+
+ 1. Plan: alcance, usuarios clave por área, ambiente, datos, fechas y criterios de salida.
+ 2. Escenarios de negocio, no pasos técnicos: «facturar un pedido con descuento mayorista y entrega parcial».
+ 3. Preparación: datos de prueba realistas (anonimizados) y una breve capacitación en cómo registrar hallazgos.
+ 4. Ejecución acompañada: cada hallazgo se registra como defecto, mejora o duda.
+ 5. Revisión diaria: severidad, responsable y fecha de cada hallazgo.
+ 6. Nueva prueba de lo corregido, con regresión de lo que pudo verse afectado.
+ 7. Acta: aceptación, aceptación con observaciones o rechazo.
+
+Criterios de salida habituales: ningún defecto crítico abierto, los altos con workaround acordado y fecha de corrección, y un
+porcentaje mínimo de escenarios ejecutados y aprobados.
+
+  P L A N T I L L A T- 1 6
+
+  Acta de UAT
+  §t-T-16§
+
+
+
+
+             Campo                              Qué escribir
+
+             Sistema y versión                  Qué se probó, con número de versión
+
+             Período y ambiente                 Fechas y ambiente de pruebas
+
+             Participantes                      Usuarios clave por área, QA, analista
+
+             Alcance probado                    Escenarios y procesos cubiertos
+
+             Resultados                         Escenarios ejecutados, aprobados, fallidos y bloqueados
+
+             Defectos abiertos                  ID, severidad, workaround y fecha comprometida
+
+             Fuera de alcance                   Lo que no se probó y por qué
+
+             Decisión                           Aceptado · aceptado con observaciones · rechazado
+
+             Condiciones                        Lo que debe cumplirse antes de pasar a producción
+
+             Firmas                             Responsable de negocio y responsable del proyecto
+
+
+
+
+Herramientas                      H · 2026-12
+
+
+H · verificado 2026-12-04 · sitios oficiales Jira con Xray o Zephyr, TestRail y Azure Test Plans son las más comunes; en
+equipos chicos alcanza una planilla bien armada. Los escenarios Gherkin se pueden automatizar con Cucumber, Behave o
+pytest-bdd, y las pruebas de interfaz con Playwright (I.17 (p. 58)).
+
+     CON IA
+     IA en las pruebas
+     Sirve para generar un primer set de casos a partir de los criterios (revisá duplicados y casos imposibles) y para crear
+     datos sintéticos. Nunca uses datos reales de clientes en ambientes de prueba sin anonimizarlos. Los agentes que
+     navegan la aplicación prometen mucho para pruebas exploratorias, pero sus resultados se verifican como los de
+     cualquier tester nuevo.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                          149

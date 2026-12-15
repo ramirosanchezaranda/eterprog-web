@@ -1,0 +1,92 @@
+IV.14 · Portfolio de UI
+
+
+
+
+Un portfolio de UI no es una galería: es evidencia de cómo pensás. Quien recluta lo recorre en pocos minutos y busca
+tres cosas: criterio visual, proceso y resultados.
+
+
+Qué buscan quienes contratan                                  P
+
+
+         Señal                                      Cómo se demuestra
+
+         Criterio visual                            Pocas piezas, muy cuidadas: jerarquía, tipografía y espaciado coherentes
+
+         Proceso                                    Problema, investigación, decisiones, iteraciones y resultado
+
+         Pensamiento de sistema                     Componentes, tokens y documentación
+
+         Colaboración                               Trabajo con desarrollo, producto y usuarios
+
+         Impacto                                    Métricas, citas, aprendizajes
+
+         Comunicación                               Textos claros y breves; presentación ordenada
+
+         Implementación                             En perfiles híbridos, enlaces al producto real o al código
+
+
+
+Estructura de un caso de estudio                                  T
+
+
+               P L A N T I L L A T- 2 2
+
+               Caso de estudio de UI y UX
+               §t-T-22§
+
+
+
+
+                          Sección                   Qué incluir
+
+                          Portada                   Título con el resultado, tu rol, equipo, duración y herramientas
+
+                          Contexto y problema       Para quién, qué dolía y por qué importaba
+
+                          Tu rol                    Qué hiciste vos, exactamente
+
+                          Proceso                   Investigación, hallazgos clave, alternativas descartadas y por qué
+
+                          Solución                  Pantallas finales anotadas, flujo principal y estados
+
+                          Sistema                   Componentes y tokens creados o usados
+
+                          Validación                Pruebas, métricas y citas
+
+                          Resultado                 Impacto medido o esperado y qué pasó después
+
+                          Aprendizajes              Qué harías distinto
+
+
+
+Un buen título de caso cuenta el resultado: «Un alta de clientes en la mitad de tiempo» dice más que «Rediseño del CRM».
+
+
+Errores frecuentes                              P
+
+
+         • Pantallas lindas sin problema, sin proceso y sin resultado.
+         • Proyectos conceptuales presentados como si fueran reales (está bien hacerlos, siempre que se aclare).
+         • Muchos proyectos medianos en lugar de tres muy buenos.
+         • Textos largos sin jerarquía.
+         • No aclarar qué hiciste vos en un trabajo de equipo.
+         • Rediseños de apps famosas sin investigación: muestran estética, no criterio.
+         • Un portfolio lento o inaccesible: el portfolio también es un producto.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                              184
+Formato        T
+
+
+Una web propia es la mejor opción para un perfil híbrido, porque además demuestra código. Behance y Dribbble suman
+visibilidad; un PDF de 10 a 15 páginas sirve para postulaciones; un archivo de Figma compartido funciona bien en la
+entrevista. La estrategia general de portfolio está en VIII.4 (p. 280).
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                     185

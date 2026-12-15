@@ -1,0 +1,171 @@
+V.9 · Matemática para creative coding
+
+
+
+
+Casi todos los efectos de los sitios premiados se apoyan en una docena de funciones matemáticas. No hace falta un
+título en matemática: hace falta entender qué hace cada función y practicar hasta que se vuelva intuitiva.
+
+
+Las funciones de todos los días                               P
+
+
+             REFERENCIA RÁPIDA
+
+             Funciones esenciales
+
+                    Función                Qué hace                               Expresión
+
+                    Interpolación lineal   Mezcla entre a y b según t, de 0 a 1   a + (b - a) * t
+                    (lerp)
+
+                    Limitar (clamp)        Encierra un valor en un rango          Math.min(Math.max(v, min), max)
+
+                    Mapear un rango        Lleva un valor de un rango a otro      outMin + (v - inMin) * (outMax - outMin) / (inMax -
+                                                                                  inMin)
+
+                    Normalizar             Lleva un valor al rango 0–1            (v - min) / (max - min)
+
+                    Smoothstep             Transición suave dentro de un          t * t * (3 - 2 * t) , con t normalizado y limitado
+                                           rango
+
+                    Seno y coseno          Oscilaciones y círculos                Math.sin(tiempo * frecuencia) * amplitud
+
+                    Módulo positivo        Repetir y envolver                     ((v % n) + n) % n
+
+                    Distancia              Entre dos puntos                       Math.hypot(x2 - x1, y2 - y1)
+
+                    Ángulo                 Dirección entre dos puntos             Math.atan2(y2 - y1, x2 - x1)
+
+
+
+
+             export const lerp = (a, b, t) => a + (b - a) * t;
+             export const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+             export const mapRange = (v, inMin, inMax, outMin, outMax) =>
+               outMin + ((v - inMin) * (outMax - outMin)) / (inMax - inMin);
+             export const smoothstep = (e0, e1, x) => {
+               const t = clamp((x - e0) / (e1 - e0), 0, 1);
+                    return t * t * (3 - 2 * t);
+             };
+
+
+
+
+Suavizado que no depende de los cuadros por segundo                                            T
+
+
+El clásico x += (objetivo - x) * 0.1 se mueve el doble de rápido en una pantalla de 120 Hz que en una de 60 Hz. El
+amortiguamiento exponencial con tiempo delta corrige eso:
+
+             // Seguir al mouse con suavidad, igual a 60 o a 120 Hz
+             const damp = (actual, objetivo, lambda, dt) =>
+               lerp(actual, objetivo, 1 - Math.exp(-lambda * dt));
+
+             pos.x = damp(pos.x, mouse.x, 8, dt);                 // lambda más alto, seguimiento más rápido
+             pos.y = damp(pos.y, mouse.y, 8, dt);
+
+
+Three.js trae MathUtils.damp y GSAP ofrece quickTo para el mismo propósito.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                205
+Coordenadas polares                  T
+
+
+  // Distribuir n elementos sobre un círculo
+  for (let i = 0; i < n; i++) {
+      const angulo = (i / n) * Math.PI * 2;
+      x[i] = centroX + Math.cos(angulo) * radio;
+      y[i] = centroY + Math.sin(angulo) * radio;
+  }
+
+
+Los ángulos en código van en radianes: una vuelta completa es 2 * Math.PI y para convertir, radianes = grados *
+Math.PI / 180 .
+
+
+Vectores          P
+
+
+ Operación                    Significado                                                      Uso
+
+ Suma                         Desplazar un punto                                               Posición más velocidad por tiempo delta
+
+ Escalar                      Cambiar el largo                                                 Fuerzas más o menos intensas
+
+ Largo                        Distancia                                                        Atracción que depende de la distancia
+
+ Normalizar                   Dirección con largo 1                                            Apuntar hacia el mouse
+
+ Producto punto               Cuánto apuntan dos vectores en la misma dirección                Iluminación, campos de visión
+
+ Producto cruz (3D)           Un vector perpendicular a otros dos                              Normales de superficies
+
+
+
+Ruido y azar          T
+
+
+ • Math.random() es ruido blanco: cada valor no guarda relación con el anterior.
+ • El ruido coherente (Perlin, simplex) cambia suavemente: terrenos, movimiento orgánico, distorsiones. En JavaScript, el
+      paquete simplex-noise ; en shaders, funciones de ruido en GLSL o TSL (V.11 (p. 211)).
+ • Para arte generativo reproducible, usá azar con semilla:
+
+
+  // mulberry32: generador pseudoaleatorio pequeño, rápido y con semilla
+  function mulberry32(semilla) {
+    return function () {
+      let t = (semilla += 0x6d2b79f5);
+           t = Math.imul(t ^ (t >>> 15), t | 1);
+           t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+           return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+  }
+  const azar = mulberry32(2026);                 // la misma semilla siempre da la misma composición
+
+
+
+
+Curvas de Bézier              P
+
+
+Una curva de Bézier cúbica une dos puntos guiada por dos puntos de control: B(t) = (1 − t)³·P0 + 3(1 − t)²t·P1 + 3(1 − t)t²·P2 +
+t³·P3. Es la misma matemática de las curvas de easing (V.3 (p. 191)), del comando C de SVG y de la pluma de Figma.
+
+
+Recetas de movimiento                     T
+
+
+ Efecto                                          Idea
+
+ Flotar                                          y = base + Math.sin(t * 2) * 6
+
+ Pulso                                           escala = 1 + Math.sin(t * 4) * 0.05
+
+ Órbita                                          Coseno en x y seno en y
+
+ Onda sobre una grilla                           Desfasar según la posición: Math.sin(t + x * 0.3)
+
+ Inclinación hacia el mouse                      Mapear la posición del mouse a un rango de −10° a 10°
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                 206
+ Efecto                                 Idea
+
+ Imán                                   Cerca del mouse, desplazar hacia él en proporción a la distancia
+
+
+   EJERCICIO
+
+   Cinco bocetos de 30 minutos
+   Con Canvas 2D o con p5.js, hacé un boceto por día durante cinco días: (1) un círculo de partículas con coordenadas
+   polares; (2) un seguimiento suave del mouse con damp ; (3) una grilla de puntos con una onda de seno; (4) líneas curvadas
+   con ruido coherente; (5) una composición generativa con semilla. Documentá cada uno con T-24 (p. 221).
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                   207

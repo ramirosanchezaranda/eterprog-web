@@ -1,0 +1,254 @@
+III.8 · Dominios de negocio: ERP, WMS, TMS y
+
+
+
+
+CRM
+Las marcas de los sistemas cambian, pero los procesos que soportan son los mismos desde hace décadas: vender y
+cobrar, comprar y pagar, guardar y despachar mercadería. Si entendés el proceso, aprendés cualquier sistema nuevo
+en semanas; si solo memorizaste pantallas, empezás de cero cada vez.
+
+
+Mapa de sistemas                  P
+
+
+        Sistema    Qué gestiona                                          Ejemplos de mercado
+
+        ERP        Finanzas, compras, ventas, inventario,                SAP S/4HANA, Microsoft Dynamics 365, Oracle NetSuite, Odoo; en Ar-
+                   producción                                            gentina, también Tango Gestión
+
+        CRM        Clientes, oportunidades, ventas y atención            Salesforce, HubSpot, Dynamics 365 Sales, Zoho CRM
+
+        WMS        Depósito: recepción, ubicación, preparación,          Manhattan, Blue Yonder, SAP EWM, Oracle WMS
+                   despacho, inventario
+
+        TMS        Transporte: planificación, rutas, seguimiento,        SAP TM, Oracle Transportation Management, Blue Yonder
+                   fletes
+
+        E-         Tienda en línea y canales de venta                    Tiendanube, Shopify, VTEX, Mercado Libre como marketplace
+        commerce
+
+        BI         Reportes y análisis                                   Power BI, Tableau, Looker
+
+
+   H · verificado 2026-12-04 · sitios oficiales de cada producto Los ejemplos son orientativos; lo que perdura son los
+procesos y los conceptos de cada tipo de sistema.
+
+
+                                               Tienda en línea                                 CRM
+
+
+
+
+                                                  pedido                               cliente y cotización
+
+
+
+
+                                                                           ERP
+
+
+
+
+                          orden de preparación                                                        factura y cobranza
+
+
+
+
+                                      WMS                         entrega confirmada                      Reportes
+
+
+
+
+                               bultos listos
+
+
+
+
+                                                        TMS
+
+
+                                                        Cómo se encadenan los sistemas en una venta
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                         144
+Ciclos de negocio que conviene conocer                         P
+
+
+De la venta a la cobranza (order to cash): cotización → pedido de venta → control de crédito y de stock → reserva →
+preparación y empaque → despacho con remito → factura → cobranza → imputación y conciliación.
+
+De la compra al pago (procure to pay): solicitud de compra → aprobación → orden de compra → recepción con el remito del
+proveedor → control → registro de la factura → orden de pago (con las retenciones que correspondan) → pago y conciliación.
+
+Del registro al reporte (record to report): asientos contables, plan de cuentas, conciliaciones bancarias, cierre mensual y
+estados contables.
+
+  REFERENCIA RÁPIDA
+
+  Documentos comerciales frecuentes en Argentina
+
+    Documento                                     Para qué sirve
+
+    Presupuesto o cotización                      Oferta de precio y condiciones
+
+    Nota de pedido u orden de compra              Compromiso de compra del cliente o pedido a un proveedor
+
+    Remito                                        Acompaña el traslado de la mercadería; no es una factura
+
+    Factura                                       Comprobante de la venta; electrónica, autorizada por ARCA con un CAE
+
+    Nota de crédito y nota de débito              Corrigen una factura: devoluciones, descuentos, diferencias
+
+    Recibo                                        Constancia de cobro
+
+    Orden de pago                                 Documento interno que autoriza pagar a un proveedor
+
+
+
+ H · verificado 2026-12-04 · arca.gob.ar El tipo de comprobante (A, B, C, M, E) depende de la condición frente al IVA de
+quien emite y de quien recibe, y las reglas cambian con las resoluciones de ARCA (antes AFIP). En soporte funcional no hace
+falta saber de memoria cada caso: hace falta saber que existe la regla y consultar a contabilidad o la normativa vigente.
+
+  I D E A C L AV E
+  El control de tres vías
+  Antes de pagar a un proveedor, se controla que coincidan tres documentos: la orden de compra (lo pedido), la
+  recepción (lo que llegó) y la factura (lo que se cobra). Muchos tickets de «la factura del proveedor no se puede pagar»
+  son diferencias entre esos tres documentos, no errores del sistema.
+
+
+
+WMS: el depósito por dentro                   T
+
+
+ Proceso             Qué pasa                                                            Conceptos clave
+
+ Recepción           Llega mercadería contra una orden de compra o un aviso antici-      Control ciego, diferencias, cuarentena,
+                     pado de envío (ASN)                                                 etiquetado
+
+ Ubicación (pu-      Se guarda en una posición del depósito                              Pasillo, estantería, nivel y posición; reglas de
+ taway)                                                                                  ubicación
+
+ Inventario          Saber qué hay y dónde                                               Conteos cíclicos, ajustes, lotes, vencimientos, nú-
+                                                                                         meros de serie
+
+ Reposición          Pasar mercadería de la reserva a las posiciones de preparación      Mínimos y máximos por ubicación
+
+ Preparación (pic-   Sacar lo que pide cada pedido                                       Por pedido, por lote, por zona o por olas; termina-
+ king)                                                                                   les con lector
+
+ Empaque (pac-       Embalar, pesar y etiquetar                                          Bultos, etiqueta del transporte
+ king)
+
+ Despacho            Cargar el transporte                                                Muelles, hoja de ruta, remito, control de carga
+
+ Devoluciones        Recibir e inspeccionar lo que vuelve                                Reacondicionar, reingresar o descartar
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                       145
+  REFERENCIA RÁPIDA
+  Vocabulario de depósito
+
+    Término                            Significado
+
+    SKU                                Código único de cada artículo (con su variante: talle, color, presentación)
+
+    Unidad de medida                   Unidad, caja, pallet; la conversión entre ellas es un dato maestro crítico
+
+    FIFO · FEFO                        Primero entra, primero sale · primero vence, primero sale
+
+    Clasificación ABC                  Ordenar artículos por movimiento para ubicar los más pedidos cerca de la salida
+
+    Cross-docking                      Mercadería que entra y sale sin almacenarse
+
+    LPN                                Identificador de un pallet o un bulto completo (license plate number)
+
+    Slotting                           Decidir en qué posición va cada artículo
+
+    Ola (wave)                         Grupo de pedidos que se libera junto para preparar
+
+    Exactitud de inventario            Porcentaje de posiciones donde el sistema coincide con lo físico
+
+    Pedido perfecto                    Entregado completo, a tiempo, sin daños y con la documentación correcta
+
+
+
+
+TMS: el transporte               T
+
+
+ Proceso             Conceptos
+
+ Planificación       Consolidar envíos, armar cargas, elegir transportista, optimizar rutas con ventanas horarias y capacidad
+
+ Ejecución           Hoja de ruta, despacho, seguimiento por GPS, prueba de entrega (POD: firma, foto o código)
+
+ Liquidación         Cálculo y auditoría de fletes, control de las facturas de los transportistas
+
+ Última milla        Entregas a domicilio, reintentos, avisos al cliente
+
+
+Indicadores habituales: entregas a tiempo (on-time delivery), costo por envío, por kilo o por kilómetro, ocupación de la flota y
+tasa de entregas fallidas. En Argentina, algunos traslados de mercadería exigen documentación específica (por ejemplo, el
+COT de ARBA en la provincia de Buenos Aires); el área impositiva define cuándo aplica.
+
+
+CRM         T
+
+
+El recorrido típico es contacto → oportunidad → cotización → cliente, ordenado en un embudo con etapas. Un CRM también
+registra actividades (llamadas, reuniones, correos), casos de atención y campañas. Los problemas funcionales más comunes
+son los duplicados, las etapas mal usadas y la falta de integración con el ERP (dos «maestros de clientes» que no coinciden).
+Indicadores: tasa de conversión por etapa, duración del ciclo de venta, valor del embudo y satisfacción del cliente (II.5 (p. 74)).
+
+
+Datos maestros              P
+
+
+Los datos maestros son la información de referencia que usan todos los procesos: clientes, proveedores, artículos, listas de
+precios, unidades de medida, plan de cuentas, depósitos y ubicaciones. Cada maestro necesita un dueño, reglas de validación y
+un proceso para altas y cambios.
+
+  I D E A C L AV E
+  Revisá los datos maestros antes de escalar
+  Un artículo con la unidad de medida equivocada, un cliente duplicado o una lista de precios vencida producen errores
+  que parecen fallas del sistema. Antes de escalar un «bug», revisá los datos maestros involucrados.
+
+
+
+Cómo aprender un sistema nuevo rápido                              T
+
+
+ 1. Aprendé el proceso antes que las pantallas: dibujalo en BPMN (III.7 (p. 141)).
+ 2. Identificá los documentos y sus estados (III.6 (p. 133)).
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                            146
+ 3. Conocé los datos maestros y quién los mantiene.
+ 4. Hacé un caso completo de punta a punta en el ambiente de prueba.
+ 5. Mirá los reportes que usa la dirección: muestran lo que de verdad importa.
+ 6. Armá tu glosario: cada empresa tiene nombres propios para las mismas cosas.
+
+   CON IA
+
+   La IA como tutora de procesos
+   Los modelos conocen bien los procesos estándar: pedí «explicame el control de tres vías con un ejemplo de una
+   distribuidora» o «qué indicadores mira un jefe de depósito». Lo específico de cada empresa (sus estados, parámetros y
+   excepciones) está en su documentación y en su gente, no en la IA.
+
+
+   EJERCICIO
+
+   Order to cash de una distribuidora
+   Dibujá en BPMN el ciclo de la venta a la cobranza de una distribuidora, con carriles para Ventas, Créditos, Depósito,
+   Transporte y Administración. Marcá en qué sistema ocurre cada tarea (CRM, ERP, WMS o TMS) y qué documento
+   genera.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                      147

@@ -1,0 +1,213 @@
+III.4 · Historias de usuario y criterios de
+
+
+
+
+aceptación
+La historia de usuario es la unidad de trabajo más usada en equipos ágiles. No es un requisito completo: es una
+promesa de conversación que se vuelve verificable con sus criterios de aceptación.
+
+
+El formato y las tres C                        P
+
+
+Como [rol] quiero [acción] para [beneficio].
+
+                    Como vendedor de mostrador quiero ver el stock disponible por sucursal al cotizar para no prometer
+                    productos que no puedo entregar.
+
+Ron Jeffries resumió la idea en tres C: la tarjeta (card) que nombra la historia, la conversación que la detalla y la confirmación:
+los criterios que permiten saber si está terminada.
+
+
+INVEST                   P
+
+
+         Letra               Significa                   Pregunta de control
+
+         I                   Independiente               ¿Se puede entregar sin esperar a otra historia?
+
+         N                   Negociable                  ¿Deja espacio para conversar el cómo?
+
+         V                   Valiosa                     ¿Le aporta algo a un usuario o al negocio?
+
+         E                   Estimable                   ¿El equipo entiende lo suficiente para estimarla?
+
+         S                   Pequeña (small)             ¿Entra cómodamente en un sprint?
+
+         T                   Testeable                   ¿Hay criterios para saber si está terminada?
+
+
+
+Criterios de aceptación                            T
+
+
+Hay dos formatos habituales: una lista de reglas numeradas o escenarios en Gherkin (Dado, Cuando, Entonces). Gherkin
+admite palabras clave en español y sirve también como base para pruebas automáticas.
+
+                # language: es
+                Característica: Stock por sucursal al cotizar
+
+                  Escenario: Hay stock suficiente en la sucursal del vendedor
+                    Dado que el vendedor trabaja en la sucursal "Centro"
+                    Y el producto "SKU-1001" tiene 12 unidades disponibles en "Centro"
+                    Cuando cotiza 5 unidades de "SKU-1001"
+                    Entonces ve el stock "12 disponibles en Centro"
+                    Y puede agregar el producto a la cotización
+
+                  Esquema del escenario: Stock insuficiente
+                    Dado que "SKU-1001" tiene <disponible> unidades en "Centro"
+                    Cuando cotiza <pedido> unidades
+                    Entonces ve el aviso "<aviso>"
+
+                    Ejemplos:
+                      | disponible | pedido | aviso                                     |
+                      | 3          | 5      | Solo hay 3 disponibles en Centro          |
+                      | 0          | 1      | Sin stock en Centro. Ver otras sucursales |
+
+
+Los buenos criterios describen comportamiento, no detalles de la interfaz; cubren el camino feliz, las alternativas, los errores
+y los permisos; y cada uno se puede verificar por separado.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                           127
+  REFERENCIA RÁPIDA
+  Casos borde que conviene revisar siempre
+
+    Tipo                        Preguntas
+
+    Vacíos                      ¿Qué pasa si el campo está vacío o la lista no tiene elementos?
+
+    Límites                     ¿Y con 0, con 1, con el máximo, con el máximo más uno?
+
+    Formatos                    ¿Fechas, decimales con coma, CUIT con guiones, mayúsculas, tildes?
+
+    Duplicados                  ¿Y si ya existe?
+
+    Permisos                    ¿Quién puede y quién no? ¿Qué ve quien no puede?
+
+    Estados                     ¿Se puede hacer si el registro está anulado, cerrado o en proceso?
+
+    Concurrencia                ¿Y si dos personas lo editan al mismo tiempo?
+
+    Fallas externas             ¿Y si la integración no responde?
+
+    Fechas                      ¿Fin de mes, años bisiestos, operaciones cerca de la medianoche?
+
+
+
+
+Dividir historias grandes               T
+
+
+ Patrón                              Ejemplo
+
+ Por pasos del flujo                 Cargar pedido · aprobar pedido · despachar pedido
+
+ Por reglas de negocio               Primero el descuento mayorista; después las promociones
+
+ Por variantes de datos              Primero el pago con tarjeta; después transferencia y efectivo
+
+ Por operación                       Crear cliente · editar cliente · desactivar cliente
+
+ Camino feliz primero                Alta sin validaciones avanzadas; las validaciones en otra historia
+
+ Por interfaz                        Primero la carga masiva o la API; después la pantalla
+
+ Spike                               Una investigación acotada en tiempo para despejar una incógnita técnica
+
+
+La jerarquía habitual es épica → historia → subtarea. Para planificar una versión, el story mapping de Jeff Patton ordena las
+actividades del usuario en una línea horizontal y las historias debajo, por prioridad: el primer corte horizontal es la primera
+versión útil.
+
+
+Definition of Ready y Definition of Done                         P
+
+
+ • Definition of Ready: acuerdo del equipo (no forma parte de la Guía de Scrum) sobre cuándo una historia está lista para
+   entrar a un sprint: valor claro, criterios escritos, dependencias resueltas, diseño disponible si hace falta, estimación hecha.
+ • Definition of Done: en Scrum es el compromiso del incremento. Ejemplo: código revisado, pruebas automatizadas,
+   criterios cumplidos, documentación actualizada, desplegado en el ambiente de pruebas y sin defectos críticos abiertos.
+
+
+Estimación             T
+
+
+Los equipos suelen estimar tamaño relativo con puntos de historia (serie de Fibonacci: 1, 2, 3, 5, 8, 13), con planning poker
+para evitar que una opinión arrastre a las demás, y con talles de remera (S, M, L, XL) para épicas. Estima quien hace el trabajo:
+el analista aporta claridad, no números (VIII.8 (p. 288)).
+
+
+La historia en Jira         T
+
+
+ Campo                                                       Qué va
+
+ Tipo de trabajo                                             Historia, dentro de una épica
+
+ Resumen                                                     Verbo y objeto: «Ver stock por sucursal al cotizar»
+
+ Descripción                                                 Como, quiero, para; contexto; enlaces al diseño
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                             128
+ Campo                                                          Qué va
+
+ Criterios de aceptación                                        Campo propio o una sección de la descripción
+
+ Prioridad, etiquetas, componente                               Según las reglas del equipo
+
+ Vínculos                                                       Épica, dependencias, casos de prueba
+
+ Estimación                                                     Los puntos acordados en el refinamiento
+
+
+  P L A N T I L L A T- 1 3
+  Historia de usuario
+  §t-T-13§
+
+
+
+
+             Campo                     Qué escribir
+
+             Título                    Verbo y objeto, desde el punto de vista del usuario
+
+             Historia                  Como [rol] quiero [acción] para [beneficio]
+
+             Contexto                  Por qué ahora, datos que la justifican, enlaces a la minuta o al diseño
+
+             Criterios de aceptación   Escenarios Dado/Cuando/Entonces o reglas numeradas, incluidos errores y permisos
+
+             Fuera de alcance          Lo que esta historia no incluye
+
+             Reglas de negocio         Referencias (RN-xx) o tabla de decisión
+
+             Dependencias              Otras historias, integraciones, datos
+
+             Notas de diseño           Pantallas, estados vacíos y de error
+
+             Terminada cuando          La Definition of Done del equipo y lo específico de esta historia
+
+
+
+     CON IA
+     Revisar historias con IA
+     Pegá la historia, sin datos sensibles, y pedí: «Actuá como QA. Listá los casos borde y escenarios negativos que estos
+     criterios no cubren, y las preguntas abiertas para el negocio». Usá la respuesta como lista de control: la decisión sobre
+     qué entra en la historia sigue siendo del equipo.
+
+
+     EJERCICIO
+
+     Tres historias con criterios
+     Para el proceso que relevaste en III.2 (p. 123), escribí tres historias con T-13 (p. 129), cada una con al menos un escenario
+     feliz, uno de error y uno de permisos, y verificá INVEST en cada una.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                            129

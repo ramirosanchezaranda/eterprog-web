@@ -1,0 +1,199 @@
+I.5 · JavaScript: arrays, módulos, errores,
+
+
+
+
+asincronía y navegador
+Arrays e índices
+              const frutas = ["pera", "uva", "kiwi"];
+              // índice:         0       1      2
+
+              frutas[0];              // "pera"
+              frutas.at(-1);          // "kiwi": índice negativo cuenta desde el final
+              frutas.length;          // 3
+              frutas[1] = "manzana";
+
+
+
+Un array es una colección ordenada. Los índices empiezan en cero. length indica cuántos elementos contiene.
+
+
+Métodos importantes
+        Método                                 Qué hace                                                     Modifica el original
+
+              push / pop                       Agrega / quita al final.                                     Sí
+
+              unshift / shift                  Agrega / quita al principio.                                 Sí
+
+              map                              Transforma cada elemento y devuelve un array nuevo.          No
+
+              filter                           Conserva los que cumplen la condición.                       No
+
+              find / findIndex                 Primer elemento / índice que cumple.                         No
+
+              some / every                     Al menos uno / todos cumplen.                                No
+
+              reduce                           Acumula los elementos en un resultado.                       No
+
+              forEach                          Ejecuta una función por elemento; devuelve undefined .       No
+
+              slice                            Copia una parte; el índice final se excluye.                 No
+
+              splice                           Quita o inserta elementos.                                   Sí
+
+              includes                         Comprueba si contiene un valor.                              No
+
+              sort / reverse                   Ordena / invierte el array.                                  Sí
+
+              toSorted / toReversed            Igual, pero devuelve una copia (ES2023).                     No
+
+
+              sort() sin argumentos ordena como texto: [10, 9, 1].sort() da [1, 10, 9] . Para números: sort((a, b) => a - b) .
+
+
+
+map, filter y reduce explicados
+              const precios = [100, 250, 400];
+
+              const conIVA = precios.map(p => p * 1.21);
+              // map transforma: [121, 302.5, 484]
+
+              const caros = precios.filter(p => p >= 200);
+              // filter conserva: [250, 400]
+
+              const total = precios.reduce((acum, p) => acum + p, 0);
+              // reduce acumula desde 0: total = 750
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                 23
+Desestructuración y spread
+  const usuario = { nombre: "Ana", edad: 30 };
+  const { nombre, edad } = usuario;        // extrae propiedades
+
+  const numeros = [1, 2, 3];
+  const [primero, segundo] = numeros;              // extrae por posición
+
+  const copia = { ...usuario, edad: 31 };          // copia y cambia edad
+  const masNumeros = [...numeros, 4];              // copia y agrega 4
+
+
+
+  El spread hace una copia superficial: los objetos anidados siguen siendo compartidos. Para copia profunda:
+   structuredClone(objeto) .
+
+
+
+Map y Set
+  const mapa = new Map();
+  mapa.set("nombre", "Ana");
+  mapa.get("nombre"); // "Ana"
+  mapa.has("nombre"); // true
+
+  const unicos = new Set([1, 1, 2, 3]); // {1, 2, 3}
+  unicos.add(4);                        // no duplica valores existentes
+
+
+
+
+Módulos
+  // calculos.js
+  export function sumar(a, b) {
+      return a + b;
+  }
+
+  // principal.js
+  import { sumar } from "./calculos.js";
+  console.log(sumar(2, 3));
+
+
+
+export hace disponible una función desde un archivo. import la trae desde otro. La ruta indica dónde está el módulo. En el
+navegador, el script principal se carga con <script type="module" src="principal.js"> .
+
+
+Errores
+  try {
+    const datos = JSON.parse(texto);
+  } catch (error) {
+    console.error("No se pudo leer:", error.message);
+  } finally {
+    console.log("Esto se ejecuta al final");
+  }
+
+
+
+try contiene código que puede fallar; catch recibe el error; finally se ejecuta al final, haya error o no.
+
+
+JSON: el formato de intercambio
+  const pedido = { id: 7, items: ["mouse"], pagado: false };
+
+  const texto = JSON.stringify(pedido);
+  // '{"id":7,"items":["mouse"],"pagado":false}'
+
+  const deVuelta = JSON.parse(texto); // objeto otra vez
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                       24
+JSON exige comillas dobles en claves y textos, no admite comentarios ni comas finales. Es el formato que usan casi todas las
+APIs, incluidas las de modelos de IA.
+
+
+Promesas y async/await
+  async function cargarProductos() {
+    try {
+          const respuesta = await fetch("/api/productos");
+          // await espera el resultado de la promesa
+
+          if (!respuesta.ok) {
+              throw new Error("Error HTTP " + respuesta.status);
+          }
+
+          const productos = await respuesta.json();
+        return productos;
+      } catch (error) {
+          console.error(error);
+          throw error;
+      }
+  }
+
+
+
+Una promesa representa una operación que termina más adelante. async declara una función cuyo resultado es una
+promesa. await espera dentro de esa función; no congela toda la aplicación. fetch solo rechaza ante fallas de red: un 404 o
+un 500 llegan como respuesta, por eso se comprueba respuesta.ok .
+
+ Método                                 Comportamiento
+
+  Promise.all                           Espera todas; rechaza si alguna falla.
+
+  Promise.allSettled                    Espera todas y devuelve el estado de cada una.
+
+  Promise.race                          Termina con la primera que se resuelva o rechace.
+
+  Promise.any                           Termina con la primera que se cumpla; falla si todas fallan.
+
+
+
+DOM y eventos del navegador
+  const titulo = document.querySelector("h1");
+  titulo.textContent = "Catálogo";
+
+  const boton = document.querySelector("#comprar");
+  boton.addEventListener("click", evento => {
+    console.log("Click", evento);
+  });
+
+
+document representa el documento HTML. querySelector busca un elemento usando un selector CSS. addEventListener
+registra una función para un evento, como click , input o submit . Preferí textContent para texto no confiable;
+ innerHTML puede abrir riesgos XSS.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                             25

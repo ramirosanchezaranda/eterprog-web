@@ -1,0 +1,153 @@
+III.3 · Requisitos y reglas de negocio
+
+
+
+
+Un requisito describe una capacidad o una condición que la solución debe cumplir. Escribirlos bien es la diferencia
+entre «el sistema hace lo que pedimos» y una discusión interminable sobre qué se quiso decir.
+
+
+Tipos de requisitos                        P
+
+
+         Tipo                      Pregunta que responde                        Ejemplo
+
+         De negocio                ¿Por qué se hace el proyecto?                Reducir un 30 % los reclamos por pedidos atrasados
+
+         De usuario                ¿Qué necesita lograr cada rol?               El vendedor necesita ver el stock real al cotizar
+
+         Funcional                 ¿Qué debe hacer el sistema?                  Bloquear la venta si el stock disponible es menor a la cantidad pedida
+
+         No funcional              ¿Con qué calidad?                            La búsqueda responde en menos de 2 s para el 95 % de las consultas
+
+         Regla de negocio          ¿Qué política se aplica?                     Clientes mayoristas: 10 % de descuento desde 50 unidades
+
+         Restricción               ¿Qué límite no se puede cambiar?             Integrarse con el ERP actual; facturación electrónica de ARCA
+
+         Supuesto                  ¿Qué damos por cierto sin confirmar?         Los depósitos tienen conexión estable a internet
+
+
+                 REFERENCIA RÁPIDA
+
+                 Requisitos no funcionales frecuentes
+
+                  Categoría           Cómo escribirlo para que sea verificable
+
+                  Rendimiento         Tiempo, volumen y percentil: «menos de 2 s para el 95 % de las consultas con 50 000 registros»
+
+                  Disponibilidad      Porcentaje y ventana: «99,5 % mensual en horario comercial»
+
+                  Seguridad           Un control concreto: «MFA obligatorio para los roles administrativos»
+
+                  Usabilidad          Tarea y medida: «un vendedor nuevo carga un pedido sin ayuda en menos de 3 minutos»
+
+                  Accesibilidad       Norma y nivel: «cumple WCAG 2.2 nivel AA» (IV.11 (p. 175))
+
+                  Compatibilidad      Navegadores, dispositivos y versiones admitidos
+
+                  Auditoría           Qué se registra: «cada cambio de precio guarda usuario, fecha, valor anterior y valor nuevo»
+
+                  Legal               La norma aplicable: datos personales, facturación electrónica, conservación de documentos
+
+
+
+
+Cómo se escribe un buen requisito                                   P
+
+
+Un buen requisito es claro (admite una sola interpretación), verificable (se puede probar), atómico (pide una sola cosa),
+necesario, factible, trazable (tiene un identificador y un origen) y está priorizado.
+
+         Mal escrito                                             Problema                      Mejor
+
+         El sistema debe ser rápido                              No se puede verificar         La búsqueda de pedidos responde en menos de 2 s para el
+                                                                                               95 % de las consultas
+
+         El sistema debe ser fácil de usar                       Subjetivo                     Un usuario nuevo completa un alta de cliente sin ayuda en
+                                                                                               menos de 3 minutos
+
+         El sistema permitirá cargar y aprobar pedidos           Tres requisitos en uno        Separarlo en RF-021, RF-022 y RF-023
+         y enviar correos
+
+         El sistema debería validar los datos                    «Debería» es ambiguo;         El sistema rechaza un CUIT con dígito verificador inválido
+                                                                 ¿qué datos?                   y muestra el motivo
+
+         Los reportes se actualizan en tiempo real               ¿Qué es tiempo real?          Los reportes reflejan las operaciones con una demora má-
+                                                                                               xima de 5 minutos
+
+
+Un formato práctico: RF-012 · El sistema debe… · Origen: minuta del 12/03 · Prioridad: Must · Criterios de aceptación: …
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                                    125
+Tablas de decisión para reglas complejas                              T
+
+
+Cuando una regla depende de varias condiciones, una tabla de decisión evita las ambigüedades del texto. Ejemplo de
+descuentos:
+
+ Regla                   Tipo de cliente                 Cantidad                     Forma de pago                           Descuento
+
+ R1                      Mayorista                       50 o más                     Cualquiera                              10 %
+
+ R2                      Mayorista                       Menos de 50                  Contado                                 5%
+
+ R3                      Mayorista                       Menos de 50                  Cuenta corriente                        0%
+
+ R4                      Minorista                       Cualquiera                   Contado                                 3%
+
+ R5                      Minorista                       Cualquiera                   Cuenta corriente                        0%
+
+
+  I D E A C L AV E
+
+  Cada fila de una tabla de decisión es un caso de prueba listo para usar. Si al armarla aparece una combinación sin
+  respuesta, encontraste una pregunta para el negocio antes de que se convierta en un bug.
+
+
+
+Priorizar            T
+
+
+ Método                           Cómo funciona                                                   Cuándo usarlo
+
+ MoSCoW                           Must, Should, Could y Won't (por ahora)                         Acordar el alcance de una entrega
+
+ Valor contra esfuerzo            Matriz de 2 × 2: primero lo de mucho valor y poco esfuerzo      Ordenar rápido un backlog
+
+ RICE                             (Alcance × Impacto × Confianza) ÷ Esfuerzo                      Comparar iniciativas de producto con datos
+
+ Kano                             Requisitos básicos, de desempeño y de entusiasmo                Entender qué se da por sentado y qué sorprende
+
+
+
+Trazabilidad                T
+
+
+La matriz de trazabilidad conecta cada requisito con lo que lo implementa y lo prueba. Así sabés qué falta probar y qué se
+rompe si un requisito cambia.
+
+ Requisito                                              Historia       Casos de prueba                      Estado
+
+ RF-012 Bloqueo por stock                               HU-34          CP-101, CP-102, CP-103               2 aprobados · 1 falla (BUG-77)
+
+ RNF-03 Búsqueda en menos de 2 s                        HU-35          CP-110 (prueba de carga)             Pendiente
+
+
+En Jira, la trazabilidad se arma con vínculos entre elementos de trabajo o con apps de gestión de pruebas como Xray o Zephyr
+H · verificado 2026-12-04 · marketplace.atlassian.com .
+
+
+
+Cambios en los requisitos                       P
+
+
+Los requisitos cambian; el problema es cambiarlos sin registro. Todo cambio debería dejar constancia de qué cambia, por qué,
+quién lo pide, qué impacto tiene (tiempo, costo, otras funciones, pruebas) y quién lo aprueba. En equipos ágiles, el cambio
+entra al backlog y se prioriza; en proyectos con contrato cerrado, pasa por un control de cambios formal.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                          126

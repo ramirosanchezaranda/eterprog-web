@@ -1,0 +1,190 @@
+II.1 · El oficio de soporte
+
+
+
+
+Soporte es el lugar donde la tecnología se encuentra con personas que tienen un problema y poco tiempo. Este
+capítulo ordena los roles, los niveles y lo que se espera de cada uno, para que puedas leer un aviso, ubicarte y saber
+qué te falta.
+
+
+Qué hace soporte, en una frase                               P
+
+
+Soporte restaura el trabajo de las personas lo más rápido posible y deja registro de cómo lo hizo, para que la próxima vez sea
+más rápido o no haga falta. Todo lo demás (herramientas, niveles, métricas) es una forma de organizar esas dos cosas:
+restaurar y registrar.
+
+             I D E A C L AV E
+             Un ticket bien resuelto tiene dos productos: el usuario que vuelve a trabajar y una nota que permite que otra persona
+             entienda qué pasó sin preguntarte. Si falta el segundo, el trabajo quedó por la mitad.
+
+
+
+Los roles que vas a ver en los avisos                              T
+
+
+Los nombres cambian según la empresa, pero los roles se repiten. Esta tabla sirve para leer un aviso y saber de qué se trata
+realmente.
+
+             REFERENCIA RÁPIDA
+
+             Roles de soporte y palabras clave
+
+               Rol               Foco                                       Herramientas típicas                   Palabras clave en avisos
+
+               Help desk /       Punto único de contacto, registro, diag-   Sistema de tickets, acceso remoto,     mesa de ayuda, tickets, ITIL,
+               service desk      nóstico básico, resolución con base de     consola de usuarios (AD/Entra), M365   atención a usuarios, soporte
+               (L1)              conocimiento                                                                      remoto
+
+               Desktop / field   Equipos, instalaciones, periféricos,       Imágenes de Windows, MDM,              soporte en sitio, hardware,
+               support           puesto de trabajo, presencial              inventario                             impresoras, altas de puesto
+
+               Technical sup-    Ayudar a clientes a usar y destrabar un    Ticketing, CRM, documentación del      soporte técnico, clientes,
+               port              producto concreto                          producto, a veces APIs                 SaaS, inglés
+               (producto)
+
+               Application       Incidentes en aplicaciones de negocio:     Logs, SQL, Postman, monitoreo, Jira    soporte de aplicaciones, SQL,
+               support (L2)      logs, datos, integraciones, releases                                              API REST, logs, guardias
+
+               Soporte           Que el sistema acompañe el proceso de      ERP/WMS/CRM, Jira, documentación       analista funcional, procesos,
+               funcional         negocio: configuración, capacitación,      funcional                              UAT, casos de uso, BPMN
+                                 pruebas
+
+               NOC / SOC         Monitoreo de redes / de seguridad,         Consolas de monitoreo, SIEM            turnos rotativos, monitoreo,
+                                 alertas 24×7                                                                      incidentes de seguridad
+
+               Customer sup-     Atención y relación comercial, poco        CRM, chat                              atención al cliente, retención
+               port / success    técnico
+
+
+             N O TA
+
+             Un mismo aviso puede mezclar roles. «Analista de soporte» puede ser un L1 de mesa de ayuda o un L2 de aplicaciones. Leé
+             las tareas, no el título: si dice «consultas SQL», «logs» o «API», es application support aunque se llame de otra manera.
+
+
+Los niveles: de L0 a L4                       P
+
+
+Los niveles describen quién resuelve qué. La idea es que cada caso se resuelva en el nivel más bajo posible que lo pueda
+resolver bien, porque ahí es más rápido y más barato.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                63
+              L0                                L1                               L2                              L3                                L4
+          Autoservicio                  Primer contacto                    Especialista                    Ingeniería / dev                    Proveedor
+            portal, KB                  registra, diagnostica          análisis técnico, accesos          código, arquitectura            fabricante, SaaS externo
+               bot                        resuelve con KB
+
+
+
+                              Shift-left: cada artículo de conocimiento bien escrito mueve un tipo de caso un nivel hacia la izquierda.
+
+
+
+
+  REFERENCIA RÁPIDA
+  Niveles de soporte
+
+    Ni-       Quién                              Qué resuelve                                                          Qué entrega cuando escala
+    vel
+
+    L0        El propio usuario                  Autoservicio: portal, base de conocimiento, chatbot, re-              —
+                                                 seteo de contraseña
+
+    L1        Mesa de ayuda                      Casos conocidos con procedimiento, diagnóstico inicial,               Paquete de escalamiento completo
+                                                 clasificación y prioridad                                             (T-07 (p. 70))
+
+    L2        Especialistas                      Casos sin procedimiento, análisis técnico, accesos privi-             Análisis, evidencia y hipótesis para
+                                                 legiados, datos                                                       L3
+
+    L3        Desarrollo, ingeniería,            Cambios de código, configuración profunda, diseño                     Corrección, versión o workaround
+              arquitectura                                                                                             documentado
+
+    L4        Proveedor externo                  Fabricante, SaaS, soporte contratado                                  —
+
+
+
+Shift-left: mover la resolución hacia la izquierda                     T
+
+Shift-left es mover un tipo de caso a un nivel más bajo: lo que hoy resuelve L2, mañana lo resuelve L1 con un artículo de
+conocimiento; lo que hoy resuelve L1, mañana lo resuelve el usuario con el portal. Es la forma más concreta de mejorar un
+área de soporte, y es una de las mejores historias que podés contar en una entrevista: «documenté X y bajaron los
+escalamientos de ese tipo».
+
+
+Un día en L1             T
+
+
+ 1. Al empezar: leés las notas del turno anterior, revisás tu cola y los tickets con SLA en riesgo.
+ 2. Durante el turno: atendés llamadas, chats y tickets; cada contacto queda registrado con categoría, prioridad y próximos
+    pasos.
+ 3. Antes de escalar: buscás en la base de conocimiento, probás lo razonable y armás el paquete de escalamiento.
+ 4. Después de resolver: documentás la solución y, si no había artículo, proponés uno.
+ 5. Al terminar: dejás notas de traspaso: qué quedó abierto, qué está esperando a quién, qué hay que vigilar.
+
+  AT E N C I Ó N
+
+  El error más común de un L1 nuevo no es técnico: es dejar tickets sin próximo paso. Cada ticket abierto tiene que decir
+  quién hace qué y cuándo. Un ticket en «En curso» sin novedades durante días es, para el usuario, un ticket abandonado.
+
+
+
+Soporte y la IA: dónde está el valor ahora                                 H · 2026-12
+
+
+Los asistentes de IA ya responden preguntas frecuentes, sugieren respuestas y clasifican tickets. Eso tiene una consecuencia
+directa para tu carrera.
+
+ • [Dato] El estudio «Canaries in the Coal Mine?» (Brynjolfsson, Chandar y Chen, Stanford Digital Economy Lab, 2025,
+    revisado en 2026) encontró caídas de empleo de jóvenes en las ocupaciones donde la IA automatiza tareas, y usa atención
+    al cliente como uno de sus ejemplos. Donde la IA complementa al trabajador, el empleo se mantuvo. H · verificado 2026-
+    12-04 · digitaleconomy.stanford.edu
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                                 64
+ • [Inferencia] El L1 que solo resetea contraseñas y responde lo que dice un guion está en la zona expuesta. El L1 que piensa
+   como L2 (diagnostica con evidencia, lee logs, prueba una API, consulta datos sin romper nada, escribe escalamientos
+      impecables y automatiza lo repetitivo) está en la zona que la IA complementa.
+
+  I D E A C L AV E
+
+  Tu diferencial no es «saber usar IA», que ya lo sabe todo el mundo. Es saber verificar, diagnosticar y documentar. La IA
+  acelera a quien entiende el problema y confunde a quien no.
+
+
+
+Qué se espera de un perfil junior                        T
+
+
+ Área                Mínimo para un trainee/junior                      Lo que te hace destacar
+
+ Atención            Trato amable, escucha, registro completo           Explicar en lenguaje simple y fijar expectativas de tiempo
+
+ Tickets             Clasificar, priorizar, documentar                  Escalamientos que L2 no necesita repreguntar
+
+ Técnica             Windows, redes básicas, M365, cuentas              Logs, SQL de solo lectura, Postman, scripts simples
+
+ Proceso             Saber qué es un incidente, una solicitud, un SLA   Proponer artículos y mejoras de proceso con datos
+
+ Inglés              Leer documentación y mensajes de error             Mantener una llamada o un chat con un usuario en inglés
+
+ IA                  Usarla para redactar y buscar                      Usarla con método y verificar lo que devuelve
+
+
+   EJERCICIO
+
+   Leé cinco avisos como un reclutador
+   Buscá cinco avisos reales de soporte (Bumeran, Computrabajo, LinkedIn). Para cada uno, completá una tabla con tres
+   columnas: requisitos excluyentes, deseables y tareas reales. Marcá con color lo que ya podés demostrar con evidencia y
+   lo que no. Lo que aparezca en tres o más avisos y no puedas demostrar es tu plan de estudio de las próximas semanas.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                 65

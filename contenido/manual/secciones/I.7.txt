@@ -1,0 +1,164 @@
+I.7 · React: componentes, JSX, estado y hooks
+
+
+
+
+React es una biblioteca de JavaScript para construir interfaces. No es un lenguaje nuevo: se usa JavaScript o
+TypeScript, habitualmente con JSX.
+
+
+Componente y JSX
+              function Saludo() {
+                return <h1>Hola, mundo</h1>;
+              }
+
+              const nombre = "Ana";
+              const vista = <p>Hola, {nombre}</p>;
+
+
+
+Un componente es una función que devuelve una descripción de la interfaz. JSX se parece a HTML, pero permite insertar
+expresiones JavaScript entre llaves. Diferencias con HTML: className en vez de class , htmlFor en vez de for , y todo
+elemento debe cerrarse ( <img /> ).
+
+
+Props
+              function Tarjeta({ nombre, precio }) {
+                return (
+                       <article>
+                         <h2>{nombre}</h2>
+                         <p>Precio: ${precio}</p>
+                       </article>
+                  );
+              }
+
+              <Tarjeta nombre="Mouse" precio={15000} />
+
+
+
+Las props son datos de entrada. En el uso del componente se envían nombre y precio ; dentro del componente se reciben y
+se muestran. No modifiques props. En Precio: ${precio} el $ es texto y {precio} inserta el valor.
+
+
+Estado con useState
+              import { useState } from "react";
+
+              function Contador() {
+                const [contador, setContador] = useState(0);
+
+                  return (
+                       <button onClick={() => setContador(actual => actual + 1)}>
+                         Clicks: {contador}
+                       </button>
+                  );
+              }
+
+
+
+   useState(0) crea un estado inicial en cero. contador es el valor actual y setContador solicita actualizarlo. Cuando
+cambia, React vuelve a renderizar el componente. Si el nuevo valor depende del anterior, usá la forma funcional.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                        29
+Condiciones y listas
+  function Lista({ productos }) {
+    if (productos.length === 0) return <p>Sin productos</p>;
+
+      return (
+           <ul>
+             {productos.map(producto => (
+              <li key={producto.id}>{producto.nombre}</li>
+            ))}
+           </ul>
+      );
+  }
+
+
+
+map transforma cada producto en un elemento visual. key ayuda a React a reconocer elementos entre renders; usá un ID
+estable, no el índice si la lista cambia.
+
+
+Hooks importantes
+ Hook                              Uso
+
+  useState                         Estado local.
+
+  useEffect                        Sincronización con sistemas externos (red, timers, suscripciones).
+
+  useContext                       Leer un contexto compartido.
+
+  useRef                           Referencia mutable que no provoca render al cambiar.
+
+  useMemo                          Memorizar un cálculo.
+
+  useCallback                      Memorizar la identidad de una función.
+
+  useReducer                       Gestionar estado mediante acciones.
+
+  useId                            Crear IDs estables para accesibilidad.
+
+
+
+useEffect y limpieza
+  useEffect(() => {
+      const id = setInterval(() => {
+        console.log("tic");
+      }, 1000);
+
+    return () => clearInterval(id);
+  }, []);
+
+
+El efecto se ejecuta después del render. El array vacío indica que no depende de props o estado cambiantes. La función que se
+devuelve es el cleanup (limpieza): cancela el intervalo cuando el componente se desmonta o antes de volver a ejecutar el
+efecto.
+
+
+  No uses useEffect para calcular cualquier cosa. Si un valor se puede derivar directamente de props o estado durante el
+  render, normalmente no necesitás duplicarlo en otro estado.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                          30
+Formulario controlado
+  function Formulario() {
+    const [email, setEmail] = useState("");
+
+      function enviar(evento) {
+           evento.preventDefault();
+           console.log(email);
+      }
+
+      return (
+        <form onSubmit={enviar}>
+            <label htmlFor="email">Correo</label>
+            <input
+                 id="email"
+                 value={email}
+                 onChange={e => setEmail(e.target.value)}
+            />
+             <button type="submit">Enviar</button>
+           </form>
+      );
+  }
+
+
+
+value conecta el input con el estado. onChange actualiza el estado cuando cambia el texto. preventDefault evita el envío
+tradicional del formulario y la recarga de la página.
+
+
+Reglas de hooks
+ • Llamá hooks solo en el nivel superior de componentes o hooks personalizados.
+ • No los llames dentro de if , bucles o funciones anidadas.
+ • Los hooks personalizados empiezan con use (por ejemplo useCarrito ).
+ • No modifiques directamente arrays u objetos guardados en estado: creá uno nuevo ( [...lista, item] ).
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                     31

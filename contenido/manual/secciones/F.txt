@@ -1,0 +1,117 @@
+F · Fuentes
+
+
+
+
+Las fuentes principales usadas en esta edición, ordenadas por parte. Se priorizaron documentación oficial, estándares
+y organismos; los datos de terceros se citan como tales en el texto. Los sellos de verificación de cada capítulo indican la
+fuente puntual de cada dato fechado.
+
+
+Parte I · Fundamentos
+        • React: react.dev (blog de versiones 19, 19.1 y 19.2; documentación de hooks y React Compiler).
+        • Next.js: nextjs.org/docs y nextjs.org/blog (versión 16: Cache Components, proxy.ts , Turbopack).
+        • TypeScript: typescriptlang.org y devblogs.microsoft.com/typescript.
+        • Python: docs.python.org («What's New» de 3.14 y 3.15) y devguide.python.org/versions.
+        • uv y Ruff: docs.astral.sh.
+        • FastAPI: fastapi.tiangolo.com · Pydantic: docs.pydantic.dev.
+        • Pruebas: vitest.dev, testing-library.com, playwright.dev y docs.pytest.org.
+        • Git: git-scm.com/doc · Conventional Commits: conventionalcommits.org.
+
+
+Parte II · Soporte técnico, ITSM y Jira
+        • ITIL: peoplecert.org (ITIL Version 5 y preguntas frecuentes sobre ITIL 4).
+        • Jira y Jira Service Management: support.atlassian.com (JQL, SLA, automatización) y atlassian.com/university.
+        • KCS: Consortium for Service Innovation, serviceinnovation.org.
+        • Microsoft: learn.microsoft.com (Windows, Active Directory, Entra ID, Microsoft 365, Intune, PowerShell, Microsoft
+          Graph y retiro de certificaciones) y support.microsoft.com (ciclo de vida de Windows 10).
+        • Contraseñas y MFA: NIST SP 800-63B revisión 4, pages.nist.gov/800-63-4.
+        • Seguridad: owasp.org y cisa.gov (guías de phishing y ransomware).
+        • HTTP: developer.mozilla.org (códigos de estado y CORS) · Postman y Newman: learning.postman.com.
+        • SRE y señales doradas: el libro Site Reliability Engineering de Google, sre.google.
+        • Certificaciones: comptia.org, cisco.com (CCST), atlassian.com y grow.google (Google IT Support).
+        • Datos personales: Ley 25.326, argentina.gob.ar.
+
+
+Parte III · Análisis y soporte funcional
+        • UML 2.5.1 y BPMN 2.0: omg.org (especificaciones) e ISO/IEC 19510.
+        • Gherkin: cucumber.io/docs/gherkin.
+        • Mermaid: mermaid.js.org · PlantUML: plantuml.com.
+        • Historias de usuario: Ron Jeffries, «Essential XP: Card, Conversation, Confirmation» (2001); Jeff Patton, User Story
+          Mapping (2014).
+        • Facturación electrónica: arca.gob.ar.
+
+
+Parte IV · UI design
+        • Accesibilidad: w3.org/WAI (WCAG 2.2, novedades de 2.2, borrador de WCAG 3.0 y uso de ARIA) y webaim.org (informe
+          WebAIM Million).
+        • Usabilidad: nngroup.com (heurísticas de Nielsen, patrones de lectura, tamaño de muestra en pruebas).
+        • SUS: John Brooke, «SUS: A quick and dirty usability scale» (1996) y measuringu.com.
+        • Design tokens: designtokens.org (formato, color y resolución 2025.10) y w3.org/community/design-tokens.
+        • Style Dictionary: styledictionary.com · Tailwind CSS: tailwindcss.com.
+        • Figma: help.figma.com y figma.com/blog (Config 2026).
+        • Material Design: m3.material.io · Apple: developer.apple.com/design/human-interface-guidelines.
+
+
+APÉNDICES · EDICIÓN 05                                                                                                           337
+ • Baseline: web.dev/baseline · caniuse.com.
+ • Ley Europea de Accesibilidad: Directiva (UE) 2019/882, eur-lex.europa.eu · Ley 26.653, argentina.gob.ar.
+
+
+Parte V · Creative frontend
+ • Frank Thomas y Ollie Johnston, The Illusion of Life: Disney Animation (1981).
+ • GSAP: gsap.com/docs · Motion: motion.dev · Lenis: github.com/darkroomengineering/lenis.
+ • Three.js: threejs.org/docs y threejs.org/examples · React Three Fiber: r3f.docs.pmnd.rs.
+ • WebGPU: gpuweb.github.io y caniuse.com.
+ • glTF: khronos.org/gltf · glTF Transform: gltf-transform.dev.
+ • Shaders: Patricio Gonzalez Vivo y Jen Lowe, The Book of Shaders, thebookofshaders.com; Inigo Quilez, iquilezles.org.
+ • Core Web Vitals: web.dev/vitals · web-vitals: github.com/GoogleChrome/web-vitals.
+ • Accesibilidad del movimiento: w3.org/WAI (criterios 2.2.2, 2.3.1 y 2.3.3).
+
+
+Parte VI · De local a producción
+ • The Twelve-Factor App: 12factor.net.
+ • Docker: docs.docker.com y la página de la imagen oficial de Postgres en Docker Hub.
+ • GitHub Actions: docs.github.com/actions.
+ • Vercel: vercel.com/docs y vercel.com/pricing.
+ • Supabase: supabase.com/docs (RLS, claves de API, CLI y pgvector) · pgvector: github.com/pgvector/pgvector.
+ • OpenTelemetry: opentelemetry.io · Sentry: docs.sentry.io.
+ • n8n: docs.n8n.io (licencia de uso sostenible, instalación con Docker, nodos de IA y MCP).
+
+
+Parte VII · AI engineering
+ • Anthropic: docs.claude.com (Messages API, uso de herramientas, caché de prompt, lotes, Claude Code y estilos de salida)
+   y anthropic.com/engineering («Building effective agents», 2024; «Introducing Contextual Retrieval», 2024; «Effective
+   context engineering for AI agents», 2025).
+ • MCP: modelcontextprotocol.io (especificación 2026-07-28 y SDK).
+ • A2A: a2a-protocol.org · AGENTS.md: agents.md · Agent Skills: agentskills.io.
+ • Agentic AI Foundation: linuxfoundation.org.
+ • OWASP: genai.owasp.org (Top 10 para LLM 2026 y Top 10 para aplicaciones agénticas).
+ • Simon Willison, «The lethal trifecta for AI agents» (2025), simonwillison.net.
+ • METR, estudio controlado sobre productividad de desarrolladores experimentados con IA (julio de 2025), metr.org.
+ • Anthropic, estudio sobre asistencia de IA y formación de habilidades de programación (2026).
+ • Reglamento de IA de la UE: Reglamento (UE) 2024/1689 y Reglamento (UE) 2026/1744 (Digital Omnibus), eur-
+    lex.europa.eu.
+ • AI Engineering from Scratch: aiengineeringfromscratch.com.
+
+
+Parte VIII · Carrera profesional
+ • Guía de Scrum 2020: scrumguides.org.
+ • Empleo del sector: OPSSI, Cámara de la Industria Argentina del Software (CESSI), cessi.org.ar.
+ • Sueldos: encuesta de sysarmy, sysarmy.com.
+ • Licencias de código abierto: choosealicense.com y opensource.org.
+ • Registros de decisiones: Michael Nygard, «Documenting Architecture Decisions» (2011).
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                    338
+Método de estudio
+ • John Dunlosky y colegas, «Improving Students' Learning With Effective Learning Techniques», Psychological Science in the
+    Public Interest (2013).
+ • Anki: docs.ankiweb.net (importación de archivos y algoritmo FSRS).
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                   339

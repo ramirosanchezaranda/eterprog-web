@@ -1,0 +1,144 @@
+VII.6 · Evaluaciones
+
+
+
+
+Una evaluación (eval) es una prueba automatizada para un sistema con IA: un conjunto de casos con su resultado
+esperado y un método para puntuar. Son a la IA lo que las pruebas unitarias al software, con una diferencia: como las
+salidas no son deterministas, se mide en porcentajes y se compara contra una línea de base.
+
+
+Por qué son lo más importante                           P
+
+
+            • Sin evaluaciones, cada cambio de prompt o de modelo es una apuesta.
+            • Con ellas podés cambiar de modelo, bajar costos o reorganizar el código con evidencia.
+            • Detectan regresiones antes que los usuarios.
+            • Obligan a definir qué significa «bien» en tu caso.
+
+
+Tipos de evaluación                     P
+
+
+            Método                       Cómo puntúa                                              Cuándo
+
+            Reglas y comparación         Igualdad, expresiones regulares, JSON válido, campos     Clasificación, extracción, formato
+            exacta                       presentes
+
+            Métricas de recuperación     ¿El fragmento correcto está entre los k primeros?        RAG
+
+            Modelo como juez             Otro modelo puntúa con una rúbrica                       Redacción, fidelidad a documentos,
+                                                                                                  tono
+
+            Revisión humana              Personas expertas puntúan muestras                       Calibrar al juez y revisar casos críticos
+
+            Métricas de producto         Resolución, ediciones del usuario, valoraciones          Producción
+
+
+
+Construir el set de casos                      T
+
+
+        1. Empezá con 20 a 50 casos reales y anonimizados que cubran lo típico, los bordes y los errores conocidos.
+        2. Cada falla de producción se convierte en un caso nuevo.
+        3. Etiquetá el resultado esperado o los criterios de cada caso.
+        4. Separá casos de desarrollo y casos de prueba final, para no ajustar el prompt a los mismos ejemplos con que lo medís.
+        5. Versioná el set junto con el código.
+
+            {"id": "t-001", "ticket": "Desde las 9 nadie de la sucursal Norte puede entrar al sistema de ventas.",
+            "esperado": {"categoria": "aplicacion", "prioridad": "P1"}}
+            {"id": "t-002", "ticket": "¿Cómo cambio mi firma de correo?", "esperado": {"categoria": "consulta",
+            "prioridad": "P4"}}
+
+
+
+            import json
+            import statistics
+            from clasificador import clasificar             # tu función que llama al modelo
+
+            casos = [json.loads(l) for l in open("evals/tickets.jsonl", encoding="utf-8")]
+            resultados = []
+            for caso in casos:
+                r = clasificar(caso["ticket"])
+                ok_cat = r.categoria == caso["esperado"]["categoria"]
+                ok_pri = r.prioridad == caso["esperado"]["prioridad"]
+                 resultados.append((ok_cat, ok_pri))
+                 if not (ok_cat and ok_pri):
+                     print(f'{caso["id"]}: obtuvo {r.categoria}/{r.prioridad}; esperaba {caso["esperado"]}')
+
+            print(f"Categoría: {statistics.mean(c for c, _ in resultados):.0%}")
+            print(f"Prioridad: {statistics.mean(p for _, p in resultados):.0%}")
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                       252
+Modelo como juez                   T
+
+
+  Sos evaluador. Vas a revisar la respuesta de un asistente de soporte.
+
+  <documentos>…</documentos>
+  <pregunta>…</pregunta>
+  <respuesta>…</respuesta>
+
+  Evaluá cada criterio con SÍ o NO y justificá en una oración:
+  1. Fiel: ¿todo lo que afirma está respaldado por los documentos?
+  2. Completa: ¿responde lo que se preguntó?
+  3. Accionable: ¿la persona sabe qué hacer después?
+  4. Tono: ¿usa voseo y evita la jerga?
+
+  Devolvé un JSON con: fiel, completa, accionable, tono y justificacion.
+
+
+
+Los jueces tienen sesgos conocidos: prefieren respuestas largas, la primera opción presentada o su propio estilo. Preferí
+criterios binarios y específicos antes que puntajes de 1 a 10, pedí la justificación antes del veredicto y calibrá al juez
+comparando sus notas con las de personas en una muestra.
+
+
+Las evaluaciones en el ciclo de desarrollo                             T
+
+
+ • Correlas en integración continua ante cada cambio de prompt o de modelo, con un umbral mínimo y comparación contra
+             la línea de base.
+ • Medí también la latencia y el costo por caso.
+ • En producción, guardá trazas de cada ejecución: entradas, salidas, herramientas usadas, tiempos y costo.
+
+H · verificado 2026-12-04 · sitios oficiales Herramientas de evaluación y trazas para aplicaciones con modelos de
+
+lenguaje: Langfuse, LangSmith, Braintrust, Arize Phoenix y Promptfoo, entre otras. Un script propio como el de este capítulo
+alcanza para empezar.
+
+  P L A N T I L L A T- 2 8
+
+  Set de evaluación
+  §t-T-28§
+
+
+
+
+             Campo               Qué escribir
+
+             Sistema y versión   Prompt, modelo, parámetros y fecha
+
+             Objetivo            Qué decisión informa esta evaluación
+
+             Casos               Cantidad, origen (reales anonimizados o sintéticos) y distribución (típicos, bordes, adversariales)
+
+             Métricas            Exactitud por campo, fidelidad, recuperación, latencia, costo por caso
+
+             Puntuación          Reglas, juez con rúbrica adjunta o revisión humana
+
+             Umbrales            Mínimo para producción y tolerancia frente a la línea de base
+
+             Resultados          Tabla por métrica, comparada con la versión anterior
+
+             Fallas analizadas   Ejemplos con causa y acción
+
+             Decisión            Aprobar, iterar o revertir
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                253

@@ -1,0 +1,235 @@
+IV.11 · Accesibilidad
+
+
+
+
+Accesibilidad es que cualquier persona pueda usar el producto: con lector de pantalla, solo con teclado, con baja
+visión, con daltonismo, con temblores, con poca atención disponible o con un celular viejo bajo el sol. Mejora la
+experiencia de todos, es requisito legal en cada vez más mercados y es una de las habilidades que más distinguen a un
+perfil de UI.
+
+
+WCAG en una página                            P
+
+
+Las Pautas de Accesibilidad para el Contenido Web (WCAG 2.2, W3C, octubre de 2023) se organizan en cuatro principios: el
+contenido debe ser perceptible, operable, comprensible y robusto (POUR). Cada criterio tiene un nivel: A (mínimo), AA (el
+objetivo habitual de empresas y leyes) y AAA (avanzado).
+
+           REFERENCIA RÁPIDA
+
+           Criterios de WCAG que conviene saber de memoria
+
+             Criterio                                      Nivel        Qué exige
+
+             1.1.1 Contenido no textual                    A            Texto alternativo para imágenes con función o contenido
+
+             1.3.1 Información y relaciones                A            Estructura semántica: encabezados, listas, etiquetas, tablas
+
+             1.4.1 Uso del color                           A            No transmitir información solo con color
+
+             1.4.3 Contraste mínimo                        AA           4,5:1 en texto normal; 3:1 en texto grande
+
+             1.4.4 Cambio de tamaño del texto              AA           Zoom al 200 % sin pérdida de contenido
+
+             1.4.10 Reajuste                               AA           Sin desplazamiento horizontal con 320 px CSS de ancho
+
+             1.4.11 Contraste no textual                   AA           3:1 para componentes y gráficos
+
+             2.1.1 Teclado                                 A            Todo se puede operar con teclado
+
+             2.4.3 Orden del foco                          A            El foco recorre la página en un orden lógico
+
+             2.4.7 Foco visible                            AA           Siempre se ve dónde está el foco
+
+             2.5.8 Tamaño del objetivo                     AA           24 × 24 px CSS o separación suficiente
+
+             3.1.1 Idioma de la página                     A             lang="es" en el documento
+
+             3.3.1 y 3.3.3 Errores                         A y AA       Decir qué falló y sugerir cómo corregirlo
+
+             4.1.2 Nombre, función y valor                 A            Cada componente expone su nombre, su rol y su estado
+
+
+
+El informe anual WebAIM Million, que analiza un millón de páginas de inicio, encuentra año tras año los mismos errores en la
+mayoría de los sitios: contraste insuficiente, imágenes sin texto alternativo, campos sin etiqueta, enlaces y botones vacíos y
+falta del idioma del documento. Corregir esos seis cubre buena parte del camino.
+
+
+Lo nuevo en WCAG 2.2                              P
+
+
+           Criterio                               Ni-   Qué exige
+                                                  vel
+
+           2.4.11 Foco no oculto (mínimo)         AA    El elemento con foco no queda totalmente tapado por encabezados fijos, banners o avisos
+
+           2.4.12 Foco no oculto (mejorado)       AAA   Ninguna parte del elemento con foco queda tapada
+
+           2.4.13 Apariencia del foco             AAA   El indicador de foco tiene tamaño y contraste mínimos
+
+           2.5.7 Movimientos de arrastre          AA    Todo lo que se hace arrastrando tiene una alternativa sin arrastrar
+
+           2.5.8 Tamaño del objetivo              AA    24 × 24 px CSS o espacio equivalente alrededor
+           (mínimo)
+
+           3.2.6 Ayuda consistente                A     Los mecanismos de ayuda están en el mismo lugar en todas las páginas
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                                 175
+ Criterio                              Ni-       Qué exige
+                                       vel
+
+ 3.3.7 Entrada redundante              A         No se pide dos veces el mismo dato en un mismo proceso
+
+ 3.3.8 Autenticación accesible         AA        Sin pruebas cognitivas (recordar, transcribir, resolver) sin alternativa; se puede pegar y usar
+ (mínima)                                        gestores de contraseñas
+
+ 3.3.9 Autenticación accesible         AAA       Ni siquiera se admite reconocer objetos o contenido propio
+ (mejorada)
+
+
+La versión 2.2 también retiró el criterio 4.1.1 (análisis sintáctico), que quedó obsoleto con los navegadores actuales.
+
+
+HTML semántico primero                       P
+
+
+La primera regla de uso de ARIA del W3C dice, en esencia, que si existe un elemento HTML nativo con la semántica y el
+comportamiento que necesitás, uses ese elemento en lugar de recrearlo con atributos ARIA.
+
+ Necesidad                  Usá                                                                       Evitá
+
+ Una acción                 <button>                                                                  Un <div> con un evento de clic
+
+ Ir a otra página           <a href>                                                                  Un botón que cambia de página
+
+ Estructura                 <header> , <nav> , <main> , <footer> y títulos en orden                   Divisiones genéricas con clases
+
+ Campos                     <label for> con su campo; <fieldset> y <legend> para                      El texto de ejemplo como única etiqueta
+                            grupos
+
+ Diálogo                    <dialog> abierto con showModal()                                          Un modal hecho a mano sin manejo de
+                                                                                                      foco
+
+ Contenido                  <details> y <summary>                                                     Acordeones sin estado accesible
+ desplegable
+
+ Datos tabulares            <table> con <th scope>                                                    Grillas de divisiones
+
+
+H · verificado 2026-12-04 · web.dev/baseline            <dialog> con showModal() atrapa el foco, cierra con Esc y vuelve inerte el
+resto de la página; es Baseline desde 2022. La API popover es Baseline desde 2024.
+
+
+Teclado y foco         T
+
+
+ • Tab y Mayús+Tab recorren los elementos; Enter y Espacio activan; Esc cierra; las flechas se mueven dentro de
+    componentes compuestos (menús, pestañas, listas).
+ • Nunca elimines el contorno de foco sin reemplazarlo por otro visible.
+ • Agregá un enlace para saltar al contenido principal.
+ • No uses tabindex mayor que cero: rompe el orden natural.
+
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .skip-link { position: absolute; left: -9999px; }
+  .skip-link:focus { left: 1rem; top: 1rem; z-index: 100; }
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                                  176
+ARIA cuando hace falta                T
+
+
+   REFERENCIA RÁPIDA
+
+   Atributos ARIA más usados
+
+       Atributo                                     Para qué                                    Ejemplo
+
+       aria-label , aria-labelledby                 Dar nombre accesible                        Botón con solo un ícono
+
+       aria-describedby                             Asociar una descripción                     Ayuda y error de un campo
+
+       aria-expanded                                Estado abierto o cerrado                    Menús, acordeones
+
+       aria-current="page"                          Marcar la página actual                     Navegación principal
+
+       aria-invalid                                 Campo con error                             Validación de formularios
+
+       role="status" o aria-live="polite"           Anunciar un cambio sin mover el foco        «3 resultados», «Guardado»
+
+       role="alert"                                 Anuncio urgente                             Error al enviar
+
+       aria-hidden="true"                           Ocultar lo decorativo                       Íconos junto a un texto
+
+
+
+Usar ARIA mal es peor que no usarlo: un rol equivocado o un estado que no se actualiza le mienten al lector de pantalla.
+
+
+Movimiento y preferencias                 T
+
+
+Respetá las preferencias del sistema operativo. La más importante para interfaces animadas es la de movimiento reducido
+(V.15 (p. 219)):
+
+   @media (prefers-reduced-motion: reduce) {
+     *, *::before, *::after {
+           animation-duration: 0.01ms !important;
+           animation-iteration-count: 1 !important;
+           transition-duration: 0.01ms !important;
+           scroll-behavior: auto !important;
+       }
+   }
+
+
+
+También existen prefers-contrast (más contraste), forced-colors (modo de alto contraste de Windows) y prefers-
+color-scheme (tema claro u oscuro).
+
+
+
+Cómo probar              T
+
+
+R E C E TA
+
+Auditoría de accesibilidad en 30 minutos
+  1. Herramientas automáticas: Lighthouse o axe DevTools. Detectan solo una parte de los problemas: el resto exige revisión
+       humana.
+  2. Teclado: recorré todo con Tab, sin mouse. ¿Llegás a todo? ¿Se ve el foco? ¿Podés cerrar los diálogos y salir de los menús?
+  3. Zoom y ancho: 200 % de zoom y 320 px de ancho. ¿Se lee todo sin desplazamiento horizontal?
+  4. Lector de pantalla: NVDA (Windows, gratuito), VoiceOver (macOS e iOS) o TalkBack (Android). Navegá por títulos,
+     formularios y botones.
+  5. Contraste: textos, bordes de campos e indicador de foco.
+  6. Imágenes: texto alternativo adecuado o vacío si son decorativas.
+  7. Formularios: etiquetas, errores anunciados y autocomplete .
+  8. Movimiento: con movimiento reducido activado, ¿se detienen las animaciones?
+
+
+
+Marco legal            H · 2026-12
+
+
+H · verificado 2026-12-04 · eur-lex.europa.eu · w3.org/WAI · argentina.gob.ar
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                 177
+ • Unión Europea: la Ley Europea de Accesibilidad (Directiva 2019/882) se aplica desde el 28 de junio de 2025 a muchos
+   productos y servicios, entre ellos comercio electrónico, banca y transporte; la norma técnica de referencia (EN 301 549)
+    remite a WCAG.
+ • Estados Unidos: la ADA (con abundante litigio sobre sitios web) y la Sección 508 para el sector público federal.
+ • Argentina: la Ley 26.653 de accesibilidad de la información en páginas web alcanza al sector público y a empresas que
+    prestan servicios públicos o contratan con el Estado.
+ • WCAG 3.0 sigue en borrador de trabajo, con un modelo de evaluación distinto; el estándar exigible hoy es WCAG 2.2
+    nivel AA.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                          178

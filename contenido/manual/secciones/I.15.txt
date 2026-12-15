@@ -1,0 +1,188 @@
+I.15 · Git, terminal, testing, HTTP y seguridad
+
+
+
+
+Git
+              git init
+              git status
+              git add .
+              git commit -m "feat: agrega catálogo"
+              git log --oneline
+              git diff
+              git switch -c feature/carrito
+              git merge feature/carrito
+              git pull
+              git push
+              git restore archivo.js
+              git revert <hash>
+
+
+
+        Comando                        Acción
+
+              init                     Inicia un repositorio.
+
+              status                   Muestra el estado.
+
+              add                      Prepara cambios (staging).
+
+              commit                   Registra una instantánea.
+
+              log                      Muestra el historial.
+
+              diff                     Muestra diferencias.
+
+              switch -c                Crea una rama y cambia a ella.
+
+              merge                    Integra ramas.
+
+              pull / push              Trae / envía cambios al remoto.
+
+              restore                  Descarta cambios locales de un archivo (no se pueden recuperar).
+
+              revert                   Crea un commit que deshace otro, sin reescribir historia.
+
+              clone                    Copia un repositorio remoto (por ejemplo, para descargar el código de un curso o de un proyecto).
+
+
+
+Terminal
+        Comando (Linux/macOS / Windows)                     Uso
+
+              pwd                                           Carpeta actual.
+
+              ls / dir                                      Lista archivos.
+
+              cd                                            Cambia de carpeta ( cd .. sube un nivel).
+
+              mkdir                                         Crea carpeta.
+
+              cp / copy                                     Copia.
+
+              mv / move                                     Mueve o renombra.
+
+              rm / del                                      Elimina; cuidado con opciones recursivas.
+
+              cat / type                                    Muestra contenido.
+
+              grep / findstr                                Busca texto.
+
+              echo $VAR / echo %VAR%                        Muestra una variable de entorno.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                         53
+Testing
+ Prueba                            Qué comprueba
+
+ Unit                              Una función o unidad pequeña.
+
+ Integration                       Interacción entre módulos.
+
+ End-to-end                        Flujo completo desde el usuario.
+
+ Regression                        Que no vuelva un error corregido.
+
+ Smoke                             Que las funciones esenciales arranquen.
+
+
+  # test_precios.py -> se ejecuta con: python3 -m unittest
+  import unittest
+  from precios import con_iva
+
+  class TestPrecios(unittest.TestCase):
+      def test_iva_basico(self):
+          self.assertAlmostEqual(con_iva(100), 121.0)
+
+         def test_cero(self): # caso límite
+             self.assertEqual(con_iva(0), 0)
+
+
+unittest viene con Python y es el que usan las lecciones del curso ( python3 -m unittest discover tests ). Un buen test
+tiene un caso normal, un caso límite y un caso de error.
+
+
+HTTP
+ Método                            Uso habitual
+
+  GET                              Obtener un recurso.
+
+  POST                             Crear o procesar.
+
+  PUT                              Reemplazar.
+
+  PATCH                            Modificar parcialmente.
+
+  DELETE                           Eliminar.
+
+
+ Código                            Significado
+
+ 200 / 201 / 204                   Correcto / creado / correcto sin cuerpo.
+
+ 301 / 302                         Redirección permanente / temporal.
+
+ 400                               Solicitud incorrecta.
+
+ 401 / 403                         No autenticado / prohibido.
+
+ 404                               No encontrado.
+
+ 409 / 422                         Conflicto / contenido no procesable.
+
+ 429                               Demasiadas solicitudes: esperá y reintentá con backoff.
+
+ 500 / 503                         Error interno / servicio no disponible.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                    54
+Anatomía de una solicitud
+  POST /v1/pedidos HTTP/1.1                <- método y ruta
+  Host: api.ejemplo.com
+  Content-Type: application/json           <- formato del cuerpo
+  Authorization: Bearer <token>            <- credencial (nunca en la URL)
+
+  {"producto": 7, "cantidad": 2}           <- cuerpo
+
+
+
+
+Seguridad esencial
+ Riesgo                       Defensa inicial
+
+ XSS                          Escapar o sanitizar contenido; evitar HTML no confiable.
+
+ SQL injection                Consultas parametrizadas; no concatenar input.
+
+ CSRF                         Tokens y cookies SameSite según la arquitectura.
+
+ Secretos expuestos           No guardar claves privadas en frontend ni en repositorios.
+
+ Autorización débil           Validar permisos en el servidor para cada recurso.
+
+ Contraseñas                  Hash especializado con salt (bcrypt, scrypt o Argon2); nunca texto plano.
+
+ Prompt injection             En apps con IA: tratar el texto de documentos y webs como datos, no como órdenes; limitar qué herra-
+                              mientas puede usar el modelo.
+
+
+  # Mal: el input se pega dentro del SQL
+  cursor.execute(f"SELECT * FROM usuarios WHERE email = '{email}'")
+
+  # Bien: el motor recibe el valor por separado
+  cursor.execute("SELECT * FROM usuarios WHERE email = ?", (email,))
+
+
+
+
+  Validá en frontend para mejorar la experiencia, pero siempre validá de nuevo en el servidor: el usuario puede alterar
+  las solicitudes. Medí el rendimiento antes de optimizar; escribí pruebas para las reglas importantes.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                   55

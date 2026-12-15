@@ -1,0 +1,105 @@
+V.12 · WebGPU y React Three Fiber
+
+
+
+
+WebGPU es la API gráfica moderna de la web y sucesora de WebGL: más eficiente, con cómputo general en la GPU y
+diseñada a partir de Vulkan, Metal y Direct3D 12. React Three Fiber permite escribir escenas de Three.js como
+componentes de React.
+
+
+WebGPU hoy                        H · 2026-12
+
+
+   H · verificado 2026-12-04 · caniuse.com · gpuweb.github.io WebGPU funciona en Chrome y Edge desde la versión 113, en
+Firefox desde la 141 en Windows (otras plataformas en curso) y en Safari 26, y cubre alrededor del 84 % de las páginas vistas.
+Su gran novedad son los compute shaders: simulaciones y sistemas de millones de partículas calculados en la GPU. Con
+Three.js no hace falta elegir: WebGPURenderer usa WebGPU si está disponible y WebGL 2 si no.
+
+             const tieneWebGPU = 'gpu' in navigator;
+
+
+
+
+React Three Fiber                       T
+
+
+   H · verificado 2026-12-04 · npm · r3f.docs.pmnd.rs Versiones al cierre: @react-three/fiber 9.8 (para React 19) y @react-
+three/drei 10.7, su colección de utilidades.
+
+             "use client";
+             import { useRef } from "react";
+             import { Canvas, useFrame } from "@react-three/fiber";
+             import { OrbitControls, Environment, useGLTF } from "@react-three/drei";
+
+             function Caja() {
+               const ref = useRef();
+                 useFrame((_, delta) => { ref.current.rotation.y += delta * 0.5; });
+                 return (
+                      <mesh ref={ref}>
+                        <boxGeometry args={[1, 1, 1]} />
+                        <meshStandardMaterial color="#4466ff" roughness={0.3} />
+                      </mesh>
+                 );
+             }
+
+             function Modelo() {
+                 const { scene } = useGLTF("/modelos/producto.glb");
+                 return <primitive object={scene} />;
+             }
+
+             export default function Escena() {
+               return (
+                      <Canvas camera={{ position: [0, 1.5, 4], fov: 45 }} dpr={[1, 2]}>
+                        <ambientLight intensity={0.3} />
+                       <directionalLight position={[3, 5, 2]} intensity={2} />
+                       <Caja />
+                       <Modelo />
+                       <Environment preset="city" />
+                        <OrbitControls enableDamping />
+                      </Canvas>
+                 );
+             }
+
+
+
+        Regla                                                          Por qué
+
+        En useFrame , mutar refs y nunca llamar a setState             Un render de React por cuadro destruye el rendimiento
+
+            dpr={[1, 2]}                                               Limita la densidad de píxeles
+
+            frameloop="demand" e invalidate()                          Escenas quietas que se dibujan solo cuando cambian
+
+            Suspense y useGLTF.preload()                               Carga ordenada de modelos
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                       213
+ Regla                                                      Por qué
+
+  PerformanceMonitor de drei                                Bajar la calidad en dispositivos lentos
+
+
+R3F 9 admite WebGPURenderer pasando una función asíncrona en la propiedad gl del Canvas ; revisá la guía vigente antes
+de usarlo en producción.
+
+
+Qué herramienta elegir                P
+
+
+ Necesidad                                               Herramienta
+
+ Escena 3D dentro de un sitio React o Next.js            React Three Fiber con drei
+
+ Máximo control, o un proyecto sin React                 Three.js directo
+
+ Prototipo visual sin código                             Spline (V.16 (p. 220))
+
+ Física                                                  Rapier (con @react-three/rapier en R3F)
+
+ Juego o aplicación 3D compleja                          Un motor completo como Babylon.js o PlayCanvas
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                             214

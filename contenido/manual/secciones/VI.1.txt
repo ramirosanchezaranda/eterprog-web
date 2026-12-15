@@ -1,0 +1,118 @@
+VI.1 · Entornos y configuración
+
+
+
+
+Cada aplicación vive en varios entornos —desarrollo, pruebas, producción— y su comportamiento cambia según la
+configuración. Entender esto es la base para desplegar sin sustos y para diagnosticar el clásico «en mi máquina anda».
+
+
+Los entornos                     P
+
+
+        Entorno                                         Para qué                                                                Datos
+
+        Local                                           Programar y probar rápido                                               De prueba o semilla
+
+        Preview, uno por rama                           Revisar cada cambio en una dirección propia                             De prueba
+
+        Staging (preproducción)                         Probar en condiciones iguales a producción                              Copia anonimizada
+
+        Producción                                      Usuarios reales                                                         Reales
+
+
+
+The Twelve-Factor App                               P
+
+
+Publicada en 2011 por Adam Wiggins (Heroku), es la lista de principios más citada para aplicaciones que se despliegan en la
+nube:
+
+        N.º         Factor                                             Lectura práctica
+
+        1           Base de código                                     Un repositorio por aplicación, muchos despliegues
+
+        2           Dependencias                                       Declaradas y fijadas: package.json con su lockfile, uv.lock
+
+        3           Configuración                                      En variables de entorno, nunca en el código
+
+        4           Servicios de respaldo                              Bases, colas y correo como recursos conectables por URL
+
+        5           Construir, publicar, ejecutar                      Tres etapas separadas
+
+        6           Procesos                                           Sin estado: el estado va a la base o al almacenamiento
+
+        7           Puertos                                            La aplicación expone su propio puerto
+
+        8           Concurrencia                                       Escalar sumando procesos
+
+        9           Desechabilidad                                     Arranque rápido y apagado limpio
+
+        10          Paridad                                            Desarrollo y producción lo más parecidos posible
+
+        11          Logs                                               Flujos de eventos a la salida estándar
+
+        12          Tareas administrativas                             Procesos puntuales, como las migraciones
+
+
+
+Variables de entorno y secretos                                    T
+
+
+               # .env.local: nunca se sube a Git
+               DATABASE_URL="postgresql://usuario:clave@localhost:5432/app"
+               ANTHROPIC_API_KEY="sk-ant-..."
+               NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+
+
+        • Los archivos .env* van en .gitignore ; un .env.example lista los nombres sin valores.
+        • En Next.js, las variables con prefijo NEXT_PUBLIC_ llegan al navegador: nunca pongas un secreto ahí.
+        • Los secretos de producción viven en el gestor de la plataforma (variables de Vercel, secretos de GitHub Actions) o en un
+                gestor de secretos dedicado.
+        • Activá la detección de secretos del repositorio (en GitHub, secret scanning y push protection).
+
+Validar la configuración al arrancar evita errores misteriosos más tarde ( H · verificado 2026-12-04 · npm zod 4.6):
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                                                         225
+  import { z } from "zod";
+
+  const Env = z.object({
+     DATABASE_URL: z.url(),
+     ANTHROPIC_API_KEY: z.string().min(1),
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  });
+
+  export const env = Env.parse(process.env);        // falla al iniciar si falta algo
+
+
+
+  AT E N C I Ó N
+  Si se filtró una clave
+  Revocala y generá una nueva en el proveedor de inmediato; recién después ocupate de limpiar. Borrar el commit no
+  alcanza: la clave quedó en el historial, en las copias del repositorio y en cachés.
+
+
+
+Dependencias y cadena de suministro                P
+
+
+El versionado semántico usa MAYOR.MENOR.PARCHE: un cambio mayor puede romper compatibilidad, uno menor agrega
+funciones y un parche corrige errores. En package.json , ^1.4.2 acepta cualquier versión menor a 2.0.0 y ~1.4.2 , solo
+parches.
+
+En 2025 hubo ataques a la cadena de suministro de npm que comprometieron paquetes muy populares. Las defensas básicas:
+
+ • Commitear el lockfile e instalar con npm ci en integración continua.
+ • Revisar cada dependencia nueva: mantenimiento, descargas, alternativas sin dependencias.
+ • Pocas dependencias, sobre todo para cosas triviales.
+ • Activar 2FA en las cuentas de npm y GitHub.
+ • Automatizar actualizaciones con Renovate o Dependabot, revisando antes de aceptar.
+ • Fijar las acciones de terceros de GitHub Actions a un commit concreto.
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                            226

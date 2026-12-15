@@ -1,0 +1,113 @@
+VII.7 · Agentes
+
+
+
+
+Un agente es un sistema en el que el modelo decide, en un ciclo, qué pasos dar y qué herramientas usar para cumplir
+un objetivo, observando el resultado de cada paso. Son poderosos para tareas abiertas y, a la vez, más impredecibles,
+caros y riesgosos que un flujo fijo.
+
+
+
+                                                                            Contexto
+                                                                         objetivo + estado
+
+
+
+
+                                                                                                                                             fin
+                              Observar                                                                             Modelo decide
+                           resultado + errores                        Condiciones de corte:                      responder o usar tool
+                                                            objetivo cumplido · máx. pasos · presupuesto
+                                                             · error repetido · pide aprobación humana
+
+
+                                                                          Ejecutar tool
+                                                                       con permisos mínimos
+
+
+
+
+Flujos de trabajo y agentes                       P
+
+
+Anthropic distinguió en 2024, en su guía para construir agentes efectivos, entre flujos de trabajo (el código define el camino y
+el modelo resuelve cada paso) y agentes (el modelo decide el camino). Los patrones más útiles:
+
+        Patrón                        Cómo funciona                                                        Ejemplo
+
+        Encadenamiento                Pasos fijos; la salida de uno alimenta al siguiente, con             Extraer datos, validarlos, redactar la
+                                      validaciones                                                         respuesta
+
+        Enrutamiento                  Un clasificador elige el camino o el modelo                          Ticket técnico, comercial o de facturación
+
+        Paralelización                Subtareas simultáneas o varias opiniones que se combinan             Revisar un contrato por cláusulas
+
+        Orquestador y                 Un modelo divide la tarea y delega dinámicamente                     Cambios en varios archivos de código
+        trabajadores
+
+        Evaluador y optimizador       Uno genera, otro critica y se itera                                  Traducciones con criterios exigentes
+
+        Agente                        El modelo decide el camino en un ciclo con herramientas              Investigar un incidente con acceso a logs
+
+
+La regla: empezá por lo más simple. Una sola llamada bien armada; si no alcanza, un flujo; un agente solo cuando el camino no
+se puede definir de antemano y el valor justifica el costo y el riesgo.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                                 254
+Un agente en producción                 T
+
+
+  REFERENCIA RÁPIDA
+
+  Controles de un agente en producción
+
+    Control                               Implementación
+
+    Topes                                 Máximo de vueltas, de tokens y de costo por tarea
+
+    Permisos por herramienta              Lectura libre; escritura con confirmación; nada destructivo sin una persona
+
+    Entorno aislado                       Código ejecutado en un sandbox, sin secretos al alcance del agente
+
+    Validación                            Argumentos y resultados verificados por código
+
+    Persona en el circuito                Aprobación antes de pagos, envíos, borrados o cambios en producción
+
+    Trazas                                Cada paso registrado: entrada, herramienta, resultado, tiempo y costo
+
+    Evaluación                            Tareas completas con criterio de éxito (VII.6 (p. 252))
+
+    Interruptor                           Una forma de detener al agente y revertir lo hecho
+
+
+
+
+Frameworks            H · 2026-12
+
+
+H · verificado 2026-12-04 · sitios oficiales Opciones frecuentes: Claude Agent SDK (el mismo ciclo de agente que usa
+Claude Code), OpenAI Agents SDK, LangGraph, Pydantic AI, Vercel AI SDK y Mastra; o un ciclo escrito a mano como el de
+VII.4 (p. 247). Elegí según transparencia (¿ves cada paso?), control del ciclo, observabilidad y dependencia de un proveedor.
+Los frameworks cambian; los patrones y los controles se mantienen.
+
+
+Varios agentes y A2A                T
+
+
+En un sistema multiagente, agentes especializados se coordinan; lo habitual es un orquestador que delega en subagentes con
+contextos limpios. Conviene cuando hay subtareas independientes que se pueden paralelizar; el costo se multiplica y aparece
+el riesgo de fallas en cascada.
+
+H · verificado 2026-12-04 · a2a-protocol.org · linuxfoundation.org A2A (Agent2Agent), en su versión 1.0, permite que
+agentes de distintos proveedores se descubran (mediante una «tarjeta de agente»), se deleguen tareas e intercambien
+mensajes y resultados. MCP conecta un agente con herramientas y datos; A2A conecta agentes entre sí. Ambos están bajo la
+Agentic AI Foundation de la Linux Foundation.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                         255

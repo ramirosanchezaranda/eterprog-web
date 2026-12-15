@@ -1,0 +1,56 @@
+VIII.10 · Código abierto y comunidad
+
+
+
+
+Contribuir a proyectos de código abierto y participar en comunidades es una de las formas más efectivas de aprender
+de gente con experiencia, mostrar trabajo verificable y hacerse conocer.
+
+
+Cómo empezar a contribuir                        T
+
+
+       1. Elegí un proyecto que uses.
+       2. Leé el archivo de contribución, el código de conducta y los issues marcados como good first issue o help wanted.
+       3. Empezá por documentación, traducciones al español, reproducciones de errores o pruebas.
+       4. Comentá en el issue antes de ponerte a trabajar.
+       5. Hacé un fork, una rama y cambios chicos; abrí el pull request con una descripción clara que referencie el issue.
+       6. Recibí las revisiones con buena disposición: es la parte donde más se aprende.
+
+
+Publicar lo propio                T
+
+
+Un proyecto propio publicado necesita un README claro, una licencia, versiones semánticas, un registro de cambios,
+plantillas para issues e integración continua.
+
+        Licencia     Permite                                             Exige
+
+        MIT          Casi todo, incluido el uso comercial y cerrado      Conservar el aviso de copyright y la licencia
+
+        Apache 2.0   Lo mismo, con una concesión explícita de patentes   Aviso, licencia e indicación de cambios significativos
+
+        GPL 3.0      Usar y modificar                                    Que las obras derivadas que se distribuyan sean GPL, con su código
+
+        AGPL 3.0     Lo mismo que la GPL                                 Lo mismo, también para software que se usa por red
+
+
+
+Comunidades                 H · 2026-12
+
+
+   H · verificado 2026-12-04 · sitios oficiales En Argentina, sysarmy reúne a la comunidad de sistemas y publica la encuesta
+de sueldos; Nerdearla es una conferencia anual gratuita en Buenos Aires; además hay grupos de Google Developers,
+encuentros de JavaScript y React, y comunidades en Discord de herramientas como Three.js y n8n.
+
+
+Construir en público                    T
+
+
+Compartí con regularidad lo que aprendés y construís: demos, desgloses técnicos, errores y cómo los resolviste. La constancia
+importa más que el alcance de cada publicación, y aportar a las conversaciones de otros vale tanto como publicar lo propio.
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                             292

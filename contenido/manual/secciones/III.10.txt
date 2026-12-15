@@ -1,0 +1,136 @@
+III.10 · Documentación funcional
+
+
+
+
+La documentación funcional existe para que alguien que no estuvo en la conversación entienda qué hace el sistema,
+por qué y con qué reglas. Bien escrita, reduce tickets, acelera la incorporación de gente nueva y protege a la empresa
+cuando quien sabía se va.
+
+
+Tipos de documentos                              P
+
+
+         Documento                                   Para quién               Contenido
+
+         Análisis funcional                          Desarrollo, QA,          Contexto, alcance, procesos, requisitos, reglas, pantallas, datos,
+         (especificación)                            negocio                  integraciones
+
+         Manual o guía rápida                        Usuarios                 Cómo hacer cada tarea, paso a paso
+
+         Base de conocimiento                        Soporte y usuarios       Problemas y soluciones (T-03 (p. 72))
+
+         Notas de versión                            Usuarios y soporte       Qué cambió y qué hay que hacer distinto
+
+         Diccionario de datos                        Desarrollo y datos       Campos, tipos, significado y origen
+
+         Matriz de trazabilidad                      QA y auditoría           Requisitos vinculados a pruebas
+
+         Registro de decisiones (ADR)                Equipo                   Por qué se decidió algo (T-37 (p. 289))
+
+
+
+Principios                             P
+
+
+        • Escribí para quien lee: ¿qué necesita saber para actuar?
+        • Lo más importante primero.
+        • Cada documento tiene dueño y fecha de última revisión.
+        • Diagramas para lo estructural, texto para las reglas, tablas para las comparaciones.
+        • Frases cortas, voz activa y términos definidos en un glosario.
+        • Cuando el equipo lo permite, documentación como código: Markdown con Mermaid, versionado en Git.
+
+
+Lenguaje claro                               T
+
+
+         En lugar de                                                             Escribí
+
+         Se procederá a realizar la carga                                        Cargá los datos
+
+         El usuario deberá efectuar la validación                                El usuario valida
+
+         En caso de que                                                          Si
+
+         A los efectos de                                                        Para
+
+         Mediante la utilización de                                              Con
+
+         Una lista de reglas que termina en «etc.»                               La lista completa, o una referencia a dónde está
+
+
+
+La especificación funcional                               T
+
+
+              P L A N T I L L A T- 1 7
+
+              Documento de análisis funcional
+              §t-T-17§
+
+
+
+
+                         Sección                         Qué incluir
+
+                         1. Resumen                      Problema, objetivo y alcance en media página
+
+                         2. Contexto y alcance           Qué entra y qué no; supuestos y restricciones
+
+                         3. Interesados                  Roles, responsables y aprobadores
+
+                         4. Procesos                     BPMN del proceso actual y del futuro, con las brechas
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                              150
+    Sección                            Qué incluir
+
+    5. Requisitos funcionales          Lista con ID, prioridad y criterios de aceptación
+
+    6. Reglas de negocio               Tablas de decisión, fórmulas y validaciones
+
+    7. Requisitos no funcionales       Medibles (III.3 (p. 125))
+
+    8. Datos                           Entidades, campos clave y diccionario
+
+    9. Interfaces                      Prototipos, estados vacíos y mensajes de error
+
+    10. Integraciones                  Sistemas, eventos, formatos, frecuencia y manejo de errores, con diagrama de secuencia
+
+    11. Seguridad y permisos           Roles y matriz de permisos
+
+    12. Puesta en marcha               Migración de datos, capacitación y plan de corte
+
+    13. Pruebas y aceptación           Estrategia y criterios de UAT
+
+    14. Riesgos y preguntas abiertas   Cada una con responsable
+
+    15. Historial de cambios           Versión, fecha, autor y cambio
+
+
+
+Una matriz de permisos evita ambigüedades sobre quién puede hacer qué:
+
+ Acción                                                     Vendedor                 Supervisor          Administración
+
+ Crear pedido                                               ✓                        ✓                   —
+
+ Aplicar descuento mayor al 10 %                            —                        ✓                   —
+
+ Anular factura                                             —                        —                   ✓
+
+ Ver márgenes                                               —                        ✓                   ✓
+
+
+   CON IA
+
+   Documentar con IA
+   La IA ayuda a pasar de notas sueltas a un primer borrador con la estructura de T-17, a detectar contradicciones entre
+   secciones, a simplificar el lenguaje y a armar el glosario. No la uses para completar reglas de negocio que nadie confirmó:
+   una regla inventada en un documento formal es peor que un hueco marcado como pregunta abierta.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                            151

@@ -1,0 +1,160 @@
+VII.5 · RAG: recuperación aumentada
+
+
+
+
+RAG (Retrieval-Augmented Generation) combina un buscador con un modelo de lenguaje: ante cada pregunta, recupera
+los fragmentos relevantes de tus documentos y se los entrega al modelo como contexto. Es la forma estándar de que
+un asistente responda con información propia, actualizada y citable.
+
+           INGESTA (offline)
+
+
+                 Documentos                          Chunking                           Embeddings                               Índice
+                PDF, tickets, KB                   por estructura                       texto → vector                      pgvector + texto
+
+
+
+
+           CONSULTA (en vivo)
+
+
+                 Pregunta                       Recuperar                        Re-rankear                         Generar                          Evaluar
+                 del usuario                   híbrido top-k                     los mejores 5                       con citas                    fidelidad, recall
+
+
+
+                                   La calidad de la respuesta casi nunca supera la calidad de lo recuperado: medí la recuperación por separado.
+
+
+
+
+Las dos mitades                     P
+
+
+Indexación, que se hace antes y se actualiza periódicamente: cargar los documentos, limpiarlos, dividirlos en fragmentos,
+calcular el embedding de cada fragmento y guardarlo en una base vectorial junto con sus metadatos.
+
+Consulta, en cada pregunta: calcular el embedding de la pregunta (a veces reformulada), buscar los fragmentos más parecidos,
+reordenarlos, armar el contexto y generar la respuesta con citas.
+
+
+Decisiones clave                     T
+
+
+          REFERENCIA RÁPIDA
+
+          Decisiones de un sistema RAG
+
+           Decisión                Opciones                                                              Criterio
+
+           Fragmentación           De 200 a 1000 tokens con algo de solapamiento, o por                  Que cada fragmento se entienda solo
+                                   estructura (títulos, secciones)
+
+           Metadatos               Fuente, fecha, sección, permisos, idioma                              Filtrar y citar
+
+           Modelo de               De un proveedor o abierto                                             Calidad en tu idioma y tu dominio, dimensión, costo
+           embeddings
+
+           Búsqueda                Vectorial, léxica (BM25) o híbrida                                    La híbrida suele ganar: códigos y nombres propios se
+                                                                                                         encuentran mejor por palabra
+
+           Reordenamiento          Un modelo que reordena los 20 a 50 candidatos                         Mejora la precisión de los primeros resultados
+
+           Cantidad de             Entre 3 y 10                                                          Suficiente contexto sin ruido
+           fragmentos
+
+           Permisos                Filtrar por lo que el usuario puede ver                               Nunca recuperar lo que no debería leer
+
+
+
+Anthropic publicó en 2024 la técnica de recuperación contextual: antes de indexar, se le agrega a cada fragmento una breve
+descripción de su lugar en el documento. Según su informe, eso redujo los fallos de recuperación cerca de la mitad, y más
+todavía combinado con reordenamiento.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                                               249
+Un RAG mínimo                 T
+
+
+  import psycopg
+  from anthropic import Anthropic
+
+  client = Anthropic()
+
+  def embed(textos: list[str]) -> list[list[float]]:
+       """Llama a tu proveedor de embeddings y devuelve un vector por texto."""
+       ...
+
+  def buscar(pregunta: str, k: int = 5) -> list[dict]:
+       vector = embed([pregunta])[0]
+       with psycopg.connect(DATABASE_URL) as con:
+           filas = con.execute(
+               "select id, titulo, contenido from fragmentos "
+               "order by embedding <=> %s::vector limit %s",
+               (str(vector), k),
+           ).fetchall()
+       return [{"id": f[0], "titulo": f[1], "contenido": f[2]} for f in filas]
+
+  def responder(pregunta: str) -> str:
+      contexto = "\n".join(
+          f'<documento id="{f["id"]}" titulo="{f["titulo"]}">\n{f["contenido"]}\n</documento>'
+           for f in buscar(pregunta)
+       )
+       resp = client.messages.create(
+           model="claude-sonnet-5-5",
+            max_tokens=800,
+            system=("Respondé solo con la información de los documentos. "
+                       "Citá entre corchetes el id de cada documento que uses. "
+                       "Si los documentos no alcanzan, decí que no tenés esa información."),
+            messages=[{"role": "user",
+                       "content": f"<documentos>\n{contexto}\n</documentos>\n\nPregunta: {pregunta}"}],
+       )
+       return resp.content[0].text
+
+
+La tabla y el índice vectorial están en VI.5 (p. 233). Después de generar, validá que los ids citados existan en el contexto: es una
+verificación barata contra citas inventadas.
+
+
+Cuándo no hace falta RAG                   P
+
+
+ • Si los documentos entran completos en el contexto, pasalos enteros (con caché de prompt, VII.11 (p. 263)).
+ • Para datos estructurados (ventas, stock), conviene una herramienta que consulte la base con SQL o una API.
+ • Para preguntas sobre todo el corpus («resumí los 10 000 tickets del mes»), hace falta otro enfoque: procesar por partes y
+   combinar.
+ • Los agentes de código suelen preferir la búsqueda agéntica: recorren archivos con herramientas de búsqueda en lugar de
+   un índice vectorial.
+
+
+Fallas típicas        T
+
+
+ Síntoma                          Causa probable                                        Arreglo
+
+ Responde con información         Índice desactualizado                                 Reindexado incremental por fecha de cambio
+ vieja
+
+ Dice que no sabe y la res-       Fragmentación mala, embeddings débiles en español o   Fragmentar por estructura, búsqueda híbrida,
+ puesta estaba                    búsqueda solo vectorial                               contexto por fragmento
+
+ Mezcla documentos de clien-      Falta el filtro de permisos                           Filtrar por metadatos o con RLS antes de
+ tes distintos                                                                          recuperar
+
+ Inventa citas                    Instrucciones débiles y sin validación                Verificar que los ids citados existan
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                250
+ Síntoma                       Causa probable                       Arreglo
+
+ Respuestas largas y vagas     Demasiados fragmentos irrelevantes   Reordenar y recuperar menos
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                           251

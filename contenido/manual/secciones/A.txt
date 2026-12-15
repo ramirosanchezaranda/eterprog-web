@@ -1,0 +1,1853 @@
+A · Cuaderno de consulta rápida
+
+
+
+
+Todas las tablas marcadas como «Referencia rápida» en el manual, juntas y en orden. La flecha indica el capítulo donde
+se explica cada una. Existe una versión aparte, imprimible, con las plantillas incluidas.
+
+
+Parte I · Fundamentos de programación
+
+Convenciones del App Router → I.8
+
+        Archivo                                         Para qué
+
+               page.tsx                                 La página de una ruta
+
+               layout.tsx                               Estructura compartida que se conserva al navegar
+
+               loading.tsx                              Estado de carga con Suspense automático
+
+               error.tsx                                Límite de error de la ruta (componente de cliente)
+
+               not-found.tsx                            Página 404
+
+               route.ts                                 Endpoint HTTP: GET , POST y los demás métodos
+
+               generateMetadata                         Título y metadatos dinámicos
+
+               generateStaticParams                     Rutas dinámicas que se generan en el build
+
+               (grupo) · [slug] · [...partes]           Grupo sin URL · segmento dinámico · segmentos múltiples
+
+
+Equivalencias con las herramientas anteriores → I.11
+
+        Antes                                                   Con uv
+
+               pyenv install 3.14                                  uv python install 3.14
+
+               python -m venv .venv                             Automático; o uv venv
+
+               pip install paquete + requirements.txt              uv add paquete (escribe pyproject.toml y uv.lock )
+
+               pip install -r requirements.txt                     uv sync
+
+               python script.py dentro del entorno                 uv run script.py
+
+               pipx run herramienta                                uvx herramienta
+
+               pip install -e .                                 Automático con uv sync
+
+
+Git más allá de lo básico → I.16
+
+        Comando                                         Para qué
+
+               git add -p                               Elegir qué partes de un archivo entran en el commit
+
+               git commit --amend                       Corregir el último commit (solo si todavía no lo compartiste)
+
+               git fetch y git rebase origin/main       Traer cambios y poner tu rama encima de la principal
+
+               git push --force-with-lease              Subir una rama reescrita sin pisar trabajo ajeno
+
+               git stash · git stash pop                Guardar cambios a medio hacer y recuperarlos
+
+               git restore archivo                      Descartar cambios de un archivo
+
+               git revert <commit>                      Deshacer un commit creando otro (seguro en ramas compartidas)
+
+               git reset --soft HEAD~1                  Deshacer el último commit conservando los cambios
+
+               git cherry-pick <commit>                 Traer un commit puntual a otra rama
+
+               git log --oneline --graph                Ver la historia como un gráfico
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                  296
+ Comando                                                   Para qué
+
+  git blame archivo                                        Ver quién cambió cada línea y en qué commit
+
+  git bisect                                               Encontrar por búsqueda binaria el commit que introdujo un error
+
+  git reflog                                               Recuperar commits «perdidos» después de un reset o un rebase
+
+
+
+Parte II · Soporte técnico, ITSM y Jira
+
+Roles de soporte y palabras clave → II.1
+
+ Rol                Foco                                          Herramientas típicas                         Palabras clave en avisos
+
+ Help desk / ser-   Punto único de contacto, registro, diag-      Sistema de tickets, acceso remoto, con-      mesa de ayuda, tickets, ITIL,
+ vice desk (L1)     nóstico básico, resolución con base de        sola de usuarios (AD/Entra), M365            atención a usuarios, soporte
+                    conocimiento                                                                               remoto
+
+ Desktop / field    Equipos, instalaciones, periféricos,          Imágenes de Windows, MDM,                    soporte en sitio, hardware, im-
+ support            puesto de trabajo, presencial                 inventario                                   presoras, altas de puesto
+
+ Technical sup-     Ayudar a clientes a usar y destrabar un       Ticketing, CRM, documentación del pro-       soporte técnico, clientes, SaaS,
+ port (producto)    producto concreto                             ducto, a veces APIs                          inglés
+
+ Application        Incidentes en aplicaciones de negocio:        Logs, SQL, Postman, monitoreo, Jira          soporte de aplicaciones, SQL,
+ support (L2)       logs, datos, integraciones, releases                                                       API REST, logs, guardias
+
+ Soporte            Que el sistema acompañe el proceso de         ERP/WMS/CRM, Jira, documentación             analista funcional, procesos,
+ funcional          negocio: configuración, capacitación,         funcional                                    UAT, casos de uso, BPMN
+                    pruebas
+
+ NOC / SOC          Monitoreo de redes / de seguridad, aler-      Consolas de monitoreo, SIEM                  turnos rotativos, monitoreo,
+                    tas 24×7                                                                                   incidentes de seguridad
+
+ Customer sup-      Atención y relación comercial, poco           CRM, chat                                    atención al cliente, retención
+ port / success     técnico
+
+
+Niveles de soporte → II.1
+
+ Ni-     Quién                          Qué resuelve                                                     Qué entrega cuando escala
+ vel
+
+ L0      El propio usuario              Autoservicio: portal, base de conocimiento, chatbot, rese-       —
+                                        teo de contraseña
+
+ L1      Mesa de ayuda                  Casos conocidos con procedimiento, diagnóstico inicial, cla-     Paquete de escalamiento completo
+                                        sificación y prioridad                                           (T-07 (p. 70))
+
+ L2      Especialistas                  Casos sin procedimiento, análisis técnico, accesos privile-      Análisis, evidencia y hipótesis para
+                                        giados, datos                                                    L3
+
+ L3      Desarrollo, ingeniería,        Cambios de código, configuración profunda, diseño                Corrección, versión o workaround
+         arquitectura                                                                                    documentado
+
+ L4      Proveedor externo              Fabricante, SaaS, soporte contratado                             —
+
+
+Principios guía de ITIL → II.2
+
+ Principio                                          Qué significa en el día a día
+
+ Enfocarse en el valor                              Antes de hacer algo, preguntá a quién le sirve y cómo se va a notar
+
+ Comenzar donde estás                               Mirá lo que ya existe y funciona antes de reemplazarlo
+
+ Progresar iterativamente con feedback              Cambios chicos, medidos y corregidos, mejor que un gran plan sin feedback
+
+ Colaborar y promover la visibilidad                El trabajo y sus problemas tienen que estar a la vista de quien los necesita
+
+ Pensar y trabajar de forma holística               Un arreglo local que rompe otra cosa no es un arreglo
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                          297
+ Principio                                            Qué significa en el día a día
+
+ Mantenerlo simple y práctico                         Si un paso no aporta valor, sacalo
+
+ Optimizar y automatizar                              Primero simplificá; recién después automatizá
+
+
+Incidente, solicitud, problema, cambio → II.2
+
+ Tipo           Definición ITIL                            Objetivo                           Ejemplo                          Se mide con
+
+ Incidente      Interrupción no planificada de un          Restaurar el servicio              «No puedo entrar al sis-         Tiempo de restauración,
+                servicio o reducción de su calidad         cuanto antes                       tema de ventas»                  cumplimiento de SLA
+
+ Solicitud      Pedido de un usuario que inicia una        Cumplir el pedido según            «Necesito acceso a la car-       Tiempo de cumpli-
+ de servicio    acción acordada como parte normal          lo acordado                        peta de Compras»                 miento, satisfacción
+                del servicio
+
+ Problema       Causa, o causa potencial, de uno o         Encontrar y eliminar la            «Cada lunes se cae la            Incidentes evitados, pro-
+                más incidentes                             causa raíz                         VPN»                             blemas cerrados
+
+ Error          Problema analizado pero no resuelto        Tener un workaround                «La VPN cae por un certi-        Uso del workaround
+ conocido       todavía                                    documentado mientras               ficado; reconectar lo
+                                                           tanto                              soluciona»
+
+ Cambio         Agregado, modificación o eliminación       Que el cambio salga bien           «Actualizar el firewall el       Cambios exitosos, inci-
+                de algo que puede afectar servicios        y con riesgo controlado            sábado a las 22»                 dentes causados por
+                                                                                                                               cambios
+
+
+Matriz de prioridad (ejemplo) → II.3
+
+ Impacto \ Urgencia                                                       Alta                       Media                     Baja
+
+ Alto (muchos usuarios o servicio crítico)                                P1 · Crítica               P2 · Alta                 P3 · Media
+
+ Medio (un área o una degradación)                                        P2 · Alta                  P3 · Media                P4 · Baja
+
+ Bajo (una persona, hay workaround)                                       P3 · Media                 P4 · Baja                 P5 · Planificada
+
+
+SLA de ejemplo por prioridad → II.3
+
+ Prioridad         Primera respuesta             Resolución objetivo                  Calendario                    Actualizaciones al usuario
+
+ P1 · Crítica      15 min                        4h                                   24×7                          Cada 30 min
+
+ P2 · Alta         30 min                        8h                                   24×7 o extendido              Cada 2 h
+
+ P3 · Media        4 h hábiles                   3 días hábiles                       Hábil                         Diaria
+
+ P4 · Baja         1 día hábil                   10 días hábiles                      Hábil                         Al cambiar de estado
+
+
+Métricas de soporte → II.5
+
+ Métrica                             Cálculo                                  Qué indica                         Qué se distorsiona si la optimizás
+                                                                                                                 sola
+
+ FCR (resolución en el primer        Resueltos en el primer contacto          Eficacia de L1 y de la             Cierres prematuros; tickets que vuel-
+ contacto)                           ÷ total resolubles por L1                base de conocimiento               ven como nuevos
+
+ MTTA (tiempo medio hasta el         Promedio de (primer acuse −              Velocidad de reacción              Acuses automáticos o vacíos («lo
+ acuse)                              creación)                                                                   vemos»)
+
+ MTTR (tiempo medio de resolu-       Promedio de (resolución −                Velocidad total                    Cerrar sin resolver; abrir tickets nue-
+ ción o restauración)                creación)                                                                   vos para «reiniciar» el reloj
+
+ Cumplimiento de SLA                 Tickets dentro del objetivo ÷ tic-       Respeto de los acuerdos            Abusar de las pausas («Esperando
+                                     kets con SLA                                                                cliente»)
+
+ CSAT                                Respuestas satisfechas (4–5 de           Percepción del usuario             Encuestar solo casos fáciles; mues-
+                                     5) ÷ respuestas                                                             tras chicas
+
+ CES (esfuerzo del cliente)          Promedio de «qué tan fácil fue»          Fricción del proceso               Preguntas ambiguas
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                                   298
+ Métrica                            Cálculo                                 Qué indica                    Qué se distorsiona si la optimizás
+                                                                                                          sola
+
+ Tasa de reapertura                 Reabiertos ÷ resueltos                  Calidad de la resolución      Desalentar la reapertura y pedir tic-
+                                                                                                          kets nuevos
+
+ Antigüedad del backlog             Distribución de días abiertos de        Acumulación y abandono        Cerrar por antigüedad sin resolver
+                                    los pendientes
+
+ Tasa de escalamiento               Escalados ÷ total                       Capacidad de L1               No escalar lo que hay que escalar
+
+ AHT (tiempo medio de gestión)      Tiempo de atención + espera +           Carga por contacto            Cortar llamadas para bajar el
+                                    trabajo posterior                                                     promedio
+
+ Deflexión                          Consultas resueltas por autoser-        Valor del portal y la base    Contar como resueltos a quienes
+                                    vicio ÷ consultas totales                                             abandonaron
+
+ Costo por ticket                   Costo del área ÷ tickets                Eficiencia económica          Recortes que bajan la calidad
+
+
+Operadores de JQL → II.6
+
+ Operador                      Significado                                                               Ejemplo
+
+  =    !=                      Igual / distinto                                                          priority = High
+
+  >    >=   <   <=             Comparación (fechas, números)                                             created >= -7d
+
+  ~    !~                      Contiene / no contiene texto                                              summary ~ "vpn"
+
+  IN    NOT IN                 Está / no está en una lista                                               status IN ("Abierto", "En
+                                                                                                         curso")
+
+  IS EMPTY       IS NOT        Campo vacío / con valor                                                   assignee IS EMPTY
+ EMPTY
+
+  WAS    WAS IN      WAS NOT   Tuvo ese valor en algún momento                                           status WAS "Resuelto"
+
+  CHANGED                      El campo cambió (con FROM , TO , BY , DURING , AFTER , BE‐                priority CHANGED FROM Low TO
+                               FORE )                                                                    High
+
+  ORDER BY                     Orden de los resultados                                                   ORDER BY updated DESC
+
+
+
+Funciones de JQL más usadas → II.6
+
+ Función                                                Devuelve                                          Ejemplo
+
+  currentUser()                                         El usuario logueado                                assignee = currentUser()
+
+  membersOf("grupo")                                    Usuarios de un grupo                               assignee IN membersOf("mesa-
+                                                                                                          n1")
+
+  now() , startOfDay() , startOfWeek() ,                Fechas relativas (aceptan desplazamiento,          created >= startOfWeek()
+  startOfMonth() , endOfDay() …                         como startOfDay(-1) )
+
+  openSprints() , closedSprints() , futureS‐            Sprints                                            sprint IN openSprints()
+ prints()
+
+  unreleasedVersions() , releasedVersions()             Versiones                                          fixVersion IN
+                                                                                                          unreleasedVersions()
+
+  linkedIssues("CLAVE-1")                               Elementos vinculados a otro                        issue IN linkedIssues("SD-120")
+
+  breached() , everBreached()                           SLA incumplido en el ciclo actual / alguna         "Time to resolution" =
+                                                        vez (JSM)                                         breached()
+
+  running() , paused() , completed()                    Estado del reloj del SLA (JSM)                     "Time to resolution" = paused()
+
+  remaining("2h") , elapsed("10m")                      Tiempo restante / transcurrido del SLA             "Time to resolution" <
+                                                        (JSM)                                             remaining("2h")
+
+  withinCalendarHours()                                 Si el reloj corre según el calendario del SLA      "Time to first response" =
+                                                        (JSM)                                             withinCalendarHours()
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                            299
+Consultas JQL para soporte → II.6
+
+  -- Mi cola: lo más urgente y lo más antiguo primero
+  assignee = currentUser() AND statusCategory != Done ORDER BY priority DESC, created ASC
+
+  -- Sin asignar en mi proyecto
+  project = SD AND assignee IS EMPTY AND statusCategory != Done ORDER BY created ASC
+
+  -- Incidentes graves de la última semana
+  type = Incident AND priority IN (Highest, High) AND created >= -7d
+
+  -- Estancados: en curso sin novedades hace 14 días
+  statusCategory = "In Progress" AND updated <= -14d
+
+  -- SLA de resolución incumplido / por vencer en 2 horas / en pausa (JSM)
+  "Time to resolution" = breached()
+  "Time to resolution" < remaining("2h") AND "Time to resolution" = running()
+  "Time to resolution" = paused()
+
+  -- Sin primera respuesta y con más de 10 minutos de espera (JSM)
+  "Time to first response" = running() AND "Time to first response" > elapsed("10m")
+
+  -- Conocimiento previo: casos resueltos que mencionan la VPN
+  text ~ "VPN" AND resolution IS NOT EMPTY ORDER BY resolved DESC
+
+  -- Lo que resolví esta semana (para la daily o el informe)
+  assignee = currentUser() AND resolved >= startOfWeek()
+
+  -- Volvieron a abrirse: pasaron por Resuelto y hoy no están cerrados
+  status WAS "Resuelto" AND statusCategory != Done
+
+  -- Pendientes de mi aprobación (JSM)
+  approval = myPending()
+
+  -- Trabajo del sprint actual y versiones por publicar
+  sprint IN openSprints() AND project = WEB
+  fixVersion IN unreleasedVersions() ORDER BY fixVersion ASC
+
+
+
+Recetas de automatización para una mesa de ayuda → II.6
+
+ Regla                     Disparador                                 Condición                                 Acción
+
+ El cliente                Comentario agregado                        Comentario público del informante y       Pasar a «Esperando
+ respondió                                                            estado «Esperando cliente»                soporte»
+
+ Cierre por falta de       Programado (diario), JQL status = Re‐      —                                         Pasar a «Cerrado» y comen-
+ respuesta                 suelto AND updated <= -3d                                                            tar el motivo
+
+ Asignación por tipo       Elemento creado                            Tipo de solicitud = «Acceso a sistemas»   Asignar al grupo de accesos
+                                                                                                                (por turnos)
+
+ Aviso antes de            Umbral de SLA (por ejemplo, vence en 30    Prioridad alta                            Notificar al responsable y al
+ incumplir                 min)                                                                                 canal del equipo
+
+ Reapertura                Comentario agregado                        Estado «Resuelto» y comentario del        Volver a «En curso» y avisar
+                                                                      cliente                                   al responsable
+
+ Pedido incompleto         Elemento creado                            Descripción con menos de 30               Comentar pidiendo los da-
+                                                                      caracteres                                tos que faltan
+
+
+Equivalencias entre herramientas de ITSM → II.7
+
+ Concepto              Jira Service             ServiceNow                Zendesk                      Freshservice        GLPI
+                       Management
+
+ Caso                  Elemento de trabajo      Incident (INC), Request   Ticket                       Ticket              Ticket
+                       (solicitud, incidente)   (REQ/RITM)
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                     300
+ Concepto           Jira Service                 ServiceNow                     Zendesk                         Freshservice         GLPI
+                    Management
+
+ Bandeja de         Cola                         Lista filtrada, grupo de       Vista                           Vista                Lista / búsqueda
+ trabajo                                         asignación                                                                          guardada
+
+ Formulario de      Tipo de solicitud            Ítem de catálogo               Formulario de ticket            Ítem del catá-       Plantilla de
+ pedido                                                                                                         logo de servicios    ticket
+
+ Equipo             Equipo / grupo               Grupo de asignación            Grupo                           Grupo                Grupo técnico
+ resolutor
+
+ Acuerdo de         SLA                          Definición de SLA              Política de SLA                 Política de SLA      SLA / OLA
+ tiempos
+
+ Base de            Confluence                   Knowledge (KB)                 Guide (centro de ayuda)         Soluciones           Base de
+ conocimiento                                                                                                                        conocimiento
+
+ Reglas             Automatización               Flow Designer / reglas         Triggers (eventos) y auto-      Workflow             Reglas de
+ automáticas                                     de negocio                     matizaciones (tiempo)           automator            negocio
+
+ Respuestas         Respuestas guardadas         Plantillas                     Macros                          Respuestas           Plantillas de
+ guardadas                                                                                                      predefinidas         seguimiento
+
+ Inventario         Assets                       CMDB (CI)                      Integraciones                   Activos              Inventario (con
+                                                                                                                                     GLPI Agent)
+
+ Problema /         Tipos de trabajo             PRB / CHG con CAB              No nativo                       Problemas /          Problemas /
+ cambio                                                                                                         cambios              cambios
+
+
+Frases de soporte en inglés → II.9
+
+ Situación          Inglés                                                                Español
+
+ Abrir              Thanks for reaching out. How can I help you today?                    Gracias por contactarnos. ¿En qué te puedo ayudar?
+
+ Pedir detalle      Could you walk me through what happened right before                  ¿Me contás qué hiciste justo antes del error?
+                    the error?
+
+ Mensaje            Could you send me a screenshot of the full error message?             ¿Me mandás una captura del mensaje de error completo?
+ exacto
+
+ Confirmar          Just to make sure I understand: … Is that right?                      Para asegurarme de que entendí: … ¿Es así?
+
+ Acción             I'm going to reset your session. You'll need to sign in again.        Voy a reiniciar tu sesión. Vas a tener que volver a ingresar.
+
+ Esperar            I need a few minutes to check this. Can I put you on hold?            Necesito unos minutos para revisarlo. ¿Te puedo poner en
+                                                                                          espera?
+
+ Escalar            I've escalated this to our applications team with all the             Lo pasé al equipo de aplicaciones con todos los datos.
+                    details.
+
+ Fijar              I'll get back to you by 3 p.m. today, even if it isn't fixed yet.     Te respondo hoy antes de las 15, aunque no esté resuelto.
+ expectativa
+
+ Verificar          Could you try again and let me know if it works now?                  ¿Podés probar de nuevo y avisarme si ahora funciona?
+
+ Cerrar             Is there anything else I can help you with?                           ¿Hay algo más en lo que te pueda ayudar?
+
+ Disculpa           I'm sorry for the trouble this has caused.                            Lamento los inconvenientes que te causó.
+
+ No sé todavía      I don't know yet, but I'll find out and update you.                   Todavía no lo sé, pero lo averiguo y te aviso.
+
+
+Método de troubleshooting en 7 pasos → II.10
+
+ Paso                                   Qué hacés                                             Preguntas clave
+
+ 1. Identificar el problema             Recolectar información, preguntar, reprodu-           ¿Qué pasa exactamente? ¿Desde cuándo? ¿A quién
+                                        cir, ver qué cambió                                   afecta? ¿Qué cambió?
+
+ 2. Establecer una teoría de            Empezar por lo obvio y lo más frecuente               ¿Qué es lo más simple que explicaría todos los
+ causa probable                                                                               síntomas?
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                                 301
+ Paso                              Qué hacés                                         Preguntas clave
+
+ 3. Probar la teoría               Confirmar o descartar con una prueba              Si la teoría es cierta, ¿qué debería observar?
+                                   concreta
+
+ 4. Establecer un plan de acción   Planificar la solución y sus efectos, o escalar   ¿Qué riesgo tiene? ¿Necesito autorización?
+
+ 5. Implementar la solución o      Aplicar el plan                                   ¿Lo hago yo o lo escalo con el paquete completo?
+ escalar
+
+ 6. Verificar el funcionamiento    Confirmar con el usuario y aplicar medidas        ¿Funciona todo, no solo lo que fallaba?
+ completo                          preventivas
+
+ 7. Documentar                     Hallazgos, acciones y resultado                   ¿Puede otra persona entender y repetir lo que hice?
+
+
+Árbol · «No anda internet» → II.10
+ 1. ¿Le pasa a una persona o a muchas? Si son muchas, es un posible incidente mayor: avisá y escalá a Redes.
+ 2. ¿El equipo tiene conexión física o Wi-Fi asociada? Revisá cable, luces del puerto o la red Wi-Fi correcta.
+ 3. ¿Tiene una IP válida? Con ipconfig /all : si la IP empieza con 169.254, DHCP no respondió (revisá la red o renová con
+     ipconfig /renew ).
+
+ 4. ¿Llega al gateway? ping a la puerta de enlace. Si no responde, el problema es local o del switch o el router.
+ 5. ¿Llega a internet por IP? ping 1.1.1.1 . Si funciona por IP pero no por nombre, el problema es DNS.
+ 6. ¿Resuelve nombres? nslookup google.com . Si falla, revisá los servidores DNS configurados o limpiá la caché con
+     ipconfig /flushdns .
+
+ 7. ¿Funciona todo menos un sitio o una app? Revisá proxy, VPN, firewall y certificado de ese destino.
+
+Árbol · «No puedo entrar» (login) → II.10
+ 1. ¿Qué sistema y qué mensaje exacto? «Contraseña incorrecta», «Cuenta bloqueada» y «No tenés acceso» son problemas
+    distintos.
+ 2. Verificá la identidad del usuario antes de tocar la cuenta.
+ 3. ¿La cuenta está bloqueada o deshabilitada? Revisala en AD o Entra ID.
+ 4. ¿La contraseña venció o se cambió recientemente? Las sesiones viejas en otros dispositivos pueden volver a bloquearla.
+ 5. ¿El MFA funciona? Teléfono nuevo, hora del teléfono incorrecta o método eliminado.
+ 6. ¿Tiene licencia y permisos para ese sistema? «Acceso denegado» con la contraseña correcta suele ser permisos.
+ 7. ¿Le pasa solo en un navegador o dispositivo? Probá en una ventana privada para descartar caché y cookies.
+
+Árbol · «La aplicación tira error» (web) → II.10
+ 1. Pedí el mensaje y la hora exacta. Con DevTools (F12 → Network) identificá el request que falla y su código HTTP.
+ 2. Si el código es 4xx, el problema suele estar en el pedido: 401/403 son sesión o permisos; 404 es una ruta o recurso
+    inexistente; 422 son datos inválidos.
+ 3. Si es 5xx, el problema está del lado del servidor: 500 es un error de la app; 502/504, un intermediario o un tiempo
+    agotado; 503, un servicio no disponible.
+ 4. ¿Le pasa a otros usuarios? Si sí, revisá el monitoreo y la página de estado, y considerá un incidente mayor.
+ 5. ¿Se puede reproducir con otro usuario o con otros datos? Aísla si es un problema de datos de ese usuario.
+ 6. Escalá con el ID de request o correlación, el código, la hora con zona horaria y los pasos (T-07 (p. 70)).
+
+Árbol · «Está lento» → II.10
+ 1. ¿Lento qué? ¿Todo el equipo, una aplicación, la red, un sitio?
+ 2. Equipo: Administrador de tareas. ¿CPU, memoria o disco al 100 %? ¿Qué proceso?
+ 3. Disco: ¿espacio libre menor al 10 %? ¿Disco mecánico con errores?
+ 4. Red: ¿lento solo en sitios externos o también en internos? Medí con una prueba de velocidad y ping con tiempos.
+ 5. Aplicación: ¿lento para todos? Es del servidor. ¿Solo para uno? Es del equipo, el perfil o la red de esa persona.
+ 6. ¿Desde cuándo? Correlacioná con actualizaciones, programas nuevos o cambios de ubicación.
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                     302
+Árbol · «No imprime» → II.10
+ 1. ¿Una persona o todas? Si son todas, el problema está en la impresora o en el servidor de impresión.
+ 2. ¿La impresora está encendida, con papel, sin atasco y sin errores en el panel?
+ 3. ¿Responde en la red? ping a su IP y abrí su página web de administración.
+ 4. ¿La cola del equipo tiene trabajos trabados? Vaciala y reiniciá el servicio de cola de impresión (Print Spooler).
+ 5. ¿El driver es el correcto? Reinstalá el driver o usá uno universal.
+ 6. ¿Imprime una página de prueba desde la impresora? Si imprime, el problema está entre el equipo y la impresora.
+
+Árbol · «No me llegan los correos» → II.10
+ 1. ¿No llega nada o falta un correo en particular? ¿Envía bien?
+ 2. Revisá carpetas de spam o correo no deseado, la cuarentena y las reglas del buzón.
+ 3. ¿El buzón está lleno? Revisá la cuota.
+ 4. Usá el seguimiento de mensajes (message trace) en la consola de administración para ver si el correo llegó al servidor.
+ 5. Si el remitente es externo, pedile el rebote (NDR) completo: el código explica el motivo.
+ 6. ¿Funciona en la web pero no en Outlook? El problema es el cliente: perfil, caché o sincronización.
+
+Rangos de direcciones que conviene reconocer → II.11
+
+ Rango                                    Qué es                           Qué te dice en soporte
+
+ 10.0.0.0/8, 172.16.0.0/12,               Redes privadas                   Red interna normal (casa u oficina)
+ 192.168.0.0/16
+
+ 127.0.0.1                                Loopback: el propio equipo       Prueba de la pila de red local
+
+ 169.254.x.x                              APIPA: IP automática sin DHCP    El equipo no recibió IP del DHCP
+
+ 100.64.0.0/10                            NAT de proveedor (CGNAT)         Común en proveedores de internet; complica el acceso
+                                                                           entrante
+
+ 0.0.0.0                                  Sin dirección / todas las        Configuración incompleta o un servicio escuchando en todo
+                                          interfaces
+
+ ::1, fe80::/10                           Loopback y enlace local IPv6     IPv6 activo en la red local
+
+
+Subredes IPv4 más usadas → II.11
+
+ Prefijo          Máscara                            Hosts utilizables                Uso típico
+
+ /16              255.255.0.0                        65 534                           Redes grandes
+
+ /22              255.255.252.0                      1 022                            Campus o piso grande
+
+ /23              255.255.254.0                      510                              Oficina mediana
+
+ /24              255.255.255.0                      254                              Oficina, casa
+
+ /25              255.255.255.128                    126                              Media red /24
+
+ /26              255.255.255.192                    62                               Área o VLAN chica
+
+ /27              255.255.255.224                    30                               Grupo de servidores
+
+ /28              255.255.255.240                    14                               Segmento chico
+
+ /29              255.255.255.248                    6                                Enlaces con pocos equipos
+
+ /30              255.255.255.252                    2                                Enlace punto a punto
+
+
+Tipos de registro DNS → II.11
+
+ Registro         Qué guarda                                               Ejemplo de uso
+
+ A / AAAA         Nombre → IPv4 / IPv6                                      sistema.empresa.com → 203.0.113.10
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                            303
+ Registro             Qué guarda                                                 Ejemplo de uso
+
+ CNAME                Alias de otro nombre                                        www → empresa.com
+
+ MX                   Servidor de correo del dominio                             Diagnosticar correo que no llega
+
+ TXT                  Texto: SPF, DKIM, DMARC, verificaciones                    Correo marcado como spam
+
+ NS                   Servidores DNS autoritativos                               Saber quién administra el dominio
+
+ PTR                  IP → nombre (DNS inverso)                                  Servidores de correo, logs
+
+ SRV                  Servicio, puerto y host                                    Active Directory, VoIP
+
+
+Puertos comunes → II.11
+
+ Servicio                                                                          Puerto                 Protocolo
+
+ FTP (datos / control)                                                             20 / 21                TCP
+
+ SSH, SFTP                                                                         22                     TCP
+
+ SMTP (envío entre servidores / con autenticación / SMTPS)                         25 / 587 / 465         TCP
+
+ DNS                                                                               53                     UDP y TCP
+
+ DHCP                                                                              67 / 68                UDP
+
+ HTTP                                                                              80                     TCP
+
+ Kerberos                                                                          88                     TCP y UDP
+
+ POP3 / POP3S                                                                      110 / 995              TCP
+
+ NTP (hora)                                                                        123                    UDP
+
+ IMAP / IMAPS                                                                      143 / 993              TCP
+
+ SNMP                                                                              161 / 162              UDP
+
+ LDAP / LDAPS                                                                      389 / 636              TCP
+
+ HTTPS                                                                             443                    TCP (y UDP para HTTP/3)
+
+ SMB (carpetas compartidas)                                                        445                    TCP
+
+ IPP / impresión directa                                                           631 / 9100             TCP
+
+ SQL Server                                                                        1433                   TCP
+
+ MySQL                                                                             3306                   TCP
+
+ RDP (escritorio remoto)                                                           3389                   TCP
+
+ SIP (telefonía IP)                                                                5060 / 5061            UDP y TCP
+
+ PostgreSQL                                                                        5432                   TCP
+
+ VNC                                                                               5900                   TCP
+
+ HTTP alternativo                                                                  8080 / 8443            TCP
+
+
+Comandos de red por sistema operativo → II.11
+
+ Para qué                  Windows                              Linux                                 macOS
+
+ Ver IP, gateway y         ipconfig /all                        ip a · ip route · resolvectl           ifconfig · netstat -nr · scutil
+ DNS                                                            status                                --dns
+
+ Renovar IP                ipconfig /release y ipconfig         Reiniciar la conexión ( nmcli )       Renovar en Ajustes de red
+                           /renew
+
+ Limpiar caché DNS         ipconfig /flushdns                   resolvectl flush-caches                sudo dscacheutil -flushcache
+
+ Probar alcance            ping host                            ping host                              ping host
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                304
+ Para qué             Windows                                   Linux                                  macOS
+
+ Ver el camino           tracert host · pathping host             traceroute host                        traceroute host
+
+ Consultar DNS           nslookup host · Resolve-Dns‐             dig host · nslookup host               dig host
+                      Name host
+
+ Probar un puerto        Test-NetConnection host -Port            nc -vz host 443                        nc -vz host 443
+                      443
+
+ Puertos en uso          netstat -ano                             ss -tulpn                              lsof -i -P
+
+ Tabla ARP (IP ↔         arp -a                                   ip neigh                               arp -a
+ MAC)
+
+ Estado del Wi-Fi        netsh wlan show interfaces               nmcli dev wifi                       Opción + clic en el ícono de Wi-Fi
+
+ Probar HTTP             curl -I https://host                     curl -I https://host                   curl -I https://host
+
+
+
+Comandos de Ejecutar (Win + R) → II.12
+
+ Comando                          Abre                                              Para qué
+
+  msinfo32                        Información del sistema                           Modelo, BIOS, RAM, versión exacta
+
+  winver                          Versión de Windows                                Saber la compilación
+
+  devmgmt.msc                     Administrador de dispositivos                     Drivers y hardware con errores
+
+  eventvwr.msc                    Visor de eventos                                  Errores del sistema y las aplicaciones
+
+  services.msc                    Servicios                                         Iniciar, detener y reiniciar servicios
+
+  compmgmt.msc                    Administración de equipos                         Discos, usuarios locales, eventos y servicios en un lugar
+
+  diskmgmt.msc                    Administración de discos                          Particiones y discos
+
+  taskmgr / resmon                Administrador de tareas / Monitor de recursos     CPU, memoria, disco y red por proceso
+
+  perfmon /rel                    Monitor de confiabilidad                          Línea de tiempo de fallas y cambios
+
+  appwiz.cpl                      Programas y características                       Desinstalar software
+
+  ncpa.cpl                        Conexiones de red                                 Adaptadores de red
+
+  control printers                Dispositivos e impresoras                         Impresoras y colas
+
+  sysdm.cpl                       Propiedades del sistema                           Nombre del equipo, dominio, rendimiento
+
+  gpedit.msc / lusrmgr.msc        Directivas y usuarios locales (Pro)               Configuración local
+
+  mstsc                           Escritorio remoto                                 Conectarse a otro equipo
+
+  certmgr.msc                     Certificados del usuario                          Errores de certificados
+
+
+Atajos de teclado de Windows para soporte → II.12
+
+ Atajo                             Acción
+
+ Win + R                           Ejecutar
+
+ Win + X                           Menú de herramientas de administración
+
+ Ctrl + Shift + Esc                Administrador de tareas
+
+ Win + Shift + S                   Captura de una región de la pantalla
+
+ Win + V                           Historial del portapapeles
+
+ Win + L                           Bloquear el equipo
+
+ Win + .                           Emojis y símbolos
+
+ Shift + Reiniciar                 Opciones avanzadas de inicio (modo seguro, recuperación)
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                      305
+Eventos de Windows que conviene reconocer → II.12
+
+ ID                    Registro                                              Significado
+
+ 4624 / 4625           Seguridad                                             Inicio de sesión correcto / fallido
+
+ 4740                  Seguridad (controlador de dominio)                    Cuenta bloqueada
+
+ 4767                  Seguridad (controlador de dominio)                    Cuenta desbloqueada
+
+ 41                    Sistema (Kernel-Power)                                Reinicio sin apagado correcto (corte de energía, cuelgue)
+
+ 6008                  Sistema                                               El apagado anterior fue inesperado
+
+ 1000                  Aplicación                                            Una aplicación se cerró con error
+
+
+Códigos de error de inicio de sesión de Entra frecuentes → II.12
+
+ Código                           Significado habitual
+
+ AADSTS50126                      Usuario o contraseña incorrectos
+
+ AADSTS50053                      Cuenta bloqueada por intentos fallidos o inicio de sesión bloqueado
+
+ AADSTS50076                      Se requiere MFA (por ubicación o por un cambio de configuración)
+
+ AADSTS50079                      El usuario debe registrar un método de MFA
+
+ AADSTS53003                      Bloqueado por una directiva de acceso condicional
+
+
+Síntoma, causa probable y primera verificación → II.14
+
+ Síntoma                                Causa probable                            Primera verificación
+
+ No enciende: sin luces ni              Energía: cable, zapatilla, fuente,        Otro enchufe y otro cable; en notebooks, cargador y batería
+ ventiladores                           botón
+
+ Enciende pero no da imagen             Monitor, cable, RAM, placa de             Otro cable u otro monitor; pitidos o LED de diagnóstico; reasen-
+                                        video                                     tar la RAM
+
+ Pitidos al arrancar                    El POST detectó una falla                 Código de pitidos en el manual del fabricante
+
+ Se apaga solo                          Temperatura, fuente, batería              Polvo y ventiladores; temperaturas; evento 41 de Kernel-Power
+
+ Lentitud general                       Disco lleno o dañado, poca RAM,           Administrador de tareas: disco al 100 %, memoria; salud del disco
+                                        procesos
+
+ Pantalla azul (BSOD)                   Drivers, RAM, disco                       Código de detención; volcados en C:\Windows\Minidump ; diag-
+                                                                                  nóstico de memoria
+
+ Clics o chasquidos en un disco         Disco fallando                            Copia de seguridad inmediata; datos SMART
+ mecánico
+
+ No reconoce un USB                     Puerto, driver, energía del hub           Otro puerto y otro equipo; Administrador de dispositivos
+
+ Batería que dura poco                  Desgaste                                   powercfg /batteryreport : capacidad de diseño contra capaci-
+                                                                                  dad actual
+
+ Wi-Fi que se corta en un solo          Driver, ahorro de energía del             Actualizar el driver; desactivar el ahorro de energía del
+ equipo                                 adaptador                                 adaptador
+
+
+Protocolo de verificación de identidad → II.15
+
+ Situación                                                    Verificación mínima recomendada
+
+ Reseteo de contraseña con el usuario conectado en            Confirmación desde un método de MFA ya registrado
+ otro dispositivo
+
+ Reseteo de contraseña sin acceso a nada                      Llamada de vuelta al número registrado en RR. HH. (no al que da quien llama) y
+                                                              aprobación del jefe directo
+
+ Restablecer o registrar un método de MFA                     Presencial con documento, o videollamada con el jefe directo presente y llamada
+                                                              de vuelta
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                               306
+ Situación                                               Verificación mínima recomendada
+
+ Pedido de un tercero «en nombre de» un usuario          No se atiende sin aprobación registrada del responsable
+
+ Pedido urgente de un ejecutivo                          El mismo procedimiento: la urgencia no saltea pasos
+
+ Datos que no prueban identidad                          Nombre, legajo, DNI, fecha de nacimiento, correo, puesto: son públicos o fáciles de
+                                                         conseguir
+
+
+Señales de phishing → II.15
+ • El remitente no coincide con el dominio real (mirá la dirección, no el nombre visible).
+ • Urgencia o amenaza («tu cuenta se bloquea hoy»).
+ • El destino real del enlace (al pasar el mouse) no coincide con el texto.
+ • Pedido de credenciales, códigos de MFA o pagos.
+ • Adjuntos inesperados: .html, .zip, .iso, documentos con macros.
+ • Pedido de cambiar los datos bancarios de un proveedor (fraude del correo empresarial o BEC).
+ • Un código QR que lleva a una página de inicio de sesión (quishing).
+ • Una llamada que pide aprobar una notificación de MFA.
+
+¿Dónde está el problema? → II.16
+
+ Pregunta                                                      Si la respuesta es sí, mirá…
+
+ ¿Le pasa a un solo usuario?                                   Su equipo, su navegador, sus permisos o sus datos
+
+ ¿Le pasa a todos?                                             Servidor, despliegue reciente, integración, infraestructura
+
+ ¿Funciona en otro navegador o en una ventana privada?         Caché, cookies o extensiones del navegador
+
+ ¿La respuesta HTTP es 4xx?                                    El pedido: datos, permisos, sesión
+
+ ¿La respuesta HTTP es 5xx?                                    El servidor o un servicio del que depende
+
+ ¿Empezó después de un cambio?                                 El cambio: despliegue, configuración, migración de datos
+
+ ¿Solo pasa con ciertos datos?                                 Validaciones, datos corruptos, casos borde
+
+ ¿Es intermitente?                                             Carga, límites de uso (429), un servidor entre varios, tiempos de espera
+
+
+Códigos HTTP y su lectura en soporte → II.16
+
+ Código                           Significado                                      Lectura de soporte
+
+ 200 OK                           Éxito                                            Si «no anda», el problema está en los datos o en la
+                                                                                   pantalla
+
+ 201 Created                      Recurso creado                                   La operación se registró
+
+ 204 No Content                   Éxito sin cuerpo                                 Normal en borrados y actualizaciones
+
+ 301 / 308                        Redirección permanente                           Direcciones viejas
+
+ 302 / 307                        Redirección temporal                             Bucles de redirección en el inicio de sesión
+
+ 304 Not Modified                 Se usa la versión en caché                       Cambios que «no se ven»
+
+ 400 Bad Request                  Pedido mal formado                               Datos inválidos del formulario o de la integración
+
+ 401 Unauthorized                 Sin autenticar                                   Sesión vencida o token inválido
+
+ 403 Forbidden                    Autenticado, pero sin permiso                    Falta un rol, un grupo o un permiso
+
+ 404 Not Found                    No existe                                        Dirección o ID equivocados; recurso borrado
+
+ 405 Method Not Allowed           Método no permitido                              Una integración usa GET donde va POST
+
+ 408 Request Timeout              El cliente tardó demasiado                       Red lenta o inestable
+
+ 409 Conflict                     Conflicto de estado                              Edición simultánea, duplicado
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                     307
+ Código                           Significado                                         Lectura de soporte
+
+ 413 Content Too Large            Cuerpo demasiado grande                             Un adjunto supera el límite
+
+ 415 Unsupported Media            Formato no aceptado                                 Content-Type incorrecto
+ Type
+
+ 422 Unprocessable Content        Validación fallida                                  La respuesta dice qué campo falló
+
+ 429 Too Many Requests            Límite de uso                                       Esperar; mirar el encabezado Retry-After
+
+ 500 Internal Server Error        Error no controlado                                 Escalar con hora exacta e ID de correlación
+
+ 502 Bad Gateway                  El intermediario recibió una respuesta              Un servicio de atrás está caído
+                                  inválida
+
+ 503 Service Unavailable          No disponible                                       Mantenimiento o saturación
+
+ 504 Gateway Timeout              El servicio de atrás no respondió a tiempo          Consultas lentas, dependencia caída
+
+
+Niveles de severidad (ejemplo) → II.16
+
+ Nivel    Definición                                              Respuesta
+
+ SEV1     Caída total, pérdida de datos o un proceso crítico      Todos los responsables ya; comunicación cada 30 minutos; postmortem
+          detenido                                                obligatorio
+
+ SEV2     Función importante degradada, con workaround            Equipo de guardia; comunicación cada hora
+          parcial
+
+ SEV3     Problema menor con workaround                           En horario laboral
+
+ SEV4     Detalle cosmético o consulta                            Backlog
+
+
+
+Parte III · Análisis y soporte funcional
+
+Clasificar un ticket funcional → III.1
+
+ Tipo                   Cómo se reconoce                                       Qué se hace
+
+ Error de uso           El sistema hace lo que debe; el usuario esperaba       Explicar, documentar (KCS) y, si se repite, mejorar la pantalla o
+                        otra cosa                                              la capacitación
+
+ Error de               El comportamiento depende de un parámetro              Corregir con aprobación del dueño del proceso y registrar el
+ configuración          mal cargado                                            cambio
+
+ Defecto (bug)          El sistema no cumple lo especificado                   Reproducir, documentar con T-02 (p. 86) y escalar a desarrollo
+
+ Dato incorrecto        Un registro quedó en un estado inválido                Corrección de datos autorizada (II.16 (p. 111)) y búsqueda de la
+                                                                               causa
+
+ Pedido nuevo           Se necesita algo que el sistema nunca prometió         Convertirlo en requisito o historia y priorizarlo; no se trata
+                                                                               como bug
+
+
+Banco de preguntas de relevamiento → III.2
+
+ Tema                    Preguntas
+
+ Proceso actual          ¿Me mostrás cómo lo hacés hoy, paso a paso, con un caso real? ¿Qué pasa antes y después?
+
+ Disparadores            ¿Qué hace que empiece este proceso? ¿Cada cuánto pasa?
+
+ Excepciones             ¿Qué pasa cuando falta un dato? ¿Cuándo no se puede seguir el camino normal?
+
+ Reglas                  ¿Quién decide y con qué criterio? ¿Hay montos, plazos o límites?
+
+ Volúmenes               ¿Cuántos casos por día o por mes? ¿Hay picos?
+
+ Datos                   ¿Qué información se carga? ¿De dónde sale? ¿Quién la usa después?
+
+ Dolor                   ¿Qué parte te lleva más tiempo? ¿Qué error se repite?
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                             308
+ Tema                      Preguntas
+
+ Controles                 ¿Quién revisa o aprueba? ¿Qué pasa si algo sale mal?
+
+ Resultado                 ¿Cómo sabrías que el cambio funcionó? ¿Qué número debería mejorar?
+
+ Interesados               ¿Quién más debería estar en esta conversación?
+
+
+Requisitos no funcionales frecuentes → III.3
+
+ Categoría                 Cómo escribirlo para que sea verificable
+
+ Rendimiento               Tiempo, volumen y percentil: «menos de 2 s para el 95 % de las consultas con 50 000 registros»
+
+ Disponibilidad            Porcentaje y ventana: «99,5 % mensual en horario comercial»
+
+ Seguridad                 Un control concreto: «MFA obligatorio para los roles administrativos»
+
+ Usabilidad                Tarea y medida: «un vendedor nuevo carga un pedido sin ayuda en menos de 3 minutos»
+
+ Accesibilidad             Norma y nivel: «cumple WCAG 2.2 nivel AA» (IV.11 (p. 175))
+
+ Compatibilidad            Navegadores, dispositivos y versiones admitidos
+
+ Auditoría                 Qué se registra: «cada cambio de precio guarda usuario, fecha, valor anterior y valor nuevo»
+
+ Legal                     La norma aplicable: datos personales, facturación electrónica, conservación de documentos
+
+
+Casos borde que conviene revisar siempre → III.4
+
+ Tipo                            Preguntas
+
+ Vacíos                          ¿Qué pasa si el campo está vacío o la lista no tiene elementos?
+
+ Límites                         ¿Y con 0, con 1, con el máximo, con el máximo más uno?
+
+ Formatos                        ¿Fechas, decimales con coma, CUIT con guiones, mayúsculas, tildes?
+
+ Duplicados                      ¿Y si ya existe?
+
+ Permisos                        ¿Quién puede y quién no? ¿Qué ve quien no puede?
+
+ Estados                         ¿Se puede hacer si el registro está anulado, cerrado o en proceso?
+
+ Concurrencia                    ¿Y si dos personas lo editan al mismo tiempo?
+
+ Fallas externas                 ¿Y si la integración no responde?
+
+ Fechas                          ¿Fin de mes, años bisiestos, operaciones cerca de la medianoche?
+
+
+Relaciones y multiplicidad en UML → III.6
+
+ Notación                                     Nombre                    Significado
+
+ Línea, con o sin flecha                      Asociación                Un objeto conoce o usa a otro
+
+ Rombo vacío                                  Agregación                Todo y parte débiles: la parte puede existir sola
+
+ Rombo lleno                                  Composición               Todo y parte fuertes: la parte no existe sin el todo
+
+ Triángulo vacío                              Generalización            Herencia, «es un»: un mayorista es un cliente
+
+ Línea punteada con flecha                    Dependencia               Uno usa al otro de forma temporal
+
+  1 · 0..1                                    Multiplicidad             Exactamente uno · cero o uno
+
+  0..* (o * ) · 1..*                          Multiplicidad             Cero o muchos · uno o muchos
+
+  + · - · #                                   Visibilidad               Público · privado · protegido
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                         309
+Documentos comerciales frecuentes en Argentina → III.8
+
+ Documento                                           Para qué sirve
+
+ Presupuesto o cotización                            Oferta de precio y condiciones
+
+ Nota de pedido u orden de compra                    Compromiso de compra del cliente o pedido a un proveedor
+
+ Remito                                              Acompaña el traslado de la mercadería; no es una factura
+
+ Factura                                             Comprobante de la venta; electrónica, autorizada por ARCA con un CAE
+
+ Nota de crédito y nota de débito                    Corrigen una factura: devoluciones, descuentos, diferencias
+
+ Recibo                                              Constancia de cobro
+
+ Orden de pago                                       Documento interno que autoriza pagar a un proveedor
+
+
+Vocabulario de depósito → III.8
+
+ Término                               Significado
+
+ SKU                                   Código único de cada artículo (con su variante: talle, color, presentación)
+
+ Unidad de medida                      Unidad, caja, pallet; la conversión entre ellas es un dato maestro crítico
+
+ FIFO · FEFO                           Primero entra, primero sale · primero vence, primero sale
+
+ Clasificación ABC                     Ordenar artículos por movimiento para ubicar los más pedidos cerca de la salida
+
+ Cross-docking                         Mercadería que entra y sale sin almacenarse
+
+ LPN                                   Identificador de un pallet o un bulto completo (license plate number)
+
+ Slotting                              Decidir en qué posición va cada artículo
+
+ Ola (wave)                            Grupo de pedidos que se libera junto para preparar
+
+ Exactitud de inventario               Porcentaje de posiciones donde el sistema coincide con lo físico
+
+ Pedido perfecto                       Entregado completo, a tiempo, sin daños y con la documentación correcta
+
+
+
+Parte IV · UI design
+
+Estados que toda pantalla y todo componente necesitan → IV.1
+
+ Estado                     Preguntas
+
+ Vacío                      ¿Qué ve alguien que todavía no cargó nada? ¿Qué acción le proponemos?
+
+ Cargando                   ¿Esqueleto, indicador o carga progresiva? ¿Qué pasa si tarda más de 10 segundos?
+
+ Contenido extremo          ¿Y con un solo elemento? ¿Y con diez mil? ¿Nombres larguísimos, números grandes, imágenes faltantes?
+
+ Error                      ¿Qué falló, qué puede hacer la persona y se pierde lo que cargó?
+
+ Éxito                      ¿Cómo se confirma y qué sigue?
+
+ Sin permiso                ¿Se oculta, se deshabilita o se explica por qué?
+
+ Sin conexión               ¿Qué sigue funcionando?
+
+ Interacción                Reposo, hover, foco visible, presionado, deshabilitado, seleccionado
+
+ Adaptación                 Cada punto de quiebre, tema claro y oscuro, zoom al 200 %
+
+
+Escala de espaciado de base 4 → IV.3
+
+ Token               px         rem            Uso típico
+
+ space-1             4          0.25           Entre ícono y texto
+
+ space-2             8          0.5            Padding de chips; separación entre elementos relacionados
+
+
+APÉNDICES · EDICIÓN 05                                                                                                             310
+ Token                 px        rem               Uso típico
+
+ space-3               12        0.75              Padding de botones chicos
+
+ space-4               16        1                 Padding de tarjetas y campos
+
+ space-6               24        1.5               Entre grupos
+
+ space-8               32        2                 Entre secciones de una tarjeta o un formulario
+
+ space-12              48        3                 Entre bloques de una página
+
+ space-16              64        4                 Entre secciones grandes
+
+ space-24              96        6                 Secciones de una landing
+
+
+Parámetros tipográficos recomendados → IV.4
+
+ Parámetro                            Rango
+
+ Largo de línea                       45 a 75 caracteres; en CSS, max-width: 65ch
+
+ Interlineado del cuerpo              1,4 a 1,6
+
+ Interlineado de títulos              1,1 a 1,25
+
+ Tamaño base en web                   16 px (1rem) o más
+
+ Espacio entre párrafos               0,75 a 1 vez el tamaño de la letra
+
+ Tracking                             Positivo en mayúsculas sostenidas y textos chicos; levemente negativo en títulos grandes
+
+ Alineación                           A la izquierda; evitá el justificado en web
+
+
+Contraste mínimo según WCAG 2.2 → IV.5
+
+ Elemento                                                                                                           Nivel AA            Nivel AAA
+
+ Texto normal                                                                                                       4,5:1               7:1
+
+ Texto grande (24 px o más, o 18,66 px en negrita)                                                                  3:1                 4,5:1
+
+ Componentes y gráficos: bordes de campos, íconos que informan, indicador de foco                                   3:1                 —
+
+ Texto deshabilitado o decorativo                                                                                   Sin requisito       —
+
+
+Texto alternativo según el tipo de imagen → IV.6
+
+ Imagen                                              Qué poner en alt
+
+ Foto de producto                                    Lo que distingue al producto: «Zapatilla de running azul, vista lateral»
+
+ Logo que enlaza al inicio                           El destino: «Inicio de Nombre de la marca»
+
+ Gráfico con datos                                   La conclusión principal, con la tabla de datos cerca
+
+ Imagen decorativa                                    alt="" (vacío, para que se ignore)
+
+ Ícono con función y sin texto                       El nombre de la acción, en aria-label del botón
+
+ Captura con texto importante                        El texto o su resumen, si no está en la página
+
+
+Heurísticas de usabilidad (Jakob Nielsen, 1994) → IV.7
+
+ N.º     Heurística                               Pregunta de control                                 Ejemplo de violación
+
+ 1       Visibilidad del estado del               ¿La persona sabe qué está pasando?                  Un botón que no da ninguna señal al hacer clic
+         sistema
+
+ 2       Relación con el mundo real               ¿Habla el idioma de quien lo usa?                   «Error 0x80070057»
+
+ 3       Control y libertad                       ¿Se puede deshacer y salir?                         Un asistente sin «Atrás»
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                                 311
+ N.º      Heurística                          Pregunta de control                                 Ejemplo de violación
+
+ 4        Consistencia y estándares           ¿Lo mismo se ve y funciona igual en todas           Dos íconos distintos para guardar
+                                              partes?
+
+ 5        Prevención de errores               ¿El diseño evita el error antes de que ocurra?      Una fecha como texto libre
+
+ 6        Reconocer antes que recordar        ¿Está a la vista lo que hace falta?                 Pedir un código que se mostró en otra pantalla
+
+ 7        Flexibilidad y eficiencia           ¿Hay atajos para quien lo usa mucho?                Ningún atajo de teclado en una herramienta
+                                                                                                  diaria
+
+ 8        Estética y minimalismo              ¿Sobra información?                                 Diez acciones con el mismo peso visual
+
+ 9        Ayuda ante los errores              ¿El error dice qué pasó y cómo seguir?              «Datos inválidos», sin decir cuál
+
+ 10       Ayuda y documentación               ¿Hay ayuda en contexto cuando se necesita?          La ayuda está solo en un PDF externo
+
+
+Leyes de UX más útiles → IV.7
+
+ Ley                     Enunciado                                                     Aplicación
+
+ Fitts                   El tiempo para alcanzar un objetivo depende de su dis-        Acciones frecuentes grandes y cerca de donde está la
+                         tancia y su tamaño                                            mano o el cursor
+
+ Hick                    Más opciones, más tiempo para decidir                         Pocas opciones visibles; destacar la recomendada
+
+ Jakob                   La gente pasa la mayor parte del tiempo en otros sitios       Seguir las convenciones conocidas
+
+ Miller                  La memoria de trabajo es limitada                             Agrupar información en bloques (no es una regla de «siete
+                                                                                       ítems por menú»)
+
+ Tesler                  La complejidad no desaparece: alguien la absorbe              Que la absorba el sistema, no la persona
+
+ Umbral de               Las respuestas en menos de unos 400 ms mantienen el           Respuesta optimista, esqueletos de carga
+ Doherty                 ritmo de trabajo
+
+ Pico y final            Se recuerda el momento más intenso y el final                 Cuidar el cierre de cada flujo
+
+ Estética y              Lo atractivo se percibe más fácil de usar                     Pulir la estética sin tapar problemas reales
+ usabilidad
+
+ Zeigarnik               Se recuerdan las tareas incompletas                           Barras de progreso, listas por completar
+
+ Von Restorff            Lo distinto se recuerda                                       Una sola acción principal destacada
+
+ Postel                  Aceptar con flexibilidad, entregar con precisión              Aceptar teléfonos con o sin guiones y normalizarlos
+
+
+Valores de autocomplete más usados → IV.8
+
+ Campo                                                                     Valor
+
+ Nombre completo · nombre · apellido                                        name · given-name · family-name
+
+ Correo · teléfono                                                          email · tel
+
+ Dirección · código postal · país                                           street-address · postal-code · country-name
+
+ Organización · cargo                                                       organization · organization-title
+
+ Usuario · contraseña actual · contraseña nueva                             username · current-password · new-password
+
+ Código de un solo uso (SMS o app)                                          one-time-code
+
+ Tarjeta: número · vencimiento · titular                                    cc-number · cc-exp · cc-name
+
+
+
+Formatos de datos en español de Argentina → IV.9
+
+ Dato              Formato                                                                          Ejemplo
+
+ Números           Punto para miles, coma decimal                                                   1.234.567,89
+
+ Moneda            Signo antes del número; aclarar la moneda si hay ambigüedad                      $ 12.500,00 · US$ 150
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                             312
+ Dato            Formato                                                                         Ejemplo
+
+ Fecha           Día, mes y año                                                                  04/12/2026 · 4 de diciembre de 2026
+
+ Hora            Formato de 24 horas                                                             17:05
+
+ Teléfono        Código de área y número                                                         11 4123-4567 · +54 9 11 4123-4567
+
+
+Criterios de WCAG que conviene saber de memoria → IV.11
+
+ Criterio                                        Nivel         Qué exige
+
+ 1.1.1 Contenido no textual                      A             Texto alternativo para imágenes con función o contenido
+
+ 1.3.1 Información y relaciones                  A             Estructura semántica: encabezados, listas, etiquetas, tablas
+
+ 1.4.1 Uso del color                             A             No transmitir información solo con color
+
+ 1.4.3 Contraste mínimo                          AA            4,5:1 en texto normal; 3:1 en texto grande
+
+ 1.4.4 Cambio de tamaño del texto                AA            Zoom al 200 % sin pérdida de contenido
+
+ 1.4.10 Reajuste                                 AA            Sin desplazamiento horizontal con 320 px CSS de ancho
+
+ 1.4.11 Contraste no textual                     AA            3:1 para componentes y gráficos
+
+ 2.1.1 Teclado                                   A             Todo se puede operar con teclado
+
+ 2.4.3 Orden del foco                            A             El foco recorre la página en un orden lógico
+
+ 2.4.7 Foco visible                              AA            Siempre se ve dónde está el foco
+
+ 2.5.8 Tamaño del objetivo                       AA            24 × 24 px CSS o separación suficiente
+
+ 3.1.1 Idioma de la página                       A              lang="es" en el documento
+
+ 3.3.1 y 3.3.3 Errores                           A y AA        Decir qué falló y sugerir cómo corregirlo
+
+ 4.1.2 Nombre, función y valor                   A             Cada componente expone su nombre, su rol y su estado
+
+
+Atributos ARIA más usados → IV.11
+
+ Atributo                                                 Para qué                                            Ejemplo
+
+  aria-label , aria-labelledby                            Dar nombre accesible                                Botón con solo un ícono
+
+  aria-describedby                                        Asociar una descripción                             Ayuda y error de un campo
+
+  aria-expanded                                           Estado abierto o cerrado                            Menús, acordeones
+
+  aria-current="page"                                     Marcar la página actual                             Navegación principal
+
+  aria-invalid                                            Campo con error                                     Validación de formularios
+
+  role="status" o aria-live="polite"                      Anunciar un cambio sin mover el foco                «3 resultados», «Guardado»
+
+  role="alert"                                            Anuncio urgente                                     Error al enviar
+
+  aria-hidden="true"                                      Ocultar lo decorativo                               Íconos junto a un texto
+
+
+
+Parte V · Creative frontend y design engineering
+
+Escala de duraciones de referencia → V.3
+
+ Token                              Duración                 Uso
+
+  duration-instant                  0 a 100 ms               Cambios de color y hover
+
+  duration-fast                     150 ms                   Botones, interruptores, tooltips
+
+  duration-base                     250 ms                   Desplegables y elementos chicos que aparecen
+
+  duration-slow                     400 ms                   Paneles, diálogos, cambios de vista
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                     313
+ Token                           Duración                    Uso
+
+  duration-slower                600 a 800 ms                Transiciones de página expresivas, entradas de portada
+
+  stagger                        30 a 60 ms                  Desfase entre elementos de una lista
+
+
+Curvas con nombre y su uso → V.3
+
+ Token                           cubic-bezier            Uso
+
+  ease-standard                  0.2, 0, 0, 1            Movimiento general dentro de la pantalla (la curva estándar de Material 3)
+
+  ease-enter                     0, 0, 0, 1              Elementos que entran
+
+  ease-exit                      0.3, 0, 1, 1            Elementos que salen
+
+  ease-emphasized-enter          0.05, 0.7, 0.1, 1       Entradas expresivas
+
+  ease-expo-out                  0.16, 1, 0.3, 1         Sitios de marca: arranque rápido y frenado largo
+
+  linear                         0, 0, 1, 1              Rotaciones continuas, progreso, scroll
+
+
+Funciones de CSS para motion y su estado → V.4
+
+ Función                                                  Para qué                                                Estado
+
+  transition y @keyframes                                 Lo básico                                               Universal
+
+  @property                                               Animar variables CSS, como el ángulo de un gradiente    Baseline 2024
+
+  linear()                                                Curvas complejas: resortes y rebotes                    Baseline 2023
+
+  @starting-style y transition-behavior:                  Animar la aparición de elementos y display: none        Baseline 2024
+ allow-discrete
+
+ View Transitions en un documento                         Transiciones entre estados con                          Baseline 2025
+                                                          document.startViewTransition()
+
+ View Transitions entre documentos                        Transiciones entre páginas de un sitio multipágina      Soporte parcial: verificá
+
+ Animaciones ligadas al scroll                            animation-timeline: scroll() y view() sin               Baseline desde octubre
+                                                          JavaScript                                              de 2026
+
+ Anchor positioning                                       Tooltips y menús anclados a otro elemento               Baseline desde enero de
+                                                                                                                  2026
+
+ Popover                                                  Capas superiores sin JavaScript                         Baseline 2024
+
+  :has()                                                  Estilar según hijos o hermanos                          Baseline 2023
+
+ Container queries                                        Componentes que se adaptan a su contenedor              Baseline 2023
+
+ Anidamiento de CSS                                       Reglas anidadas sin preprocesador                       Baseline 2023
+
+
+Parámetro de posición en una línea de tiempo → V.6
+
+ Valor                                               Significado
+
+ (sin valor)                                         Al final de la línea de tiempo
+
+  1.5                                                En el segundo 1,5 de la línea de tiempo
+
+  "+=0.3" · "-=0.3"                                  0,3 s después · antes del final actual
+
+  "<" · ">"                                          Al inicio · al final de la animación anterior
+
+  "<0.2"                                             0,2 s después del inicio de la anterior
+
+  "listo"                                            En la etiqueta «listo»
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                        314
+Comandos de un path → V.8
+
+ Comando                                                              Significado
+
+  M x y                                                               Mover el lápiz sin dibujar
+
+  L x y · H x · V y                                                   Línea · horizontal · vertical
+
+  C x1 y1 x2 y2 x y                                                   Curva de Bézier cúbica
+
+  Q x1 y1 x y                                                         Curva de Bézier cuadrática
+
+  A rx ry rot arco sentido x y                                        Arco elíptico
+
+  Z                                                                   Cerrar la forma
+
+ Minúsculas ( m , l , c …)                                            Coordenadas relativas al punto anterior
+
+
+Funciones esenciales → V.9
+
+ Función                       Qué hace                                 Expresión
+
+ Interpolación lineal (lerp)   Mezcla entre a y b según t, de 0 a 1     a + (b - a) * t
+
+ Limitar (clamp)               Encierra un valor en un rango            Math.min(Math.max(v, min), max)
+
+ Mapear un rango               Lleva un valor de un rango a otro        outMin + (v - inMin) * (outMax - outMin) / (inMax - inMin)
+
+ Normalizar                    Lleva un valor al rango 0–1              (v - min) / (max - min)
+
+ Smoothstep                    Transición suave dentro de un rango      t * t * (3 - 2 * t) , con t normalizado y limitado
+
+ Seno y coseno                 Oscilaciones y círculos                  Math.sin(tiempo * frecuencia) * amplitud
+
+ Módulo positivo               Repetir y envolver                       ((v % n) + n) % n
+
+ Distancia                     Entre dos puntos                         Math.hypot(x2 - x1, y2 - y1)
+
+ Ángulo                        Dirección entre dos puntos               Math.atan2(y2 - y1, x2 - x1)
+
+
+
+GLSL en una tabla → V.11
+
+ Elemento                       Ejemplos
+
+ Tipos                           float , vec2 , vec3 , vec4 , mat4 , sampler2D
+
+ Componentes                     v.xy , color.rgb , p.zyx (se pueden reordenar)
+
+ Mezcla y umbrales               mix(a, b, t) , step(borde, x) , smoothstep(a, b, x) , clamp(x, a, b)
+
+ Repetición                      fract(x) , mod(x, y)
+
+ Geometría                       length(v) , distance(a, b) , dot(a, b) , normalize(v) , cross(a, b)
+
+ Texturas                        texture(mapa, uv)
+
+ Coordenadas                     uv de 0 a 1 en la superficie; gl_FragCoord en píxeles de pantalla
+
+
+
+Presupuestos orientativos para una escena web → V.13
+
+ Elemento                                 Referencia
+
+ Peso total                               De 1 a 5 MB; menos en móvil
+
+ Triángulos                               Cientos de miles en escritorio; bastante menos en móvil
+
+ Texturas                                 1024 a 2048 px, potencias de dos, KTX2 cuando se pueda
+
+ Llamadas de dibujo                       Menos de 100 a 200 por cuadro
+
+ Materiales                               Pocos y compartidos
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                           315
+Rendimiento de escenas WebGL y WebGPU → V.14
+
+ Área                        Acción
+
+ Densidad de píxeles         Limitarla a 2 y bajarla si el rendimiento cae
+
+ Llamadas de dibujo          Fusionar geometrías, usar InstancedMesh para repeticiones, compartir materiales
+
+ Geometría                   Menos triángulos y niveles de detalle según la distancia
+
+ Texturas                    Tamaño justo, KTX2 y mipmaps
+
+ Sombras                     Pocas luces que proyecten, mapas chicos, sombras horneadas
+
+ Postprocesado               Cada pasada recorre la pantalla entera: pocas y a menor resolución
+
+ Bucle                       Dibujar a demanda si la escena está quieta; pausar fuera de pantalla
+
+ Memoria                     dispose() de geometrías, materiales y texturas
+
+ Medición                    renderer.info , stats.js, r3f-perf, Spector.js y la pestaña Performance
+
+
+
+
+Parte VI · De local a producción
+
+Comandos de Docker de todos los días → VI.2
+
+ Comando                                                                     Qué hace
+
+  docker build -t app .                                                      Construye una imagen con el nombre «app»
+
+  docker run -p 3000:3000 app                                                Ejecuta un contenedor y publica el puerto
+
+  docker ps · docker ps -a                                                   Contenedores en ejecución · todos
+
+  docker logs -f <contenedor>                                                Sigue los logs
+
+  docker exec -it <contenedor> sh                                            Abre una terminal dentro del contenedor
+
+  docker compose up -d · docker compose down                                 Levanta · baja todos los servicios
+
+  docker system df · docker system prune                                     Espacio usado · limpieza de lo que no se usa
+
+
+Disponibilidad y tiempo de caída mensual permitido → VI.6
+
+ Disponibilidad                         Caída permitida por mes (unas 730 horas)
+
+ 99 %                                   7,3 horas
+
+ 99,5 %                                 3,65 horas
+
+ 99,9 %                                 43,8 minutos
+
+ 99,95 %                                21,9 minutos
+
+ 99,99 %                                4,4 minutos
+
+
+Patrones para automatizaciones que no se rompen → VI.7
+
+ Patrón                          Cómo aplicarlo
+
+ Idempotencia                    Guardar el ID de cada evento procesado y verificarlo antes de actuar
+
+ Reintentos con espera           Reintentar errores transitorios (429, 503); no los permanentes (400)
+
+ Flujo de errores                Un Error Workflow global que avisa con el enlace a la ejecución fallida
+
+ Validación de entrada           Verificar campos y tipos al inicio y rechazar con un mensaje claro
+
+ Webhooks seguros                Autenticación por encabezado o firma; responder rápido y procesar después
+
+ Lotes                           Procesar en bloques para respetar los límites de las APIs
+
+ Secretos                        Solo en credenciales, nunca en el flujo ni en el código
+
+
+APÉNDICES · EDICIÓN 05                                                                                                      316
+ Patrón                             Cómo aplicarlo
+
+ Versionado                         Exportar los flujos a Git y separar entornos de prueba y producción
+
+ Registro                           Guardar inicio, fin y resultado de cada ejecución importante
+
+ Aprobación humana                  Antes de pagos, envíos masivos o borrados
+
+
+
+Parte VII · AI engineering
+
+Vocabulario de modelos de lenguaje → VII.2
+
+ Término                                   Significado
+
+ Token                                     La unidad de texto que procesa el modelo
+
+ Ventana de contexto                       El máximo de tokens que considera a la vez
+
+ Prompt de sistema                         Instrucciones de base: rol, reglas, formato
+
+ Temperatura                               Cuánta aleatoriedad tiene la respuesta
+
+  max_tokens                               El límite de longitud de la respuesta
+
+ Razón de corte                            Por qué terminó: fin natural, límite de tokens, uso de herramienta
+
+ Embedding                                 Un vector numérico que representa el significado de un texto
+
+ Razonamiento extendido                    El modelo «piensa» antes de responder, con más costo y latencia
+
+ Multimodal                                Acepta imágenes, PDF o audio además de texto
+
+ Ajuste fino                               Seguir entrenando un modelo con datos propios
+
+ Modelo abierto                            Pesos descargables para correr en infraestructura propia
+
+
+Técnicas de prompting → VII.3
+
+ Técnica                                                             Cuándo usarla
+
+ Ser explícito y específico                                          Siempre: el modelo no adivina lo que no le dijiste
+
+ Explicar el porqué de las reglas                                    Para que las aplique bien en casos no previstos
+
+ Ejemplos variados                                                   Cuando el formato o el criterio son difíciles de describir
+
+ Etiquetas para separar partes                                       Documentos, datos e instrucciones mezclados
+
+ Documentos largos primero y la pregunta al final                    Contextos extensos
+
+ Permitir «no sé»                                                    Para reducir respuestas inventadas
+
+ Pedir citas antes de responder                                      Respuestas basadas en documentos
+
+ Encadenar pasos                                                     Tareas complejas: extraer, analizar, redactar
+
+ Razonar antes de responder                                          Problemas de varios pasos
+
+ Salida estructurada                                                 Integrar con código (VII.4 (p. 247))
+
+
+Decisiones de un sistema RAG → VII.5
+
+ Decisión              Opciones                                                      Criterio
+
+ Fragmentación         De 200 a 1000 tokens con algo de solapamiento, o por es-      Que cada fragmento se entienda solo
+                       tructura (títulos, secciones)
+
+ Metadatos             Fuente, fecha, sección, permisos, idioma                      Filtrar y citar
+
+ Modelo de             De un proveedor o abierto                                     Calidad en tu idioma y tu dominio, dimensión, costo
+ embeddings
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                     317
+ Decisión                 Opciones                                                       Criterio
+
+ Búsqueda                 Vectorial, léxica (BM25) o híbrida                             La híbrida suele ganar: códigos y nombres propios se en-
+                                                                                         cuentran mejor por palabra
+
+ Reordenamiento           Un modelo que reordena los 20 a 50 candidatos                  Mejora la precisión de los primeros resultados
+
+ Cantidad de              Entre 3 y 10                                                   Suficiente contexto sin ruido
+ fragmentos
+
+ Permisos                 Filtrar por lo que el usuario puede ver                        Nunca recuperar lo que no debería leer
+
+
+Controles de un agente en producción → VII.7
+
+ Control                                    Implementación
+
+ Topes                                      Máximo de vueltas, de tokens y de costo por tarea
+
+ Permisos por herramienta                   Lectura libre; escritura con confirmación; nada destructivo sin una persona
+
+ Entorno aislado                            Código ejecutado en un sandbox, sin secretos al alcance del agente
+
+ Validación                                 Argumentos y resultados verificados por código
+
+ Persona en el circuito                     Aprobación antes de pagos, envíos, borrados o cambios en producción
+
+ Trazas                                     Cada paso registrado: entrada, herramienta, resultado, tiempo y costo
+
+ Evaluación                                 Tareas completas con criterio de éxito (VII.6 (p. 252))
+
+ Interruptor                                Una forma de detener al agente y revertir lo hecho
+
+
+Defensas para sistemas con modelos de lenguaje → VII.10
+
+ Capa               Medidas
+
+ Datos              Nada de secretos en los prompts; mínimos datos personales; filtrar por permisos antes de recuperar
+
+ Entrada            Delimitar el contenido no confiable con etiquetas; detectar inyecciones conocidas sin confiar solo en eso
+
+ Herramientas       Mínimo privilegio; listas de permitidos (direcciones, comandos); sin escritura donde no hace falta
+
+ Acciones           Confirmación humana para lo irreversible; límites de monto y de cantidad
+
+ Salida             Tratarla como no confiable: escapar HTML, parametrizar SQL, validar con esquemas, ejecutar código solo en un sandbox
+
+ Recursos           Límites de tokens, de costo y de frecuencia por usuario
+
+ Observabilidad     Registro de prompts, herramientas y resultados; alertas ante patrones anómalos
+
+ Pruebas            Casos adversariales dentro del set de evaluación (VII.6 (p. 252))
+
+
+
+Parte VIII · Carrera
+
+Sueldos brutos mensuales en pesos, mediana (sysarmy, encuesta 2026.01) → VIII.2
+
+ Rol                                     Junior                            Semi senior                            Senior
+
+ Help desk                               1 200 000                         1 706 336                              1 904 000
+
+ UX/UI                                   1 900 150                         2 300 000                              3 227 500
+
+ Desarrollo                              1 539 000                         2 502 000                              3 500 000
+
+
+Palabras clave frecuentes en avisos → VIII.5
+
+ Rol                  Palabras clave
+
+ Soporte IT y         Soporte técnico, help desk, mesa de ayuda, tickets, Jira Service Management, ITIL, SLA, Active Directory, Microsoft
+ mesa de ayuda        365, Entra ID, Windows 11, redes, TCP/IP, DNS, DHCP, VPN, hardware, impresoras, PowerShell, inglés
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                         318
+ Rol                   Palabras clave
+
+ Application           Soporte de aplicaciones, troubleshooting, logs, SQL, APIs REST, Postman, HTTP, monitoreo, incidentes, postmortem,
+ support               runbooks, Linux
+
+ Soporte y análi-      Análisis funcional, relevamiento, requisitos, historias de usuario, casos de uso, UML, BPMN, ERP, WMS, TMS, UAT, tes-
+ sis funcional         ting funcional, Jira, Confluence
+
+ Web y UI junior       HTML, CSS, JavaScript, TypeScript, React, Next.js, Figma, responsive, accesibilidad, design system, Git
+
+ Creative              GSAP, ScrollTrigger, Three.js, WebGL, shaders, animación, motion design, Blender, rendimiento
+ frontend
+
+ AI engineer           LLM, prompts, RAG, embeddings, agentes, tool use, MCP, evaluaciones, Python, FastAPI, TypeScript
+
+
+Preguntas frecuentes por rol → VIII.6
+
+ Rol                 Ejemplos
+
+ Soporte L1          Un usuario no tiene internet: ¿qué hacés? · Diferencia entre incidente y problema · ¿Qué es DNS? · ¿Cómo priorizás tic-
+                     kets? · Cuenta bloqueada en Active Directory
+
+ Application         ¿Qué significa un 502? · ¿Cómo investigás un error que le pasa a un solo cliente? · Escribí un SELECT con JOIN · ¿Qué es
+ support             un ID de correlación?
+
+ Funcional           ¿Cómo relevás un proceso? · Escribí una historia con criterios · Caso de uso contra historia · Dibujá un BPMN simple
+
+ Web y UI            Modelo de caja · Flexbox o Grid · Accesibilidad de un diálogo · Estado en React · Estados de un botón
+
+ AI engineer         ¿RAG o ajuste fino? · ¿Cómo evaluás un asistente? · ¿Cómo prevenís la inyección de instrucciones? · Diseñá un agente
+                     con controles
+
+
+Frases de trabajo en inglés → VIII.7
+
+ Situación                              Frase
+
+ Abrir una llamada de soporte           "Hi, this is [name] from IT Support. I'm calling about ticket [number]. Is now a good time?"
+
+ Pedir información                      "Could you tell me exactly what you see on the screen?" · "When did this start?"
+
+ Pedir que repita                       "Sorry, could you say that again a bit more slowly?"
+
+ Confirmar que entendiste               "Just to make sure I understand: …"
+
+ Explicar una espera                    "I'm going to check this with the network team. I'll update you by 3 p.m."
+
+ Escalar                                "I'm escalating this to our level 2 team, who can look into the server side."
+
+ Cerrar                                 "Is there anything else I can help you with today?"
+
+ En la daily                            "Yesterday I worked on…, today I'll…, and I'm blocked by…"
+
+ Pedir ayuda                            "I've tried X and Y. Could you point me in the right direction?"
+
+ Disentir con cuidado                   "I see your point. Have we considered…?"
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                         319

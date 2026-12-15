@@ -1,0 +1,111 @@
+IV.3 · Layout, grillas y espaciado
+
+
+
+
+La grilla y la escala de espaciado son las decisiones que más orden aportan con menos esfuerzo. Bien definidas, hacen
+que diseño y código hablen el mismo idioma.
+
+
+Escala de espaciado                    P
+
+
+Trabajá con una base de 4 u 8 píxeles y usá solo valores de la escala. La regla de proximidad se traduce así: el espacio dentro de
+un grupo es menor que el espacio entre grupos.
+
+             REFERENCIA RÁPIDA
+             Escala de espaciado de base 4
+
+              Token           px       rem        Uso típico
+
+              space-1         4        0.25       Entre ícono y texto
+
+              space-2         8        0.5        Padding de chips; separación entre elementos relacionados
+
+              space-3         12       0.75       Padding de botones chicos
+
+              space-4         16       1          Padding de tarjetas y campos
+
+              space-6         24       1.5        Entre grupos
+
+              space-8         32       2          Entre secciones de una tarjeta o un formulario
+
+              space-12        48       3          Entre bloques de una página
+
+              space-16        64       4          Entre secciones grandes
+
+              space-24        96       6          Secciones de una landing
+
+
+
+
+Grillas                 P
+
+
+         Ancho                             Columnas    Margen lateral                                         Separación entre columnas
+
+         Móvil (menos de 600 px)           4           16 px                                                  16 px
+
+         Tablet (600 a 1024 px)            8           24 a 32 px                                             24 px
+
+         Escritorio (más de 1024 px)       12          Automático, con un contenedor de 1200 a 1440 px        24 a 32 px
+
+
+Además de la grilla de columnas existen la modular (columnas y filas, útil en dashboards), la de línea base (ritmo vertical del
+texto) y la grilla de contenido, que limita el ancho de lectura a unos 65 caracteres.
+
+
+Diseño adaptable en CSS moderno                                T
+
+
+Diseñá primero para móvil y poné los puntos de quiebre donde el contenido se rompe, no donde termina un dispositivo. Para
+componentes que dependen del espacio de su contenedor, usá container queries H · verificado 2026-12-04 ·
+web.dev/baseline (Baseline desde 2023).
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                         158
+  /* Grilla de tarjetas que se adapta sola, sin media queries */
+  .cards {
+    display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+
+  /* La tarjeta cambia de diseño según el ancho de su contenedor */
+  .card-wrap { container-type: inline-size; }
+  @container (min-width: 28rem) {
+    .card { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; }
+  }
+
+  /* Contenedor centrado con margen mínimo de 1rem por lado */
+  .page { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+
+
+
+Alineación y ajustes ópticos            T
+
+
+ • Usá pocos ejes de alineación y compartí bordes izquierdos.
+ • La geometría no siempre coincide con la percepción: un triángulo de «reproducir» se corre un poco a la derecha para
+      parecer centrado; un círculo se dibuja apenas más grande que un cuadrado para parecer del mismo tamaño.
+ • Mantené el ritmo vertical con múltiplos de la base.
+
+
+Tamaños táctiles            P
+
+
+ Fuente                                                  Mínimo
+
+ WCAG 2.2, criterio 2.5.8 (nivel AA)                     24 × 24 px CSS, o espacio suficiente alrededor
+
+ Apple Human Interface Guidelines                        44 × 44 pt
+
+ Material Design                                         48 × 48 dp
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                        159

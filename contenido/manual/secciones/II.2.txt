@@ -1,0 +1,211 @@
+II.2 · ITIL en la práctica
+
+
+
+
+ITIL es el marco de buenas prácticas de gestión de servicios de TI más usado del mundo. No hace falta memorizarlo
+entero: hace falta entender su vocabulario, porque es el idioma que comparten las mesas de ayuda, los proveedores y
+los avisos laborales.
+
+
+Qué es y qué no es                      P
+
+
+ITIL describe cómo organizar el trabajo para que los servicios de tecnología generen valor: qué tipos de trabajo existen
+(incidentes, solicitudes, cambios), cómo se priorizan y cómo se mejora. No es un software ni una norma obligatoria; es un
+vocabulario y un conjunto de prácticas que cada organización adapta.
+
+           Concepto ITIL      En palabras simples                                                               Ejemplo
+
+           Servicio           Una forma de generar valor para alguien, sin que tenga que hacerse cargo de       El correo corporativo
+                              los costos y riesgos específicos
+
+           Valor              Lo que la persona percibe como beneficio                                          Poder mandar y recibir mails sin pensar
+                                                                                                                en servidores
+
+           Co-creación de     El valor se crea entre proveedor y consumidor                                     El usuario reporta bien, soporte re-
+           valor                                                                                                suelve rápido
+
+           Utilidad           Que el servicio haga lo que tiene que hacer («apto para el propósito»)            El sistema de facturación emite
+                                                                                                                facturas
+
+           Garantía           Que lo haga de forma confiable («apto para el uso»): disponibilidad, capaci-      Emite facturas todo el día, sin caerse y
+                              dad, seguridad, continuidad                                                       sin filtrar datos
+
+
+
+Los 7 principios guía                       P
+
+
+Los principios guía son la parte más durable de ITIL: sirven para decidir en cualquier situación, también fuera de TI.
+
+            REFERENCIA RÁPIDA
+            Principios guía de ITIL
+
+             Principio                                        Qué significa en el día a día
+
+             Enfocarse en el valor                            Antes de hacer algo, preguntá a quién le sirve y cómo se va a notar
+
+             Comenzar donde estás                             Mirá lo que ya existe y funciona antes de reemplazarlo
+
+             Progresar iterativamente con feedback            Cambios chicos, medidos y corregidos, mejor que un gran plan sin feedback
+
+             Colaborar y promover la visibilidad              El trabajo y sus problemas tienen que estar a la vista de quien los necesita
+
+             Pensar y trabajar de forma holística             Un arreglo local que rompe otra cosa no es un arreglo
+
+             Mantenerlo simple y práctico                     Si un paso no aporta valor, sacalo
+
+             Optimizar y automatizar                          Primero simplificá; recién después automatizá
+
+
+
+
+El sistema de valor y la cadena de valor                               P
+
+
+ITIL 4 describe un sistema de valor del servicio: entra una oportunidad o una demanda y sale valor. Adentro hay cinco
+componentes: los principios guía, la gobernanza, la cadena de valor, las prácticas y la mejora continua.
+
+La cadena de valor tiene seis actividades que se combinan según el caso:
+
+           Actividad                 Pregunta que responde                                         Ejemplo en soporte
+
+           Planificar                ¿Qué queremos lograr y con qué recursos?                      Definir el horario de la mesa y los SLA
+
+           Mejorar                   ¿Qué podemos hacer mejor?                                     Revisar los tickets reabiertos del mes
+
+           Involucrar                ¿Qué necesitan las partes interesadas?                        Atender al usuario, relevar una necesidad
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                       66
+ Actividad                  Pregunta que responde                                              Ejemplo en soporte
+
+ Diseño y transición        ¿Cómo llevamos un cambio a producción sin romper nada?             Preparar el despliegue de una nueva versión
+
+ Obtener / construir        ¿Qué hay que comprar o construir?                                  Conseguir licencias, armar una imagen de Windows
+
+ Entregar y dar soporte     ¿Cómo funciona el servicio en el día a día?                        Resolver incidentes y solicitudes
+
+
+Las cuatro dimensiones recuerdan que un servicio no es solo tecnología: organizaciones y personas; información y tecnología;
+socios y proveedores; flujos de valor y procesos.
+
+
+Las prácticas que importan en soporte                         P
+
+
+ITIL 4 define 34 prácticas (14 de gestión general, 17 de gestión de servicios y 3 de gestión técnica). Para trabajar en soporte,
+estas son las que vas a usar todos los días:
+
+ Práctica                                      Propósito                                                         Lo que hacés vos
+
+ Service desk                                  Ser el punto único de contacto con los usuarios                   Atender, registrar, comunicar
+
+ Gestión de incidentes                         Minimizar el impacto de los incidentes restaurando el             Diagnosticar, aplicar worka-
+                                               servicio cuanto antes                                             rounds, escalar
+
+ Gestión de solicitudes de servicio            Atender pedidos normales y predefinidos                           Altas, accesos, instalaciones
+
+ Gestión de problemas                          Reducir la probabilidad e impacto de incidentes encon-            Detectar patrones y reportarlos
+                                               trando causas
+
+ Habilitación de cambios (antes «control       Que los cambios salgan bien: evaluar riesgo, autorizar,           Respetar ventanas y
+ de cambios»)                                  planificar                                                        aprobaciones
+
+ Gestión del conocimiento                      Que la información correcta esté disponible para quien la         Escribir y mejorar artículos
+                                               necesita
+
+ Gestión de niveles de servicio                Fijar objetivos de servicio claros y medirlos                     Cumplir SLA y reportar desvíos
+
+ Monitoreo y gestión de eventos                Observar el estado de los servicios y reaccionar a cam-           Atender alertas, abrir incidentes
+                                               bios significativos
+
+ Gestión de activos de TI                      Saber qué equipos y licencias hay y dónde                         Actualizar el inventario
+
+ Gestión de la seguridad de la                 Proteger la información                                           Verificar identidad, cuidar
+ información                                                                                                     accesos
+
+
+
+Incidente, solicitud, problema y cambio                           P
+
+
+Esta es la distinción más preguntada en entrevistas de soporte. Aprendela con ejemplos, no con definiciones.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                 67
+  REFERENCIA RÁPIDA
+  Incidente, solicitud, problema, cambio
+
+    Tipo             Definición ITIL                       Objetivo                   Ejemplo                       Se mide con
+
+    Incidente        Interrupción no planificada de un     Restaurar el servicio      «No puedo entrar al sis-      Tiempo de restaura-
+                     servicio o reducción de su calidad    cuanto antes               tema de ventas»               ción, cumplimiento de
+                                                                                                                    SLA
+
+    Solicitud        Pedido de un usuario que inicia una   Cumplir el pedido se-      «Necesito acceso a la         Tiempo de cumpli-
+    de servicio      acción acordada como parte nor-       gún lo acordado            carpeta de Compras»           miento, satisfacción
+                     mal del servicio
+
+    Problema         Causa, o causa potencial, de uno o    Encontrar y eliminar la    «Cada lunes se cae la         Incidentes evitados,
+                     más incidentes                        causa raíz                 VPN»                          problemas cerrados
+
+    Error            Problema analizado pero no re-        Tener un workaround        «La VPN cae por un cer-       Uso del workaround
+    conocido         suelto todavía                        documentado mientras       tificado; reconectar lo
+                                                           tanto                      soluciona»
+
+    Cambio           Agregado, modificación o elimina-     Que el cambio salga        «Actualizar el firewall el    Cambios exitosos, inci-
+                     ción de algo que puede afectar        bien y con riesgo          sábado a las 22»              dentes causados por
+                     servicios                             controlado                                               cambios
+
+
+
+  I D E A C L AV E
+  Restaurar no es lo mismo que arreglar la causa. En un incidente reiniciás el servicio para que la gente trabaje; en un
+  problema averiguás por qué se cayó para que no vuelva a pasar. Las dos cosas son valiosas, pero no se hacen con el
+  mismo apuro.
+
+
+Tipos de cambio          P
+
+
+ Tipo                Riesgo                                  Autorización                             Ejemplo
+
+ Estándar            Bajo, conocido, con procedimiento       Preautorizado                            Alta de un usuario, instalar software del
+                                                                                                      catálogo
+
+ Normal              Hay que evaluarlo                       La autoridad de cambios (persona o       Actualizar la versión del ERP
+                                                             comité)
+
+ De                  Hay que hacerlo ya para resolver un     Autorización acelerada                   Parche urgente por una vulnerabilidad
+ emergencia          incidente                                                                        explotada
+
+
+
+ITIL Version 5: qué cambia y qué hacer                        H · 2026-12
+
+
+ • [Dato] PeopleCert, dueña de ITIL, lanzó ITIL (Version 5) en 2026. Su Foundation se presenta como «AI-native»: incorpora
+   la gobernanza del uso de IA y conceptos que antes estaban en módulos avanzados, como el modelo de recorrido del
+    servicio. H · verificado 2026-12-04 · peoplecert.org, itil.com
+ • [Dato] ITIL 4 Foundation sigue siendo un prerrequisito válido para los módulos avanzados de la Version 5, así que quien ya
+   lo tiene no necesita rendirlo de nuevo.
+ • [Dato] El FAQ de PeopleCert dice que no anunció una fecha oficial de retiro de ITIL 4 y que ambas versiones convivirán
+   aproximadamente 12 meses. Algunas fuentes secundarias mencionan el 31/12/2027: verificalo en peoplecert.org antes
+   de pagar un examen.
+ • [Inferencia] Los conceptos de este capítulo (tipos de trabajo, principios, prácticas) son los mismos en ambas versiones y
+    son los que piden los avisos. Si vas a certificar desde cero, conviene Foundation (Version 5); si un empleador pide «ITIL 4»
+    explícitamente, cualquiera de las dos te deja bien parado.
+
+   CON IA
+   Practicá la clasificación con un generador de casos
+   Pedile a un asistente: «Generá 20 situaciones de mesa de ayuda, mezcladas, sin decirme el tipo. Yo te digo si cada una es
+   incidente, solicitud, problema o cambio, y vos me corregís explicando el porqué». No mires las respuestas hasta contestar
+   las 20.
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                              68

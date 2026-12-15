@@ -1,0 +1,170 @@
+IV.10 · Investigación con usuarios
+
+
+
+
+Investigar es reemplazar suposiciones por evidencia. No hace falta un laboratorio: los estudios de Nielsen muestran
+que con cinco participantes de un mismo perfil aparece la mayoría de los problemas de usabilidad de un flujo, y que
+conviene hacer varias rondas chicas en lugar de una grande.
+
+
+Mapa de métodos                    P
+
+
+        Método                                  Pregunta que responde                     Tipo                    Momento
+
+        Entrevistas                             ¿Qué necesitan y por qué?                 Cualitativo             Descubrir
+
+        Prueba de usabilidad moderada           ¿Pueden usarlo? ¿Dónde se traban?         Cualitativo             Diseñar y validar
+
+        Prueba no moderada                      Lo mismo, con más participantes           Mixto                   Validar
+
+        Encuesta                                ¿Cuántos piensan o hacen X?               Cuantitativo            Medir
+
+        Card sorting                            ¿Cómo agrupan el contenido?               Arquitectura de         Definir la navegación
+                                                                                          información
+
+        Tree testing                            ¿Encuentran las cosas en la navegación?   Arquitectura de         Validar la
+                                                                                          información             navegación
+
+        Test A/B                                ¿Qué versión funciona mejor?              Cuantitativo            Optimizar
+
+        Analítica                               ¿Qué hacen en realidad?                   Cuantitativo            Siempre
+
+        Estudio de diario                       ¿Cómo lo usan a lo largo del tiempo?      Cualitativo             Uso prolongado
+
+        Prueba de cinco segundos o del primer   ¿Se entiende al instante? ¿Dónde harían   Mixto                   Landings y
+        clic                                    clic?                                                             navegación
+
+
+
+Prueba de usabilidad paso a paso                        T
+
+
+        1. Objetivo y preguntas de investigación.
+        2. Participantes: perfil y reclutamiento; unas cinco personas por perfil y por ronda.
+        3. Tareas realistas: un escenario y un objetivo, sin pistas en las palabras («Querés mandarle a tu contador las facturas de
+           marzo»).
+        4. Guion: bienvenida, consentimiento, pedido de pensar en voz alta, tareas, preguntas finales y cuestionario.
+        5. Moderación: no ayudar, preguntar «¿qué esperabas que pasara?» y tolerar los silencios.
+        6. Registro: éxito o fracaso, tiempo, errores, citas textuales.
+        7. Síntesis: agrupar observaciones por afinidad y priorizar por severidad y frecuencia.
+        8. Informe con recomendaciones accionables.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                     172
+  P L A N T I L L A T- 1 8
+  Plan de prueba de usabilidad
+  §t-T-18§
+
+
+
+
+             Campo                               Qué escribir
+
+             Objetivo                            Qué decisión va a informar la prueba
+
+             Preguntas de investigación          De tres a cinco
+
+             Participantes                       Perfil, cantidad, criterios de inclusión y exclusión, incentivo
+
+             Método                              Moderada o no; remota o presencial; dispositivo
+
+             Prototipo o producto                Versión, enlace y datos de prueba
+
+             Tareas                              Escenario, tarea y criterio de éxito de cada una
+
+             Métricas                            Éxito, tiempo, errores, facilidad percibida y SUS
+
+             Guion                               Bienvenida, consentimiento, pensar en voz alta, tareas y cierre
+
+             Logística                           Fechas, herramientas y roles: moderación, notas, observadores
+
+             Privacidad                          Consentimiento, grabación, anonimización y conservación de datos
+
+
+
+
+Métricas                  T
+
+
+ • Tasa de éxito, tiempo y errores por tarea.
+ • Facilidad percibida después de cada tarea, con una pregunta de 1 a 7 (Single Ease Question).
+ • SUS (System Usability Scale, John Brooke, 1986) al final: diez afirmaciones que alternan positivas y negativas, respondidas
+             de 1 (muy en desacuerdo) a 5 (muy de acuerdo). El resultado va de 0 a 100; el promedio de miles de estudios ronda 68.
+
+  def sus(respuestas):
+                """respuestas: las 10 respuestas en orden, cada una de 1 a 5."""
+                total = sum((r - 1) if i % 2 == 0 else (5 - r) for i, r in enumerate(respuestas))
+                return total * 2.5
+
+  print(sus([4, 2, 5, 1, 4, 2, 5, 2, 4, 1]))                    # 85.0
+
+
+
+Los diez ítems de SUS, en una traducción libre: (1) usaría este sistema con frecuencia; (2) es innecesariamente complejo; (3) es
+fácil de usar; (4) necesitaría ayuda técnica para usarlo; (5) sus funciones están bien integradas; (6) tiene demasiadas
+inconsistencias; (7) la mayoría de la gente aprendería a usarlo rápido; (8) es muy engorroso; (9) me sentí con confianza al
+usarlo; (10) tuve que aprender mucho antes de poder usarlo.
+
+
+Síntesis e informe                   T
+
+
+  P L A N T I L L A T- 1 9
+  Informe de usabilidad
+  §t-T-19§
+
+
+
+
+             Sección                          Qué incluir
+
+             Resumen                          De tres a cinco hallazgos clave y la recomendación principal
+
+             Contexto                         Objetivo, método, participantes y fechas
+
+             Resultados por tarea             Éxito, tiempo, facilidad percibida y observaciones
+
+             Hallazgos                        Problema, evidencia (citas, clips), frecuencia y severidad
+
+             Recomendaciones                  Cambio propuesto, prioridad y responsable
+
+             Lo que funcionó                  Para no romperlo en la próxima versión
+
+             Limitaciones                     Muestra, sesgos, fidelidad del prototipo
+
+             Próximos pasos                   Siguiente ronda y decisiones pendientes
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                    173
+Sesgos y ética         P
+
+
+ • Sesgos frecuentes: confirmación (ver solo lo que esperábamos), deseabilidad social (responder lo que queda bien),
+    preguntas que inducen la respuesta, muestras de conveniencia (amigos y colegas) y el efecto de sentirse observado.
+ • Ética: consentimiento informado, derecho a retirarse en cualquier momento, cuidado de los datos personales (II.15 (p.
+   108)), incentivos justos y nada de grabaciones sin permiso.
+
+   CON IA
+   IA en la investigación
+   La IA ayuda a transcribir, a agrupar notas y a redactar un primer resumen, siempre con verificación contra las
+   grabaciones. Los «usuarios sintéticos» generados por IA sirven para preparar guiones o pensar hipótesis, pero no son
+   evidencia: lo que la gente hace solo se aprende observando a gente real.
+
+
+   EJERCICIO
+
+   Prueba de usabilidad de guerrilla
+   Con cinco personas y tres tareas sobre tu prototipo o sobre una app conocida, armá el plan con T-18 (p. 173), moderá las
+   sesiones, calculá el SUS y escribí el informe con T-19 (p. 173). Es uno de los casos de estudio más convincentes para un
+   portfolio de UI (IV.14 (p. 184)).
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                             174

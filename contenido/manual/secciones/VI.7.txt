@@ -1,0 +1,118 @@
+VI.7 · Automatización con n8n
+
+
+
+
+n8n es una plataforma de automatización de flujos de trabajo con editor visual, código cuando hace falta y nodos de
+IA. Se usa en la nube o instalada en un servidor propio, y es muy común en agencias y equipos de operaciones. H ·
+verificado 2026-12-04 · npm · docs.n8n.io Versión al cierre: n8n 2.50. Su licencia de uso sostenible permite instalarla
+para uso propio; si vas a ofrecer n8n como servicio a terceros, revisá las condiciones.
+
+
+Conceptos                    P
+
+
+          Concepto                Qué es
+
+          Workflow                Un flujo de nodos conectados
+
+          Disparador              El nodo que inicia: webhook, programación, evento de una app, formulario, chat
+
+          Nodo                    Una acción: pedido HTTP, planilla, mensaje, base de datos, código
+
+          Items                   n8n procesa listas de elementos JSON; cada nodo recibe y devuelve items
+
+          Expresiones             {{ $json.campo }} para usar datos de nodos anteriores
+
+          Credenciales            Se guardan cifradas, separadas del flujo
+
+          Ejecuciones             El historial con los datos de cada paso, para depurar
+
+          Subflujos               Flujos reutilizables que otros llaman
+
+          Nodos de IA             Agentes, modelos de lenguaje, memoria, herramientas y vectores
+
+
+
+Patrones confiables                        T
+
+
+          REFERENCIA RÁPIDA
+          Patrones para automatizaciones que no se rompen
+
+              Patrón                           Cómo aplicarlo
+
+              Idempotencia                     Guardar el ID de cada evento procesado y verificarlo antes de actuar
+
+              Reintentos con espera            Reintentar errores transitorios (429, 503); no los permanentes (400)
+
+              Flujo de errores                 Un Error Workflow global que avisa con el enlace a la ejecución fallida
+
+              Validación de entrada            Verificar campos y tipos al inicio y rechazar con un mensaje claro
+
+              Webhooks seguros                 Autenticación por encabezado o firma; responder rápido y procesar después
+
+              Lotes                            Procesar en bloques para respetar los límites de las APIs
+
+              Secretos                         Solo en credenciales, nunca en el flujo ni en el código
+
+              Versionado                       Exportar los flujos a Git y separar entornos de prueba y producción
+
+              Registro                         Guardar inicio, fin y resultado de cada ejecución importante
+
+              Aprobación humana                Antes de pagos, envíos masivos o borrados
+
+
+
+          // Nodo Code («Run Once for All Items»): normalizar y deduplicar contactos
+          const vistos = new Set();
+          const salida = [];
+          for (const item of $input.all()) {
+            const email = String(item.json.email ?? "").trim().toLowerCase();
+              if (!email.includes("@") || vistos.has(email)) continue;
+              vistos.add(email);
+              salida.push({ json: { email, nombre: String(item.json.nombre ?? "").trim() } });
+          }
+          return salida;
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                              237
+Instalación propia              T
+
+
+  docker volume create n8n_data
+  docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
+
+
+Para producción: Postgres en lugar de SQLite, HTTPS detrás de un proxy inverso (Caddy o Traefik), la variable
+N8N_ENCRYPTION_KEY definida y respaldada, copias de seguridad, actualizaciones periódicas y modo de colas con Redis si el
+volumen crece.
+
+
+n8n con IA         T
+
+
+El nodo de agente combina un modelo de lenguaje con herramientas (pedidos HTTP, otros flujos), memoria y salida
+estructurada. n8n también puede actuar como cliente y como servidor MCP (VII.8 (p. 256)). Valen las mismas reglas que en la
+Parte VII: herramientas mínimas, confirmación antes de acciones irreversibles, registro de cada ejecución y evaluaciones
+(VII.7 (p. 254)).
+
+ Situación                                                                                Mejor opción
+
+ Integrar aplicaciones con lógica simple o media, mantenida por personas no técnicas      n8n
+
+ Lógica compleja, gran volumen, pruebas exhaustivas, baja latencia                        Código propio (FastAPI, Next.js)
+
+ Prototipo de un flujo con IA                                                             n8n, migrando a código si crece
+
+
+H · verificado 2026-12-04 · sitios oficiales Alternativas: Make y Zapier (servicios en la nube), Pipedream, Windmill y, para
+
+flujos durables escritos en código, Temporal.
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                                238

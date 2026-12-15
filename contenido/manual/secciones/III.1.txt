@@ -1,0 +1,137 @@
+III.1 · El rol funcional
+
+
+
+
+Entre quien usa un sistema y quien lo programa hay una distancia: el negocio habla de pedidos, remitos y cierres de
+mes; desarrollo habla de tablas, endpoints y estados. El rol funcional cubre esa distancia. Es una entrada frecuente al
+sector tecnológico para quienes vienen de soporte, administración, logística o comercio, y una base sólida para crecer
+hacia producto, consultoría o diseño.
+
+
+Variantes del rol                          P
+
+
+         Rol                          Foco                                                                      Entregables típicos
+
+         Soporte funcional            Resolver consultas e incidentes sobre cómo funciona un sis-               Tickets resueltos, artículos de conocimiento, ajus-
+                                      tema y cómo está configurado                                              tes de parametrización
+
+         Analista funcional           Relevar necesidades y especificar soluciones                              Requisitos, historias, casos de uso, diagramas, cri-
+                                                                                                                terios de aceptación
+
+         Business Analyst             Lo mismo, con más foco en procesos y en el valor de negocio               Mapas de procesos, análisis de brechas, casos de
+         (BA)                                                                                                   negocio
+
+         Consultor funcional          Implementar y configurar un producto (SAP, Dynamics, Ora-                 Diseños funcionales, parametrización, migración
+         de ERP                       cle, Odoo, Tango)                                                         de datos, capacitación
+
+         Product Owner                Maximizar el valor del producto y ordenar el backlog                      Backlog priorizado, visión, decisiones de alcance
+
+         QA funcional                 Verificar que el sistema cumple lo acordado                               Casos de prueba, reportes de defectos, actas de
+                                                                                                                UAT
+
+
+
+Una semana típica                              T
+
+
+         • Atiende tickets funcionales: «¿cómo hago X?», «el sistema calcula mal Y», «necesito un reporte de Z».
+         • Reproduce el caso con datos de prueba y decide si es un error de uso, de configuración, un defecto o un pedido nuevo.
+         • Participa de reuniones de relevamiento y de refinamiento con usuarios y con desarrollo.
+         • Escribe o ajusta historias, criterios de aceptación y documentación.
+         • Prueba lo que entrega desarrollo y acompaña las pruebas de aceptación de los usuarios.
+         • Capacita a usuarios y mantiene los manuales al día.
+
+              REFERENCIA RÁPIDA
+
+              Clasificar un ticket funcional
+
+                    Tipo                  Cómo se reconoce                                        Qué se hace
+
+                    Error de uso          El sistema hace lo que debe; el usuario espe-           Explicar, documentar (KCS) y, si se repite, mejorar la pantalla
+                                          raba otra cosa                                          o la capacitación
+
+                    Error de              El comportamiento depende de un parámetro               Corregir con aprobación del dueño del proceso y registrar el
+                    configuración         mal cargado                                             cambio
+
+                    Defecto (bug)         El sistema no cumple lo especificado                    Reproducir, documentar con T-02 (p. 86) y escalar a
+                                                                                                  desarrollo
+
+                    Dato incorrecto       Un registro quedó en un estado inválido                 Corrección de datos autorizada (II.16 (p. 111)) y búsqueda de
+                                                                                                  la causa
+
+                    Pedido nuevo          Se necesita algo que el sistema nunca                   Convertirlo en requisito o historia y priorizarlo; no se trata
+                                          prometió                                                como bug
+
+
+
+
+Competencias                          P
+
+
+         Competencia                               Cómo se ve en el trabajo
+
+         Preguntar                                 Llegar a la necesidad real detrás del pedido
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                                               121
+ Competencia                   Cómo se ve en el trabajo
+
+ Escuchar y observar           Detectar lo que el usuario hace pero no dice
+
+ Escribir claro                Requisitos que dos personas interpretan igual
+
+ Modelar                       Representar procesos, datos y estados con diagramas
+
+ Entender el negocio           Saber qué es un remito, una nota de crédito o un cierre de inventario
+
+ Trabajar con datos            Leer una tabla, escribir una consulta SQL simple, cruzar información en una planilla
+
+ Negociar                      Ordenar prioridades entre áreas con intereses distintos
+
+
+  I D E A C L AV E
+  El analista funcional no inventa la solución en soledad ni copia lo que el usuario pide: ayuda a descubrir el problema,
+  propone opciones y deja todo por escrito para que el acuerdo se pueda verificar.
+
+
+
+Herramientas del rol             H · 2026-12
+
+
+H · verificado 2026-12-04 · sitios oficiales de cada herramienta
+
+
+ Para                                                Herramientas frecuentes
+
+ Backlog y tickets                                   Jira, Azure DevOps Boards, Linear, ClickUp
+
+ Documentación                                       Confluence, Notion, SharePoint, Google Docs
+
+ Procesos                                            Bizagi Modeler, Camunda Modeler, draw.io, Lucidchart
+
+ UML y diagramas como código                         Mermaid, PlantUML
+
+ Talleres y mapas                                    Miro, FigJam
+
+ Prototipos                                          Figma (IV.13 (p. 182))
+
+ Datos                                               Excel o Google Sheets, SQL, Power BI
+
+ Integraciones                                       Postman (II.16 (p. 111))
+
+
+
+Recorrido de carrera             T
+
+
+Soporte funcional → analista funcional → analista senior o Business Analyst → Product Owner, consultor funcional senior o
+líder de análisis. Con conocimientos de UX, el paso a investigación o diseño de experiencia es natural (IV.10 (p. 172)); con
+datos, a análisis de datos de negocio.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                          122

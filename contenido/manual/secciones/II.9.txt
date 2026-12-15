@@ -1,0 +1,149 @@
+II.9 · Comunicación con usuarios
+
+
+
+
+La mitad del trabajo de soporte es técnico; la otra mitad es lograr que una persona nerviosa entienda qué está pasando
+y qué va a pasar. Este capítulo te da guiones, no para leerlos de memoria, sino para no olvidarte de nada importante.
+
+
+Principios de comunicación de soporte                                                  P
+
+
+       1. Escuchá hasta el final antes de diagnosticar. El usuario suele dar la pista clave en la última frase.
+       2. Parafraseá para confirmar: «Entonces, desde esta mañana no podés entrar a Compras, pero el resto funciona, ¿es así?».
+       3. Fijá expectativas con tiempos concretos, no con promesas: «Te escribo antes de las 15» es mejor que «Lo resolvemos
+          enseguida».
+       4. Hablá en el idioma del usuario: «la conexión segura con la oficina» en lugar de «el túnel IPsec».
+       5. Hacete cargo: «Yo me ocupo» o «Lo sigo yo» genera más confianza que «Eso lo ve otro equipo».
+       6. Nunca culpes al usuario, a otro equipo ni a un proveedor frente al usuario.
+
+             P L A N T I L L A T- 0 4
+
+             Guion de llamada de soporte
+             §t-T-04§
+
+
+
+
+                        Momento                Qué decir o hacer
+
+                        Saludo                 Nombre, área y una pregunta abierta: «Soy Ramiro, de Soporte. ¿En qué te puedo ayudar?»
+
+                        Identificación         Verificar identidad según el procedimiento antes de tocar cuentas o datos
+
+                        Escucha                Dejar hablar, tomar nota del mensaje de error textual y de desde cuándo pasa
+
+                        Parafraseo             Confirmar lo entendido en una oración
+
+                        Diagnóstico            Preguntas cerradas para aislar; explicar lo que vas a hacer antes de hacerlo
+
+                        Expectativa            Qué sigue y cuándo vuelve a tener noticias
+
+                        Cierre                 Confirmar que funciona, dar el número de ticket, preguntar si hay algo más
+
+                        Registro               Completar el ticket en el momento, no al final del día
+
+
+
+
+Usuarios enojados: el método HEARD                                                 T
+
+
+Un usuario enojado casi nunca está enojado con vos: está enojado con la situación. El método HEARD (Hear, Empathize,
+Apologize, Resolve, Diagnose) ordena la respuesta.
+
+        Paso                             Qué hacés                                                  Frase de ejemplo
+
+        Escuchar                         Dejar que descargue sin interrumpir                        —
+
+        Empatizar                        Reconocer el impacto real                                  «Entiendo: sin el sistema no podés facturar y es fin de mes.»
+
+        Disculparse                      Por la situación, de forma específica                      «Lamento que hayas perdido la mañana con esto.»
+
+        Resolver                         Acción concreta y tiempo                                   «Ahora mismo lo paso a prioridad alta y te llamo a las 12.»
+
+        Diagnosticar                     Después, entender por qué pasó para que no vuelva          —
+
+
+             P L A N T I L L A T- 0 6
+
+             Respuesta escrita a un cliente enojado
+             §t-T-06§
+
+
+
+
+                        1. Reconocer: «Tenés razón en que el problema afectó tu trabajo durante toda la mañana.»
+                        2. Disculpa específica: «Lamento que la primera respuesta no resolviera nada y tuvieras que volver a escribir.»
+                        3. Qué vamos a hacer: «Tomé el caso personalmente y ya está con el equipo de aplicaciones con prioridad alta.»
+                        4. Cuándo hay novedades: «Te escribo hoy antes de las 16, con o sin solución definitiva.»
+                        5. Un camino mientras tanto: «Mientras tanto, podés cargar los pedidos en la planilla de contingencia que te adjunto.»
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                                87
+Cuando la respuesta es «no»                    T
+
+
+A veces el pedido no se puede cumplir: no está permitido, no corresponde o no hay recursos. La estructura es: qué no se
+puede, por qué (en una frase, sin tecnicismos), qué sí se puede y cómo pedir una excepción, si existe.
+
+        «No puedo instalarte ese programa porque no está aprobado por Seguridad para equipos de la empresa. Lo que
+        sí puedo hacer es instalarte la alternativa aprobada, que hace lo mismo. Si necesitás ese programa en
+        particular, tu gerente puede pedir una excepción con el formulario de software.»
+
+
+Inglés para soporte            T
+
+
+Muchos puestos de soporte atienden usuarios o proveedores en inglés. Estas frases cubren la mayoría de las conversaciones;
+el resto del vocabulario está en VIII.7 (p. 286) y en el glosario bilingüe.
+
+  REFERENCIA RÁPIDA
+  Frases de soporte en inglés
+
+    Situación        Inglés                                                         Español
+
+    Abrir            Thanks for reaching out. How can I help you today?             Gracias por contactarnos. ¿En qué te puedo ayudar?
+
+    Pedir detalle    Could you walk me through what happened right before           ¿Me contás qué hiciste justo antes del error?
+                     the error?
+
+    Mensaje          Could you send me a screenshot of the full error               ¿Me mandás una captura del mensaje de error
+    exacto           message?                                                       completo?
+
+    Confirmar        Just to make sure I understand: … Is that right?               Para asegurarme de que entendí: … ¿Es así?
+
+    Acción           I'm going to reset your session. You'll need to sign in        Voy a reiniciar tu sesión. Vas a tener que volver a
+                     again.                                                         ingresar.
+
+    Esperar          I need a few minutes to check this. Can I put you on           Necesito unos minutos para revisarlo. ¿Te puedo poner
+                     hold?                                                          en espera?
+
+    Escalar          I've escalated this to our applications team with all the      Lo pasé al equipo de aplicaciones con todos los datos.
+                     details.
+
+    Fijar            I'll get back to you by 3 p.m. today, even if it isn't fixed   Te respondo hoy antes de las 15, aunque no esté
+    expectativa      yet.                                                           resuelto.
+
+    Verificar        Could you try again and let me know if it works now?           ¿Podés probar de nuevo y avisarme si ahora funciona?
+
+    Cerrar           Is there anything else I can help you with?                    ¿Hay algo más en lo que te pueda ayudar?
+
+    Disculpa         I'm sorry for the trouble this has caused.                     Lamento los inconvenientes que te causó.
+
+    No sé todavía    I don't know yet, but I'll find out and update you.            Todavía no lo sé, pero lo averiguo y te aviso.
+
+
+
+   CON IA
+   Role-play antes de la entrevista
+   Pedile a un asistente: «Sos un usuario angloparlante de una empresa de logística. Tu laptop no se conecta a la VPN y
+   tenés una reunión en 20 minutos. Hablá en inglés, de forma natural, y no me des pistas. Al final, evaluá mi inglés y mi
+   método de soporte con tres mejoras concretas». Repetilo con otros problemas hasta que lo hagas sin trabarte.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                         88

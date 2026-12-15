@@ -1,0 +1,121 @@
+VI.3 · Integración y despliegue continuos
+
+
+
+
+La integración continua (CI) construye y prueba automáticamente cada cambio; la entrega o el despliegue continuo
+(CD) lo deja listo para publicar o lo publica solo. Juntas convierten el paso a producción en algo aburrido, que es
+exactamente lo que se busca.
+
+
+El recorrido típico                    P
+
+
+                                                                         Integración continua
+
+
+
+             Push o pull request            Instalar dependencias            Lint y tipos              Pruebas          Build
+
+
+
+
+                                                                         Entrega y despliegue
+
+
+
+
+                                                                                                                      Prueba de humo y
+              Preview                      Revisión aprobada        Sí          Merge a main             Producción
+                                                                                                                         monitoreo
+
+
+
+
+                                                     Recorrido de un cambio desde el commit hasta producción
+
+
+GitHub Actions                     T
+
+
+    H · verificado 2026-12-04 · github.com/actions Versiones mayores vigentes al cierre: actions/checkout@v6 y
+
+    actions/setup-node@v6 .
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                                            230
+  name: CI
+  on:
+    pull_request:
+    push:
+      branches: [main]
+
+  permissions:
+    contents: read
+
+  jobs:
+    verificar:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v6
+         - uses: actions/setup-node@v6
+             with:
+               node-version: 24
+               cache: npm
+           - run: npm ci
+           - run: npm run lint
+           - run: npm run typecheck
+           - run: npm test
+           - run: npm run build
+
+    e2e:
+      runs-on: ubuntu-latest
+      needs: verificar
+       steps:
+         - uses: actions/checkout@v6
+           - uses: actions/setup-node@v6
+             with: { node-version: 24, cache: npm }
+           - run: npm ci
+           - run: npx playwright install --with-deps chromium
+           - run: npx playwright test
+
+
+
+Para un proyecto Python, los pasos equivalentes son pipx install uv , uv sync --locked , uv run ruff check . y uv
+run pytest (I.11 (p. 42)).
+
+
+Seguridad en los pipelines             P
+
+
+ • Declarar permissions con lo mínimo necesario.
+ • Usar secretos del repositorio ( secrets.NOMBRE ) y nunca imprimirlos en los logs.
+ • Fijar las acciones de terceros a un commit concreto, no a una etiqueta que puede moverse.
+ • Cuidado con los eventos que ejecutan código de forks con permisos de escritura ( pull_request_target ).
+ • Para desplegar en la nube, preferir identidades federadas (OIDC) a claves de larga duración.
+
+
+Estrategias de ramas y de despliegue                   T
+
+
+ Estrategia                Cómo funciona                                                      Cuándo
+
+ Trunk-based               Ramas cortas que vuelven a main en horas o días, con integración   La mayoría de los equipos web (I.16 (p.
+                           continua                                                           56))
+
+ GitFlow                   Ramas largas de desarrollo, versiones y correcciones               Productos con versiones planificadas
+
+ Despliegue gradual (ca-   La versión nueva llega primero a un porcentaje chico de usuarios   Cambios riesgosos
+ nary)
+
+ Azul y verde              Dos entornos idénticos; se cambia el tráfico de uno a otro         Volver atrás al instante
+
+ Feature flags             El código llega a producción apagado y se activa después           Separar desplegar de lanzar
+
+
+Las migraciones de base de datos también deben ser compatibles hacia atrás: primero se expande (columnas nuevas
+opcionales), se despliega el código que usa ambas versiones y recién después se contrae (se elimina lo viejo).
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                                        231

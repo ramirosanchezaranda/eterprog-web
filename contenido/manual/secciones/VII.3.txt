@@ -1,0 +1,125 @@
+VII.3 · Ingeniería de contexto y prompts
+
+
+
+
+La calidad de una respuesta depende casi siempre de la calidad del contexto: qué le das al modelo, en qué orden y con
+qué instrucciones. En un agente, el contexto incluye además herramientas, resultados, memoria e historial. Decidir
+qué entra y qué queda afuera es la habilidad central de esta disciplina.
+
+
+Anatomía de un buen prompt                               P
+
+
+        Parte                       Qué aporta
+
+        Rol y situación             Quién es, para quién trabaja, qué se sabe del caso
+
+        Tarea                       Qué tiene que hacer, de forma explícita
+
+        Datos                       Documentos, ticket o código, separados con etiquetas
+
+        Reglas                      Qué hacer, qué no y qué hacer si falta información
+
+        Ejemplos                    De dos a cinco ejemplos variados
+
+        Formato                     La estructura exacta de la salida
+
+        Motivo                      Por qué importa cada regla: el modelo generaliza mejor cuando entiende la razón
+
+
+               Sos analista de mesa de ayuda de una empresa de logística.
+               Tu tarea: clasificar el ticket y proponer la primera respuesta al usuario.
+
+               <politica>
+               P1: muchas personas sin poder trabajar o un proceso crítico detenido.
+               P2: una persona sin poder trabajar o un proceso degradado sin alternativa.
+               P3: molestia con workaround. P4: consulta o pedido.
+               </politica>
+
+               <ticket>
+               (texto del ticket)
+               </ticket>
+
+               Reglas:
+               - Si falta información para clasificar, decilo y listá qué preguntarías.
+               - No inventes datos del usuario ni de los sistemas.
+               - La respuesta al usuario va en voseo, con un máximo de 80 palabras y sin jerga.
+
+               Devolvé solo un JSON con: categoria, prioridad, motivo y respuesta_sugerida.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                               245
+Técnicas que funcionan                     P
+
+
+  REFERENCIA RÁPIDA
+
+  Técnicas de prompting
+
+    Técnica                                                               Cuándo usarla
+
+    Ser explícito y específico                                            Siempre: el modelo no adivina lo que no le dijiste
+
+    Explicar el porqué de las reglas                                      Para que las aplique bien en casos no previstos
+
+    Ejemplos variados                                                     Cuando el formato o el criterio son difíciles de describir
+
+    Etiquetas para separar partes                                         Documentos, datos e instrucciones mezclados
+
+    Documentos largos primero y la pregunta al final                      Contextos extensos
+
+    Permitir «no sé»                                                      Para reducir respuestas inventadas
+
+    Pedir citas antes de responder                                        Respuestas basadas en documentos
+
+    Encadenar pasos                                                       Tareas complejas: extraer, analizar, redactar
+
+    Razonar antes de responder                                            Problemas de varios pasos
+
+    Salida estructurada                                                   Integrar con código (VII.4 (p. 247))
+
+
+
+
+Contexto para agentes                      T
+
+
+Un agente acumula contexto a medida que trabaja, y el rendimiento de los modelos tiende a degradarse cuando el contexto
+crece sin control. Por eso el objetivo es darle el conjunto más chico de información relevante en cada paso.
+
+ Técnica                                       Qué resuelve
+
+ Recuperación justo a tiempo                   En lugar de cargar todo al inicio, el agente busca lo que necesita con herramientas
+
+ Compactación                                  Resumir el historial cuando se acerca al límite
+
+ Notas persistentes                            El agente escribe un archivo de progreso y lo lee al retomar
+
+ Subagentes                                    Tareas acotadas en contextos limpios que devuelven solo un resumen
+
+ Herramientas mínimas y claras                 Menos ambigüedad al elegir qué hacer
+
+
+
+Prompts como código                    T
+
+
+ • Guardá los prompts en archivos dentro del repositorio, con variables explícitas.
+ • Cada cambio de prompt pasa por las evaluaciones antes de llegar a producción (VII.6 (p. 252)).
+ • Nunca mezcles datos del usuario con instrucciones sin delimitarlos: es la puerta de la inyección de instrucciones (VII.10
+    (p. 261)).
+
+   CON IA
+
+   El test del empleado nuevo
+   Pedile al modelo que critique tu prompt: «¿Qué es ambiguo? ¿Qué casos no cubre? ¿Qué preguntarías si fueras un
+   empleado nuevo con estas instrucciones?». Si una persona competente, sin más contexto, no podría hacer la tarea con
+   ese texto, el modelo tampoco.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                246

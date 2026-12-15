@@ -1,0 +1,168 @@
+IV.12 · Design tokens y design systems
+
+
+
+
+Un design system es el conjunto de decisiones de diseño, componentes y documentación que permite construir
+interfaces consistentes a escala. Los design tokens son esas decisiones expresadas como datos: el puente que permite
+que Figma y el código usen exactamente los mismos valores.
+
+
+Capas de un design system                             P
+
+
+        Capa                               Contenido
+
+        Fundamentos                        Principios, marca, voz y tono
+
+        Tokens                             Color, tipografía, espaciado, radios, sombras, movimiento
+
+        Componentes                        Botón, campo, diálogo… con variantes, estados y reglas de uso
+
+        Patrones                           Formularios, navegación, tablas, estados vacíos
+
+        Documentación                      Cuándo usar y cuándo no, accesibilidad, ejemplos y código
+
+        Gobierno                           Quién decide, cómo se proponen cambios, cómo se versiona
+
+
+H · verificado 2026-12-04 · sitios oficiales Sistemas públicos para estudiar: Material Design 3 (Google), Human Interface
+Guidelines (Apple), Carbon (IBM), Primer (GitHub), Polaris (Shopify), el sistema de Atlassian y GOV.UK Design System. En
+Argentina, el Estado nacional publica Poncho, su biblioteca de componentes para sitios oficiales.
+
+
+Tres niveles de tokens                        P
+
+
+
+
+                      Primitivos                                               Semánticos                                              De componente
+                    qué valores existen                                        para qué se usan                                           dónde se aplican
+
+                    color.blue.500                                          color.text.danger                                           button.bg.hover
+                        space.4                                             color.bg.surface                                              card.padding
+                     font.size.300                                            space.inset.md                                          input.border.focus
+
+
+
+                               Cada capa referencia a la anterior (alias). Cambiar un primitivo propaga el cambio; un tema cambia los semánticos.
+
+
+        • Primitivos: los valores crudos de la paleta y las escalas ( color.blue.600 , space.4 ). No se usan directamente en las
+          pantallas.
+        • Semánticos: el rol de cada valor ( color.action.primary , color.text.muted , space.inset.card ). Cambiar de tema
+          es cambiar a qué primitivo apunta cada semántico.
+        • De componente: decisiones propias de un componente ( button.primary.background ). Usalos solo cuando un
+             componente necesita apartarse de los semánticos.
+
+Una convención de nombres clara ayuda: categoría → propiedad → variante → estado, por ejemplo color-bg-surface-
+raised o color-text-danger-hover .
+
+
+El formato estándar DTCG                              H · 2026-12
+
+
+H · verificado 2026-12-04 · designtokens.org · w3.org/community/design-tokens El Design Tokens Community Group del
+W3C publicó el 28 de octubre de 2025 la primera versión estable de su especificación (2025.10), con tres módulos: formato,
+color y resolución de temas. Los tokens son JSON con propiedades reservadas que empiezan con $ ; los colores pueden
+declarar su espacio de color (incluidos OKLCH y Display P3) y las dimensiones, su unidad. Style Dictionary, Tokens Studio y
+Terrazzo están entre sus implementaciones de referencia.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                                            179
+  {
+      "color": {
+        "$type": "color",
+          "blue": {
+            "600": { "$value": { "colorSpace": "oklch", "components": [0.55, 0.19, 255] } }
+          },
+          "action": {
+              "primary": {
+                "$value": "{color.blue.600}",
+                   "$description": "Botones y enlaces principales"
+              }
+         }
+      },
+      "space": {
+         "$type": "dimension",
+          "4": { "$value": { "value": 16, "unit": "px" } }
+      }
+  }
+
+
+
+La referencia {color.blue.600} hace que el token semántico apunte al primitivo: cuando cambia el primitivo, cambian todos
+los usos.
+
+
+De los tokens al código               T
+
+
+Style Dictionary transforma los tokens en variables CSS, constantes de JavaScript o recursos para iOS y Android. H ·
+verificado 2026-12-04 · npm · styledictionary.com La versión 5.8 adopta el formato DTCG 2025.10 como base.
+
+
+  npm install -D style-dictionary
+  npx style-dictionary build --config config.json
+
+
+
+  {
+      "source": ["tokens/**/*.tokens.json"],
+      "platforms": {
+        "css": {
+              "transformGroup": "css",
+              "buildPath": "build/css/",
+              "files": [{
+                "destination": "tokens.css",
+                   "format": "css/variables",
+                   "options": { "outputReferences": true }
+              }]
+          }
+      }
+  }
+
+
+
+El resultado es un archivo con variables como --color-action-primary ; con outputReferences , el token semántico
+conserva la referencia a --color-blue-600 en lugar de copiar el valor.
+
+Con Tailwind CSS 4, los tokens se declaran directamente como variables en CSS y generan las clases de utilidad ( H ·
+verificado 2026-12-04 · npm · tailwindcss.com versión 4.3):
+
+
+  @import "tailwindcss";
+
+  @theme {
+    --color-brand-600: oklch(0.55 0.19 255);
+      --font-sans: "Inter", system-ui, sans-serif;
+      --spacing: 0.25rem;
+  }
+  /* Genera clases como bg-brand-600, font-sans y p-4 (4 × 0.25rem) */
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                      180
+Gobierno del sistema                T
+
+
+ • Un responsable (o un equipo) y un canal claro para pedir cambios.
+ • Proceso de contribución: propuesta → revisión de diseño y código → documentación → versión.
+ • Versionado semántico: un cambio que rompe algo es una versión mayor y va con guía de migración.
+ • Métricas de adopción: qué porcentaje de pantallas usa componentes del sistema.
+ • La documentación es parte del componente: sin ficha (T-20 (p. 183)), no está terminado.
+
+   EJERCICIO
+
+   Tokens de punta a punta
+   Con la paleta del capítulo de color (IV.5 (p. 162)), escribí los tokens primitivos y semánticos en formato DTCG, generá las
+   variables CSS con Style Dictionary y armá una página de prueba que cambie entre tema claro y oscuro reasignando solo
+   los semánticos. Publicalo en un repositorio: es una pieza de portfolio muy valorada para design engineering.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                181

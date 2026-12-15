@@ -1,0 +1,122 @@
+0.1 · Cómo está armado este manual
+
+
+
+
+Este manual reúne en un solo lugar lo necesario para trabajar y crecer en soporte técnico, análisis funcional, diseño de
+interfaces, frontend creativo e ingeniería de IA. Está pensado para estudiar de forma ordenada y para consultar
+durante años; por eso distingue con claridad lo que dura de lo que cambia.
+
+
+Las partes                 P
+
+
+        Parte                                    Contenido                                                                                                 Pág.
+
+        0 · Cómo usar este manual                Estructura, rutas de lectura, método de estudio y estudio con IA                                          6
+
+        I · Fundamentos de                       JavaScript, TypeScript, React y Next.js, Python, HTML, CSS, SQL, Git y testing                            13
+        programación
+
+        II · Soporte técnico, ITSM y Jira        El oficio de soporte, ITIL, SLA, Jira Service Management, redes, Windows, seguridad y application         62
+                                                 support
+
+        III · Análisis y soporte                 Relevamiento, requisitos, historias, casos de uso, UML, BPMN, ERP, WMS, TMS y UAT                         120
+        funcional
+
+        IV · UI design                           Percepción, layout, tipografía, color, UX, accesibilidad, design tokens y Figma                           154
+
+        V · Creative frontend                    Motion, CSS moderno, GSAP, Three.js, shaders, WebGPU, rendimiento                                         188
+
+        VI · De local a producción               Entornos, Docker, CI/CD, Vercel, Supabase, observabilidad y n8n                                           224
+
+        VII · AI engineering                     Modelos, contexto, herramientas, RAG, evaluaciones, agentes, MCP y seguridad                              241
+
+        VIII · Carrera profesional               Plan, mercado, portfolio, CV, entrevistas, inglés, equipo y clientes                                      275
+
+        Apéndices                                Cuaderno de consulta, glosario, plantillas, versiones, Rust y fuentes                                     295
+
+
+
+Las etiquetas P, T y H                       P
+
+
+Cada sección lleva una etiqueta que indica cuánto tiempo va a seguir vigente:
+
+        Etiqueta                       Significa                                                                             Qué hacer con ella
+
+        P · Principio                  Ideas que no dependen de una herramienta; duran décadas                               Entenderla a fondo y
+                                                                                                                             recordarla
+
+        T · Patrón                     Formas de trabajo probadas, con herramientas actuales como ejemplo; duran             Practicarla y adaptarla
+                                       años
+
+        H · Herramienta                Versiones, comandos, precios y fechas; cambian en meses                               Verificarla antes de usarla
+        fechada
+
+
+Los datos que cambian rápido llevan además un sello con la fecha de verificación y la fuente, como este: H · verificado 2026-
+12-04 · fuente oficial . Si un sello tiene más de seis meses, verificá el dato antes de usarlo; el procedimiento está en el
+
+Apéndice D (D (p. 331)).
+
+
+Los recuadros                      P
+
+
+        Recuadro                                             Para qué sirve
+
+        Idea clave                                           Lo que no te podés olvidar del capítulo
+
+        Nota                                                 Una aclaración o un matiz
+
+        Atención                                             Un riesgo, un error frecuente o algo irreversible
+
+        Referencia rápida                                    Tablas para consultar; se reúnen en el Cuaderno
+
+        Plantilla                                            Formatos reutilizables T-01 a T-37; índice en el Apéndice C
+
+        Receta                                               Un procedimiento paso a paso para una situación concreta
+
+
+
+PARTE 0 · CÓMO USAR ESTE MANUAL · EDICIÓN 05                                                                                                                      7
+ Recuadro                                   Para qué sirve
+
+ Ejemplo                                    Un caso trabajado
+
+ Mito y realidad                            Una creencia extendida y lo que dice la evidencia
+
+ Con IA                                     Cómo usar IA en esa tarea, y sus límites
+
+ Ejercicio                                  Práctica para hacer al terminar la sección
+
+ Evidencia para el portfolio                Lo que conviene publicar para demostrar la habilidad
+
+ Tarjetas de repaso                         Preguntas y respuestas para repetición espaciada
+
+ Checkpoint sin red                         Una prueba sin internet ni IA al final de cada parte
+
+
+
+Materiales que acompañan al manual                       T
+
+
+ Material                             Para qué
+
+ Versión oscura                       Leer en pantalla
+
+ Versión imprimible                   Fondo blanco y cuerpo de 11 puntos, para imprimir o leer en tablet
+
+ Cuaderno de consulta rápida          Todas las referencias rápidas y las plantillas, en un PDF aparte para tener a mano
+
+ Tarjetas de repaso                   Un archivo CSV con todas las tarjetas, para importar en Anki
+
+
+Para usar las tarjetas: en Anki, elegí Archivo → Importar y seleccioná el CSV. El archivo indica el separador y cada tarjeta lleva
+como etiqueta la parte a la que pertenece, así que podés estudiar una parte por vez.
+
+
+
+
+PARTE 0 · CÓMO USAR ESTE MANUAL · EDICIÓN 05                                                                                         8

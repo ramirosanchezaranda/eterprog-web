@@ -1,0 +1,160 @@
+III.2 · Relevamiento: descubrir la necesidad
+
+
+
+
+Relevar es descubrir cómo funciona hoy un proceso, qué duele, qué reglas lo gobiernan y qué se espera del cambio. Un
+buen relevamiento ahorra semanas de desarrollo mal dirigido; uno malo produce un sistema que cumple lo escrito y no
+sirve.
+
+
+Técnicas                       P
+
+
+        Técnica                        Cuándo conviene                                                 Cuidado con
+
+        Entrevista                     Entender un rol, un proceso o una decisión                      Preguntas que sugieren la respuesta
+
+        Taller                         Acordar entre varias áreas o mapear un proceso en conjunto      Que hable siempre quien tiene más jerarquía
+
+        Observación (shadowing)        Ver el trabajo real, con sus atajos y excepciones               Que la persona actúe distinto porque la miran
+
+        Análisis de documentos         Formularios, reportes, manuales y planillas existentes          Documentos desactualizados
+
+        Análisis de datos              Volúmenes, frecuencias, casos reales, errores repetidos         Conclusiones sin contexto
+
+        Cuestionario                   Muchas personas y preguntas cerradas                            Respuestas pocas y superficiales
+
+        Prototipo                      Validar una idea antes de construirla                           Que se lo tome como un diseño comprometido
+
+
+
+Antes de la reunión                      T
+
+
+        1. Objetivo en una frase: qué decisión o qué entregable sale de esta reunión.
+        2. Participantes: quien hace el trabajo, quien lo aprueba y quien usa el resultado.
+        3. Material previo: formularios, planillas y reportes actuales.
+        4. Guion: de preguntas abiertas a cerradas, de lo general a las excepciones.
+        5. Registro: pedí permiso para grabar o transcribir.
+
+             REFERENCIA RÁPIDA
+             Banco de preguntas de relevamiento
+
+                   Tema             Preguntas
+
+                   Proceso actual   ¿Me mostrás cómo lo hacés hoy, paso a paso, con un caso real? ¿Qué pasa antes y después?
+
+                   Disparadores     ¿Qué hace que empiece este proceso? ¿Cada cuánto pasa?
+
+                   Excepciones      ¿Qué pasa cuando falta un dato? ¿Cuándo no se puede seguir el camino normal?
+
+                   Reglas           ¿Quién decide y con qué criterio? ¿Hay montos, plazos o límites?
+
+                   Volúmenes        ¿Cuántos casos por día o por mes? ¿Hay picos?
+
+                   Datos            ¿Qué información se carga? ¿De dónde sale? ¿Quién la usa después?
+
+                   Dolor            ¿Qué parte te lleva más tiempo? ¿Qué error se repite?
+
+                   Controles        ¿Quién revisa o aprueba? ¿Qué pasa si algo sale mal?
+
+                   Resultado        ¿Cómo sabrías que el cambio funcionó? ¿Qué número debería mejorar?
+
+                   Interesados      ¿Quién más debería estar en esta conversación?
+
+
+
+             AT E N C I Ó N
+
+             Preguntá por hechos, no por hipótesis
+             «¿Usarías una función para…?» invita a decir que sí. «¿Cuándo fue la última vez que tuviste que hacer…? Contame cómo lo
+             resolviste» trae información real. Las personas predicen mal su comportamiento futuro y recuerdan bien el pasado
+             concreto.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                                123
+Mapa de interesados                          T
+
+
+Ubicá a cada interesado según su poder sobre el proyecto y su interés en el resultado:
+
+                              Interés bajo                                               Interés alto
+
+ Poder alto                   Mantener satisfecho: informar lo esencial                  Gestionar de cerca: involucrar en las decisiones
+
+ Poder bajo                   Monitorear                                                 Mantener informado: consultar y mostrar avances
+
+
+
+Llegar a la necesidad real                        T
+
+
+El pedido inicial casi nunca es la necesidad. Dos herramientas ayudan a encontrarla:
+
+ • Los 5 porqués: preguntar «¿para qué?» o «¿por qué?» hasta llegar a la causa o al objetivo.
+ • El trabajo por hacer (jobs to be done): qué intenta lograr la persona, no qué función pide.
+
+  E J E M P LO
+
+  De «exportar a Excel» a la necesidad real
+  «Necesito exportar los pedidos a Excel.» → ¿Para qué? → «Para ver cuáles están atrasados.» → ¿Y después? → «Llamo a
+  esos clientes para avisarles.» → Necesidad real: una vista de pedidos atrasados con los datos de contacto y, quizás, un
+  aviso automático al cliente. La exportación era el atajo que la persona conocía.
+
+
+
+Después de la reunión: la minuta                               T
+
+
+Enviá la minuta dentro de las 24 horas, cuando todavía todos recuerdan la conversación.
+
+  P L A N T I L L A T- 1 2
+
+  Minuta de reunión
+  §t-T-12§
+
+
+
+
+             Campo                                    Qué escribir
+
+             Reunión                                  Tema, fecha y duración
+
+             Participantes                            Nombres y roles; ausencias relevantes
+
+             Objetivo                                 La decisión o el entregable buscado
+
+             Lo que se entendió                       Proceso actual, problemas y reglas, en viñetas
+
+             Decisiones                               Qué se acordó y quién lo decidió
+
+             Dudas abiertas                           Pregunta, responsable de responderla y fecha
+
+             Próximos pasos                           Acción, responsable y fecha
+
+             Validación                               «Si algo no refleja lo conversado, avisame antes del…»
+
+
+
+     CON IA
+
+     Transcribir y resumir con IA
+     Grabar y transcribir (con permiso) libera la atención para escuchar. Pedile a la IA un primer borrador de minuta con el
+     formato T-12, pero revisalo contra tus notas: la IA no distingue una idea al pasar de una decisión. Lo que se envía como
+     minuta es tu responsabilidad.
+
+
+     EJERCICIO
+
+     Relevamiento de un proceso real
+     Elegí un proceso de un comercio o una organización que conozcas (compras a proveedores, turnos, cobranzas). Hacé una
+     entrevista de 30 minutos con quien lo ejecuta usando el banco de preguntas, escribí la minuta con T-12 (p. 124) y dibujá
+     el proceso actual en BPMN (III.7 (p. 141)).
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                       124

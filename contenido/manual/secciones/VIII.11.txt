@@ -1,0 +1,127 @@
+VIII.11 · Repaso de la Parte VIII
+
+
+
+
+Tarjetas, checkpoint sin red y evidencias de la parte de carrera.
+TA R J E TA S D E R E PA S O
+
+Tarjetas de la Parte VIII
+
+         Pregunta                                         Respuesta
+
+         Etapas del plan de carrera del manual            Soporte L1 o application support; soporte L2 y web o UI; design engineer o
+                                                          creative frontend; AI product o solutions engineer.
+
+         Cada cuánto revisar el plan de carrera           Una vez por trimestre.
+
+         ¿Por qué los datos de mercado llevan fecha?      Porque envejecen rápido y se leen junto con su fuente y su muestra.
+
+         Requisito excluyente contra deseable             Lo excluyente filtra; lo deseable suma, pero no tenerlo no impide postularse.
+
+         Efecto Lindy en tecnología                       Lo que lleva mucho tiempo vigente, como HTTP, SQL o Git, tiende a seguir
+                                                          vigente.
+
+         Explicación de autor                             El documento que demuestra que entendés tu proyecto, incluido qué hizo la IA
+                                                          y qué hiciste vos.
+
+         ATS                                              El sistema donde las empresas reciben y filtran postulaciones con filtros y pala-
+                                                          bras clave.
+
+         Formato de CV para ATS                           Una columna, sin tablas ni gráficos, secciones estándar y PDF con texto
+                                                          seleccionable.
+
+         Fórmula de un logro                              Verbo, qué, cómo y resultado medible.
+
+         STAR                                             Situación, tarea, acción y resultado.
+
+         IA en entrevistas en vivo                        Preguntar las reglas antes y nunca usar ayuda oculta.
+
+         Qué comparar en una oferta                       Bruto y neto, ajustes, bonos, salud, modalidad, horario y capacitación.
+
+         Nivel de inglés útil para trabajar               B1 a B2: leer documentación, escribir tickets y conversar.
+
+         "Actually"                                       En realidad, no «actualmente».
+
+         "Deprecated"                                     Obsoleto o desaconsejado.
+
+         Eventos de Scrum                                 Sprint, planificación, daily, revisión y retrospectiva.
+
+         Responsabilidades de Scrum                       Product Owner, Scrum Master y desarrolladores.
+
+         Límite de WIP en Kanban                          Un tope al trabajo en curso para que el flujo mejore.
+
+         Daily escrita                                    Ayer, hoy, bloqueos y riesgos.
+
+         Buen pedido de ayuda                             Objetivo, qué pasa, qué probaste, hipótesis, pregunta concreta y urgencia.
+
+         ADR                                              Un registro de decisión: contexto, decisión, alternativas y consecuencias.
+
+         SBI                                              Situación, comportamiento e impacto: un modelo para dar devoluciones.
+
+         «Fuera de alcance» en una propuesta              La lista explícita de lo que no se incluye, para evitar malentendidos.
+
+         Cambio de alcance con un cliente                 Siempre por escrito, con su impacto en plazo y precio.
+
+         MIT contra GPL                                   MIT permite casi todo con el aviso; GPL exige que lo derivado que se distribuya
+                                                          sea GPL.
+
+         Primeras contribuciones a código abierto         Documentación, traducciones, reproducciones de errores y pruebas.
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                         293
+  CHECKPOINT SIN RED
+  Checkpoint de la Parte VIII
+  Sin internet ni IA, en 90 minutos:
+
+    1. Escribí tu presentación de 60 segundos para tu rol objetivo, en español y en inglés.
+    2. Reescribí cinco tareas de tu CV como logros.
+    3. Escribí tres historias STAR completas.
+    4. Extraé las palabras clave de un aviso real y marcá cuáles podés respaldar con evidencia.
+    5. Escribí tu plan de 90 días.
+    6. Escribí tu política personal de uso de IA (T-36 (p. 289)).
+    7. Simulá en voz alta, en inglés, la apertura y el cierre de una llamada de soporte.
+
+
+  E V I D E N C I A PA R A E L P O R T F O L I O
+
+  Evidencias de la Parte VIII
+        ☐ Un CV de una página adaptado a cada rol objetivo
+        ☐ Un perfil de LinkedIn con titular, «Acerca de» y destacados alineados
+        ☐ Portfolio con tres casos (T-30 (p. 280)) y la explicación de autor de cada uno (T-31 (p. 280))
+        ☐ Ocho historias STAR bilingües (T-32 (p. 284))
+        ☐ Plan de 90 días y la próxima revisión trimestral agendada
+        ☐ Una contribución a código abierto o un proyecto propio publicado con licencia
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                          294
+
+
+
+
+APÉNDICES
+
+
+
+
+Apéndices
+Cuaderno de consulta rápida, glosario bilingüe, índice de plantillas, versiones y fechas con su
+procedimiento de actualización, Rust y fuentes.
+
+
+
+     A      Cuaderno de consulta rápida                                                           296
+
+     B      Glosario bilingüe                                                                     320
+
+     C      Índice de plantillas                                                                  329
+
+     D      Versiones, fechas y actualización                                                     331
+
+     E      Rust: tipos, ownership y errores                                                      334
+
+     F      Fuentes                                                                               337

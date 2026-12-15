@@ -1,0 +1,170 @@
+VII.15 · Repaso de la Parte VII
+
+
+
+
+Tarjetas, checkpoint sin red y evidencias de la parte de IA.
+TA R J E TA S D E R E PA S O
+
+Tarjetas de la Parte VII
+
+         Pregunta                                         Respuesta
+
+         AI engineer contra ML engineer                   El primero construye productos sobre modelos existentes; el segundo entrena
+                                                          y sirve modelos.
+
+         ¿Qué predice un modelo de lenguaje?              El siguiente token, a partir de los anteriores.
+
+         Ventana de contexto                              El máximo de tokens, de entrada y de salida, que el modelo considera a la vez.
+
+         ¿Por qué alucina un modelo?                      Genera texto plausible aunque le falte información; se mitiga con contexto, per-
+                                                          miso para decir «no sé», citas y verificación.
+
+         Regla para elegir modelo                         Probar la factibilidad con el más capaz y después modelos más chicos contra tus
+                                                          evaluaciones.
+
+         Conocimiento propio o que cambia                 RAG o herramientas de búsqueda, no ajuste fino.
+
+         Partes de un buen prompt                         Rol, tarea, datos delimitados, reglas, ejemplos, formato y el porqué de las
+                                                          reglas.
+
+         Test del empleado nuevo                          Si una persona competente sin contexto no podría hacer la tarea con ese
+                                                          prompt, el modelo tampoco.
+
+         Recuperación justo a tiempo                      El agente busca con herramientas lo que necesita en lugar de cargarlo todo al
+                                                          inicio.
+
+         ¿Quién ejecuta una herramienta?                  Tu código; el modelo solo pide usarla y propone los argumentos.
+
+             stop_reason igual a tool_use                 El modelo pidió una herramienta: ejecutarla y devolver un tool_result .
+
+         Forzar una salida estructurada                    tool_choice con una herramienta cuyo esquema sale de Pydantic, y validar la
+                                                          respuesta.
+
+         Las dos mitades de RAG                           Indexación (fragmentar, calcular embeddings, guardar) y consulta (buscar, reor-
+                                                          denar, generar con citas).
+
+         Búsqueda híbrida                                 Vectorial más léxica; mejora con códigos y nombres propios.
+
+         Recuperación contextual                          Agregar a cada fragmento una descripción de su contexto antes de indexarlo.
+
+         ¿Qué es una evaluación?                          Casos con resultado esperado y un método de puntuación para medir un sis-
+                                                          tema con IA.
+
+         Sesgos de un modelo juez                         Prefiere lo largo, la primera opción y su propio estilo; se calibra con personas.
+
+         Flujo de trabajo contra agente                   En el flujo, el código define el camino; en el agente, lo decide el modelo.
+
+         Patrones de flujos de trabajo                    Encadenamiento, enrutamiento, paralelización, orquestador y trabajadores,
+                                                          evaluador y optimizador.
+
+         Controles mínimos de un agente                   Topes, permisos mínimos, confirmación humana, sandbox, trazas, evaluaciones
+                                                          e interruptor.
+
+         MCP contra A2A                                   MCP conecta agentes con herramientas y datos; A2A conecta agentes entre sí.
+
+         Primitivas de un servidor MCP                    Herramientas, recursos y prompts.
+
+         Transportes de MCP                               stdio para servidores locales y Streamable HTTP para remotos.
+
+         AGENTS.md                                        Instrucciones para agentes de código: comandos, arquitectura, convenciones y
+                                                          reglas.
+
+         Estudio de METR de 2025                          Desarrolladores expertos tardaron un 19 % más con IA aunque creían ir un 20
+                                                          % más rápido.
+
+         Flujo con agentes de código                      Investigar, planificar, implementar y verificar.
+
+         Inyección indirecta                              Instrucciones maliciosas escondidas en contenido que el sistema procesa.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                       273
+ Pregunta                                                    Respuesta
+
+ Tríada letal                                                Datos privados, contenido no confiable y comunicación externa en el mismo
+                                                             agente.
+
+ LLM01 de OWASP                                              Inyección de instrucciones.
+
+ ¿Cómo tratar la salida del modelo?                          Como no confiable: escapar, parametrizar y validar.
+
+ Costo de una tarea                                          Tokens de entrada por su precio más tokens de salida por su precio, por millón.
+
+ Caché de prompt                                             Reutiliza prefijos repetidos a una fracción del precio y con menos latencia.
+
+ Error 429                                                   Límite de uso: reintentar con espera exponencial y respetar retry-after .
+
+ Orden de un proyecto de IA aplicada                         Problema y métrica, línea de base, proceso, prototipo, evaluaciones, experien-
+                                                             cia, controles, piloto y escala.
+
+ Artículo 50 del Reglamento de IA de la UE                   Obligaciones de transparencia, vigentes desde el 2 de agosto de 2026.
+
+
+  CHECKPOINT SIN RED
+
+  Checkpoint de la Parte VII
+  Sin internet ni IA, en dos horas:
+
+    1. Escribí de memoria el ciclo de uso de herramientas con un tope de vueltas.
+    2. Diseñá tres herramientas para un agente de soporte: nombre, descripción y parámetros.
+    3. Escribí diez casos de evaluación para un clasificador de tickets, con tres casos borde y dos adversariales.
+    4. Dibujá la arquitectura de un RAG con permisos por cliente.
+    5. Calculá el costo mensual de 20 000 tareas de 4000 tokens de entrada y 600 de salida, con precios hipotéticos de
+       USD 3 y USD 15 por millón; después, con 3000 de esos tokens de entrada leídos de caché al 10 %.
+    6. Identificá la tríada letal en un agente que lee correos, consulta el CRM y puede enviar mensajes, y proponé dos
+       mitigaciones.
+    7. Escribí el AGENTS.md de tu proyecto principal.
+
+
+  E V I D E N C I A PA R A E L P O R T F O L I O
+  Evidencias de la Parte VII
+        ☐ Un clasificador con salida estructurada y evaluaciones en CI (T-28 (p. 253))
+        ☐ Un RAG sobre una base de conocimiento propia, con citas y métricas de recuperación
+        ☐ Un servidor MCP propio, publicado y documentado
+        ☐ El agente de triage del ejercicio integrador, con trazas y revisión humana
+        ☐ AGENTS.md (T-26 (p. 259)) y especificaciones (T-27 (p. 259)) en tus repositorios
+        ☐ Un informe de costos y latencia de un sistema propio
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                       274
+
+
+
+
+PA RT E V I I I
+
+
+
+
+Carrera
+El plan por etapas y todo lo que rodea al trabajo técnico: mercado, aprendizaje continuo, portfolio
+verificable, CV y ATS, entrevistas con y sin IA, inglés técnico, trabajo en equipo y remoto, y cómo
+vender IA a clientes con ROI y cumplimiento.
+
+
+
+      VIII.1    Plan de carrera                                                                       276
+
+      VIII.2    El mercado laboral                                                                    278
+
+      VIII.3    Aprendizaje continuo                                                                  279
+
+      VIII.4    Portfolio y evidencia                                                                 280
+
+      VIII.5    Currículum y sistemas ATS                                                             282
+
+      VIII.6    Entrevistas                                                                           284
+
+      VIII.7    Inglés técnico                                                                        286
+
+      VIII.8    Trabajo en equipo                                                                     288
+
+      VIII.9    Trabajo con clientes                                                                  290
+
+      VIII.10   Código abierto y comunidad                                                            292
+
+      VIII.11   Repaso de la Parte VIII                                                               293

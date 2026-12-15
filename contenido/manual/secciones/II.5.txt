@@ -1,0 +1,137 @@
+II.5 · Métricas de soporte
+
+
+
+
+Las métricas sirven para saber si el servicio mejora. Usadas solas, también sirven para engañarse. Este capítulo enseña
+a calcular cada una y a reconocer cómo se distorsiona.
+
+
+La ley que tenés que recordar                             P
+
+
+Ley de Goodhart: cuando una medida se convierte en objetivo, deja de ser una buena medida. Si a un equipo solo le exigís
+cerrar tickets rápido, va a cerrar tickets rápido aunque no estén resueltos. Por eso las métricas se leen de a varias y con
+contexto.
+
+
+Las métricas, una por una                         P
+
+
+               REFERENCIA RÁPIDA
+
+               Métricas de soporte
+
+                Métrica                        Cálculo                             Qué indica                 Qué se distorsiona si la optimizás
+                                                                                                              sola
+
+                FCR (resolución en el primer   Resueltos en el primer contacto     Eficacia de L1 y de la     Cierres prematuros; tickets que
+                contacto)                      ÷ total resolubles por L1           base de conocimiento       vuelven como nuevos
+
+                MTTA (tiempo medio hasta el    Promedio de (primer acuse −         Velocidad de reacción      Acuses automáticos o vacíos («lo
+                acuse)                         creación)                                                      vemos»)
+
+                MTTR (tiempo medio de reso-    Promedio de (resolución −           Velocidad total            Cerrar sin resolver; abrir tickets
+                lución o restauración)         creación)                                                      nuevos para «reiniciar» el reloj
+
+                Cumplimiento de SLA            Tickets dentro del objetivo ÷       Respeto de los acuerdos    Abusar de las pausas («Esperando
+                                               tickets con SLA                                                cliente»)
+
+                CSAT                           Respuestas satisfechas (4–5 de      Percepción del usuario     Encuestar solo casos fáciles; mues-
+                                               5) ÷ respuestas                                                tras chicas
+
+                CES (esfuerzo del cliente)     Promedio de «qué tan fácil fue»     Fricción del proceso       Preguntas ambiguas
+
+                Tasa de reapertura             Reabiertos ÷ resueltos              Calidad de la resolución   Desalentar la reapertura y pedir tic-
+                                                                                                              kets nuevos
+
+                Antigüedad del backlog         Distribución de días abiertos de    Acumulación y              Cerrar por antigüedad sin resolver
+                                               los pendientes                      abandono
+
+                Tasa de escalamiento           Escalados ÷ total                   Capacidad de L1            No escalar lo que hay que escalar
+
+                AHT (tiempo medio de           Tiempo de atención + espera +       Carga por contacto         Cortar llamadas para bajar el
+                gestión)                       trabajo posterior                                              promedio
+
+                Deflexión                      Consultas resueltas por auto-       Valor del portal y la      Contar como resueltos a quienes
+                                               servicio ÷ consultas totales        base                       abandonaron
+
+                Costo por ticket               Costo del área ÷ tickets            Eficiencia económica       Recortes que bajan la calidad
+
+
+               N O TA
+
+               MTTR es ambiguo: según la organización, la R puede ser repair, recovery, restore, resolve o hasta respond. Cuando alguien te
+               muestre un MTTR, preguntá qué mide exactamente y desde qué evento hasta cuál.
+
+
+Un cálculo de punta a punta                           P
+
+
+En una semana, una mesa de ayuda recibió 200 tickets. L1 podía resolver 160 por su tipo, y resolvió 112 en el primer contacto.
+Se escalaron 48. Hubo 180 resueltos, de los cuales 9 se reabrieron. Respondieron la encuesta 60 personas: 48 pusieron 4 o 5.
+
+        Métrica                                                                Cálculo                            Resultado
+
+        FCR                                                                    112 ÷ 160                          70 %
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                  74
+ Métrica                                                      Cálculo                           Resultado
+
+ Tasa de escalamiento                                         48 ÷ 200                          24 %
+
+ Tasa de reapertura                                           9 ÷ 180                           5%
+
+ CSAT                                                         48 ÷ 60                           80 %
+
+
+Lectura: el FCR es bueno, pero conviene revisar los 9 reabiertos: si son del mismo tipo, hay un artículo que corregir o un
+problema que abrir. Con 60 respuestas de 200, el CSAT es orientativo, no concluyente.
+
+
+Calcular métricas con SQL               P
+
+
+Si los tickets están en una base de datos, el cálculo es una consulta. Este ejemplo usa una tabla tickets(id, prioridad,
+creado, resuelto, reabierto, primer_contacto_resuelto) .
+
+
+  -- MTTR en horas por prioridad, últimos 30 días (PostgreSQL)
+  SELECT prioridad,
+         COUNT(*) AS tickets,
+         ROUND(AVG(EXTRACT(EPOCH FROM (resuelto - creado)) / 3600)::numeric, 1) AS mttr_horas
+  FROM tickets
+  WHERE resuelto IS NOT NULL
+    AND creado >= now() - interval '30 days'
+  GROUP BY prioridad
+  ORDER BY prioridad;
+
+  -- Tasa de reapertura del mes
+  SELECT ROUND(100.0 * SUM(CASE WHEN reabierto THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct_reapertura
+  FROM tickets
+  WHERE resuelto >= date_trunc('month', now());
+
+
+
+
+Más allá del SLA: XLA            T
+
+
+Un XLA (Experience Level Agreement) mide la experiencia en lugar del tiempo: si el usuario pudo trabajar, cuánto esfuerzo le
+costó y cómo lo vivió. Es una respuesta al «efecto sandía»: tableros verdes por fuera (SLA cumplidos) y rojos por dentro
+(usuarios insatisfechos).
+
+   EJERCICIO
+
+   Un tablero honesto
+   Con los tickets simulados de tu laboratorio de Jira (II.6 (p. 76)), armá un tablero con cuatro métricas que se controlen
+   entre sí: FCR con reapertura, MTTR con CSAT. Escribí debajo de cada gráfico una frase que diga qué decisión tomarías si
+   empeora.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                          75

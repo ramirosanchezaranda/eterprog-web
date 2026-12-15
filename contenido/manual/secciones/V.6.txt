@@ -1,0 +1,248 @@
+V.6 · GSAP
+
+
+
+
+GSAP (GreenSock Animation Platform) es la librería de animación más usada en sitios de marca y experiencias
+premiadas. H · verificado 2026-12-04 · npm · gsap.com Desde abril de 2025 es completamente gratuita, con todos
+sus plugins incluidos, tras su adquisición por Webflow. Versión al cierre de esta edición: gsap 3.15 y @gsap/react 2.1.
+
+
+Tweens y líneas de tiempo                    P
+
+
+           Método                                                  Qué hace
+
+           gsap.to(objetivo, vars)                                 Anima desde el estado actual hasta los valores dados
+
+           gsap.from(objetivo, vars)                               Anima desde los valores dados hasta el estado actual
+
+           gsap.fromTo(objetivo, desde, hasta)                     Define ambos extremos
+
+           gsap.set(objetivo, vars)                                Aplica valores sin animar
+
+           gsap.timeline(opciones)                                 Secuencia animaciones con control total
+
+
+Las propiedades de transformación tienen atajos: x , y , xPercent , yPercent , rotation , scale . autoAlpha anima la
+opacidad y oculta el elemento con visibility al llegar a cero.
+
+           import gsap from "gsap";
+
+           gsap.to(".caja", { x: 200, rotation: 90, duration: 1, ease: "power3.out" });
+
+           const tl = gsap.timeline({ defaults: { duration: 0.6, ease: "power2.out" } });
+           tl.from(".logo", { autoAlpha: 0, y: 20 })
+             .from(".menu a", { autoAlpha: 0, y: 10, stagger: 0.05 }, "<0.2")
+             .from(".hero .linea", { yPercent: 110, stagger: 0.08, duration: 0.9, ease: "expo.out" }, "-=0.2")
+             .addLabel("listo");
+
+
+
+           REFERENCIA RÁPIDA
+           Parámetro de posición en una línea de tiempo
+
+             Valor                                   Significado
+
+             (sin valor)                             Al final de la línea de tiempo
+
+             1.5                                     En el segundo 1,5 de la línea de tiempo
+
+             "+=0.3" · "-=0.3"                       0,3 s después · antes del final actual
+
+             "<" · ">"                               Al inicio · al final de la animación anterior
+
+             "<0.2"                                  0,2 s después del inicio de la anterior
+
+             "listo"                                 En la etiqueta «listo»
+
+
+
+Control de reproducción: play() , pause() , reverse() , seek() , progress() , timeScale() y kill() . Utilidades muy
+usadas: gsap.utils.toArray , clamp , mapRange , interpolate , wrap , snap y random . Para seguir el mouse sin crear
+miles de tweens, gsap.quickTo() .
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                  197
+ScrollTrigger        T
+
+
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Aparición de cada elemento al entrar en pantalla
+  gsap.utils.toArray(".revelar").forEach((el) => {
+    gsap.from(el, {
+      y: 40, autoAlpha: 0, duration: 0.8, ease: "power3.out",
+      scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" },
+    });
+  });
+
+  // Sección horizontal fijada mientras se hace scroll
+  const paneles = gsap.utils.toArray(".panel");
+  gsap.to(paneles, {
+    xPercent: -100 * (paneles.length - 1),
+    ease: "none",
+    scrollTrigger: {
+         trigger: ".horizontal",
+         pin: true,
+         scrub: 1,
+         snap: 1 / (paneles.length - 1),
+         end: () => "+=" + document.querySelector(".horizontal").offsetWidth,
+    },
+  });
+
+
+
+ Opción                             Significado
+
+  start: "top 85%"                  Empieza cuando el borde superior del disparador llega al 85 % de la ventana
+
+  end                               Dónde termina; acepta funciones para recalcular en cada cambio de tamaño
+
+  scrub: true · scrub: 1            Liga el progreso al scroll; con número, suaviza durante ese tiempo en segundos
+
+  pin: true                         Fija el disparador mientras dura la animación
+
+  toggleActions                     Qué hacer al entrar, salir, volver a entrar y volver a salir
+
+  markers: true                     Muestra marcas para depurar
+
+
+Después de cambios de layout (imágenes o fuentes que terminan de cargar), llamá a ScrollTrigger.refresh() para que
+recalcule posiciones.
+
+
+Texto con SplitText         T
+
+
+ H · verificado 2026-12-04 · gsap.com/docs SplitText se reescribió en la versión 3.13: divide líneas, palabras y caracteres,
+puede crear máscaras para revelar texto y vuelve a dividir automáticamente cuando cambia el tamaño o cargan las fuentes.
+Por defecto agrega atributos para que los lectores de pantalla lean el texto completo y no cada fragmento; verificalo en tu
+caso.
+
+  import { SplitText } from "gsap/SplitText";
+  gsap.registerPlugin(SplitText);
+
+  SplitText.create(".titulo", {
+    type: "lines, words",
+    mask: "lines",
+    autoSplit: true,
+    onSplit(self) {
+       return gsap.from(self.lines, { yPercent: 100, duration: 0.9, stagger: 0.08, ease: "expo.out" });
+    },
+  });
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                       198
+Otros plugins           T
+
+
+ Plugin                         Para qué
+
+ Flip                           Animar cambios de layout, como pasar de una grilla a una vista de detalle
+
+ Draggable e Inertia            Arrastrar con inercia
+
+ DrawSVG                        Dibujar trazos
+
+ MorphSVG                       Transformar una forma en otra
+
+ MotionPath                     Mover un elemento a lo largo de un camino
+
+ ScrollSmoother                 Desplazamiento suave integrado con ScrollTrigger
+
+ Observer                       Detectar gestos de rueda, toque y puntero
+
+ CustomEase                     Curvas a medida
+
+
+  import { Flip } from "gsap/Flip";
+  gsap.registerPlugin(Flip);
+
+  const estado = Flip.getState(".item");                      // 1. guardar la posición actual
+  contenedor.classList.toggle("vista-grilla");     // 2. cambiar el layout
+  Flip.from(estado, { duration: 0.6, ease: "power2.inOut", stagger: 0.03, absolute: true });                // 3. animar
+
+
+
+
+GSAP en React               T
+
+
+  "use client";
+  import { useRef } from "react";
+  import gsap from "gsap";
+  import { useGSAP } from "@gsap/react";
+
+  gsap.registerPlugin(useGSAP);
+
+  export function Hero() {
+      const contenedor = useRef(null);
+
+      const { contextSafe } = useGSAP(() => {
+        gsap.from(".hero-titulo", { yPercent: 100, autoAlpha: 0, duration: 0.9, ease: "expo.out" });
+      }, { scope: contenedor });
+
+      const alPasar = contextSafe(() => {
+        gsap.to(".hero-boton", { scale: 1.05, duration: 0.2 });
+      });
+
+      return (
+        <section ref={contenedor}>
+            <h1 className="hero-titulo">Hola</h1>
+            <button className="hero-boton" onMouseEnter={alPasar}>Empezar</button>
+           </section>
+      );
+  }
+
+
+useGSAP revierte automáticamente las animaciones al desmontar el componente, scope limita los selectores al contenedor
+y contextSafe incluye en esa limpieza las animaciones creadas después, en eventos.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                   199
+Responsive y movimiento reducido                T
+
+
+  const mm = gsap.matchMedia();
+
+  mm.add({
+    escritorio: "(min-width: 800px)",
+    reducido: "(prefers-reduced-motion: reduce)",
+  }, (ctx) => {
+    const { escritorio, reducido } = ctx.conditions;
+    gsap.from(".tarjeta", {
+      y: reducido ? 0 : escritorio ? 80 : 40,
+      autoAlpha: 0,
+      duration: reducido ? 0.2 : 0.8,
+      stagger: reducido ? 0 : 0.1,
+    });
+  });
+
+
+Cuando cambia una condición, matchMedia revierte lo creado y vuelve a ejecutar la función con las condiciones nuevas.
+
+
+Errores frecuentes          P
+
+
+ • Animar width , height , top o left en lugar de transformaciones.
+ • No limpiar animaciones en aplicaciones de una sola página: duplicados y pérdidas de memoria.
+ • ScrollTrigger con medidas viejas: falta un refresh() después de cargar imágenes o fuentes.
+ • Destello del estado final antes de animar con from : ocultá los elementos con CSS ( visibility: hidden ) y mostralos
+    con autoAlpha .
+ • Fijar (pin) elementos dentro de contenedores con transformaciones.
+ • Secuestrar el scroll más de lo necesario.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                  200

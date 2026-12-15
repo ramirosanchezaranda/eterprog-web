@@ -1,0 +1,231 @@
+II.10 · Troubleshooting sistemático
+
+
+
+
+Resolver problemas técnicos no es tener intuición: es tener un método. Con un método, un problema nuevo se vuelve
+una secuencia de preguntas con respuesta. Este capítulo es probablemente el más importante de toda la Parte II.
+
+
+El método de siete pasos                                        P
+
+
+Es el método que enseña CompTIA en A+ y sirve igual para una impresora, una VPN o una API.
+
+             REFERENCIA RÁPIDA
+
+             Método de troubleshooting en 7 pasos
+
+                      Paso                                 Qué hacés                                            Preguntas clave
+
+                      1. Identificar el problema           Recolectar información, preguntar, repro-            ¿Qué pasa exactamente? ¿Desde cuándo? ¿A quién
+                                                           ducir, ver qué cambió                                afecta? ¿Qué cambió?
+
+                      2. Establecer una teoría de          Empezar por lo obvio y lo más frecuente              ¿Qué es lo más simple que explicaría todos los
+                      causa probable                                                                            síntomas?
+
+                      3. Probar la teoría                  Confirmar o descartar con una prueba                 Si la teoría es cierta, ¿qué debería observar?
+                                                           concreta
+
+                      4. Establecer un plan de acción      Planificar la solución y sus efectos, o escalar      ¿Qué riesgo tiene? ¿Necesito autorización?
+
+                      5. Implementar la solución o         Aplicar el plan                                      ¿Lo hago yo o lo escalo con el paquete completo?
+                      escalar
+
+                      6. Verificar el funcionamiento       Confirmar con el usuario y aplicar medidas           ¿Funciona todo, no solo lo que fallaba?
+                      completo                             preventivas
+
+                      7. Documentar                        Hallazgos, acciones y resultado                      ¿Puede otra persona entender y repetir lo que hice?
+
+
+
+             I D E A C L AV E
+             «Cuestioná lo obvio» es parte del paso 2. Antes de sospechar de un bug, verificá que el equipo esté encendido,
+             conectado, con la fecha correcta y con el usuario correcto. Una parte sorprendente de los incidentes se resuelve ahí.
+
+
+
+Las preguntas de triage                                    P
+
+
+        Pregunta                                                                                       Por qué importa
+
+        ¿Qué estabas haciendo exactamente?                                                             Ubica el problema en un flujo concreto
+
+        ¿Qué dice el mensaje, textual?                                                                 El texto exacto se busca; la paráfrasis no
+
+        ¿Desde cuándo pasa?                                                                            Permite correlacionar con cambios
+
+        ¿Le pasa a alguien más?                                                                        Distingue un problema individual de uno general
+
+        ¿Funciona desde otro equipo, red o navegador?                                                  Aísla el componente que falla
+
+        ¿Qué cambió? (actualización, contraseña, equipo, ubicación)                                    La mayoría de los incidentes siguen a un cambio
+
+        ¿Podés repetirlo ahora mientras miro?                                                          Ver el problema vale más que su descripción
+
+        ¿Hay alguna forma de seguir trabajando?                                                        Define el workaround y la urgencia real
+
+
+
+Técnicas de aislamiento                                     P
+
+
+        Técnica                                     Cómo funciona                                            Ejemplo
+
+        Comparar con algo que                       Encontrar un caso similar sin el problema y bus-         Otro usuario del mismo equipo puede imprimir
+        funciona                                    car la diferencia
+
+        Dividir a la mitad                          Partir el camino en dos y probar el medio                ¿Llega el request al servidor? Si llega, el problema está del
+                                                                                                             lado del servidor
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                                     89
+ Técnica                      Cómo funciona                                        Ejemplo
+
+ De abajo hacia arriba        Recorrer las capas desde la física                   Cable, luz, IP, DNS, aplicación
+
+ De arriba hacia abajo        Empezar por la aplicación                            Si solo falla un sitio, empezá por DNS y certificado
+
+ Un cambio por vez            Modificar una variable, probar, volver atrás si no   No cambiar driver, cable y puerto a la vez
+                              sirve
+
+ Reproducir en limpio         Probar con un perfil nuevo o una ventana             Descarta caché, extensiones y configuración local
+                              privada
+
+ Línea de tiempo              Ordenar los eventos con su hora                      El error empezó 5 minutos después de una actualización
+
+
+
+Árboles de diagnóstico               T
+
+
+Cada árbol es una secuencia de preguntas con la acción según la respuesta. Están pensados para L1: si llegás al final sin
+resolver, escalás con todo lo que probaste.
+
+  REFERENCIA RÁPIDA
+
+  Árbol · «No anda internet»
+    1. ¿Le pasa a una persona o a muchas? Si son muchas, es un posible incidente mayor: avisá y escalá a Redes.
+    2. ¿El equipo tiene conexión física o Wi-Fi asociada? Revisá cable, luces del puerto o la red Wi-Fi correcta.
+    3. ¿Tiene una IP válida? Con ipconfig /all : si la IP empieza con 169.254, DHCP no respondió (revisá la red o renová
+       con ipconfig /renew ).
+    4. ¿Llega al gateway? ping a la puerta de enlace. Si no responde, el problema es local o del switch o el router.
+    5. ¿Llega a internet por IP? ping 1.1.1.1 . Si funciona por IP pero no por nombre, el problema es DNS.
+    6. ¿Resuelve nombres? nslookup google.com . Si falla, revisá los servidores DNS configurados o limpiá la caché con
+       ipconfig /flushdns .
+
+    7. ¿Funciona todo menos un sitio o una app? Revisá proxy, VPN, firewall y certificado de ese destino.
+
+
+  REFERENCIA RÁPIDA
+
+  Árbol · «No puedo entrar» (login)
+    1. ¿Qué sistema y qué mensaje exacto? «Contraseña incorrecta», «Cuenta bloqueada» y «No tenés acceso» son
+       problemas distintos.
+    2. Verificá la identidad del usuario antes de tocar la cuenta.
+    3. ¿La cuenta está bloqueada o deshabilitada? Revisala en AD o Entra ID.
+    4. ¿La contraseña venció o se cambió recientemente? Las sesiones viejas en otros dispositivos pueden volver a
+       bloquearla.
+    5. ¿El MFA funciona? Teléfono nuevo, hora del teléfono incorrecta o método eliminado.
+    6. ¿Tiene licencia y permisos para ese sistema? «Acceso denegado» con la contraseña correcta suele ser permisos.
+    7. ¿Le pasa solo en un navegador o dispositivo? Probá en una ventana privada para descartar caché y cookies.
+
+
+  REFERENCIA RÁPIDA
+
+  Árbol · «La aplicación tira error» (web)
+    1. Pedí el mensaje y la hora exacta. Con DevTools (F12 → Network) identificá el request que falla y su código HTTP.
+    2. Si el código es 4xx, el problema suele estar en el pedido: 401/403 son sesión o permisos; 404 es una ruta o recurso
+       inexistente; 422 son datos inválidos.
+    3. Si es 5xx, el problema está del lado del servidor: 500 es un error de la app; 502/504, un intermediario o un tiempo
+       agotado; 503, un servicio no disponible.
+    4. ¿Le pasa a otros usuarios? Si sí, revisá el monitoreo y la página de estado, y considerá un incidente mayor.
+    5. ¿Se puede reproducir con otro usuario o con otros datos? Aísla si es un problema de datos de ese usuario.
+    6. Escalá con el ID de request o correlación, el código, la hora con zona horaria y los pasos (T-07 (p. 70)).
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                        90
+  REFERENCIA RÁPIDA
+  Árbol · «Está lento»
+    1. ¿Lento qué? ¿Todo el equipo, una aplicación, la red, un sitio?
+    2. Equipo: Administrador de tareas. ¿CPU, memoria o disco al 100 %? ¿Qué proceso?
+    3. Disco: ¿espacio libre menor al 10 %? ¿Disco mecánico con errores?
+    4. Red: ¿lento solo en sitios externos o también en internos? Medí con una prueba de velocidad y ping con tiempos.
+    5. Aplicación: ¿lento para todos? Es del servidor. ¿Solo para uno? Es del equipo, el perfil o la red de esa persona.
+    6. ¿Desde cuándo? Correlacioná con actualizaciones, programas nuevos o cambios de ubicación.
+
+
+  REFERENCIA RÁPIDA
+
+  Árbol · «No imprime»
+    1. ¿Una persona o todas? Si son todas, el problema está en la impresora o en el servidor de impresión.
+    2. ¿La impresora está encendida, con papel, sin atasco y sin errores en el panel?
+    3. ¿Responde en la red? ping a su IP y abrí su página web de administración.
+    4. ¿La cola del equipo tiene trabajos trabados? Vaciala y reiniciá el servicio de cola de impresión (Print Spooler).
+    5. ¿El driver es el correcto? Reinstalá el driver o usá uno universal.
+    6. ¿Imprime una página de prueba desde la impresora? Si imprime, el problema está entre el equipo y la impresora.
+
+
+  REFERENCIA RÁPIDA
+
+  Árbol · «No me llegan los correos»
+    1. ¿No llega nada o falta un correo en particular? ¿Envía bien?
+    2. Revisá carpetas de spam o correo no deseado, la cuarentena y las reglas del buzón.
+    3. ¿El buzón está lleno? Revisá la cuota.
+    4. Usá el seguimiento de mensajes (message trace) en la consola de administración para ver si el correo llegó al servidor.
+    5. Si el remitente es externo, pedile el rebote (NDR) completo: el código explica el motivo.
+    6. ¿Funciona en la web pero no en Outlook? El problema es el cliente: perfil, caché o sincronización.
+
+
+
+Trampas mentales             P
+
+
+ Trampa                     Qué pasa                                                  Antídoto
+
+ Sesgo de confirmación      Buscás solo lo que confirma tu primera idea               Preguntate qué observarías si estuvieras equivocado
+
+ Anclaje                    Te quedás con la primera explicación que escuchaste       Listá al menos dos causas posibles antes de probar
+
+ Muchos cambios a la vez    Se arregla y no sabés por qué (o se rompe otra cosa)      Un cambio por vez, anotado
+
+ Confiar en el reporte      «Ya reinicié» no siempre es cierto                        Verificá con amabilidad, viéndolo
+
+ Saltar la documentación    La próxima vez empezás de cero                            Documentá antes de cerrar, no después
+
+
+
+Causa raíz: 5 porqués e Ishikawa                  P
+
+
+5 porqués: preguntar «¿por qué?» encadenado hasta llegar a una causa sobre la que se pueda actuar.
+
+ Pregunta                                         Respuesta
+
+ ¿Por qué no se pudo facturar?                    El ERP no respondía
+
+ ¿Por qué no respondía?                           El disco del servidor se llenó
+
+ ¿Por qué se llenó?                               Los logs crecieron sin control
+
+ ¿Por qué crecieron?                              La rotación de logs se desactivó en la última actualización
+
+ ¿Por qué no se detectó?                          No había alerta de espacio en disco
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                        91
+Acciones: reactivar la rotación (corrige) y crear la alerta de disco (previene). El diagrama de Ishikawa (espina de pescado)
+ordena las causas posibles en categorías como personas, procesos, tecnología, proveedores y entorno, y sirve cuando hay
+muchas causas candidatas.
+
+   EJERCICIO
+   Treinta casos con método
+   Resolvé 30 casos simulados (pedile a un asistente que actúe de usuario y que no te dé la solución). Para cada uno anotá:
+   paso del método en que estabas cuando encontraste la causa, técnica de aislamiento que usaste y cuántas preguntas
+   necesitaste. Al final, buscá patrones: ¿qué preguntas te ahorraron más tiempo?
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                           92

@@ -1,0 +1,188 @@
+II.15 · Seguridad para soporte
+
+
+
+
+La mesa de ayuda tiene las llaves: resetea contraseñas, registra métodos de MFA y otorga permisos. Por eso los
+atacantes la llaman por teléfono. En soporte, la seguridad no es un área aparte: es la forma de hacer cada tarea.
+
+
+Ingeniería social contra la mesa de ayuda                                      P
+
+
+En 2023, varias intrusiones de alto perfil (entre ellas la que sufrió MGM Resorts) empezaron con una llamada a la mesa de
+ayuda de alguien que se hacía pasar por un empleado para conseguir un reseteo de credenciales. Desde entonces, la
+verificación de identidad en soporte se considera un control de seguridad crítico.
+
+Señales de alerta en una llamada o un chat:
+
+        • Urgencia y autoridad («soy gerente, estoy por embarcar, necesito entrar ya»).
+        • Pedido de saltear el procedimiento «por esta vez».
+        • Cambio de teléfono justo antes de pedir un reseteo de MFA.
+        • Datos públicos ofrecidos como prueba de identidad.
+        • Presión emocional o enojo para apurar la decisión.
+
+             REFERENCIA RÁPIDA
+
+             Protocolo de verificación de identidad
+
+                        Situación                                        Verificación mínima recomendada
+
+                        Reseteo de contraseña con el usuario conectado   Confirmación desde un método de MFA ya registrado
+                        en otro dispositivo
+
+                        Reseteo de contraseña sin acceso a nada          Llamada de vuelta al número registrado en RR. HH. (no al que da quien llama) y
+                                                                         aprobación del jefe directo
+
+                        Restablecer o registrar un método de MFA         Presencial con documento, o videollamada con el jefe directo presente y lla-
+                                                                         mada de vuelta
+
+                        Pedido de un tercero «en nombre de» un usuario   No se atiende sin aprobación registrada del responsable
+
+                        Pedido urgente de un ejecutivo                   El mismo procedimiento: la urgencia no saltea pasos
+
+                        Datos que no prueban identidad                   Nombre, legajo, DNI, fecha de nacimiento, correo, puesto: son públicos o fáciles
+                                                                         de conseguir
+
+
+
+El procedimiento exacto lo define cada empresa. El principio es siempre el mismo: verificar por un canal que el atacante no
+controla.
+
+
+Contraseñas y MFA                                  P
+
+
+   H · verificado 2026-12-04 · pages.nist.gov/800-63-4 La guía NIST SP 800-63B, revisión 4 (agosto de 2025), es la referencia
+más citada para políticas de contraseñas:
+
+        • Mínimo de 15 caracteres cuando la contraseña es el único factor; 8 cuando forma parte de una autenticación multifactor.
+        • Aceptar al menos 64 caracteres, espacios y Unicode, y permitir pegar (para usar gestores de contraseñas).
+        • No exigir reglas de composición («una mayúscula, un número y un símbolo»).
+        • No forzar cambios periódicos: cambiar solo ante indicios de compromiso.
+        • Rechazar contraseñas comunes o filtradas en brechas conocidas.
+
+             M I TO Y R E A L I DA D
+
+             «Cambiar la contraseña cada 90 días es más seguro»
+             Los cambios forzados producen patrones previsibles (Verano2026!, Otoño2026!) y más reseteos. La recomendación
+             actual es cambiarla solo ante sospecha de compromiso. Muchas empresas todavía exigen la rotación: aplicá la política
+             vigente y, si te consultan, explicá la recomendación actual con la fuente.
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                        108
+  Método de MFA                                  Resistencia al       Comentario
+                                                 phishing
+
+  Llaves FIDO2 y passkeys                        Alta                 El objetivo a mediano plazo
+
+  Windows Hello para empresas, autenticación     Alta                 Atados al dispositivo
+  por certificado
+
+  App con número a confirmar (number matching)   Media                Reduce los ataques por cansancio de notificaciones
+
+  Código temporal (TOTP) en una app              Media-baja           Un sitio falso puede pedirlo y usarlo en tiempo real
+
+  Notificación de aprobar o rechazar             Baja                 Vulnerable al bombardeo de notificaciones
+
+  SMS o llamada de voz                           Baja                 Expuesto al robo de línea (SIM swapping); NIST lo trata como au-
+                                                                      tenticador restringido
+
+
+
+Phishing: reconocerlo y responder                  T
+
+
+   REFERENCIA RÁPIDA
+   Señales de phishing
+     • El remitente no coincide con el dominio real (mirá la dirección, no el nombre visible).
+     • Urgencia o amenaza («tu cuenta se bloquea hoy»).
+     • El destino real del enlace (al pasar el mouse) no coincide con el texto.
+     • Pedido de credenciales, códigos de MFA o pagos.
+     • Adjuntos inesperados: .html, .zip, .iso, documentos con macros.
+     • Pedido de cambiar los datos bancarios de un proveedor (fraude del correo empresarial o BEC).
+     • Un código QR que lleva a una página de inicio de sesión (quishing).
+     • Una llamada que pide aprobar una notificación de MFA.
+
+
+R E C E TA
+Un usuario hizo clic en un enlace de phishing
+  1. Calmá al usuario: avisar rápido es lo correcto y no hay culpa.
+  2. Preguntá qué hizo exactamente: ¿solo abrió el enlace? ¿escribió la contraseña? ¿aprobó un MFA? ¿descargó algo?
+  3. Si escribió credenciales: reseteá la contraseña, revocá las sesiones y revisá los métodos de MFA registrados (los
+     atacantes agregan los suyos).
+  4. Revisá las reglas de la bandeja de entrada: un reenvío automático o una regla que borra correos es una señal clásica de
+     cuenta comprometida.
+  5. Si descargó o ejecutó algo: desconectá el equipo de la red y escalá a Seguridad.
+  6. Reportá el correo con el botón de reporte o según el procedimiento, para que se bloquee para todos.
+  7. Documentá cada paso en el ticket, con horarios.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                     109
+Ransomware: lo que hace el primer nivel                      T
+
+
+  AT E N C I Ó N
+
+  Ante señales de ransomware
+  Señales: archivos con extensiones extrañas, una nota de rescate, archivos que no abren en varias carpetas, un antivirus
+  que se desactiva solo.
+
+    1. Aislá el equipo: desconectá el cable y el Wi-Fi. Si podés, no lo apagues (se pierde evidencia en memoria), salvo que el
+        procedimiento de tu empresa indique otra cosa.
+    2. Avisá de inmediato a Seguridad o a tu supervisor, por teléfono: es un incidente mayor.
+    3. No borres archivos, no intentes descifrar, no pagues y no contactes a los atacantes.
+    4. Anotá la hora, el usuario, el equipo, lo que viste y lo que hiciste.
+    5. Si el equipo tenía unidades de red conectadas, avisalo: el cifrado puede estar propagándose.
+
+
+
+Mínimo privilegio y cuentas administrativas                       P
+
+
+ • Una cuenta común para el día a día y otra administrativa, separada, solo para administrar.
+ • Privilegios «justo a tiempo» cuando la plataforma lo permite: el rol se activa por un rato, con motivo registrado.
+ • Contraseña de administrador local distinta en cada equipo y rotada automáticamente (Windows LAPS H · verificado
+    2026-12-04 · learn.microsoft.com ).
+
+ • Permisos asignados a grupos, nunca a personas sueltas, con revisión periódica.
+ • Solo lectura para diagnosticar; escritura solo con un cambio aprobado.
+
+
+Acceso remoto           T
+
+
+ • Usá solo las herramientas aprobadas por la empresa (por ejemplo, Asistencia rápida de Windows o la herramienta de tu
+   mesa de ayuda).
+ • Pedí consentimiento, explicá qué vas a hacer y avisá cuando terminás. No abras archivos personales sin necesidad.
+ • Estafa de soporte técnico: alguien llama diciendo ser de Microsoft, del banco o «de sistemas» y pide instalar un programa
+   de acceso remoto. Enseñá a los usuarios cómo los contacta soporte de verdad (por ejemplo, siempre con un número de
+   ticket).
+
+
+Datos personales y confidencialidad                    P
+
+
+H · verificado 2026-12-04 · argentina.gob.ar En Argentina rige la Ley 25.326 de Protección de Datos Personales; los
+
+proyectos de reforma presentados en el Congreso no fueron sancionados. Si atendés clientes de la Unión Europea, aplica
+además el RGPD.
+
+En el día a día:
+
+ • Pedí solo los datos necesarios para resolver.
+ • No copies datos personales en canales abiertos ni en tickets visibles para terceros.
+ • Tapá datos sensibles en las capturas de pantalla.
+ • No saques datos de la empresa a herramientas personales, incluidas las de IA no aprobadas (VII.10 (p. 261)).
+
+   CON IA
+   IA y datos de usuarios
+   Antes de pegar un log o un ticket en un asistente de IA, borrá nombres, correos, IP públicas, tokens y cualquier dato
+   personal, y usá solo herramientas aprobadas por la empresa. Una IA pública no es un lugar seguro para datos de clientes.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                             110

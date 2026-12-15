@@ -1,0 +1,165 @@
+V.10 · Three.js
+
+
+
+
+Three.js es la librería 3D más usada de la web: abstrae WebGL y WebGPU en escenas, cámaras, mallas, materiales y
+luces. H · verificado 2026-12-04 · npm · threejs.org Versión al cierre: three 0.187 (r187). Su renderizador para
+WebGPU recurre solo a WebGL 2 cuando WebGPU no está disponible.
+
+
+Las piezas de una escena                      P
+
+
+         Pieza                                         Qué es
+
+              Scene                                    El contenedor de todo lo que se dibuja
+
+              PerspectiveCamera · OrthographicCamera   El punto de vista, con o sin perspectiva
+
+         Renderizador                                  Dibuja la escena desde la cámara: WebGPURenderer o WebGLRenderer
+
+              Mesh                                     Un objeto visible: geometría más material
+
+         Geometría                                     La forma: vértices, normales, coordenadas de textura
+
+         Material                                      Cómo responde a la luz: color, rugosidad, metalicidad, texturas
+
+         Luces                                         Ambiente, hemisférica, direccional (sol), puntual, foco, de área
+
+              Group                                    Agrupa objetos para moverlos juntos (jerarquía)
+
+         Cargadores                                    Traen modelos y texturas: GLTFLoader , TextureLoader
+
+              Raycaster                                Detecta qué objeto está bajo el puntero
+
+              AnimationMixer                           Reproduce las animaciones de un modelo
+
+
+Convenciones: sistema de coordenadas de mano derecha con el eje Y hacia arriba, y una unidad equivale a un metro (la misma
+convención de glTF).
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                  208
+Una escena mínima con WebGPU                   T
+
+
+  import * as THREE from 'three/webgpu';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+  const renderer = new THREE.WebGPURenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.appendChild(renderer.domElement);
+  await renderer.init();
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+  camera.position.set(0, 1.5, 5);
+
+  const sol = new THREE.DirectionalLight(0xffffff, 2);
+  sol.position.set(3, 5, 2);
+  scene.add(sol, new THREE.AmbientLight(0xffffff, 0.3));
+
+  const malla = new THREE.Mesh(
+    new THREE.TorusKnotGeometry(1, 0.3, 200, 32),
+    new THREE.MeshStandardMaterial({ color: 0x4466ff, roughness: 0.3, metalness: 0.2 })
+  );
+  scene.add(malla);
+
+  const controles = new OrbitControls(camera, renderer.domElement);
+  controles.enableDamping = true;
+
+  let anterior = 0;
+  renderer.setAnimationLoop((t) => {
+    const dt = (t - anterior) / 1000;        // tiempo delta en segundos
+    anterior = t;
+    malla.rotation.y += dt * 0.5;
+    controles.update();
+    renderer.render(scene, camera);
+  });
+
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+
+
+
+Materiales        P
+
+
+ Material                                  Características                                                   Costo
+
+  MeshBasicMaterial                        No reacciona a la luz                                             Muy bajo
+
+  MeshLambertMaterial                      Mate, iluminación simple                                          Bajo
+
+  MeshStandardMaterial                     PBR: rugosidad y metalicidad; el estándar de glTF                 Medio
+
+  MeshPhysicalMaterial                     PBR extendido: barniz, transmisión, iridiscencia                  Alto
+
+ Materiales de nodos y shaders             Comportamiento a medida (V.11 (p. 211))                           Variable
+
+
+Los materiales PBR se ven creíbles con un mapa de entorno: una imagen HDR que ilumina la escena desde todas las
+direcciones. Las sombras en tiempo real son caras: pocas luces que las proyecten, mapas chicos y, cuando se puede, sombras
+horneadas en texturas.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                 209
+Cargar modelos y animaciones                 T
+
+
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+  const draco = new DRACOLoader().setDecoderPath('/draco/');             // copiá los decodificadores a /public/draco
+  const loader = new GLTFLoader().setDRACOLoader(draco);
+
+  const gltf = await loader.loadAsync('/modelos/producto.glb');
+  scene.add(gltf.scene);
+
+  const mixer = new THREE.AnimationMixer(gltf.scene);
+  mixer.clipAction(gltf.animations[0]).play();
+  // En el bucle de animación: mixer.update(dt);
+
+
+
+
+Interacción con el puntero             T
+
+
+  const raycaster = new THREE.Raycaster();
+  const puntero = new THREE.Vector2();
+
+  addEventListener('pointermove', (e) => {
+    puntero.x = (e.clientX / innerWidth) * 2 - 1;              // de píxeles a coordenadas de −1 a 1
+    puntero.y = -(e.clientY / innerHeight) * 2 + 1;
+  });
+
+  // En el bucle:
+  raycaster.setFromCamera(puntero, camera);
+  const impactos = raycaster.intersectObjects(scene.children, true);
+  if (impactos.length) { /* impactos[0].object está bajo el puntero */ }
+
+
+
+
+Liberar memoria          P
+
+
+Three.js no libera solo los recursos de la GPU. Cuando quitás objetos o desmontás una escena, llamá a dispose() en
+geometrías, materiales y texturas, y en el renderizador al cerrar. En aplicaciones de una sola página, olvidarlo produce
+pérdidas de memoria que terminan en cuelgues.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                   210

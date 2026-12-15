@@ -1,0 +1,680 @@
+B · Glosario bilingüe
+
+
+
+
+Los términos de este manual que conviene reconocer en inglés y en español. La columna «Equivalente» muestra la
+forma en español cuando se usa; un guion indica que el término se usa tal cual en inglés o con su sigla. La última
+columna remite a la parte donde se explica. Al final hay una lista inversa con términos de oficina en español y su forma
+en inglés, útil para entrevistas y trabajo con equipos de otros países.
+
+
+A
+         Término                Equivalente                        Definición                                                             Parte
+
+         A/B test               Prueba A/B                         Comparar dos versiones con usuarios reales para ver cuál funciona      IV
+                                                                   mejor
+
+         Acceptance criteria    Criterios de aceptación            Condiciones verificables para dar por terminada una historia           III
+
+         Accessibility (a11y)   Accesibilidad                      Que cualquier persona pueda usar el producto                           IV
+
+         Active Directory       —                                  Directorio de usuarios, equipos y políticas en redes Windows           II
+         (AD)
+
+         Affordance             —                                  Señal de que algo se puede usar de cierta forma                        IV
+
+         Agent                  Agente                             Sistema en el que el modelo decide pasos y herramientas en un ciclo    VII
+
+         Alert                  Alerta                             Aviso automático ante un síntoma en producción                         VI
+
+         API                    Interfaz de programación           Contrato para que dos programas se comuniquen                          I
+
+         APIPA                  —                                  Dirección 169.254.x.x que el equipo se asigna cuando no responde       II
+                                                                   el DHCP
+
+         App Router             —                                  Sistema de rutas por carpetas de Next.js                               I
+
+         ARIA                   —                                  Atributos que agregan semántica accesible al HTML                      IV
+
+         AS-IS / TO-BE          Proceso actual / futuro            Modelos de un proceso antes y después del cambio                       III
+
+         ASN                    Aviso anticipado de envío          Aviso del proveedor con lo que va a llegar al depósito                 III
+
+         ATS                    Sistema de seguimiento de          Software con el que RR. HH. recibe y filtra currículums                VIII
+                                postulantes
+
+         Auto layout            —                                  Disposición automática de Figma, equivalente a flexbox                 IV
+
+
+
+B
+         Término                    Equivalente                Definición                                                                Parte
+
+         Backlog                    —                          Lista ordenada del trabajo pendiente                                      III,
+                                                                                                                                         VIII
+
+         Baseline (web)             —                          Funciones web disponibles en todos los navegadores principales            V
+
+         BEC                        Fraude del correo          Engaño para desviar pagos haciéndose pasar por un proveedor o un          II
+                                    empresarial                directivo
+
+         BitLocker                  —                          Cifrado de disco de Windows                                               II
+
+         Blameless                  Postmortem sin culpables   Análisis de un incidente centrado en sistemas, no en personas             II
+         postmortem
+
+         Blue-green                 Despliegue azul y verde    Dos entornos idénticos para cambiar el tráfico sin cortes                 VI
+         deployment
+
+         BPMN                       —                          Notación estándar para modelar procesos de negocio                        III
+
+         Breakpoint                 Punto de quiebre           Ancho de pantalla donde cambia el diseño                                  IV
+
+         Bug                        Defecto                    Comportamiento que no cumple lo especificado                              II, III
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                             320
+ Término                  Equivalente                       Definición                                                                Parte
+
+ Business Analyst         Analista de negocio               Rol que analiza procesos y necesidades                                    III
+
+
+
+C
+ Término                 Equivalente                             Definición                                                            Parte
+
+ CAB                     Comité de cambios                       Grupo que evalúa y aprueba cambios                                    II
+
+ Cache                   Caché                                   Copia temporal para responder más rápido                              VI
+
+ Canary release          Despliegue gradual                      La versión nueva llega primero a un porcentaje chico de usuarios      VI
+
+ Card sorting            —                                       Técnica en la que las personas agrupan el contenido                   IV
+
+ CDN                     Red de distribución de contenido        Servidores repartidos que sirven el contenido cerca del usuario       VI
+
+ Change request          Pedido de cambio                        Solicitud formal para modificar algo en producción o en el alcance    II, III
+
+ Chunk                   Fragmento                               Parte de un documento que se indexa en un RAG                         VII
+
+ CI/CD                   Integración y despliegue continuos      Automatizar pruebas y despliegues                                     VI
+
+ CIDR                    —                                       Notación de redes con prefijo, como /24                               II
+
+ CLS                     —                                       Métrica de estabilidad visual de Core Web Vitals                      V
+
+ CMDB                    Base de datos de configuración          Registro de activos de TI y sus relaciones                            II
+
+ Commit                  —                                       Registro de un conjunto de cambios en Git                             I
+
+ Component               Componente                              Pieza reutilizable de interfaz                                        I, IV
+
+ Conditional Access      Acceso condicional                      Reglas de Entra ID que permiten o bloquean accesos                    II
+
+ Container               Contenedor                              Aplicación empaquetada y aislada con sus dependencias                 VI
+
+ Container query         —                                       Estilos que dependen del tamaño del contenedor                        IV
+
+ Context engineering     Ingeniería de contexto                  Decidir qué información recibe el modelo en cada paso                 VII
+
+ Context window          Ventana de contexto                     Máximo de tokens que el modelo considera a la vez                     VII
+
+ CORS                    —                                       Mecanismo del navegador que controla pedidos entre dominios           II
+
+ Correlation ID          ID de correlación                       Identificador que acompaña un pedido por todos los servicios          II
+
+ CRM                     —                                       Sistema de gestión de la relación con clientes                        III
+
+ Cross-docking           —                                       Mercadería que entra y sale del depósito sin almacenarse              III
+
+ CSAT                    Satisfacción del cliente                Métrica de satisfacción después de una interacción                    II
+
+ Cubic Bézier            Curva de Bézier cúbica                  Curva con dos puntos de control: easing, SVG, pluma de Figma          V
+
+
+
+D
+ Término               Equivalente                               Definición                                                           Parte
+
+ Daily Scrum           Daily                                     Reunión diaria breve del equipo                                      VIII
+
+ Dark pattern          Patrón oscuro                             Diseño que engaña o manipula a la persona                            IV
+
+ Definition of Done    Definición de terminado                   Criterios para considerar terminado un incremento                    III, VIII
+
+ Delta time            Tiempo delta                              Tiempo entre cuadros, para animar igual a cualquier frecuencia       V
+
+ Deploy                Despliegue                                Publicar una versión en un entorno                                   VI
+
+ Design system         Sistema de diseño                         Decisiones, componentes y documentación compartidos                  IV
+
+ Design token          Token de diseño                           Una decisión de diseño expresada como dato                           IV
+
+ DevTools              Herramientas para desarrolladores         Herramientas del navegador para inspeccionar                         II
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                         321
+ Término                Equivalente                                 Definición                                                  Parte
+
+ DHCP                   —                                           Protocolo que asigna dirección IP y configuración de red    II
+
+ DNS                    —                                           Sistema que traduce nombres en direcciones IP               II
+
+ Dockerfile             —                                           Receta para construir la imagen de un contenedor            VI
+
+ Double Diamond         Doble diamante                              Modelo del proceso de diseño en cuatro fases                IV
+
+ Draw call              Llamada de dibujo                           Orden de dibujo que se envía a la GPU                       V
+
+
+
+E
+ Término                        Equivalente                  Definición                                                         Parte
+
+ Easing                         Curva de aceleración         Cómo varía la velocidad a lo largo de una animación                V
+
+ Edge case                      Caso borde                   Situación límite o poco frecuente                                  III
+
+ Embedding                      —                            Vector numérico que representa el significado de un texto          VII
+
+ Entra ID                       —                            Directorio en la nube de Microsoft, antes llamado Azure AD         II
+
+ Environment variable           Variable de entorno          Configuración que vive fuera del código                            VI
+
+ Epic                           Épica                        Historia grande que agrupa varias historias                        III
+
+ ERP                            —                            Sistema de gestión integral de la empresa                          III
+
+ Error budget                   Presupuesto de error         Cuánto puede fallar un servicio sin romper su SLO                  VI
+
+ Escalation                     Escalamiento                 Pasar un caso a otro nivel o a otro equipo                         II
+
+ Eval                           Evaluación                   Prueba automatizada de un sistema con IA                           VII
+
+
+
+F
+ Término                Equivalente                                 Definición                                                  Parte
+
+ FCR                    Resolución en el primer contacto            Casos resueltos sin escalar ni volver a contactar           II
+
+ Feature flag           Interruptor de función                      Activar o desactivar funciones sin desplegar                VI
+
+ FEFO · FIFO            —                                           Primero vence, primero sale · primero entra, primero sale   III
+
+ Few-shot               Con ejemplos                                Incluir ejemplos de entrada y salida en el prompt           VII
+
+ Fine-tuning            Ajuste fino                                 Seguir entrenando un modelo con datos propios               VII
+
+ Firewall               Cortafuegos                                 Filtro del tráfico de red                                   II
+
+ Flexbox · Grid         —                                           Sistemas de layout de CSS                                   I, IV
+
+ Focus                  Foco                                        El elemento que recibe la entrada del teclado               IV
+
+ Fork                   —                                           Copia de un repositorio bajo otra cuenta                    VIII
+
+ Fragment shader        Shader de fragmentos                        Programa que calcula el color de cada píxel                 V
+
+ Frame budget           Presupuesto por cuadro                      Tiempo disponible para un cuadro: 16,7 ms a 60 Hz           V
+
+
+
+G
+ Término                    Equivalente                Definición                                                               Parte
+
+ Gateway (BPMN)             Compuerta                  Punto de decisión o de trabajo en paralelo                               III
+
+ Gateway (red)              Puerta de enlace           Router por el que se sale a otras redes                                  II
+
+ Gestalt                    —                          Leyes sobre cómo percibimos grupos y formas                              IV
+
+ Gherkin                    —                          Formato Dado, Cuando, Entonces para criterios de aceptación              III
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                  322
+    Término                    Equivalente                 Definición                                                           Parte
+
+    glTF · GLB                 —                           Formato estándar de 3D para la web; GLB es su versión binaria        V
+
+    Golden signals             Señales doradas             Latencia, tráfico, errores y saturación                              II, VI
+
+    GPO                        Directiva de grupo          Configuración aplicada desde Active Directory                        II
+
+    Guardrail                  Control o barrera           Límite a lo que puede hacer un sistema con IA                        VII
+
+
+
+H
+    Término                        Equivalente                    Definición                                                    Parte
+
+    Hallucination                  Alucinación                    Respuesta plausible pero falsa de un modelo                   VII
+
+    Handoff                        Traspaso                       Entrega del diseño a desarrollo                               IV
+
+    HAR                            —                              Archivo con la actividad de red registrada por el navegador   II
+
+    Heuristic evaluation           Evaluación heurística          Revisión de usabilidad guiada por principios                  IV
+
+    Hotfix                         Parche urgente                 Corrección que va directo a producción                        VI
+
+    HTTP status code               Código de estado HTTP          Número que indica el resultado de un pedido                   II
+
+    Hydration                      Hidratación                    Activar en el navegador el HTML generado en el servidor       I
+
+
+
+I
+    Término                Equivalente                           Definición                                                     Parte
+
+    Idempotency            Idempotencia                          Repetir una operación no duplica sus efectos                   VI
+
+    Incident               Incidente                             Interrupción o degradación no planificada de un servicio       II
+
+    Increment              Incremento                            Resultado utilizable de un sprint                              VIII
+
+    INP                    —                                     Métrica de respuesta a las interacciones                       V
+
+    InstancedMesh          Malla instanciada                     Muchas copias de un objeto dibujadas en una sola llamada       V
+
+    Intune                 —                                     Servicio de Microsoft para administrar dispositivos            II
+
+    INVEST                 —                                     Criterios de calidad de una historia de usuario                III
+
+    ITIL                   —                                     Marco de buenas prácticas de gestión de servicios              II
+
+    ITSM                   Gestión de servicios de TI            Prácticas para entregar y sostener servicios de TI             II
+
+
+
+JyK
+    Término            Equivalente                         Definición                                                           Parte
+
+    JQL                —                                   Lenguaje de consultas de Jira                                        II
+
+    JSM                Jira Service Management             Herramienta de mesa de ayuda de Atlassian                            II
+
+    JWT                —                                   Token firmado que lleva datos de la sesión                           II, VI
+
+    Kanban             —                                   Método de trabajo por flujo con límites de trabajo en curso          VIII
+
+    KCS                —                                   Metodología para crear conocimiento mientras se resuelven casos      II
+
+    Kerberos           —                                   Protocolo de autenticación de Active Directory                       II
+
+    Known error        Error conocido                      Problema con causa identificada y workaround                         II
+
+    KTX2               —                                   Formato de textura que se mantiene comprimida en la GPU              V
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                   323
+L
+    Término           Equivalente                  Definición                                                                         Parte
+
+    LAPS              —                            Contraseñas de administrador local únicas por equipo y rotadas                     II
+
+    Latency           Latencia                     Tiempo de respuesta                                                                VI, VII
+
+    LCP               —                            Métrica de carga del contenido principal                                           V
+
+    Lead              Contacto potencial           Persona o empresa interesada en comprar                                            III
+
+    Lerp              Interpolación lineal         Mezcla entre dos valores según un factor de 0 a 1                                  V
+
+    Lethal trifecta   Tríada letal                 Datos privados, contenido no confiable y comunicación externa en un mismo agente   VII
+
+    Lint              —                            Análisis automático de estilo y errores                                            I
+
+    LLM               Modelo de lenguaje           Modelo que genera texto prediciendo tokens                                         VII
+
+    Lockfile          —                            Archivo que fija las versiones exactas de las dependencias                         VI
+
+
+
+M
+    Término            Equivalente                              Definición                                                            Parte
+
+    Major incident     Incidente mayor                          Incidente de alto impacto con un manejo especial                      II
+
+    Master data        Datos maestros                           Datos de referencia compartidos: clientes, artículos, precios         III
+
+    MCP                —                                        Protocolo para conectar aplicaciones de IA con herramientas y datos   VII
+
+    Merge              —                                        Integrar los cambios de una rama en otra                              I
+
+    MFA                Autenticación multifactor                Más de un factor para iniciar sesión                                  II
+
+    Microcopy          Microtextos                              Textos breves de la interfaz                                          IV
+
+    Migration          Migración                                Cambio versionado del esquema de una base de datos                    VI
+
+    Mipmap             —                                        Versiones reducidas de una textura para la distancia                  V
+
+    Mock               Simulación                               Reemplazo controlado de una dependencia en las pruebas                I
+
+    Modal              Diálogo modal                            Ventana que bloquea el resto hasta cerrarla                           IV
+
+    MoSCoW             —                                        Priorización en Must, Should, Could y Won't                           III
+
+    MTTR               Tiempo medio de resolución               Promedio del tiempo hasta resolver                                    II
+
+
+
+NyO
+    Término                          Equivalente                        Definición                                                    Parte
+
+    NAT                              —                                  Traducción de direcciones privadas a una pública              II
+
+    Noise                            Ruido coherente                    Valores aleatorios que cambian suavemente (Perlin, simplex)   V
+
+    Normal map                       Mapa de normales                   Textura que simula relieve                                    V
+
+    OAuth · OpenID Connect           —                                  Estándares de autorización y de identidad                     II, VI
+
+    Observability                    Observabilidad                     Entender un sistema a partir de lo que emite                  VI
+
+    Onboarding · offboarding         Alta · baja                        Procesos de ingreso y salida de personal                      II
+
+    OKLCH                            —                                  Espacio de color con luminosidad perceptual                   IV
+
+    On-call                          Guardia                            Turno de respuesta a incidentes                               II
+
+    OpenTelemetry                    —                                  Estándar abierto para instrumentar aplicaciones               VI
+
+    Order to cash                    De la venta a la cobranza          El ciclo comercial completo                                   III
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                         324
+ Término                          Equivalente                 Definición                                                          Parte
+
+ OU                               Unidad organizativa         Carpeta de Active Directory para ordenar objetos y políticas        II
+
+
+
+P
+ Término                  Equivalente                    Definición                                                           Parte
+
+ Packing                  Empaque                        Embalar, pesar y etiquetar                                           III
+
+ Parallax                 —                              Capas que se mueven a distinta velocidad                             V
+
+ PBR                      Renderizado basado en física   Materiales definidos por rugosidad y metalicidad                     V
+
+ Persona                  —                              Arquetipo de usuario basado en investigación                         IV
+
+ Phishing                 —                              Engaño para robar credenciales o datos                               II
+
+ Picking                  Preparación                    Sacar del depósito lo que pide un pedido                             III
+
+ Pipeline                 —                              Secuencia automatizada de pasos                                      VI
+
+ Placeholder              Texto de ejemplo               Texto que se ve dentro de un campo vacío                             IV
+
+ POD                      Prueba de entrega              Firma, foto o código que confirma una entrega                        III
+
+ Postmortem               —                              Análisis posterior a un incidente                                    II
+
+ Preview deployment       Despliegue de preview          Versión por rama con dirección propia                                VI
+
+ Problem (ITIL)           Problema                       La causa de uno o más incidentes                                     II
+
+ Procure to pay           De la compra al pago           El ciclo de compras                                                  III
+
+ Product Owner            —                              Responsable del valor del producto y del backlog                     III, VIII
+
+ Prompt                   —                              Instrucciones y datos que recibe el modelo                           VII
+
+ Prompt caching           Caché de prompt                Reutilizar prefijos repetidos a menor costo                          VII
+
+ Prompt injection         Inyección de instrucciones     Texto que manipula al modelo para que desobedezca                    VII
+
+ Props                    —                              Datos que recibe un componente                                       I
+
+ Proxy                    —                              Intermediario de red; en Next.js 16, también el archivo proxy.ts     I, II
+
+ Pull request             —                              Pedido para integrar cambios, con revisión                           I
+
+ Putaway                  Ubicación                      Guardar la mercadería en su posición del depósito                    III
+
+
+
+R
+ Término              Equivalente                                   Definición                                                    Parte
+
+ RAG                  Generación aumentada por recuperación         Buscar documentos y dárselos al modelo como contexto          VII
+
+ Rate limit           Límite de uso                                 Máximo de pedidos permitidos por período                      VII
+
+ Raycaster            —                                             Detecta qué objeto 3D está bajo el puntero                    V
+
+ Reduced motion       Movimiento reducido                           Preferencia del sistema para mostrar menos animación          IV, V
+
+ Refinement           Refinamiento                                  Aclarar y preparar historias antes del sprint                 III
+
+ Regression           Regresión                                     Algo que funcionaba y dejó de funcionar                       III
+
+ Release notes        Notas de versión                              Qué cambió en una versión                                     II
+
+ Reranking            Reordenamiento                                Reordenar resultados con un modelo más preciso                VII
+
+ REST                 —                                             Estilo de API basado en recursos y métodos HTTP               II
+
+ Retrospective        Retrospectiva                                 Reunión para mejorar la forma de trabajar                     VIII
+
+ RICE                 —                                             Priorización por alcance, impacto, confianza y esfuerzo       III
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                    325
+ Término             Equivalente                              Definición                                                Parte
+
+ RLS                 Seguridad a nivel de fila                Políticas de Postgres que filtran filas por usuario       VI
+
+ Rollback            Vuelta atrás                             Volver a la versión anterior                              VI
+
+ Root cause          Causa raíz                               El origen último de un problema                           II
+
+ Runbook             —                                        Procedimiento operativo paso a paso                       II
+
+
+
+S
+ Término                 Equivalente                      Definición                                                Parte
+
+ Sandbox                 Entorno aislado                  Ejecución separada, sin acceso a lo sensible              VII
+
+ Scope                   Alcance                          Lo que entra en un proyecto o en una tarea                VIII
+
+ Screen reader           Lector de pantalla               Software que lee la interfaz en voz alta                  IV
+
+ Scrub                   —                                Animación ligada al progreso del scroll                   V
+
+ SDF                     Función de distancia con signo   Distancia a una forma, muy usada en shaders               V
+
+ Secret                  Secreto                          Credencial que no debe exponerse                          VI
+
+ SemVer                  Versionado semántico             Versiones con formato MAYOR.MENOR.PARCHE                  VI
+
+ Server Action           —                                Función de servidor que se invoca desde un formulario     I
+
+ Server Component        Componente de servidor           Componente de React que corre solo en el servidor         I
+
+ Service request         Solicitud de servicio            Pedido estándar a TI                                      II
+
+ Severity                Severidad                        Impacto técnico de un defecto o un incidente              II, III
+
+ Shader                  —                                Programa que corre en la GPU                              V
+
+ Shift-left              Desplazar a la izquierda         Resolver antes y más cerca del usuario                    II
+
+ SKU                     —                                Código único de un artículo                               III
+
+ SLA · SLO · SLI         —                                Acuerdo, objetivo e indicador de nivel de servicio        II, VI
+
+ Smoke test              Prueba de humo                   Verificación rápida de lo crítico después de un cambio    III, VI
+
+ Spec                    Especificación                   Documento que define qué construir                        III, VII
+
+ Sprint                  —                                Ciclo de trabajo de Scrum, de un mes o menos              VIII
+
+ SSPR                    Autoservicio de contraseñas      Reseteo de contraseña por la propia persona               II
+
+ Stagger                 Desfase                          Retraso escalonado entre elementos animados               V
+
+ Stakeholder             Interesado                       Persona afectada por el proyecto o con influencia en él   III
+
+ STAR                    —                                Método para contar experiencias en entrevistas            VIII
+
+ State machine           Máquina de estados               Estados y transiciones permitidas                         III
+
+ Story points            Puntos de historia               Estimación relativa del tamaño                            III
+
+ Streaming               Respuesta progresiva             Enviar la respuesta mientras se genera                    VII
+
+ Structured output       Salida estructurada              Respuesta del modelo con forma garantizada                VII
+
+ Subnet                  Subred                           División de una red IP                                    II
+
+ SUS                     —                                Cuestionario estándar de usabilidad                       IV
+
+ Suspense                —                                Mecanismo de React para esperar datos o código            I
+
+ Swimlane                Carril                           Responsable dentro de un diagrama de procesos             III
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                        326
+T
+ Término                         Equivalente                            Definición                                               Parte
+
+ Three-way match                 Control de tres vías                   Orden de compra, recepción y factura deben coincidir     III
+
+ Ticket                          —                                      Registro de un pedido o de un incidente                  II
+
+ Timeline                        Línea de tiempo                        Secuencia de animaciones                                 V
+
+ TLS                             —                                      Cifrado de las conexiones, la «S» de HTTPS               II
+
+ TMS                             —                                      Sistema de gestión de transporte                         III
+
+ Token (LLM)                     —                                      Unidad de texto que procesa un modelo                    VII
+
+ Tool use                        Uso de herramientas                    El modelo pide ejecutar funciones de tu código           VII
+
+ TPM                             —                                      Chip de seguridad que guarda claves                      II
+
+ Trace                           Traza                                  Recorrido de un pedido por los servicios                 VI
+
+ Trunk-based development         Desarrollo sobre la rama principal     Ramas cortas que se integran seguido                     VI
+
+ TSL                             —                                      Lenguaje de shaders de Three.js, escrito en JavaScript   V
+
+ Tween                           —                                      Animación entre dos estados                              V
+
+
+
+UaZ
+ Término                 Equivalente                            Definición                                                       Parte
+
+ UAT                     Prueba de aceptación de usuarios       Validación final con usuarios clave                              III
+
+ Uniform                 —                                      Dato igual para todo un cuadro en un shader                      V
+
+ Use case                Caso de uso                            Interacción de un actor con el sistema para lograr un objetivo   III
+
+ User story              Historia de usuario                    Necesidad contada desde el punto de vista del usuario            III
+
+ UX writing              Escritura para interfaces              Diseño de los textos de un producto                              IV
+
+ Variant                 Variante                               Versión de un componente                                         IV
+
+ Varying                 —                                      Valor que pasa del vértice al fragmento, interpolado             V
+
+ Vector database         Base vectorial                         Base que busca por similitud de vectores                         VII
+
+ Vertex shader           Shader de vértices                     Programa que ubica los vértices en pantalla                      V
+
+ View Transitions        Transiciones de vista                  API para animar cambios de estado o de página                    V
+
+ VLAN                    —                                      Red lógica separada sobre la misma infraestructura física        II
+
+ VPN                     Red privada virtual                    Conexión cifrada a una red remota                                II
+
+ WAAPI                   —                                      API de animación nativa del navegador                            V
+
+ Wave picking            Preparación por olas                   Liberar pedidos en grupos para preparar                          III
+
+ WCAG                    —                                      Pautas de accesibilidad para el contenido web                    IV
+
+ Webhook                 —                                      Aviso HTTP que un sistema envía a otro cuando pasa algo          II, VI
+
+ WebGL · WebGPU          —                                      APIs gráficas del navegador                                      V
+
+ WIP                     Trabajo en curso                       Tareas empezadas y no terminadas                                 VIII
+
+ Wireframe               —                                      Boceto estructural de una pantalla                               IV
+
+ WMS                     —                                      Sistema de gestión de depósito                                   III
+
+ Workaround              Solución alternativa                   Forma temporal de seguir trabajando                              II
+
+ Workflow                Flujo                                  Secuencia de pasos o de nodos de automatización                  III, VI
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                    327
+Del español de oficina al inglés
+ En español                   En inglés                                 Nota
+
+ Mesa de ayuda                Help desk, service desk
+
+ Ticket, caso, incidencia     Ticket, case, issue
+
+ Caída del sistema            Outage, downtime
+
+ Guardia                      On-call
+
+ Pase a producción            Release, deployment
+
+ Ambiente de pruebas          Test environment, staging
+
+ Relevamiento                 Requirements gathering, elicitation
+
+ Minuta                       Meeting minutes
+
+ Presupuesto, cotización      Quote, estimate
+
+ Orden de compra              Purchase order (PO)
+
+ Remito                       Delivery note, packing slip
+
+ Factura                      Invoice
+
+ Nota de crédito              Credit note, credit memo
+
+ Legajo                       Employee file, personnel record
+
+ Aguinaldo                    Thirteenth-month salary                   Explicalo: no tiene equivalente en muchos
+                                                                        países
+
+ Monotributo                  Simplified tax regime for self-employed   Sin equivalente exacto
+                              workers
+
+ Sueldo bruto · neto          Gross · net salary
+
+ Prepaga                      Private health insurance
+
+ Licencia (por vacaciones o   Leave (vacation, sick leave)              No confundir con license
+ enfermedad)
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                              328

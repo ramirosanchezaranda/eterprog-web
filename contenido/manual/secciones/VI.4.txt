@@ -1,0 +1,68 @@
+VI.4 · Vercel y el despliegue de frontends
+
+
+
+
+Vercel es la plataforma creada por los autores de Next.js para desplegar frontends y funciones con un git push . Sus
+conceptos —previews por rama, funciones, caché en el borde— se repiten en alternativas como Netlify y Cloudflare.
+
+
+Cómo funciona                             P
+
+
+         • Conectás un repositorio y cada push a una rama genera un despliegue de preview con dirección propia; el merge a la
+                        rama principal publica en producción.
+         • Las variables de entorno se definen por entorno: desarrollo, preview y producción.
+         • Las rutas de API y el renderizado del servidor corren como funciones.
+         • El contenido estático y la caché se sirven desde una red de distribución global.
+         • Dominios, DNS y HTTPS se configuran en el panel.
+         • Logs de funciones, analítica y métricas de rendimiento real.
+         • Instant Rollback: volver a un despliegue anterior en segundos.
+
+             npm i -g vercel
+             vercel link                   # vincula la carpeta a un proyecto
+             vercel env pull               # trae las variables de entorno a .env.local
+             vercel                        # despliega una preview
+             vercel --prod                 # despliega a producción
+
+
+    H · verificado 2026-12-04 · vercel.com/pricing El plan Hobby es gratuito y está pensado para uso personal no comercial:
+
+para proyectos de clientes corresponde un plan pago. Los límites de duración de funciones y de transferencia cambian:
+revisalos antes de comprometer una arquitectura.
+
+    H · verificado 2026-12-04 · sitios oficiales Alternativas: Netlify, Cloudflare Pages y Workers, Render, Railway, Fly.io, o un
+
+servidor propio con Docker y una herramienta como Coolify.
+
+
+Salida a producción                             T
+
+
+             P L A N T I L L A T- 2 5
+             Checklist de salida a producción
+             §t-T-25§
+
+
+
+
+                          ☐ Variables de entorno de producción cargadas y validadas; ningún secreto en el código
+                          ☐ Dominio, HTTPS y redirecciones (con y sin www, de http a https)
+                          ☐ Encabezados de seguridad: CSP, HSTS, X-Content-Type-Options , frame-ancestors
+                          ☐ Autenticación y permisos probados con roles reales; RLS activa en toda tabla expuesta
+                          ☐ Copias de seguridad configuradas y una restauración probada
+                          ☐ Migraciones aplicadas y con plan de vuelta atrás
+                          ☐ Monitoreo de errores y logs accesibles (VI.6 (p. 235))
+                          ☐ Analítica y Core Web Vitals medidos (V.14 (p. 217))
+                          ☐ SEO básico: títulos, descripciones, sitemap, robots y Open Graph
+                          ☐ Accesibilidad: auditoría rápida con axe y teclado (IV.11 (p. 175))
+                          ☐ Rendimiento: Lighthouse en móvil
+                          ☐ Páginas de error 404 y 500, y estados vacíos
+                          ☐ Textos legales: privacidad, términos y cookies si corresponde
+                          ☐ Plan de vuelta atrás y contacto de guardia
+                          ☐ Prueba de humo después de publicar
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                                   232

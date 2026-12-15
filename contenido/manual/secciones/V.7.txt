@@ -1,0 +1,105 @@
+V.7 · Motion y Lenis
+
+
+
+
+Motion (antes Framer Motion) es la librería de animación más usada en React: declarativa, con resortes, gestos y
+animaciones de layout. Lenis es una librería liviana de desplazamiento suave que se integra con GSAP. H · verificado
+2026-12-04 · npm Versiones al cierre: motion 15.0 y lenis 1.3.
+
+
+
+Motion en React                         T
+
+
+              "use client";
+              import { motion, AnimatePresence } from "motion/react";
+
+              export function Panel({ abierto, children }) {
+                return (
+                        <AnimatePresence>
+                          {abierto && (
+                           <motion.aside
+                             initial={{ opacity: 0, x: 40 }}
+                               animate={{ opacity: 1, x: 0 }}
+                               exit={{ opacity: 0, x: 40 }}
+                               transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                           >
+                             {children}
+                           </motion.aside>
+                          )}
+                        </AnimatePresence>
+                   );
+              }
+
+
+
+         Concepto                                                Para qué
+
+             initial , animate , exit                            Estados de entrada, reposo y salida
+
+             AnimatePresence                                     Animar componentes que se desmontan
+
+             variants                                            Estados con nombre que se propagan a los hijos, con staggerChildren
+
+             layout y layoutId                                   Animar cambios de layout y elementos compartidos entre vistas
+
+             whileHover , whileTap , whileInView , drag          Gestos e interacción
+
+             useScroll , useTransform , useSpring                Valores ligados al scroll y valores derivados
+
+             <MotionConfig reducedMotion="user">                 Respetar el movimiento reducido en todo el árbol
+
+
+              import { motion, useScroll, useSpring } from "motion/react";
+
+              export function BarraDeProgreso() {
+                   const { scrollYProgress } = useScroll();
+                   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+                   return <motion.div className="barra" style={{ scaleX, transformOrigin: "0%" }} />;
+              }
+
+
+Fuera de React, la misma librería ofrece funciones sueltas:
+
+              import { animate, scroll } from "motion";
+
+              animate(".caja", { x: 100, rotate: 45 }, { duration: 0.6, ease: [0.16, 1, 0.3, 1] });
+              scroll(animate(".barra", { scaleX: [0, 1] }));
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                               201
+Lenis       T
+
+
+  import Lenis from "lenis";
+  import "lenis/dist/lenis.css";
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reducido) {
+    const lenis = new Lenis();
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((tiempo) => lenis.raf(tiempo * 1000));
+      gsap.ticker.lagSmoothing(0);
+  }
+
+
+Sin GSAP, alcanza con new Lenis({ autoRaf: true }) . En React existe el componente ReactLenis , en el paquete
+lenis/react .
+
+  AT E N C I Ó N
+  El desplazamiento suave no es neutro
+  Reemplazar el scroll nativo afecta la accesibilidad y el rendimiento: hay personas que se marean, los atajos de teclado y
+  los enlaces internos pueden comportarse distinto y en dispositivos lentos se nota. Usalo cuando aporta a la experiencia,
+  desactivalo con movimiento reducido y probá teclado, anclas y lectores de pantalla.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                      202

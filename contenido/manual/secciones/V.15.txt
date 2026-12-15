@@ -1,0 +1,73 @@
+V.15 · Accesibilidad en experiencias creativas
+
+
+
+
+Los sitios experimentales suelen estar entre los menos accesibles de la web, y no tiene por qué ser así. Con algunas
+decisiones de diseño, una experiencia inmersiva puede usarse con teclado, con lector de pantalla y con movimiento
+reducido.
+
+
+Movimiento y mareo                          P
+
+
+Algunas personas sienten mareos o náuseas con el parallax, los zooms y los movimientos de gran escala. Tres criterios de
+WCAG aplican directamente:
+
+        Criterio                                    Nivel   Qué exige
+
+        2.3.1 Tres destellos                        A       Nada destella más de tres veces por segundo
+
+        2.2.2 Pausar, detener, ocultar              A       Lo que se mueve solo durante más de 5 segundos se puede pausar
+
+        2.3.3 Animación por interacción             AAA     El movimiento disparado por la interacción se puede desactivar
+
+
+   prefers-reduced-motion: reduce no significa «sin animación»: significa reemplazar el movimiento grande por fundidos y
+conservar la respuesta a las acciones.
+
+             const consulta = matchMedia('(prefers-reduced-motion: reduce)');
+             let reducido = consulta.matches;
+             consulta.addEventListener('change', (e) => { reducido = e.matches; });
+
+
+
+        Efecto                                                           Alternativa con movimiento reducido
+
+        Parallax y zooms grandes                                         Desactivarlos o reducirlos al mínimo
+
+        Transiciones de página con desplazamiento                        Un fundido corto
+
+        Animaciones automáticas en bucle                                 Detenidas, con un botón para reproducir
+
+        Desplazamiento suave                                             El scroll nativo
+
+        Escena 3D que gira sola                                          Quieta; gira solo cuando la persona interactúa
+
+        Texto que se arma letra por letra                                Aparece completo
+
+
+
+Contenido en canvas y WebGL                             T
+
+
+        • El contenido importante (títulos, textos, enlaces) existe en HTML; el canvas lo acompaña.
+        • Un canvas con información lleva role="img" y un aria-label ; si es decorativo, aria-hidden="true" .
+        • Las interacciones 3D (elegir un color, rotar un producto) tienen equivalentes en botones HTML usables con teclado.
+        • El foco visible y el orden lógico también valen en sitios experimentales.
+        • Un cursor personalizado no reemplaza al del sistema sin alternativa ni rompe la selección de texto.
+        • El texto sobre video o WebGL necesita un fondo o una sombra que asegure el contraste mínimo.
+
+
+Cargas, audio y control                         T
+
+
+        • La pantalla de carga muestra progreso real, permite saltarla y nunca tapa contenido de texto.
+        • Nunca reproduzcas audio automáticamente; dejá un control visible para silenciar.
+        • Un botón global de pausa detiene toda la animación.
+        • Si el dispositivo no soporta WebGL o WebGPU, o es muy lento, mostrá una imagen o un video de reemplazo.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                       219

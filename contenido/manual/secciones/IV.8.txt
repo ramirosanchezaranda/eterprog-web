@@ -1,0 +1,147 @@
+IV.8 · Patrones de interfaz
+
+
+
+
+Un patrón es una solución probada a un problema que se repite. Usar patrones conocidos no es falta de creatividad: es
+respetar lo que la persona ya sabe hacer y reservar la originalidad para donde aporta valor.
+
+
+Navegación                       T
+
+
+        Patrón                            Cuándo usarlo                              Cuidado con
+
+        Barra superior                    Sitios con pocas secciones                 Cómo colapsa en móvil
+
+        Barra lateral                     Aplicaciones con muchas secciones          Contraerla, no esconderla sin aviso
+
+        Barra inferior en móvil           De tres a cinco destinos principales       No más de cinco
+
+        Pestañas                          Vistas hermanas de un mismo contexto       No sirven para pasos en secuencia
+
+        Menú «hamburguesa»                Navegación secundaria o en móvil           Esconde opciones y baja su descubrimiento
+
+        Migas de pan                      Jerarquías profundas                       Complementan la navegación, no la reemplazan
+
+        Búsqueda                          Mucho contenido                            Sugerencias, tolerancia a errores de tipeo, «sin resultados» útil
+
+        Asistente por pasos               Procesos largos                            Mostrar el progreso y permitir volver
+
+
+
+Formularios                       P
+
+
+        1. Una sola columna.
+        2. Etiquetas visibles arriba del campo: el texto de ejemplo (placeholder) no reemplaza a la etiqueta.
+        3. Campos relacionados agrupados.
+        4. Lo opcional (o lo obligatorio) marcado de forma consistente.
+        5. El tipo de campo correcto: type="email" , inputmode="numeric" y autocomplete .
+        6. Validación al salir del campo, no mientras se escribe, con el mensaje junto al campo.
+        7. Botón principal con el verbo de la acción.
+        8. Ante un error, nunca se borra lo cargado.
+
+
+               <label for="cuit">CUIT</label>
+               <input id="cuit" name="cuit" inputmode="numeric" autocomplete="off"
+                      aria-describedby="cuit-ayuda cuit-error" aria-invalid="true">
+               <p id="cuit-ayuda">11 números, sin guiones.</p>
+               <p id="cuit-error" class="error">El CUIT tiene 10 números. Revisá que estén los 11.</p>
+
+
+
+               REFERENCIA RÁPIDA
+
+               Valores de autocomplete más usados
+
+                Campo                                                            Valor
+
+                Nombre completo · nombre · apellido                              name · given-name · family-name
+
+                Correo · teléfono                                                email · tel
+
+                Dirección · código postal · país                                 street-address · postal-code · country-name
+
+                Organización · cargo                                             organization · organization-title
+
+                Usuario · contraseña actual · contraseña nueva                   username · current-password · new-password
+
+                Código de un solo uso (SMS o app)                                one-time-code
+
+                Tarjeta: número · vencimiento · titular                          cc-number · cc-exp · cc-name
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                                        168
+Respuesta del sistema                 T
+
+
+ Patrón                               Cuándo usarlo
+
+ Aviso breve (toast)                  Confirmación no crítica; con «Deshacer» cuando aplica
+
+ Banner                               Un estado persistente de la página o del sistema
+
+ Diálogo modal                        Una decisión que bloquea; en las destructivas, el botón nombra la acción
+
+ Mensaje junto al campo               Errores de un dato puntual
+
+ Esqueleto                            Carga de contenido cuya estructura se conoce
+
+ Indicador de progreso                Operaciones de más de un segundo; con porcentaje si se conoce
+
+ Interfaz optimista                   Acciones que casi siempre salen bien (marcar como leído); se revierte si falla
+
+
+Para acciones reversibles, deshacer es mejor que pedir confirmación: el diálogo de «¿Estás seguro?» se vuelve un clic
+automático, mientras que deshacer protege sin interrumpir.
+
+
+Tablas y datos           T
+
+
+ • Números alineados a la derecha y con cifras tabulares; texto a la izquierda.
+ • Encabezados fijos, ordenamiento y filtros visibles.
+ • Paginación cuando importa la posición; desplazamiento infinito solo para contenido de exploración.
+ • Acciones masivas con selección clara y contador.
+ • En móvil: tarjetas, o desplazamiento horizontal con la primera columna fija.
+
+
+Patrones para interfaces con IA                    T
+
+
+ Patrón                                                          Para qué
+
+ Entrada en lenguaje natural con sugerencias                     Evitar la página en blanco
+
+ Respuesta progresiva (streaming)                                Dar señal inmediata de que el sistema trabaja
+
+ Fuentes y citas visibles                                        Permitir verificar y generar confianza
+
+ Límites e incertidumbre explícitos                              Expectativas realistas
+
+ Editar, regenerar y comparar                                    Control sobre el resultado
+
+ Confirmación antes de actuar                                    Agentes que envían, compran o borran: decide la persona
+
+ Historial y deshacer                                            Recuperarse de errores
+
+ Valoración de respuestas                                        Mejorar el sistema con datos reales
+
+ Identificar lo generado por IA                                  Transparencia y cumplimiento legal (VII.12 (p. 265))
+
+
+  AT E N C I Ó N
+
+  Patrones oscuros
+  Ocultar el costo total hasta el final, dificultar la baja de una suscripción, avergonzar a quien rechaza una oferta o agregar
+  productos al carrito sin pedirlo son patrones oscuros. Además de destruir la confianza, varios están prohibidos en
+  distintas jurisdicciones; por ejemplo, la Ley de Servicios Digitales de la Unión Europea los prohíbe en plataformas en
+  línea.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                 169

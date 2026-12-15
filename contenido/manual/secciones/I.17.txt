@@ -1,0 +1,172 @@
+I.17 · Testing moderno
+
+
+
+
+Las pruebas automatizadas son la red que permite cambiar código sin miedo, sea tuyo, de un compañero o de un
+agente de IA. Este capítulo actualiza la sección de testing de la Parte I con las herramientas actuales y con criterios
+sobre qué conviene probar. H · verificado 2026-12-04 · npm · pypi Versiones al cierre: Vitest 5.1, Playwright 1.65 y
+pytest 9.2.
+
+
+Qué probar y cuánto                         P
+
+
+         Tipo                Qué verifica                                                       Velocidad      Cantidad
+
+         Análisis            Tipos y reglas (TypeScript, ESLint, Ruff)                          Instantánea    En todo el código
+         estático
+
+         Unitarias           Funciones y componentes aislados                                   Milisegundos   Muchas, sobre la lógica
+                                                                                                               importante
+
+         Integración         Partes que trabajan juntas: componente con su API simulada, end-   Segundos       Las más rentables en aplicacio-
+                             point con su base                                                                 nes web
+
+         De punta a          Flujos completos en un navegador real                              Segundos a     Pocas, sobre los flujos críticos
+         punta                                                                                  minutos
+
+
+Probá comportamiento, no implementación: lo que ve y hace la persona o lo que devuelve la función, no cómo está escrita
+por dentro. Cada error corregido merece una prueba que lo reproduzca. La cobertura es un indicador, no un objetivo: un 100
+% de cobertura con pruebas que no verifican nada no protege nada.
+
+
+Vitest                T
+
+
+              // precio.ts
+              export function aplicarDescuento(total: number, tipo: "mayorista" | "minorista", cantidad: number): number
+              {
+                if (total < 0) throw new Error("El total no puede ser negativo");
+                const porcentaje = tipo === "mayorista" && cantidad >= 50 ? 0.1 : 0;
+                return Math.round(total * (1 - porcentaje) * 100) / 100;
+              }
+
+
+
+              // precio.test.ts
+              import { describe, it, expect } from "vitest";
+              import { aplicarDescuento } from "./precio";
+
+              describe("aplicarDescuento", () => {
+                it("aplica 10 % a mayoristas desde 50 unidades", () => {
+                  expect(aplicarDescuento(1000, "mayorista", 50)).toBe(900);
+                });
+
+                it.each([
+                  ["mayorista", 49, 1000],
+                  ["minorista", 100, 1000],
+                ] as const)("no descuenta a %s con %i unidades", (tipo, cantidad, esperado) => {
+                  expect(aplicarDescuento(1000, tipo, cantidad)).toBe(esperado);
+                });
+
+                it("rechaza totales negativos", () => {
+                  expect(() => aplicarDescuento(-1, "minorista", 1)).toThrow("negativo");
+                });
+              });
+
+
+
+Observá que las pruebas salen de la tabla de decisión de III.3 (p. 125): el límite de 49 y 50 unidades es exactamente un caso de
+valores límite.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                                58
+Componentes con Testing Library                  T
+
+
+  import { render, screen } from "@testing-library/react";
+  import userEvent from "@testing-library/user-event";
+  import { it, expect } from "vitest";
+  import { Contador } from "./Contador";
+
+  it("incrementa al hacer clic en Sumar", async () => {
+    render(<Contador />);
+    await userEvent.click(screen.getByRole("button", { name: /sumar/i }));
+    expect(screen.getByText("1")).toBeInTheDocument();
+  });
+
+
+
+Buscá los elementos como los encuentra una persona —por rol, por etiqueta, por texto visible— y no por clases o
+identificadores internos: la prueba queda más robusta y, de paso, verifica la accesibilidad (IV.11 (p. 175)). El comparador
+ toBeInTheDocument requiere importar @testing-library/jest-dom/vitest en el archivo de configuración de las pruebas.
+
+
+Playwright        T
+
+
+  import { test, expect } from "@playwright/test";
+
+  test("un usuario puede crear un ticket", async ({ page }) => {
+    await page.goto("/tickets/nuevo");
+    await page.getByLabel("Título").fill("La impresora del tercer piso no imprime");
+    await page.getByLabel("Descripción").fill("Desde las 10 no imprime nadie del área.");
+    await page.getByRole("button", { name: "Crear ticket" }).click();
+    await expect(page.getByRole("status")).toContainText("Ticket creado");
+  });
+
+
+
+ Comando                                                           Para qué
+
+  npx playwright test                                              Ejecutar todas las pruebas
+
+  npx playwright test --ui                                         Modo interactivo para depurar
+
+  npx playwright codegen http://localhost:3000                     Grabar acciones y generar el código
+
+  npx playwright show-trace trace.zip                              Ver una ejecución paso a paso, con capturas y red
+
+
+
+pytest     T
+
+
+  import pytest
+  from fastapi.testclient import TestClient
+  from app.main import app
+
+  cliente = TestClient(app)
+
+  @pytest.mark.parametrize("titulo, codigo", [("Impresora sin tóner", 201), ("Mal", 422)])
+  def test_crear_ticket(titulo, codigo):
+      r = cliente.post("/tickets", json={"titulo": titulo, "descripcion": "Detalle"})
+       assert r.status_code == codigo
+
+  @pytest.fixture
+  def ticket_creado():
+       r = cliente.post("/tickets", json={"titulo": "Sin acceso a la VPN", "descripcion": "Error 809"})
+       return r.json()
+
+  def test_obtener(ticket_creado):
+      r = cliente.get(f"/tickets/{ticket_creado['id']}")
+      assert r.json()["titulo"] == "Sin acceso a la VPN"
+
+
+Opciones útiles: pytest -q (salida breve), pytest -k vpn (solo las pruebas que coinciden), pytest --lf (solo las que
+fallaron la última vez) y pytest -x (frenar en el primer error).
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                       59
+Desarrollo guiado por pruebas                T
+
+
+El ciclo rojo, verde, refactorizar: escribís una prueba que falla, escribís el mínimo código para que pase y después mejorás el
+código con la prueba como red. No hace falta aplicarlo siempre, pero es muy útil para lógica con reglas (cálculos, validaciones,
+estados) y para corregir errores: primero la prueba que reproduce el error, después la corrección.
+
+   CON IA
+
+   Pruebas y agentes de código
+   Pedirle a la IA casos de prueba a partir de los criterios de aceptación es una gran forma de encontrar bordes que no viste.
+   Lo que nunca hay que aceptar es que un agente modifique una prueba para que pase: si la prueba estaba bien, el que
+   tiene que cambiar es el código (T-29 (p. 260)).
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                60

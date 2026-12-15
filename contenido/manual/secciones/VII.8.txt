@@ -1,0 +1,126 @@
+VII.8 · MCP: Model Context Protocol
+
+
+
+
+MCP es un protocolo abierto para conectar aplicaciones de IA con herramientas y datos externos de forma estándar:
+un servidor MCP escrito una vez funciona con cualquier cliente compatible, ya sea un asistente de chat, un editor o un
+agente de código.
+
+
+Arquitectura                    P
+
+
+          Pieza           Qué es                                                        Ejemplo
+
+          Host            La aplicación con IA que usa la persona                       Un asistente de chat, un editor, tu agente
+
+          Cliente         El conector dentro del host, uno por servidor                 —
+
+          Servidor        Expone capacidades                                            Servidores de Jira, de una base de datos, de Figma
+
+
+          Lado         Primitivas
+
+          Servi-       Herramientas (acciones que el modelo invoca), recursos (datos que el host puede leer) y prompts (plantillas que la persona
+          dor          elige)
+
+          Cliente      Sampling (el servidor pide una generación al modelo del host), roots (límites del sistema de archivos) y elicitation (pedirle datos
+                       a la persona)
+
+
+Los transportes son stdio para servidores locales y Streamable HTTP para remotos; los servidores remotos usan OAuth para
+autorizar.
+
+   H · verificado 2026-12-04 · modelcontextprotocol.io · pypi · npm Anthropic creó MCP en noviembre de 2024 y lo donó a la
+Agentic AI Foundation de la Linux Foundation, creada el 9 de diciembre de 2025. Las versiones de la especificación se
+identifican por fecha; la vigente al cierre es la 2026-07-28. SDK: mcp 2.3 para Python (API de la versión 2) y
+ @modelcontextprotocol/sdk 1.32 para TypeScript.
+
+
+Un servidor en Python                          T
+
+
+           # servidor.py
+           from mcp.server import MCPServer
+
+           mcp = MCPServer("Pedidos")
+
+           @mcp.tool()
+           def estado_pedido(numero: str) -> dict:
+               """Devuelve el estado de un pedido por su número."""
+               return {"numero": numero, "estado": "Despachado", "entrega_estimada": "2026-12-06"}
+
+           @mcp.resource("politica://devoluciones")
+           def politica_devoluciones() -> str:
+               """Política de devoluciones vigente."""
+                   return "Se aceptan devoluciones dentro de los 30 días posteriores a la entrega."
+
+
+
+           uv add "mcp[cli]"
+           uv run mcp dev servidor.py                                                  # inspector para probar el servidor
+           uv run mcp run servidor.py --transport streamable-http                      # servidor HTTP en /mcp
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                                 256
+  import asyncio
+  from mcp import Client
+
+  async def main():
+      async with Client("http://localhost:8000/mcp") as client:
+              resultado = await client.call_tool("estado_pedido", {"numero": "4821"})
+              print(resultado.structured_content)
+
+  asyncio.run(main())
+
+
+Para usarlo desde Claude Code: claude mcp add --transport http pedidos http://localhost:8000/mcp .
+
+
+Diseñar un buen servidor                T
+
+
+ • Herramientas pensadas para tareas, no un endpoint por tabla: buscar_cliente con filtros en lugar de veinte
+   operaciones sueltas.
+ • Las mismas reglas de diseño de herramientas de VII.4 (p. 247): descripciones claras, resultados concisos, errores
+    accionables y paginación.
+ • Resultados estructurados además de texto.
+ • Autorización por usuario y alcances mínimos; nunca reenviar al servicio de fondo el token que recibió el servidor.
+ • Registro de cada llamada.
+
+  AT E N C I Ó N
+
+  Riesgos propios de MCP
+    • Servidores de terceros: un servidor es código que corre con tus credenciales. Instalá solo de fuentes confiables y
+        revisá qué permisos pide.
+    • Herramientas envenenadas: descripciones con instrucciones ocultas dirigidas al modelo.
+    • Inyección indirecta: resultados de herramientas (correos, páginas, tickets) que contienen instrucciones maliciosas.
+    • Exceso de permisos: un token con acceso a todo. Usá alcances mínimos por servidor.
+    • Acciones sin confirmación: exigí aprobación humana para lo irreversible (VII.10 (p. 261)).
+
+
+
+El ecosistema de estándares                  H · 2026-12
+
+
+ H · verificado 2026-12-04 · linuxfoundation.org · agents.md · agentskills.io La Agentic AI Foundation nació el 9 de
+diciembre de 2025 con MCP, goose y AGENTS.md; A2A se sumó el 17 de agosto de 2026, y el 22 de octubre de 2026 se
+incorporaron Agent Skills, Open Responses, OpenEnv y OpenSandbox.
+
+ Estándar          Para qué
+
+ MCP               Conectar agentes con herramientas y datos
+
+ A2A               Comunicación entre agentes
+
+ AGENTS.md         Instrucciones para agentes de código dentro de un repositorio (T-26 (p. 259))
+
+ Agent Skills      Carpetas con un archivo SKILL.md e instrucciones y recursos que el agente carga solo cuando los necesita
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                       257

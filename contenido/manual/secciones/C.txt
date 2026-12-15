@@ -1,0 +1,92 @@
+C · Índice de plantillas
+
+
+
+
+Las plantillas están dentro de los capítulos donde se enseñan. Esta tabla te lleva a cada una. Todas se reproducen
+también en el Cuaderno de consulta rápida imprimible.
+
+          N.º    Plantilla                                                                Capítulo        Página
+
+          T-01   Ticket de incidente                                                      II.8                       85
+
+          T-02   Reporte de bug para desarrollo                                           II.8                       86
+
+          T-03   Artículo de conocimiento (formato KCS)                                   II.4                       72
+
+          T-04   Guion de llamada de soporte                                              II.9                       87
+
+          T-05   Postmortem sin culpables                                                 II.16                      115
+
+          T-06   Respuesta escrita a un cliente enojado                                   II.9                       87
+
+          T-07   Paquete de escalamiento L1 → L2                                          II.3                       70
+
+          T-08   Actualización de incidente mayor                                         II.3                       71
+
+          T-09   Checklist de alta de usuario (onboarding)                                II.12                      101
+
+          T-10   Checklist de baja de usuario (offboarding)                               II.12                      101
+
+          T-11   Runbook                                                                  II.16                      115
+
+          T-12   Minuta de reunión                                                        III.2                      124
+
+          T-13   Historia de usuario                                                      III.4                      129
+
+          T-14   Caso de uso                                                              III.5                      132
+
+          T-15   Caso de prueba                                                           III.9                      148
+
+          T-16   Acta de UAT                                                              III.9                      149
+
+          T-17   Documento de análisis funcional                                          III.10                     150
+
+          T-18   Plan de prueba de usabilidad                                             IV.10                      173
+
+          T-19   Informe de usabilidad                                                    IV.10                      173
+
+          T-20   Ficha de componente                                                      IV.13                      183
+
+          T-21   Checklist de handoff                                                     IV.13                      183
+
+          T-22   Caso de estudio de UI y UX                                               IV.14                      184
+
+          T-23   Especificación de motion                                                 V.3                        192
+
+          T-24   Ficha de pieza del laboratorio                                           V.16                       221
+
+          T-25   Checklist de salida a producción                                         VI.4                       232
+
+          T-26   AGENTS.md o CLAUDE.md                                                    VII.9                      259
+
+          T-27   Especificación para un agente                                            VII.9                      259
+
+          T-28   Set de evaluación                                                        VII.6                      253
+
+          T-29   Revisión de un diff generado con IA                                      VII.9                      260
+
+          T-30   Caso de portfolio                                                        VIII.4                     280
+
+          T-31   Explicación de autor                                                     VIII.4                     280
+
+          T-32   Historia STAR bilingüe                                                   VIII.6                     284
+
+          T-33   Daily escrita                                                            VIII.8                     288
+
+          T-34   Pedido de ayuda                                                          VIII.8                     289
+
+          T-35   Propuesta con retorno de la inversión                                    VIII.9                     290
+
+
+APÉNDICES · EDICIÓN 05                                                                                                329
+ N.º           Plantilla                                    Capítulo   Página
+
+ T-36          Política personal de uso de IA               VIII.8              289
+
+ T-37          Registro de decisión de arquitectura (ADR)   VIII.8              289
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                           330

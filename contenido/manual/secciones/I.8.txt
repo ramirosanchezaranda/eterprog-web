@@ -1,0 +1,278 @@
+I.8 · React 19 y Next.js 16
+
+
+
+
+React y Next.js cambiaron mucho entre 2024 y 2026: las acciones reemplazaron gran parte del manejo manual de
+formularios, los componentes de servidor se volvieron la opción por defecto y la caché pasó a declararse de forma
+explícita. Este capítulo actualiza el capítulo anterior de React (I.7 (p. 29)) con lo que hoy se usa en proyectos nuevos. H
+· verificado 2026-12-04 · npm · react.dev · nextjs.org Versiones al cierre: react 19.3 y next 16.5.
+
+
+
+Lo nuevo de React 19                        T
+
+
+         Novedad                            Para qué sirve
+
+         Acciones                           Funciones asíncronas que manejan solas el estado pendiente, los errores y las actualizaciones optimistas
+
+             <form action={fn}>             El formulario llama a una acción, en el cliente o en el servidor
+
+             useActionState                 Estado, acción y bandera de pendiente de un formulario
+
+             useFormStatus                  Saber, desde un componente hijo, si el formulario se está enviando
+
+             useOptimistic                  Mostrar el resultado esperado mientras se confirma
+
+             use()                          Leer una promesa (con Suspense ) o un contexto, incluso de forma condicional
+
+             ref como prop                  Ya no hace falta forwardRef
+
+         Metadatos en el componente         <title> y <meta> dentro de un componente se ubican en el <head>
+
+             <Activity> (19.2)              Ocultar una parte de la interfaz conservando su estado
+
+             useEffectEvent (19.2)          Leer valores actuales en un efecto sin volver a ejecutarlo
+
+         React Compiler                     Memoización automática: menos useMemo y useCallback manuales
+
+
+
+Formularios con acciones                           T
+
+
+                 // app/contacto/actions.ts
+                 "use server";
+                 import { z } from "zod";
+
+                 const Esquema = z.object({ email: z.email(), mensaje: z.string().min(10) });
+
+                 type Estado = { error?: string; ok?: boolean };
+
+                 export async function enviar(_previo: Estado, formData: FormData): Promise<Estado> {
+                   const datos = Esquema.safeParse(Object.fromEntries(formData));
+                     if (!datos.success) return { error: "Revisá el correo y el mensaje (mínimo 10 caracteres)." };
+                     // Verificar permisos y guardar en la base…
+                     return { ok: true };
+                 }
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                                     32
+  // app/contacto/Formulario.tsx
+  "use client";
+  import { useActionState } from "react";
+  import { enviar } from "./actions";
+
+  export function Formulario() {
+    const [estado, accion, pendiente] = useActionState(enviar, {});
+      return (
+        <form action={accion}>
+            <label htmlFor="email">Correo</label>
+            <input id="email" name="email" type="email" required />
+            <label htmlFor="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" required />
+            <button disabled={pendiente}>{pendiente ? "Enviando…" : "Enviar"}</button>
+            {estado.error && <p role="alert">{estado.error}</p>}
+             {estado.ok && <p role="status">¡Recibimos tu mensaje!</p>}
+           </form>
+      );
+  }
+
+
+
+  AT E N C I Ó N
+  Las Server Actions son endpoints públicos
+  Cualquiera puede llamar a una función marcada con "use server" enviando un pedido HTTP. Validá los datos y verificá
+  la sesión y los permisos dentro de cada acción, igual que en una API.
+
+
+
+use() , <Activity> y useEffectEvent                           T
+
+
+  import { use, Suspense, Activity, useEffect, useEffectEvent } from "react";
+
+  // use(): leer una promesa creada en el servidor y pasada como prop
+  function Comentarios({ promesa }: { promesa: Promise<{ id: number; texto: string }[]> }) {
+      const comentarios = use(promesa);
+      return <ul>{comentarios.map((c) => <li key={c.id}>{c.texto}</li>)}</ul>;
+  }
+  // <Suspense fallback={<p>Cargando…</p>}><Comentarios promesa={promesa} /></Suspense>
+
+  // <Activity>: ocultar sin perder el estado (por ejemplo, un panel con un formulario a medias)
+  // <Activity mode={visible ? "visible" : "hidden"}><PanelLateral /></Activity>
+
+  // useEffectEvent: el efecto depende solo de la sala; el tema se lee actualizado
+  function Sala({ sala, tema }: { sala: string; tema: string }) {
+      const alConectar = useEffectEvent(() => mostrarAviso(`Conectado a ${sala}`, tema));
+      useEffect(() => {
+           const conexion = conectar(sala);
+           conexion.on("connected", alConectar);
+        return () => conexion.disconnect();
+      }, [sala]);
+      return null;
+  }
+
+
+
+
+Componentes de servidor y de cliente                      P
+
+
+                       Componente de servidor (por defecto)                  Componente de cliente ( "use client" )
+
+ Dónde corre           Solo en el servidor                                   En el servidor para el primer HTML y después en el
+                                                                             navegador
+
+ Puede                 Leer la base de datos y secretos, hacer await en el   Usar estado, efectos, eventos y APIs del navegador
+                       componente
+
+ No puede              Usar estado, efectos ni eventos                       Leer secretos ni acceder directo a la base
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                33
+                       Componente de servidor (por defecto)                        Componente de cliente ( "use client" )
+
+ Peso en el            Cero JavaScript propio                                      Su código viaja al navegador
+ navegador
+
+
+La regla: todo es de servidor hasta que necesita interactividad, y la frontera "use client" se pone lo más abajo posible en el
+árbol. Las props que cruzan la frontera tienen que ser serializables. Un componente de servidor puede pasarle a uno de cliente
+otros componentes de servidor como children .
+
+
+Next.js 16: caché explícita             T
+
+
+En Next.js 16, con Cache Components activado, nada se cachea por defecto: lo que querés reutilizar se marca con la directiva
+ "use cache" , y lo dinámico se envuelve en Suspense . El resultado es una página con una cáscara estática que sale al
+instante y huecos dinámicos que se completan después (prerenderizado parcial).
+
+  // next.config.ts
+  import type { NextConfig } from "next";
+
+  const nextConfig: NextConfig = { cacheComponents: true };
+  export default nextConfig;
+
+
+
+  // app/productos/page.tsx
+  import { Suspense } from "react";
+  import { cacheLife, cacheTag } from "next/cache";
+
+  async function getProductos() {
+      "use cache";
+      cacheLife("hours");
+      cacheTag("productos");
+      const res = await fetch("https://api.ejemplo.com/productos");
+      return (await res.json()) as { id: number; nombre: string }[];
+  }
+
+  export default async function Page() {
+      const productos = await getProductos();
+      return (
+           <>
+             <ul>{productos.map((p) => <li key={p.id}>{p.nombre}</li>)}</ul>
+            <Suspense fallback={<p>Cargando tu carrito…</p>}>
+              <Carrito /> {/* lee cookies: es dinámico */}
+             </Suspense>
+           </>
+      );
+  }
+
+
+
+ Situación                                         Comportamiento
+
+ Página sin datos dinámicos                        Se prerenderiza como estática
+
+ Función o componente con "use cache"              Se cachea según cacheLife y se invalida por etiqueta
+
+ Lectura de cookies, encabezados o parámetros      Dinámica: tiene que ir dentro de Suspense
+ de búsqueda
+
+ Invalidar después de una mutación                  updateTag en la acción, para ver el cambio de inmediato; revalidateTag para re-
+                                                   frescar en segundo plano
+
+
+
+Otros cambios de Next.js 16                 H · 2026-12
+
+
+H · verificado 2026-12-04 · nextjs.org/blog
+
+ • Turbopack es el empaquetador por defecto en desarrollo y en producción.
+ • proxy.ts reemplaza a middleware.ts y corre en el runtime de Node.js.
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                    34
+ • params y searchParams son siempre promesas: const { slug } = await params .
+ • Requiere Node.js 20.9 o superior.
+ • El comando next lint se eliminó: se usa ESLint o Biome directamente.
+ • El React Compiler tiene soporte estable con reactCompiler: true .
+ • Para migrar desde la versión 15, el codemod oficial automatiza buena parte del trabajo ( npx @next/codemod@canary
+   upgrade latest ).
+
+
+  // proxy.ts: primer filtro antes de las rutas
+  import { NextResponse, type NextRequest } from "next/server";
+
+  export function proxy(request: NextRequest) {
+      if (!request.cookies.has("sesion")) {
+        return NextResponse.redirect(new URL("/login", request.url));
+      }
+      return NextResponse.next();
+  }
+
+  export const config = { matcher: ["/panel/:path*"] };
+
+
+El proxy es un primer filtro, no la seguridad: la autorización real se verifica donde se leen y escriben los datos.
+
+
+Archivos especiales del App Router                   P
+
+
+  REFERENCIA RÁPIDA
+
+  Convenciones del App Router
+
+      Archivo                                            Para qué
+
+      page.tsx                                           La página de una ruta
+
+      layout.tsx                                         Estructura compartida que se conserva al navegar
+
+      loading.tsx                                        Estado de carga con Suspense automático
+
+      error.tsx                                          Límite de error de la ruta (componente de cliente)
+
+      not-found.tsx                                      Página 404
+
+      route.ts                                           Endpoint HTTP: GET , POST y los demás métodos
+
+      generateMetadata                                   Título y metadatos dinámicos
+
+      generateStaticParams                               Rutas dinámicas que se generan en el build
+
+      (grupo) · [slug] · [...partes]                     Grupo sin URL · segmento dinámico · segmentos múltiples
+
+
+
+   EJERCICIO
+
+   Una mini app actualizada
+   Creá una app con Next.js 16 que liste tickets desde Supabase con "use cache" y etiqueta tickets , un formulario con
+   useActionState que cree tickets validando con Zod e invalide la etiqueta, y un proxy.ts que proteja el panel.
+   Desplegala en Vercel con previews por pull request (VI.4 (p. 232)).
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                       35

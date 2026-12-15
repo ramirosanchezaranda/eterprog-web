@@ -1,0 +1,39 @@
+0.2 · Rutas de lectura
+
+
+
+
+No hace falta leer el manual de corrido. Elegí la ruta según tu objetivo inmediato y volvé al resto cuando lo necesites.
+
+         Objetivo                          Ruta                                                                  Tiempo orientativo a 10 horas por
+                                                                                                                 semana
+
+         Primer trabajo en soporte IT      II completa → III.1 → VIII.4 a VIII.7 → I.15                          8 a 10 semanas
+
+         Application support               II.1 a II.10 → II.11 a II.17 → I.14 → I.15 y I.16 → VI.6 → VIII.4 a   8 a 10 semanas
+                                           VIII.7
+
+         Soporte funcional o analista      III completa → II.1 a II.10 → I.14 → VIII.4 a VIII.7                  6 a 8 semanas
+         junior
+
+         Web y UI junior                   I.1 a I.8 → I.12 y I.13 → IV completa → VI.1 a VI.4 → VIII.4 a        10 a 12 semanas
+                                           VIII.6
+
+         Creative frontend                 IV.2 a IV.5 → V completa → VI.3 y VI.4                                12 semanas o más
+
+         AI engineer                       I.9 a I.11 → VII completa → VI                                        12 semanas o más
+
+         Consulta                          El Cuaderno, el glosario (Apéndice B) y las plantillas (Apén-         Siempre
+                                           dice C)
+
+
+              I D E A C L AV E
+
+              Una ruta por vez
+              Elegí la ruta que te acerca al próximo trabajo, no la más interesante. Las demás no se pierden: se apoyan en lo que vas
+              construyendo y las retomás cuando tengas la primera evidencia publicada.
+
+
+
+
+PARTE 0 · CÓMO USAR ESTE MANUAL · EDICIÓN 05                                                                                                         9
