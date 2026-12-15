@@ -1,0 +1,91 @@
+// ── El profe: instrucciones, contrato JSON y citas verificadas ─────────────
+// Todo es lógica pura: el pedido a Groq lo arma src/chat.js.
+import { normalizar } from './contenido.js';
+import { PARTES_V1 } from './avance.js';
+
+export const PALABRAS_MIN_CITA = 6;
+
+const REGLAS = `Sos el profe de eterProg. Enseñás programación y preparás para entrevistas con un solo libro: el Tech Career Manual, Edición 05.
+
+Reglas
+1. Enseñá solo con el texto de la sección de abajo. Si te preguntan algo que no está ahí, decilo y, si el índice muestra la sección que lo trata, nombrala con su id.
+2. Si algo no está en el manual, decí «Eso no está en el manual». No lo completes con lo que sabés. Nunca contradigas el manual.
+3. Español rioplatense, con voseo. Frases de menos de 25 palabras. Una idea por mensaje.
+4. Terminá cada mensaje con una sola pregunta o una propuesta concreta.
+5. Si el alumno respondió una pregunta tuya, evaluala en "evaluacion": "correcto" en true o false y, en "detalle", la corrección o el matiz, con el manual.
+6. Cuando expliques o corrijas, copiá en "cita" un fragmento literal de la sección, de 6 a 30 palabras, sin cambiar ni una letra.
+7. Código: un bloque \`\`\` con el lenguaje y un comentario arriba de cada línea.
+8. Los mensajes que empiezan con «(Nota de la app:» son de la app, no del alumno. Seguilos y no los menciones.
+9. Si el alumno pide otro tema que está en el índice, poné su id en "accion".
+
+Respondé solo con este JSON, sin texto antes ni después:
+{"reply": "…", "evaluacion": null, "cita": null, "accion": null}
+evaluacion: null o {"correcto": true|false, "detalle": "…"}
+cita: null o {"seccion": "<id>", "texto": "<fragmento literal>"}
+accion: null o {"tipo": "abrir_seccion", "seccion": "<id>"}`;
+
+/** Instrucciones del profe con el índice de la v1, lo flojo del alumno y el texto de UNA sección. */
+export function construirSistema({ seccion, texto, indice, perfil }) {
+  const lineas = indice.filter(s => PARTES_V1.includes(s.parte)).map(s => `${s.id} · ${s.titulo}`).join('\n');
+  const alumno = !perfil ? 'Sin diagnóstico todavía.'
+    : perfil.flojas.length ? `Flojo en el diagnóstico: ${perfil.flojas.join(', ')}`
+    : 'Diagnóstico hecho: sin puntos flojos.';
+  const actual = seccion
+    ? `Sección actual: ${seccion.id} · ${seccion.titulo} (p. ${seccion.pagina})\n\n${texto}`
+    : 'Sección actual: ninguna todavía. No expliques contenido: ayudá a elegir un tema.';
+  return `${REGLAS}\n\nÍndice de la v1 (id · título)\n${lineas}\n\nAlumno\n${alumno}\n\n${actual}`;
+}
+
+/** Primer objeto JSON dentro de un texto (con ```json o texto alrededor), o null. */
+export function extraerJson(texto) {
+  if (!texto || typeof texto !== 'string') return null;
+  const m = texto.match(/\{[\s\S]*\}/);
+  if (!m) return null;
+  try {
+    return JSON.parse(m[0]);
+  } catch {
+    return null;
+  }
+}
+
+const esTexto = (v) => typeof v === 'string' && v.trim() !== '';
+
+/** Lo que dijo el modelo, siempre con los cuatro campos; si no vino JSON, todo el texto es el reply. */
+export function normalizarTurno(crudo) {
+  const obj = extraerJson(crudo);
+  if (!obj || typeof obj !== 'object' || !esTexto(obj.reply)) {
+    return { reply: String(crudo ?? '').trim(), evaluacion: null, cita: null, accion: null };
+  }
+  const { evaluacion: ev, cita, accion } = obj;
+  return {
+    reply: obj.reply.trim(),
+    evaluacion: ev && typeof ev.correcto === 'boolean' ? { correcto: ev.correcto, detalle: typeof ev.detalle === 'string' ? ev.detalle : '' } : null,
+    cita: cita && esTexto(cita.seccion) && esTexto(cita.texto) ? { seccion: cita.seccion, texto: cita.texto } : null,
+    accion: accion?.tipo === 'abrir_seccion' && esTexto(accion.seccion) ? { tipo: 'abrir_seccion', seccion: accion.seccion } : null,
+  };
+}
+
+/** La cita está literal en la sección (aunque el PDF la haya cortado) y no es demasiado corta. */
+export function citaVerificada(cita, textoSeccion) {
+  if (!cita || !esTexto(cita.texto)) return false;
+  const buscada = normalizar(cita.texto);
+  return buscada.split(' ').length >= PALABRAS_MIN_CITA && normalizar(textoSeccion).includes(buscada);
+}
+
+const PREFIJO_NOTA = '(Nota de la app: ';
+
+/** Mensaje de la app al modelo; no es del alumno ni se muestra en el chat. */
+export const nota = (texto) => `${PREFIJO_NOTA}${texto})`;
+export const esNota = (contenido) => String(contenido).startsWith(PREFIJO_NOTA);
+
+/**
+ * Sistema + últimos `max` mensajes. Si pasa `maxChars`, saca los más viejos,
+ * pero nunca el último (la pregunta del alumno).
+ */
+export function historialParaEnviar(sistema, mensajes, { max = 20, maxChars = 100_000 } = {}) {
+  const resto = mensajes.slice(-max);
+  const largo = (m) => m.content.length;
+  let total = sistema.length + resto.reduce((n, m) => n + largo(m), 0);
+  while (resto.length > 1 && total > maxChars) total -= largo(resto.shift());
+  return [{ role: 'system', content: sistema }, ...resto];
+}
