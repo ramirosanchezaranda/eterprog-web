@@ -26,7 +26,7 @@ Plan: `docs/plans/2026-12-14-fase-1-estudio.md`. Se usa sin internet y sin clave
 ## Web (repo `eterprog-web`)
 
 - [x] App de la Fase 1 portada sin Capacitor (2026-12-15, `npm test` y `npm run build` verdes)
-- [ ] Deploy en Vercel (proyecto `eterprog-web`)
+- [x] Deploy en Vercel (2026-12-15, proyecto `eterprog-web`, `eterprog-web.vercel.app`, deployment `dpl_F8Ger5ihge9he6FXB6LHvTyS2T9Y` en READY; sirve el mismo bundle que el build local)
 - [ ] Probar en Chrome y Safari, PC y celular: voz y service worker sin internet
 - [ ] Decidir la fuente de verdad del contenido entre `eterprog` y `eterprog-web`
 
