@@ -5,7 +5,8 @@ let currentUtterance = null;
 // Se suma en cada speak()/stop() para que una lectura vieja no pise a la nueva.
 let generation = 0;
 
-const SPANISH = { locale: 'es-ES', preferredVoices: ['Google español de Estados Unidos', 'Google español'] };
+// Voces preferidas, en orden: rioplatense primero.
+const LOCALES = ['es-AR', 'es-419', 'es-US', 'es-ES'];
 
 /**
  * Clean text before feeding it to the SpeechSynthesis engine.
@@ -16,7 +17,8 @@ const SPANISH = { locale: 'es-ES', preferredVoices: ['Google español de Estados
  */
 export function stripForTts(text) {
   if (!text) return '';
-  const s = String(text);
+  // El código no se lee en voz alta: ni los bloques (también uno cortado a la mitad) ni el de una línea.
+  const s = String(text).replace(/```[\s\S]*?(```|$)/g, ' ').replace(/`[^`\n]*`/g, ' ');
 
   // Use Unicode property escapes — Extended_Pictographic covers every
   // pictographic emoji across all blocks, including supplementals and
@@ -36,14 +38,15 @@ export function initTTS() {
   synth = window.speechSynthesis;
 }
 
-function pickVoice({ locale, preferredVoices = [] }) {
-  const voices = synth?.getVoices?.() || [];
-  const prefix = locale.slice(0, 2);
-  return preferredVoices.map(name => voices.find(v => v.name.includes(name))).find(Boolean)
-    || voices.find(v => v.lang === locale && v.localService)
-    || voices.find(v => v.lang === locale)
-    || voices.find(v => v.lang?.startsWith(prefix))
-    || null;
+/** La mejor voz en español de la lista: es-AR, es-419, es-US, es-ES y, si no, cualquier es-*; null si no hay. */
+export function elegirVoz(voces) {
+  // Android escribe es_AR; se compara siempre con guion.
+  const idioma = (v) => String(v.lang ?? '').replace('_', '-');
+  for (const locale of LOCALES) {
+    const v = voces.find(x => idioma(x) === locale && x.localService) || voces.find(x => idioma(x) === locale);
+    if (v) return v;
+  }
+  return voces.find(x => idioma(x).startsWith('es')) || null;
 }
 
 function speakOne(text, rate, gen) {
@@ -63,8 +66,9 @@ function speakOne(text, rate, gen) {
     };
 
     currentUtterance = new SpeechSynthesisUtterance(clean);
-    currentUtterance.voice = pickVoice(SPANISH);
-    currentUtterance.lang = SPANISH.locale;
+    const voz = elegirVoz(synth.getVoices?.() || []);
+    currentUtterance.voice = voz;
+    currentUtterance.lang = voz?.lang || 'es-AR';
     currentUtterance.rate = rate;
     currentUtterance.pitch = 1;
     currentUtterance.onend = finish;

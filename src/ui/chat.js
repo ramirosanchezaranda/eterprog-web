@@ -11,6 +11,10 @@ import {
 } from '../domain/sesion.js';
 import { seccionDominada } from '../domain/avance.js';
 import { getIntentos, saveIntento, getSetting, setSetting } from '../db.js';
+import { initAudio, startRecording, stopRecording, releaseAudio, transcribe } from '../audio.js';
+
+// El dictado corta solo a los 60 segundos.
+const MAX_DICTADO_MS = 60_000;
 
 const ICONOS_ENTRADA = {
   hablar: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg>',
@@ -19,7 +23,7 @@ const ICONOS_ENTRADA = {
 
 /**
  * `root`: el contenedor del chat. `estudio`: { abrirSeccion, seguir, activa }.
- * `voz`: { hablar(texto), callar() }. `alDiaDePractica()` se llama al llegar a 5 respuestas al profe en el día.
+ * `voz`: { hablar(texto), callar(), activa() } (activa: el profe lee en voz alta cada respuesta). `alDiaDePractica()` se llama al llegar a 5 respuestas al profe en el día.
  * `irAProgreso()` abre la pestaña Progreso.
  */
 export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
@@ -46,6 +50,10 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
   let ocupado = false;
   let diagTerminado = false; // el resumen del diagnóstico sigue en pantalla
   let diaAvisado = false;
+  let grabando = false; // el micrófono está escuchando
+  let transcribiendo = false;
+  let corteDictado = null;
+  let microBloqueado = false; // sin permiso o sin micrófono
 
   const ctx = () => ({ datos: DATOS, contenidos: CONTENIDOS, perfil });
   const sistema = () => construirSistema({ seccion, texto, indice: INDICE_V1, perfil });
@@ -103,6 +111,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
     // Sin conexión, las cartas y los ejercicios siguen andando: se ofrecen todas las secciones que hay.
     const secciones = it.offline
       ? Object.values(CONTENIDOS).map(s => botonChip('cartas', `data-id="${esc(s.id)}"`, `Abrir las cartas de ${esc(s.id)}`)).join('') : '';
+    if (it.sinReintentar) return `<div class="message aviso" role="alert">${esc(it.texto)}</div>`;
     return `<div class="message aviso" role="alert">${esc(it.texto)}
       <div class="chat-chips">${botonChip('reintentar', '', 'Reintentar')}${secciones}</div></div>`;
   }
@@ -115,6 +124,11 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
         : it.tipo === 'aviso' ? htmlAviso(it) : htmlProfe(it, i, i === ultimoProfe)).join('');
     mensajes.scrollTop = mensajes.scrollHeight;
     entrada.querySelector('.chat-enviar').disabled = ocupado;
+    const hablar = entrada.querySelector('.chat-hablar');
+    hablar.classList.toggle('grabando', grabando);
+    hablar.setAttribute('aria-pressed', String(grabando));
+    hablar.setAttribute('aria-label', grabando ? 'Dejar de grabar y enviar' : 'Hablar');
+    hablar.disabled = transcribiendo || microBloqueado;
   }
 
   // ── Conversación ──
@@ -160,6 +174,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
     it.sinCita = !it.fuente && !!(t.evaluacion || t.cita);
     ocupado = false;
     render();
+    if (voz.activa()) voz.hablar(t.reply);
     try {
       await despuesDelTurno(t);
     } catch (err) {
@@ -232,16 +247,63 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
   }
 
   // ── Eventos ──
+  // El alumno manda un mensaje, escrito o dictado.
+  function enviarTexto(dicho) {
+    if (!dicho || ocupado) return;
+    voz.callar();
+    sinAvisos();
+    items.push({ tipo: 'alumno', texto: dicho });
+    return turno(dicho);
+  }
+
   entrada.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const dicho = campo.value.trim();
     if (!dicho || ocupado) return;
     campo.value = '';
-    voz.callar();
-    sinAvisos();
-    items.push({ tipo: 'alumno', texto: dicho });
-    return turno(dicho);
+    return enviarTexto(dicho);
   });
+
+  const avisoDeMicro = (texto) => { sinAvisos(); items.push({ tipo: 'aviso', texto, sinReintentar: true }); render(); };
+
+  // Un toque empieza a grabar; otro toque (o los 60 segundos) corta, transcribe y manda.
+  async function hablar() {
+    if (transcribiendo || microBloqueado || ocupado) return;
+    if (grabando) return dejarDeGrabar();
+    voz.callar();
+    try {
+      await initAudio();
+      startRecording();
+    } catch {
+      microBloqueado = true;
+      releaseAudio();
+      return avisoDeMicro('No pude usar el micrófono. Escribí tu respuesta.');
+    }
+    grabando = true;
+    corteDictado = setTimeout(dejarDeGrabar, MAX_DICTADO_MS);
+    render();
+  }
+
+  async function dejarDeGrabar() {
+    clearTimeout(corteDictado);
+    grabando = false;
+    transcribiendo = true;
+    render();
+    try {
+      const audio = await stopRecording();
+      releaseAudio();
+      const dicho = audio ? (await transcribe(audio)).trim() : '';
+      transcribiendo = false;
+      if (dicho) return enviarTexto(dicho);
+      avisoDeMicro('No te escuché. Probá de nuevo o escribí tu respuesta.');
+    } catch (err) {
+      releaseAudio();
+      transcribiendo = false;
+      avisoDeMicro(err.message);
+    }
+  }
+
+  entrada.querySelector('.chat-hablar').addEventListener('click', hablar);
 
   mensajes.addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-accion]');

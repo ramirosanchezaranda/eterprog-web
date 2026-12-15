@@ -16,6 +16,7 @@ const iconSun = document.getElementById('icon-sun');
 const iconMoon = document.getElementById('icon-moon');
 
 let ttsSpeed = 0.9;
+let vozProfe = true; // el profe lee en voz alta cada respuesta
 let estudio = null; // sesión de estudio (cartas y ejercicios)
 let chat = null; // pestaña Aprender: el chat con el profe
 
@@ -49,6 +50,14 @@ function showSpeed() {
 async function initSettings() {
   ttsSpeed = Number(await getSetting('voz_velocidad')) || 0.9;
   showSpeed();
+  vozProfe = (await getSetting('voz_profe')) !== false;
+  const checkVoz = document.getElementById('settings-voz-profe');
+  checkVoz.checked = vozProfe;
+  checkVoz.addEventListener('change', async () => {
+    vozProfe = checkVoz.checked;
+    if (!vozProfe) stopTTS();
+    await setSetting('voz_profe', vozProfe);
+  });
   settingsTtsSpeed.addEventListener('input', async () => {
     ttsSpeed = Number(settingsTtsSpeed.value);
     ttsSpeedVal.textContent = `${ttsSpeed}x`;
@@ -152,14 +161,14 @@ async function init() {
   initBackup();
   initTabs();
 
-  const voz = { hablar: (texto) => speak(texto, ttsSpeed), callar: stopTTS };
+  const voz = { hablar: (texto) => speak(texto, ttsSpeed), callar: stopTTS, activa: () => vozProfe };
   const onPracticeDay = () => recordPracticeDay(toDateKey(), { type: 'estudio' });
 
   estudio = initEstudio(estudioScreen, {
     speak: (text) => speak(text, ttsSpeed),
     stop: stopTTS,
     onPracticeDay,
-    abrir: () => showScreen(estudioScreen),
+    abrir: () => { stopTTS(); showScreen(estudioScreen); },
     alSalir: (evento) => {
       if (evento.tipo === 'terminar' || evento.tipo === 'progreso') reiniciarCronometro();
       showScreen(setupScreen);
