@@ -20,8 +20,8 @@ La web también se prueba en el celular de Ramiro: OPPO Reno12 F 5G: 12 GB de RA
 
 ## Stack
 
-- Base: copia de eterIng (`github.com/ramirosanchezaranda/etering`). JavaScript sin framework + Vite, IndexedDB, repaso espaciado, racha y reto de 21 días.
-- Servidor: funciones de Vercel en un proyecto propio `eterprog` (no el de eterIng), con su propia clave de Groq.
+- Base: de eterIng (`github.com/ramirosanchezaranda/etering`) se toma solo el estilo. La app es propia: un chat con el profe, cartas y ejercicios, progreso y reto de 21 días. JavaScript sin framework + Vite e IndexedDB.
+- Servidor: funciones de Vercel en el proyecto `eterprog-web` (no el de eterIng), con su propia clave de Groq, que vive solo en Vercel y en `.env`.
 - Modelos de Groq: `openai/gpt-oss-120b` (chat), `openai/gpt-oss-20b` (rápido), `whisper-large-v3` (voz a texto), `qwen/qwen3.8-27b` (imágenes, en preview).
 - Web: sitio estático de Vite en Vercel (proyecto `eterprog-web`). El APK con Capacitor vive en el repo `eterprog`.
 - Gemma en el teléfono: después de la v1.
@@ -32,7 +32,7 @@ Un gasto chico por mes: Groq en plan pago y un servicio de búsqueda para las en
 
 ## Estilo
 
-- Visual: igual que eterIng (tokens en `src/style.css`, tipografía Inter Tight). Bocetos: https://claude.ai/artifact/HDwgcvD1qGHoLjcngWjU7j
+- Visual: el estilo de eterIng (tokens en `src/style.css`, tipografía Inter Tight). Bocetos: https://claude.ai/artifact/HDwgcvD1qGHoLjcngWjU7j
 - Textos y voz del profe: español rioplatense con voseo, directo. Si algo no está en el manual, el profe lo dice en vez de inventarlo.
 - Código mostrado o pedido: un comentario arriba de cada línea; en los ejercicios, Ramiro también escribe comentarios.
 
