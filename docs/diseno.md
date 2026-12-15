@@ -148,6 +148,38 @@ Fecha: 2026-12-15. Ramiro pidió la misma app en el navegador, en PC y en celula
 - Fuente de verdad del contenido: **abierto**. Mientras existan los dos repos (`eterprog` y `eterprog-web`), cada sección nueva hay que cargarla en los dos.
 - Lo que dice este documento sobre el APK sigue valiendo para el repo `eterprog`.
 
+## Rediseño: el profe en el chat (2026-12-15)
+
+Ramiro, al revisar la web: «se copió demasiado de eterIng; yo lo que quería era el estilo, solamente. Necesito que sea un profesor tipo chat para estudiar programación con el libro». Esta sección reemplaza «Plataforma y stack» en lo que se contradigan. Plan: `docs/plans/2026-12-15-profe-en-el-chat.md`.
+
+**De eterIng queda solo el estilo [Ramiro]:** los tokens y las clases de `src/style.css`, Inter Tight y el tema claro y oscuro. Se borra el código para aprender idiomas: idiomas, pronunciación, vocabulario, modos (charla libre, eco, shadowing, entrevista en inglés), roles de trabajo, traducción de la interfaz, clave propia de Groq y proveedor local. Copiar ese código fue decisión de Claude y queda corregida.
+
+**La pantalla principal es el chat con el profe (boceto 1).** Ramiro ya lo había decidido («todo pasa en una conversación con el profe»), pero la Fase 1 armó la lista de secciones con el menú de eterIng.
+
+**Se conserva lo hecho para eterProg:** el formato de contenido y el verificador de citas, la corrección de ejercicios, el avance por parte, las pantallas de carta y ejercicios (bocetos 2 a 4), Progreso (boceto 5), la racha, el reto de 21 días y el servidor que habla con Groq.
+
+Cómo enseña el profe
+- Cada momento de la conversación está anclado en una sección del manual. El profe recibe el texto de esa sección y el índice de la v1, y nada más.
+- Si algo no está en la sección, lo dice y nombra la sección del índice que lo trata. Si no está en el manual, dice que no está.
+- Cada explicación o corrección trae una cita literal de la sección. La app la busca en el texto del manual: si la encuentra, muestra la fuente («Manual · I.2 · p. 15»); si no, muestra «Sin cita del manual».
+- Primera vez: diagnóstico de 5 preguntas, una por sección: I.2, I.4, I.9, I.15 y II.3 **[propuesta]**. Al final, qué está firme, qué está flojo y los temas para elegir.
+- Temas → secciones **[propuesta]**: React I.7–I.8; Python I.9–I.11; Lógica I.1–I.5; Soporte IT II.1–II.17; Problemas de negocio III.1–III.10; Entrevista VIII.1–VIII.10, hasta que la Fase 4 traiga la entrevista de práctica. Cualquier otra sección de la v1 se pide escribiendo.
+- Dentro de un tema, la próxima sección es la primera floja del diagnóstico y, si no hay, la primera sin dominar.
+- Las secciones con cartas y ejercicios (hoy solo I.7) se abren desde el chat y, al terminar, el profe comenta el resultado. Las demás se estudian conversando.
+- Cada respuesta que el profe evalúa se guarda como intento (`<id>-profe`). Una sección sin cartas cuenta como dominada con 3 respuestas correctas **[propuesta]**, y así se mueve la barra de su parte en Progreso.
+- Cuenta como día de práctica también responderle 5 preguntas al profe en el día **[propuesta]**.
+- Voz: como en «Voz», arriba. Whisper siempre en español.
+- Sin internet, el chat lo avisa y ofrece las cartas de las secciones que ya están cargadas.
+
+Pantallas
+- La barra de pestañas del boceto 5 va también arriba del chat **[propuesta]**: el boceto 1 no muestra cómo llegar a Progreso.
+- Practicar y Repaso no se muestran hasta la Fase 4 y la Fase 2 **[propuesta]**: hoy no tienen nada propio de eterProg.
+- Cuando la sección tiene contenido, el mensaje del profe lleva el botón «Abrir las cartas (N)» **[propuesta]**: ningún boceto muestra el paso del chat a la carta.
+
+Stack y repo
+- Sigue JavaScript sin framework con Vite y sin librerías nuevas de interfaz (`src/CLAUDE.md`). Pasar a React o Next.js sería otro plan.
+- `eterprog-web` pasa a ser la fuente de verdad del producto y del contenido **[propuesta]**. El repo `eterprog` (APK) se congela; más adelante el APK puede envolver esta web con Capacitor.
+
 ## Restricciones
 
 La más dura es el procesador del celular: tiene RAM de sobra para Gemma, pero es de gama de entrada y puede hacer lento al profe sin internet.
@@ -164,6 +196,8 @@ La más dura es el procesador del celular: tiene RAM de sobra para Gemma, pero e
 
 Ramiro decidió: nombre eterProg, proyecto principal, absorbe AutoCompleteHelp; APK para Android; v1 con las Partes I, II, III y VIII; Gemma después de la v1; gasto chico por mes para Groq pago y búsqueda; un comentario arriba de cada línea de código; exámenes después de la v1; chat con un profe de IA que habla, como eterIng, mismo estilo visual; el manual es la base de toda la app; diagnóstico, elección de tema, cartas y ejercicios estilo Duolingo; dashboard; voz en presentación, frases de guía y preguntas teóricas; entrevista desde la captura del aviso con búsqueda y tres bloques; Gemma dentro de la app.
 Claude decidió: esquema híbrido; temas → partes; entrevista en español; citas verificadas por script y revisión por muestra; contenido nuevo con APK nuevo; cursos de AutoCompleteHelp fuera de la v1; copia del código de eterIng + Capacitor; contenido armado antes y empaquetado; ejercicios de código sin voz; comparación del aviso con el progreso; devolución al final; qué se trae de AutoCompleteHelp; formato de lógica y negocio.
+
+2026-12-15, Ramiro decidió: de eterIng solo el estilo; la app es un profe en el chat que enseña con el manual. Esto corrige «copia del código de eterIng». Detalle y propuestas de Claude en «Rediseño: el profe en el chat».
 
 Para quien construya
 - El plugin para correr Gemma y el tamaño del modelo, después de medir en el celular.
