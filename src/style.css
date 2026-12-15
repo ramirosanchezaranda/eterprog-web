@@ -113,7 +113,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 22px;
+  padding: 8px 10px 8px 22px;
   position: sticky;
   top: max(8px, env(safe-area-inset-top));
   z-index: 100;
@@ -154,13 +154,14 @@ body {
 }
 
 /* Controles del header que solo existen durante el estudio; ahí se esconden el tema y la configuración. */
-.solo-estudio { display: none; }
-#app.en-estudio .solo-estudio { display: flex; }
-#app.en-estudio #session-timer { display: block; }
-#app.en-estudio #btn-theme, #app.en-estudio #btn-settings { display: none; }
-#app.en-estudio .header-actions { gap: 2px; }
-#app.en-estudio .icon-btn.solo-estudio { position: relative; width: 40px; height: 40px; border-radius: 10px; border: none; background: transparent; box-shadow: none; color: var(--text); }
-#app.en-estudio .icon-btn.solo-estudio::after { content: ''; position: absolute; inset: -2px; } /* área táctil de 44 px */
+#header .solo-estudio { display: none; }
+#app.en-estudio #header .solo-estudio { display: flex; }
+#app.en-estudio #header #btn-theme, #app.en-estudio #header #btn-settings { display: none; }
+/* Botones del header como en los bocetos: 40 px, sin borde ni fondo. */
+.header-actions { gap: 2px; }
+#header .icon-btn { position: relative; width: 40px; height: 40px; border: none; border-radius: 10px; background: transparent; box-shadow: none; color: var(--text-dim); }
+#header .icon-btn:hover { background: var(--surface-2); }
+#header .icon-btn::after { content: ''; position: absolute; inset: -2px; } /* área táctil de 44 px */
 
 /* ── Icon buttons ────────────────────────────────── */
 .icon-btn {
@@ -354,16 +355,16 @@ body {
    centers when it fits and falls back to scrolling when it doesn't.
    Without this, on short viewports (Samsung A01 etc.) the "Start"
    button would be clipped off-screen. */
-#setup-screen {
+#setup-screen { background: var(--bg); }
+#pantalla-progreso {
+  flex: 1;
   padding: 20px 20px max(20px, env(safe-area-inset-bottom));
-  background: var(--bg);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
 #setup-screen.active {
   display: flex;
   flex-direction: column;
-  align-items: center;
 }
 
 .setup-card {
@@ -375,7 +376,7 @@ body {
   max-width: 420px;
   box-shadow: var(--shadow-md);
   transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
-  margin: auto 0;                          /* vertical center when it fits */
+  margin: 0 auto;
 }
 
 .setup-card h2 {
@@ -512,11 +513,10 @@ body {
 
 /* ── Standard phone (<= 480px width) ─────────────── */
 @media (max-width: 480px) {
-  #header { padding: 10px 14px; margin: max(8px, env(safe-area-inset-top)) 8px 0; }
+  #header { padding: 8px 10px 8px 22px; margin: max(8px, env(safe-area-inset-top)) 12px 0; }
   #header h1 { font-size: 1.1rem; }
-  .icon-btn { width: 34px; height: 34px; }
 
-  #setup-screen { padding: 14px 14px max(14px, env(safe-area-inset-bottom)); }
+  #pantalla-progreso { padding: 14px 14px max(14px, env(safe-area-inset-bottom)); }
   .setup-card { padding: 24px 20px; }
   .setup-card h2 { font-size: 1.3rem; }
   .setup-card .subtitle { font-size: 0.85rem; margin-bottom: 20px; }
@@ -533,7 +533,7 @@ body {
   #header h1 { font-size: 1rem; }
   .icon-btn { width: 30px; height: 30px; }
 
-  #setup-screen { padding: 10px 10px max(10px, env(safe-area-inset-bottom)); }
+  #pantalla-progreso { padding: 10px 10px max(10px, env(safe-area-inset-bottom)); }
   .setup-card { padding: 18px 14px; }
   .setup-card h2 { font-size: 1.15rem; }
 
@@ -554,7 +554,7 @@ body {
 
 @media (max-height: 600px) {
   #header { padding: 8px 14px; }
-  #setup-screen { padding: 10px; }
+  #pantalla-progreso { padding: 10px; }
   .setup-card { padding: 16px 18px; border-radius: var(--radius-sm); }
   .setup-card h2 { font-size: 1.1rem; margin-bottom: 2px; }
   .setup-card .subtitle { display: none; }                 /* reclaim vertical space */
@@ -572,7 +572,7 @@ body {
   .icon-btn { width: 28px; height: 28px; }
   .icon-btn svg { width: 14px; height: 14px; }
 
-  #setup-screen { padding: 8px 16px; }
+  #pantalla-progreso { padding: 8px 16px; }
   .setup-card { padding: 12px 16px; }
   .setup-card h2 { font-size: 1rem; }
   .setup-card .subtitle { display: none; }   /* keep modes on one row */
@@ -859,3 +859,63 @@ body {
 .estudio-hueco::before { content: ''; position: absolute; inset: -11px -4px; } /* área táctil de 44 px */
 .estudio-carta h2:focus, .estudio-ejercicio h2:focus, .estudio-fin h2:focus, .estudio-panel:focus { outline: none; }
 .estudio-carta h2:focus-visible, .estudio-ejercicio h2:focus-visible, .estudio-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ── eterProg · Chat con el profe (boceto 1) ───────────────────────────── */
+#pantalla-aprender { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#pantalla-aprender.hidden { display: none; }
+.chat-nav { margin: 10px 16px 0; flex-shrink: 0; }
+.chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.chat-diag { display: flex; align-items: center; gap: 10px; margin: 12px 24px 0; flex-shrink: 0; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.chat-diag-paso { font-variant-numeric: tabular-nums; }
+.chat-diag-pista { flex: 1; height: 4px; border-radius: var(--radius-pill); background: var(--border); overflow: hidden; }
+.chat-diag-pista > div { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+
+.chat-mensajes { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 16px 20px; -webkit-overflow-scrolling: touch; }
+.chat-mensajes > :first-child { margin-top: auto; } /* los mensajes se apoyan abajo, y si no entran se desplaza */
+.chat-mensajes .message { animation: none; max-width: 84%; padding: 14px 18px; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.chat-mensajes .message.user { padding: 12px 18px; border-radius: 16px 16px 6px 16px; }
+.message.profe, .message.aviso { align-self: flex-start; border-radius: 16px 16px 16px 6px; }
+.message.profe { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); color: var(--text); }
+.chat-mensajes .message.profe.ancho { max-width: 88%; }
+.message.aviso { background: var(--surface-3); color: var(--text-2); font-size: 14px; }
+.message.profe p { margin: 0; }
+.message.profe p + p { margin-top: 8px; }
+.message.profe code { padding: 1px 6px; font-family: var(--mono); font-size: 0.88em; background: var(--surface-3); border-radius: var(--radius-xs); }
+.message.profe pre { margin: 8px 0 0; padding: 12px 14px; background: var(--code-bg); color: var(--code-text); border-radius: var(--radius-sm); font-size: 12px; line-height: 1.6; overflow-x: auto; }
+.message.profe pre code { padding: 0; background: none; color: inherit; font-size: inherit; }
+
+.chat-eval { margin-top: 10px; padding: 10px 14px; font-size: 14px; line-height: 1.5; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.chat-eval.ok { background: var(--success-soft); border-left: 3px solid var(--success); }
+.chat-eval.mal { background: var(--error-soft); border-left: 3px solid var(--error); }
+.chat-eval-rotulo { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.chat-eval.ok .chat-eval-rotulo { color: var(--success-text); }
+.chat-eval.mal .chat-eval-rotulo { color: var(--error-text); }
+.chat-fuente { position: relative; display: flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 0; font: inherit; font-size: 12px; text-align: left; color: var(--text-2); background: none; border: none; cursor: pointer; }
+.chat-fuente.sin { cursor: default; }
+button.chat-fuente::before { content: ''; position: absolute; inset: -10px -4px; } /* área táctil de 44 px */
+.chat-cita { margin: 6px 0 0; padding: 8px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-2); border-left: 3px solid var(--border-strong); }
+.chat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chat-chip { position: relative; padding: 7px 13px; font: inherit; font-size: 13.5px; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-pill); cursor: pointer; }
+.chat-chip::before { content: ''; position: absolute; inset: -5px -2px; } /* área táctil de 44 px */
+.chat-chip.sugerido { color: var(--text); font-weight: 600; background: var(--accent-soft); border-color: var(--accent); }
+.chat-escuchar { margin-top: 12px; }
+.chat-puntos { display: inline-flex; gap: 5px; padding: 4px 0; }
+.chat-puntos i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-2); opacity: 0.35; animation: chat-puntos 1.2s infinite ease-in-out; }
+.chat-puntos i:nth-child(2) { animation-delay: 0.15s; }
+.chat-puntos i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes chat-puntos { 0%, 80%, 100% { opacity: 0.35; } 40% { opacity: 1; } }
+
+.chat-entrada {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0; margin: 0 12px 10px; padding: 12px 14px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.chat-entrada input {
+  flex: 1; min-width: 0; padding: 12px 16px; font: inherit; font-size: 15px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill);
+}
+.chat-hablar, .chat-enviar { display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; border-radius: 50%; cursor: pointer; }
+.chat-hablar { width: 48px; height: 48px; color: var(--text-dim); background: var(--glass-bg); border: 2px solid var(--border); }
+.chat-enviar { width: 44px; height: 44px; color: var(--msg-user-color); background: var(--primary); border: none; }
+.chat-enviar:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.chat-entrada input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }

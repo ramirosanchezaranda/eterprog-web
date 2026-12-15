@@ -1,9 +1,9 @@
-// ── Aprender: lista de secciones y sesión de estudio (bocetos 2, 3 y 4) ────
+// ── Sesión de estudio: cartas y ejercicios de una sección (bocetos 2, 3 y 4) ────
 import { escapeHtml as esc } from './html.js';
 import { validarSeccion } from '../domain/contenido.js';
 import { corregir, separarEscrito } from '../domain/ejercicios.js';
-import { seccionCompleta, resultadoDeCorrida, NOMBRES_PARTE, PARTES_V1 } from '../domain/avance.js';
-import { saveIntento, getIntentos } from '../db.js';
+import { resultadoDeCorrida } from '../domain/avance.js';
+import { saveIntento } from '../db.js';
 import indice from '../../contenido/manual/indice.json';
 
 const archivos = import.meta.glob('../../contenido/secciones/*.json', { eager: true, import: 'default' });
@@ -19,36 +19,18 @@ export const CONTENIDOS = Object.fromEntries(
 const PAUSA_MS = 400;
 const DATOS = Object.fromEntries(indice.map(s => [s.id, s]));
 
-const ICONO_ESCUCHAR = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
-const ICONO_LIBRO = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>';
+export const ICONO_ESCUCHAR = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+export const ICONO_LIBRO = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>';
 
 /**
- * `listaRoot`: la pestaña Aprender. `sesionRoot`: la pantalla de estudio.
+ * `sesionRoot`: la pantalla de estudio.
  * `abrir()` muestra la pantalla de estudio; `onPracticeDay()` se llama al terminar una sección.
  * `alSalir(evento)`: el alumno sale hacia el chat. evento = { tipo: 'volver' | 'preguntar' | 'terminar' | 'progreso',
  * seccion, carta?, resultado? }. Con 'volver' y 'preguntar' la sección queda pausada y `seguir()` la retoma.
  */
-export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onPracticeDay, abrir, alSalir }) {
+export function initEstudio(sesionRoot, { speak, stop = () => {}, onPracticeDay, abrir, alSalir }) {
   let s = null; // estado de la sesión
   let vista = ''; // qué se está mostrando, para mover el foco solo cuando cambia
-
-  async function renderLista() {
-    const intentos = await getIntentos();
-    const partes = PARTES_V1.map(p => ({ p, secciones: indice.filter(x => x.parte === p && CONTENIDOS[x.id]) }))
-      .filter(g => g.secciones.length);
-    listaRoot.innerHTML = partes.length ? partes.map(({ p, secciones }) => `
-      <div class="estudio-parte">Parte ${p} · ${esc(NOMBRES_PARTE[p])}</div>
-      ${secciones.map(x => {
-        const c = CONTENIDOS[x.id];
-        const hecha = seccionCompleta(c, intentos);
-        return `<button type="button" class="estudio-seccion" data-seccion="${esc(x.id)}">
-          <span class="estudio-seccion-id">${esc(x.id)}</span>
-          <span class="estudio-seccion-titulo">${esc(x.titulo)}</span>
-          <span class="estudio-seccion-meta">${hecha ? 'Completa' : `${c.cartas.length} cartas · ${c.ejercicios.length} ejercicios`}</span>
-        </button>`;
-      }).join('')}`).join('')
-      : '<p class="lesson-hint">Todavía no hay secciones cargadas.</p>';
-  }
 
   function empezar(id) {
     s = { seccion: CONTENIDOS[id], fase: 'carta', i: 0, releer: null, elegida: null, huecos: [], modo: 'fichas', escrito: '', resultado: null, corrida: [] };
@@ -222,11 +204,6 @@ export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onP
   }
 
   // ── Eventos ──
-  listaRoot.addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-seccion]');
-    if (b) empezar(b.dataset.seccion);
-  });
-
   sesionRoot.addEventListener('input', (ev) => {
     if (ev.target.id !== 'estudio-escrito') return;
     const antes = s.escrito.trim() !== '';
@@ -273,7 +250,6 @@ export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onP
   });
 
   return {
-    refresh: renderLista,
     activa: () => !!s,
     abrirSeccion: empezar,
     seguir,

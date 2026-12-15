@@ -5,6 +5,7 @@ import { toDateKey } from './domain/streak.js';
 import { renderChallenge } from './ui/challenge.js';
 import { renderProgress } from './ui/progress.js';
 import { initEstudio } from './ui/estudio.js';
+import { initChat } from './ui/chat.js';
 
 const setupScreen = document.getElementById('setup-screen');
 const estudioScreen = document.getElementById('estudio-screen');
@@ -15,7 +16,8 @@ const iconSun = document.getElementById('icon-sun');
 const iconMoon = document.getElementById('icon-moon');
 
 let ttsSpeed = 0.9;
-let estudio = null; // pestaña Aprender y sesión de estudio
+let estudio = null; // sesión de estudio (cartas y ejercicios)
+let chat = null; // pestaña Aprender: el chat con el profe
 
 // ── Theme ────────────────────────────────────────────
 function applyTheme(theme) {
@@ -103,7 +105,7 @@ function showScreen(screen) {
   document.getElementById('app').classList.toggle('en-estudio', screen === estudioScreen);
 }
 
-// Cronómetro de la sesión: corre desde que se abre la primera sección hasta que se termina.
+// Cronómetro de la sesión: corre desde que se abre la app y se reinicia al terminar una sesión.
 let inicioSesion = null;
 let reloj = null;
 function pintarCronometro() {
@@ -117,35 +119,27 @@ function arrancarCronometro() {
   pintarCronometro();
   reloj = setInterval(pintarCronometro, 1000);
 }
-function pararCronometro() {
+function reiniciarCronometro() {
   clearInterval(reloj);
   inicioSesion = null;
-  document.getElementById('session-timer').textContent = '00:00';
+  arrancarCronometro();
+}
+
+// Muestra Aprender o Progreso; las dos barras de pestañas quedan sincronizadas.
+async function mostrarTab(tab) {
+  document.querySelectorAll('.setup-nav button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.setup-tab').forEach(el => el.classList.add('hidden'));
+  document.getElementById(`pantalla-${tab}`).classList.remove('hidden');
+  if (tab === 'progreso') {
+    await renderProgress(document.getElementById('progress-panel'), { abrirSeccion: (id) => estudio.abrirSeccion(id) });
+    await renderChallenge(document.getElementById('challenge-grid'), document.getElementById('challenge-summary'));
+  }
 }
 
 function initTabs() {
-  const nav = document.getElementById('setup-nav');
-  nav.addEventListener('click', async (e) => {
-    const btn = e.target.closest('button[data-tab]');
-    if (!btn) return;
-    const tab = btn.dataset.tab;
-    nav.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
-    // El encabezado de la tarjeta cambia en Progreso, como en el boceto 5.
-    const [titulo, bajada] = tab === 'progreso'
-      ? ['Tu progreso', 'Todo sale del Tech Career Manual · Edición 05']
-      : ['eterProg', 'Estudiá el Tech Career Manual sección por sección.'];
-    document.querySelector('.setup-card h2').textContent = titulo;
-    document.getElementById('setup-subtitle').textContent = bajada;
-
-    document.querySelectorAll('.setup-tab').forEach(el => el.classList.add('hidden'));
-    document.getElementById(`pantalla-${tab}`).classList.remove('hidden');
-
-    if (tab === 'aprender') {
-      await estudio.refresh();
-    } else {
-      await renderProgress(document.getElementById('progress-panel'), { abrirSeccion: (id) => estudio.abrirSeccion(id) });
-      await renderChallenge(document.getElementById('challenge-grid'), document.getElementById('challenge-summary'));
-    }
+  document.getElementById('setup-screen').addEventListener('click', (e) => {
+    const btn = e.target.closest('.setup-nav button[data-tab]');
+    if (btn) mostrarTab(btn.dataset.tab);
   });
 }
 
@@ -158,23 +152,31 @@ async function init() {
   initBackup();
   initTabs();
 
-  estudio = initEstudio(document.getElementById('pantalla-aprender'), estudioScreen, {
+  const voz = { hablar: (texto) => speak(texto, ttsSpeed), callar: stopTTS };
+  const onPracticeDay = () => recordPracticeDay(toDateKey(), { type: 'estudio' });
+
+  estudio = initEstudio(estudioScreen, {
     speak: (text) => speak(text, ttsSpeed),
     stop: stopTTS,
-    onPracticeDay: () => recordPracticeDay(toDateKey(), { type: 'estudio' }),
-    abrir: () => { arrancarCronometro(); showScreen(estudioScreen); },
-    // Provisorio hasta la Tarea 7: sin chat todavía, cada salida vuelve a la lista.
+    onPracticeDay,
+    abrir: () => showScreen(estudioScreen),
     alSalir: (evento) => {
-      console.log('salida del estudio', evento);
-      if (evento.tipo === 'terminar' || evento.tipo === 'progreso') pararCronometro();
+      if (evento.tipo === 'terminar' || evento.tipo === 'progreso') reiniciarCronometro();
       showScreen(setupScreen);
-      // Vuelve a dibujar la pestaña abierta (Progreso o Aprender) con lo recién estudiado.
-      document.querySelector('#setup-nav button.active').click();
+      mostrarTab('aprender');
+      chat.volverDeEstudio(evento);
     },
+  });
+  chat = initChat(document.getElementById('chat'), {
+    estudio,
+    voz,
+    alDiaDePractica: onPracticeDay,
+    irAProgreso: () => mostrarTab('progreso'),
   });
   document.getElementById('btn-chat').addEventListener('click', () => estudio.volver());
   document.getElementById('btn-terminar').addEventListener('click', () => estudio.terminarSesion());
-  estudio.refresh();
+  arrancarCronometro();
+  chat.arrancar();
 }
 
 // ── Offline support ──────────────────────────────────
