@@ -23,11 +23,28 @@ export function seccionCompleta(seccion, intentos) {
   return seccion.ejercicios.length > 0 && seccion.ejercicios.every(e => bien.has(e.id));
 }
 
+/** Cuántas respuestas correctas al profe dominan una sección que todavía no tiene cartas. */
+export const CORRECTAS_PARA_DOMINAR = 3;
+
+/** Con contenido: completa (todos los ejercicios). Sin contenido: 3 respuestas correctas al profe (`<id>-profe`). */
+export function seccionDominada(id, contenidos, intentos) {
+  if (contenidos[id]) return seccionCompleta(contenidos[id], intentos);
+  return intentos.filter(i => i.ejercicio === `${id}-profe` && i.correcto).length >= CORRECTAS_PARA_DOMINAR;
+}
+
+/** Resultado de una pasada por los ejercicios, contando solo el primer intento de cada uno. */
+export function resultadoDeCorrida(intentos) {
+  const primeros = new Map();
+  for (const i of intentos) if (!primeros.has(i.ejercicio)) primeros.set(i.ejercicio, i.correcto);
+  const fallados = [...primeros].filter(([, ok]) => !ok).map(([id]) => id);
+  return { bien: primeros.size - fallados.length, total: primeros.size, fallados };
+}
+
 /** El total sale del índice del manual, así las secciones sin contenido también cuentan. */
 export function avancePorParte(indice, contenidos, intentos, partes = PARTES_V1) {
   return partes.map(parte => {
     const ids = indice.filter(s => s.parte === parte).map(s => s.id);
-    const completadas = ids.filter(id => contenidos[id] && seccionCompleta(contenidos[id], intentos)).length;
+    const completadas = ids.filter(id => seccionDominada(id, contenidos, intentos)).length;
     return {
       parte,
       nombre: NOMBRES_PARTE[parte] ?? parte,
