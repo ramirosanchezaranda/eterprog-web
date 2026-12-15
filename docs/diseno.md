@@ -72,7 +72,7 @@ Ramiro los pidió pero no los definió. Propuesta de Claude:
 - Negocio: un caso de análisis funcional de la Parte III. El profe hace de cliente con un problema y Ramiro arma requisitos, historias de usuario o un flujo. El profe lo corrige al final.
 
 ### Dashboard
-Pestañas Aprender, Practicar, Repaso y Progreso. Progreso muestra la racha, las tarjetas dominadas de 236, el porcentaje de aciertos, el avance en cada parte del manual, los temas para reforzar y el reto de 21 días.
+Pestañas Inicio, Repaso y Progreso (se sacó «Practicar» el 2026-12-15 [Ramiro]; antes eran Aprender, Practicar, Repaso y Progreso). Progreso muestra la racha, las tarjetas dominadas de 236, el porcentaje de aciertos, el avance en cada parte del manual, los temas para reforzar y el reto de 21 días.
 
 ## El manual como base del contenido
 
@@ -173,12 +173,44 @@ Cómo enseña el profe
 
 Pantallas
 - La barra de pestañas del boceto 5 va también arriba del chat **[propuesta]**: el boceto 1 no muestra cómo llegar a Progreso.
-- Practicar y Repaso no se muestran hasta la Fase 4 y la Fase 2 **[propuesta]**: hoy no tienen nada propio de eterProg.
+- «Practicar» se saca [Ramiro, 2026-12-15]. Repaso no se muestra hasta la Fase 2 **[propuesta]**: hoy no tiene nada propio de eterProg. La entrevista de práctica (Fase 4) entra por el tema «Entrevista» de Inicio **[propuesta]**.
 - Cuando la sección tiene contenido, el mensaje del profe lleva el botón «Abrir las cartas (N)» **[propuesta]**: ningún boceto muestra el paso del chat a la carta.
 
 Stack y repo
 - Sigue JavaScript sin framework con Vite y sin librerías nuevas de interfaz (`src/CLAUDE.md`). Pasar a React o Next.js sería otro plan.
 - `eterprog-web` pasa a ser la fuente de verdad del producto y del contenido **[propuesta]**. El repo `eterprog` (APK) se congela; más adelante el APK puede envolver esta web con Capacitor.
+
+## Rediseño: tarjetas, sombras y movimiento (2026-12-15)
+
+Ramiro, al ver la PR #2: «eterProg tiene dentro la app de eterIng. Hay que sacar la charla libre y que tenga otro diseño». Pasó tres capturas de referencia (apps de finanzas y fitness: tarjetas grandes y redondeadas, números grandes, barras de porcentaje, barra de navegación flotante). Pidió algo parecido, no una copia, con sombras marcadas y animaciones al cambiar de pantalla y al tocar botones, estilo iOS. Esta sección corrige «Rediseño: el profe en el chat» en lo que se contradigan. Plan: `docs/plans/2026-12-15-rediseno-tarjetas.md`.
+
+**Decidido [Ramiro]**
+- Paleta y tipografía: las de hoy (tokens de `src/style.css`: naranja `#f47520`, Inter Tight, tema claro y oscuro). Las capturas guían solo la forma.
+- Animaciones con la View Transitions API y CSS puro. Sin librerías de animación: se descartó Motion.
+- Sombras marcadas y movimiento en los cambios de pantalla y en cada toque.
+
+**«Sacar la charla libre» [propuesta de Claude, a confirmar]**: ya no hay un chat abierto como pantalla principal. Toda sesión con el profe nace anclada: el diagnóstico, un tema o una sección del manual. Se saca la pestaña «Aprender» (caja de texto siempre abierta y chips de temas dentro del chat). El profe sigue evaluando, citando el manual y contestando dudas, pero solo de la sección de la sesión. Si «charla libre» era otra cosa, se corrige acá antes de codear.
+
+**Pantallas [propuesta]**. Las capturas no son bocetos del proyecto: antes de codear se arman bocetos nuevos de estas cuatro y Ramiro los aprueba.
+- **Inicio** (reemplaza a Aprender): saludo; tarjeta principal naranja «Seguí con <sección>» con su porcentaje, o «Hacé el diagnóstico» la primera vez; dos tarjetas de números (racha y secciones dominadas); los 6 temas como tarjetas apiladas, cada una con su porcentaje y una barra.
+- **Sesión con el profe**: pantalla completa con «‹ Volver». Lo que dice el profe va en tarjetas, no en burbujas; lo del alumno, en una etiqueta chica a la derecha. La cita del manual y «Abrir las cartas (N)» siguen como hoy.
+- **Cartas y ejercicios**: las cartas de la sección arriba como niveles 01–06, con tilde las hechas (como «Levels» de la tercera captura). Los ejercicios igual.
+- **Progreso**: una tarjeta por parte del manual con número grande y barra que se llena; racha y reto de 21 días debajo.
+- **Navegación**: barra flotante abajo (Inicio y Progreso) con sombra fuerte. Ajustes y tema siguen en el encabezado. Sin «Practicar»; Repaso queda oculto hasta la Fase 2.
+
+**Sombras**: cuatro niveles hechos de dos capas (una cercana y nítida, otra lejana y suave). La tarjeta principal lleva sombra teñida de naranja. En el tema oscuro una sombra negra casi no se ve sobre `#111115`, así que ahí se suma un borde de luz de 1 px por dentro.
+
+**Movimiento** (curva de iOS `cubic-bezier(.32,.72,0,1)`)
+- Cambio de pantalla: View Transitions. Desliza desde la derecha al entrar y hacia la izquierda al volver, 320 ms.
+- Toque en botón o tarjeta: baja a 0,97 en 120 ms y vuelve con rebote (resorte con `linear()` de CSS, 400 ms).
+- Entrada de tarjetas: suben 12 px y aparecen, escalonadas de a 40 ms.
+- Barras de porcentaje: se llenan de 0 al valor en 700 ms. Los números cuentan con `@property`.
+- Mensaje del profe: aparece creciendo desde 0,96, con puntos de «escribiendo» mientras llega.
+- Ejercicio: acierto = pulso verde; error = sacudida de 300 ms.
+- Con `prefers-reduced-motion`: sin movimiento, solo un fundido de 100 ms.
+- Si el navegador no tiene View Transitions, `linear()` o `@property`, la pantalla cambia sin animar y todo sigue andando. **Abierto:** probarlo en el WebView del OPPO.
+
+**No cambia**: la lógica de `src/domain/`, el contrato JSON del profe, el servidor, el contenido, la voz y IndexedDB.
 
 ## Restricciones
 
@@ -198,6 +230,8 @@ Ramiro decidió: nombre eterProg, proyecto principal, absorbe AutoCompleteHelp; 
 Claude decidió: esquema híbrido; temas → partes; entrevista en español; citas verificadas por script y revisión por muestra; contenido nuevo con APK nuevo; cursos de AutoCompleteHelp fuera de la v1; copia del código de eterIng + Capacitor; contenido armado antes y empaquetado; ejercicios de código sin voz; comparación del aviso con el progreso; devolución al final; qué se trae de AutoCompleteHelp; formato de lógica y negocio.
 
 2026-12-15, Ramiro decidió: de eterIng solo el estilo; la app es un profe en el chat que enseña con el manual. Esto corrige «copia del código de eterIng». Detalle y propuestas de Claude en «Rediseño: el profe en el chat».
+
+2026-12-15 (más tarde), Ramiro decidió: sacar la charla libre y darle otro diseño, con tarjetas, sombras marcadas y animaciones estilo iOS hechas con View Transitions y CSS puro (sin librerías), y la paleta que ya tiene la app. Detalle y propuestas de Claude en «Rediseño: tarjetas, sombras y movimiento».
 
 Para quien construya
 - El plugin para correr Gemma y el tamaño del modelo, después de medir en el celular.
