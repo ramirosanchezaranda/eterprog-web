@@ -27,6 +27,7 @@ Plan: `docs/plans/2026-12-14-fase-1-estudio.md`. Se usa sin internet y sin clave
 
 - [x] App de la Fase 1 portada sin Capacitor (2026-12-15, `npm test` y `npm run build` verdes)
 - [x] Deploy en Vercel (2026-12-15, proyecto `eterprog-web`, `eterprog-web.vercel.app`, deployment `dpl_F8Ger5ihge9he6FXB6LHvTyS2T9Y` en READY; sirve el mismo bundle que el build local)
+- [x] Rediseño con tarjetas, sombras, vidrio y movimiento; se saca Practicar (2026-12-15, rama `rediseno-tarjetas`; `npm test` 125/125, `vite build` OK; recorrido en Chromium a 390 × 844 en claro y oscuro, con movimiento reducido y sin red; bocetos aprobados por Ramiro; falta probarlo en Safari y en el WebView del OPPO)
 - [ ] Probar en Chrome y Safari, PC y celular: voz y service worker sin internet
 - [ ] Decidir la fuente de verdad del contenido entre `eterprog` y `eterprog-web`
 

@@ -86,12 +86,15 @@
       <div id="offline-banner" class="offline-banner hidden" role="status">Sin conexión: las cartas, los ejercicios y el progreso siguen andando. El profe necesita internet.</div>
 
       <div id="setup-screen" class="screen active">
-        <!-- Aprender: el chat con el profe (src/ui/chat.js) -->
-        <div id="pantalla-aprender" class="setup-tab">
-          <nav class="setup-nav chat-nav" aria-label="Secciones">
-            <button type="button" data-tab="aprender" class="active">Aprender</button>
-            <button type="button" data-tab="progreso">Progreso</button>
-          </nav>
+        <!-- Inicio: tarjeta principal, números y temas (src/ui/inicio.js) -->
+        <div id="pantalla-inicio" class="setup-tab"></div>
+
+        <!-- Sesión con el profe (src/ui/chat.js) -->
+        <div id="pantalla-sesion" class="setup-tab hidden">
+          <div class="sesion-barra">
+            <button id="btn-volver-inicio" type="button" class="btn-volver vidrio presionable" aria-label="Volver a Inicio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Volver</button>
+            <span id="sesion-titulo" class="sesion-titulo"></span>
+          </div>
           <div id="chat" class="chat"></div>
         </div>
 
@@ -99,18 +102,17 @@
           <div class="setup-card">
             <h2>Tu progreso</h2>
             <p class="subtitle">Todo sale del Tech Career Manual · Edición 05</p>
-
-            <nav class="setup-nav" aria-label="Secciones">
-              <button type="button" data-tab="aprender">Aprender</button>
-              <button type="button" data-tab="progreso" class="active">Progreso</button>
-            </nav>
-
             <div id="progress-panel"></div>
             <h3 class="challenge-heading dash-titulo">Reto de 21 días</h3>
             <div id="challenge-grid" class="challenge-grid"></div>
             <div id="challenge-summary" class="challenge-summary"></div>
           </div>
         </div>
+
+        <nav id="barra-flotante" class="barra-flotante vidrio" aria-label="Secciones">
+          <button type="button" data-tab="inicio" class="presionable active"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Inicio</button>
+          <button type="button" data-tab="progreso" class="presionable"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11"/><path d="M12 20V4"/><path d="M19 20v-6"/></svg>Progreso</button>
+        </nav>
       </div>
 
       <!-- Sesión de estudio (src/ui/estudio.js) -->
