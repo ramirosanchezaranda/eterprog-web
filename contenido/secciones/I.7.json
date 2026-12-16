@@ -1,0 +1,188 @@
+{
+  "id": "I.7",
+  "titulo": "React: componentes, JSX, estado y hooks",
+  "cartas": [
+    {
+      "id": "I.7-c1",
+      "titulo": "Un componente es una función",
+      "texto": "Un componente es una función que devuelve cómo se ve una parte de la pantalla. Se escribe en JSX, que se parece a HTML pero acepta JavaScript entre llaves.",
+      "codigo": "// componente que muestra un saludo\nfunction Saludo() {\n  // devuelve un título escrito en JSX\n  return <h1>Hola, mundo</h1>;\n// cierra la función\n}",
+      "analogia": "Es como un sello de goma: lo armás una vez y lo usás cada vez que necesitás ese pedazo de pantalla.",
+      "cita": "Un componente es una función que devuelve una descripción de la interfaz."
+    },
+    {
+      "id": "I.7-c2",
+      "titulo": "Props: lo que llega de afuera",
+      "texto": "Las props son los datos que recibe un componente. Adentro se leen y se muestran, pero no se modifican.",
+      "codigo": "// recibe nombre y precio como props\nfunction Tarjeta({ nombre, precio }) {\n  // muestra los datos que llegaron\n  return <h2>{nombre}: ${precio}</h2>;\n// cierra la función\n}",
+      "analogia": "Es como la lista que le das al almacenero: arma el pedido con lo que le pasaste, pero no te cambia la lista.",
+      "cita": "dentro del componente se reciben y se muestran. No modifiques props."
+    },
+    {
+      "id": "I.7-c3",
+      "titulo": "useState: la memoria del componente",
+      "texto": "useState crea un estado con un valor inicial. Te da el valor actual y una función para pedir el cambio. Cuando cambia, React vuelve a dibujar el componente.",
+      "codigo": "// estado que arranca en cero\nconst [contador, setContador] = useState(0);\n// suma uno a partir del valor anterior\nsetContador(actual => actual + 1);",
+      "analogia": "Es el número de turno de la carnicería: cuando alguien lo cambia, el cartel se actualiza solo.",
+      "cita": "Cuando cambia, React vuelve a renderizar el componente."
+    },
+    {
+      "id": "I.7-c4",
+      "titulo": "Listas con map y key",
+      "texto": "map convierte cada dato de una lista en un elemento de la pantalla. Cada elemento lleva una key estable, como un ID, para que React lo reconozca entre renders.",
+      "codigo": "// un li por producto, con su ID como key\nproductos.map(p => <li key={p.id}>{p.nombre}</li>);",
+      "analogia": "Es como el número de socio del club: aunque cambie el orden de la fila, cada uno sigue siendo el mismo.",
+      "cita": "key ayuda a React a reconocer elementos entre renders; usá un ID estable, no el índice si la lista cambia."
+    },
+    {
+      "id": "I.7-c5",
+      "titulo": "useEffect y su limpieza",
+      "texto": "useEffect conecta el componente con algo externo, como un temporizador. Corre después del render. La función que devuelve limpia lo que el efecto dejó andando.",
+      "codigo": "// corre después del render\nuseEffect(() => {\n  // arranca un intervalo de un segundo\n  const id = setInterval(() => console.log(\"tic\"), 1000);\n  // limpieza: corta el intervalo al desmontar\n  return () => clearInterval(id);\n// array vacío: no depende de props ni de estado\n}, []);",
+      "analogia": "Es como abrir la canilla para llenar un balde: la limpieza es acordarte de cerrarla cuando te vas.",
+      "cita": "La función que se devuelve es el cleanup (limpieza): cancela el intervalo cuando el componente se desmonta"
+    },
+    {
+      "id": "I.7-c6",
+      "titulo": "Reglas de los hooks",
+      "texto": "Los hooks se llaman solo en el nivel superior del componente, nunca dentro de un if o de un bucle. Y el estado no se toca directo: se crea un array u objeto nuevo.",
+      "codigo": "// agrega un item creando un array nuevo\nsetLista([...lista, item]);",
+      "cita": "Llamá hooks solo en el nivel superior de componentes o hooks personalizados."
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "I.7-e1",
+      "tipo": "opcion",
+      "carta": "I.7-c1",
+      "pregunta": "¿Cuál de estas líneas es JSX válido?",
+      "opciones": [
+        "<img src=\"logo.png\">",
+        "<label class=\"campo\">Correo</label>",
+        "<label htmlFor=\"email\">Correo</label>"
+      ],
+      "correcta": 2,
+      "explicacion": "En JSX se usa htmlFor en vez de for y className en vez de class, y todo elemento se cierra, como <img />.",
+      "cita": "className en vez de class , htmlFor en vez de for , y todo elemento debe cerrarse"
+    },
+    {
+      "id": "I.7-e2",
+      "tipo": "frase",
+      "carta": "I.7-c2",
+      "texto": "Las props son datos de ___ y dentro del componente no se ___.",
+      "huecos": [
+        "entrada",
+        "modifican"
+      ],
+      "fichas": [
+        "entrada",
+        "salida",
+        "modifican",
+        "muestran"
+      ],
+      "explicacion": "Las props llegan de afuera: se leen y se muestran, pero no se modifican.",
+      "cita": "Las props son datos de entrada. En el uso del componente se envían nombre y precio"
+    },
+    {
+      "id": "I.7-e3",
+      "tipo": "opcion",
+      "carta": "I.7-c3",
+      "pregunta": "El botón muestra «Clicks: {contador}». Lo tocás dos veces. ¿Qué dice la pantalla?",
+      "codigo": "// arranca en cero\nconst [contador, setContador] = useState(0);\n// cada click suma uno al valor anterior\nsetContador(actual => actual + 1);",
+      "opciones": [
+        "Clicks: 0",
+        "Clicks: 1",
+        "Clicks: 2",
+        "Nada: hay que recargar la página"
+      ],
+      "correcta": 2,
+      "explicacion": "Arranca en cero y cada click suma uno: 0 → 1 → 2. React vuelve a dibujar solo, sin recargar.",
+      "cita": "useState(0) crea un estado inicial en cero. contador es el valor actual y setContador solicita actualizarlo."
+    },
+    {
+      "id": "I.7-e4",
+      "tipo": "codigo",
+      "carta": "I.7-c3",
+      "texto": "// estado inicial en ___\nconst [contador, setContador] = useState(0);\n// en cada click suma uno al anterior\nsetContador(actual => actual ___ 1);",
+      "huecos": [
+        "cero",
+        "+"
+      ],
+      "fichas": [
+        "cero",
+        "uno",
+        "+",
+        "-",
+        "*"
+      ],
+      "resultado": "Clicks: 1 al primer click",
+      "explicacion": "useState(0) arranca en cero y la forma funcional suma uno al valor anterior.",
+      "cita": "Si el nuevo valor depende del anterior, usá la forma funcional."
+    },
+    {
+      "id": "I.7-e5",
+      "tipo": "frase",
+      "carta": "I.7-c4",
+      "texto": "En una lista, cada elemento lleva una ___ estable, como un ID, y no el ___ si la lista cambia.",
+      "huecos": [
+        "key",
+        "índice"
+      ],
+      "fichas": [
+        "key",
+        "índice",
+        "props",
+        "estado"
+      ],
+      "explicacion": "La key le dice a React qué elemento es cuál entre renders; el índice cambia si la lista cambia.",
+      "cita": "usá un ID estable, no el índice si la lista cambia."
+    },
+    {
+      "id": "I.7-e6",
+      "tipo": "opcion",
+      "carta": "I.7-c5",
+      "pregunta": "¿Para qué sirve la función que devuelve un useEffect?",
+      "opciones": [
+        "Para volver a ejecutar el efecto enseguida",
+        "Para limpiar lo que dejó el efecto, como un intervalo",
+        "Para devolver lo que muestra el componente"
+      ],
+      "correcta": 1,
+      "explicacion": "Es la limpieza: corta el intervalo cuando el componente se desmonta o antes de volver a ejecutar el efecto.",
+      "cita": "cancela el intervalo cuando el componente se desmonta o antes de volver a ejecutar el efecto."
+    },
+    {
+      "id": "I.7-e7",
+      "tipo": "codigo",
+      "carta": "I.7-c5",
+      "texto": "// limpieza: corta el ___ al desmontar\nreturn () => ___(id);",
+      "huecos": [
+        "intervalo",
+        "clearInterval"
+      ],
+      "fichas": [
+        "intervalo",
+        "render",
+        "clearInterval",
+        "setInterval"
+      ],
+      "resultado": "El «tic» deja de aparecer cuando el componente se desmonta",
+      "explicacion": "clearInterval corta el intervalo que arrancó setInterval.",
+      "cita": "La función que se devuelve es el cleanup (limpieza)"
+    },
+    {
+      "id": "I.7-e8",
+      "tipo": "opcion",
+      "carta": "I.7-c6",
+      "pregunta": "¿Dónde se puede llamar a useState?",
+      "opciones": [
+        "Dentro de un if, cuando hace falta",
+        "En el nivel superior del componente",
+        "Dentro de un bucle, una vez por item"
+      ],
+      "correcta": 1,
+      "explicacion": "Los hooks van siempre en el nivel superior: nunca dentro de if, bucles o funciones anidadas.",
+      "cita": "No los llames dentro de if , bucles o funciones anidadas."
+    }
+  ]
+}

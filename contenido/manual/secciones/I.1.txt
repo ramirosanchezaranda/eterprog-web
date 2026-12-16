@@ -1,0 +1,70 @@
+I.1 · Fundamentos de programación
+
+
+
+
+Programar es diseñar instrucciones precisas para que una computadora resuelva una tarea. La computadora ejecuta
+las instrucciones según las reglas del lenguaje; no adivina lo que quisimos decir.
+
+
+Problema, algoritmo, programa
+        Concepto                      Explicación                                             Ejemplo
+
+        Problema                      Qué queremos resolver.                                  Calcular una compra.
+
+        Algoritmo                     Pasos ordenados para resolverlo.                        Multiplicar precio por cantidad.
+
+        Programa                      Algoritmo escrito en un lenguaje.                       Código JavaScript.
+
+        Ejecución                     Momento en que el código realiza acciones.              Se calcula y muestra el total.
+
+
+
+Entrada, proceso y salida
+              // ENTRADA: datos que recibe el programa
+              let precio = 1200;
+              let cantidad = 3;
+
+              // PROCESO: operación sobre los datos
+              let total = precio * cantidad;
+
+              // SALIDA: mostrar el resultado
+              console.log(total); // 3600
+
+
+precio y cantidad son datos de entrada. La multiplicación es el proceso. total guarda el resultado. console.log lo
+muestra en la consola (un panel de texto para observar qué está haciendo el programa).
+
+
+Instrucción, expresión y bloque
+        Palabra                               Significado                                        Ejemplo
+
+        Sentencia / instrucción               Orden completa.                                    let edad = 30;
+
+        Expresión                             Código que produce un valor.                       10 + 5 produce 15 .
+
+        Bloque                                Grupo de instrucciones.                            if (...) { ... }
+
+        Comentario                            Texto para personas; no se ejecuta.                // calcular total
+
+
+
+
+Tres grandes tipos de errores
+        Error                      Qué sucede                                          Ejemplo
+
+        Sintaxis                   El código no respeta las reglas del lenguaje.       Una llave sin cerrar.
+
+        Ejecución                  Falla mientras el programa corre.                   Llamar como función a un valor que no lo es.
+
+        Lógica                     Corre, pero calcula algo equivocado.                Usar < en vez de > .
+
+
+
+              Los errores de lógica son los más caros: el programa no avisa. Por eso conviene predecir el resultado antes de ejecutar
+              y comparar.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                      14

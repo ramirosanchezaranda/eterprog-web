@@ -1,0 +1,74 @@
+VIII.2 · El mercado laboral
+
+
+
+
+Los datos de mercado envejecen rápido. Por eso este capítulo los marca con fecha y fuente, y enseña a leerlos en lugar
+de memorizarlos.
+
+
+La industria en números                          H · 2026-12
+
+
+   H · verificado 2026-12-04 · OPSSI · CESSI Según el Observatorio Permanente de la Industria del Software y Servicios
+
+Informáticos (OPSSI) de la CESSI, el empleo del sector fue de 162 391 puestos en el primer trimestre de 2026 (una baja
+interanual del 0,5 %, la primera en seis años) y de 162 708 en el segundo trimestre. Alrededor del 79 % al 80 % de las
+empresas relevadas trabaja de forma remota.
+
+              REFERENCIA RÁPIDA
+              Sueldos brutos mensuales en pesos, mediana (sysarmy, encuesta 2026.01)
+
+               Rol                             Junior                             Semi senior                           Senior
+
+               Help desk                       1 200 000                          1 706 336                             1 904 000
+
+               UX/UI                           1 900 150                          2 300 000                             3 227 500
+
+               Desarrollo                      1 539 000                          2 502 000                             3 500 000
+
+
+
+   H · verificado 2026-12-04 · sysarmy.com La encuesta de sysarmy es voluntaria y algunas celdas tienen pocas respuestas
+(help desk junior, por ejemplo, tiene 16): tomá los valores como orientación, no como precio de mercado. Con inflación, los
+montos en pesos pierden sentido en pocos meses: consultá siempre la encuesta más reciente y compará en la misma moneda y
+el mismo período.
+
+
+Cómo leer un aviso                     T
+
+
+        Parte del aviso                    Qué mirar
+
+        Requisitos excluyentes             Lo que filtra de verdad; si cumplís la mayoría, postulate
+
+        Requisitos deseables               Suman, pero no tenerlos no impide postularse
+
+        Tareas                             Lo que vas a hacer en realidad; es lo que conviene demostrar con evidencia
+
+        Herramientas                       Palabras clave para tu CV (VIII.5 (p. 282))
+
+        Modalidad y ubicación              Remoto, híbrido o presencial; zona horaria
+
+        Señales positivas                  Rango salarial publicado, proceso descripto, equipo identificado
+
+        Señales de alerta                  Pruebas técnicas enormes sin pago, «somos una familia», varios roles por un solo sueldo
+
+
+Si un trabajo remoto para el exterior te contrata como proveedor independiente, consultá a un contador sobre el régimen
+impositivo, la facturación de exportación de servicios y el cobro en moneda extranjera antes de aceptar.
+
+
+Dónde buscar                    H · 2026-12
+
+
+   H · verificado 2026-12-04 · sitios oficiales Bolsas generales (LinkedIn, Bumeran, ZonaJobs, Computrabajo), bolsas de
+
+tecnología para Latinoamérica (Get on Board), las páginas de empleo de las empresas que te interesan y las comunidades del
+sector. Los referidos suelen tener muchas más chances de llegar a entrevista que una postulación en frío: cuidá tu red y ayudá
+a otros cuando puedas.
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                    278

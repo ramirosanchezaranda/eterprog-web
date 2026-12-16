@@ -1,0 +1,78 @@
+VII.1 · Qué es AI engineering
+
+
+
+
+AI engineering es construir productos y sistemas confiables sobre modelos de IA existentes —sobre todo modelos de
+lenguaje— en lugar de entrenarlos desde cero. Se parece más a la ingeniería de software que a la investigación:
+integrar, medir, asegurar y operar.
+
+
+Roles cercanos                    P
+
+
+         Rol                          Foco                                                             Herramientas típicas
+
+         AI engineer                  Productos sobre modelos existentes: contexto, RAG,               APIs de modelos, SDK, bases vectoriales, Python y
+                                      agentes, evaluaciones                                            TypeScript
+
+         ML engineer                  Entrenar, ajustar y servir modelos                               PyTorch, pipelines de datos, GPU
+
+         Data scientist               Análisis, experimentos y modelos estadísticos                    Python, SQL, notebooks
+
+         Research scientist           Nuevas técnicas y modelos                                        Matemática, papers, grandes clusters
+
+         AI product o design          La experiencia de usuario de productos con IA                    Frontend, prototipos, patrones de interfaces con
+         engineer                                                                                      IA (IV.8 (p. 168))
+
+
+
+Las capas de una aplicación con IA                                P
+
+
+         Capa                                Qué incluye
+
+         Experiencia                         Interfaz, respuestas progresivas, citas, confirmaciones
+
+         Orquestación                        Prompts, cadenas, agentes, enrutamiento entre modelos
+
+         Conocimiento                        Recuperación (RAG), búsqueda, memoria
+
+         Acción                              Herramientas, APIs, servidores MCP
+
+         Modelo                              Proveedor, tamaño, configuración
+
+         Calidad                             Evaluaciones, barreras de seguridad, monitoreo
+
+         Plataforma                          Costos, latencia, seguridad, cumplimiento
+
+
+
+Lo que dura y lo que cambia                             P
+
+
+         Estable (principios)                                                            Cambia rápido (herramientas)
+
+         Desarrollo guiado por evaluaciones                                              Nombres y versiones de modelos
+
+         El contexto define la calidad                                                   Precios y límites
+
+         Mínimo privilegio en herramientas                                               APIs de los SDK
+
+         Humano en el circuito para lo irreversible                                      Frameworks de agentes
+
+         Medir costo y latencia por tarea                                                Tamaño de las ventanas de contexto
+
+         Diseñar para la falla                                                           Los primeros puestos de los rankings
+
+
+              I D E A C L AV E
+              Lo que se acumula
+              Los modelos mejoran cada pocos meses; tus evaluaciones, tus datos y tu comprensión del problema son lo que se
+              acumula. Un sistema bien evaluado puede cambiar de modelo en una tarde; uno sin evaluaciones no se puede cambiar
+              sin miedo.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                                   242

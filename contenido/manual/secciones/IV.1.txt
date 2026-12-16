@@ -1,0 +1,92 @@
+IV.1 · El rol de UI design
+
+
+
+
+UI design decide cómo se ve y cómo responde cada pantalla; UX decide si el producto resuelve el problema correcto
+de la forma correcta. En la práctica los roles se mezclan y los títulos de los avisos varían. Lo que importa es saber qué
+entregables y qué criterios de calidad te van a pedir.
+
+
+Mapa de roles                      P
+
+
+         Rol                           Foco                                              Entregables
+
+         UI designer                   Interfaz visual y sistema de componentes          Pantallas, componentes, estados, especificaciones
+
+         UX designer                   Flujos, arquitectura de información, usabilidad   Flujos, wireframes, prototipos, pruebas
+
+         Product designer              UX y UI con mirada de producto: métricas y        Todo lo anterior, medido por su impacto
+                                       prioridades
+
+         UX researcher                 Entender a las personas con métodos de            Planes, entrevistas, informes, hallazgos
+                                       investigación
+
+         UX writer o content           Los textos de la interfaz                         Microcopy, guías de voz y tono
+         designer
+
+         Design engineer               El puente entre diseño y código                   Componentes en código, design system implementado, pro-
+                                                                                         totipos reales
+
+         Design systems                Tokens, componentes, documentación y              Librerías en Figma y en código
+                                       gobierno
+
+         Creative developer            Experiencias interactivas, motion y 3D            Sitios experimentales (V.1 (p. 189))
+
+
+             I D E A C L AV E
+
+             La ventaja del perfil híbrido
+             Quien diseña y además programa la interfaz elimina el traspaso más costoso del proceso: el de Figma a producción. Es
+             un perfil cada vez más buscado en equipos chicos y en productos con IA, donde las ideas se validan en código real y no
+             solo en prototipos.
+
+
+
+El proceso de diseño                       P
+
+
+El modelo del doble diamante (Design Council, 2005) ordena el trabajo en cuatro fases: descubrir (entender el problema
+abriendo el foco), definir (elegir qué problema resolver), desarrollar (explorar soluciones) y entregar (probar, ajustar y lanzar).
+Cada diamante abre opciones y después las cierra. No es una secuencia rígida: se vuelve atrás cada vez que una prueba
+muestra que algo no funciona.
+
+La fidelidad crece con la certeza: boceto → wireframe → mockup → prototipo → código. Pulir detalles visuales antes de
+validar el flujo es la forma más cara de equivocarse.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                              155
+Lo que una pantalla terminada debe incluir                          T
+
+
+  REFERENCIA RÁPIDA
+
+  Estados que toda pantalla y todo componente necesitan
+
+    Estado                 Preguntas
+
+    Vacío                  ¿Qué ve alguien que todavía no cargó nada? ¿Qué acción le proponemos?
+
+    Cargando               ¿Esqueleto, indicador o carga progresiva? ¿Qué pasa si tarda más de 10 segundos?
+
+    Contenido extremo      ¿Y con un solo elemento? ¿Y con diez mil? ¿Nombres larguísimos, números grandes, imágenes faltantes?
+
+    Error                  ¿Qué falló, qué puede hacer la persona y se pierde lo que cargó?
+
+    Éxito                  ¿Cómo se confirma y qué sigue?
+
+    Sin permiso            ¿Se oculta, se deshabilita o se explica por qué?
+
+    Sin conexión           ¿Qué sigue funcionando?
+
+    Interacción            Reposo, hover, foco visible, presionado, deshabilitado, seleccionado
+
+    Adaptación             Cada punto de quiebre, tema claro y oscuro, zoom al 200 %
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                 156

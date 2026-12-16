@@ -1,0 +1,124 @@
+V.11 · Shaders
+
+
+
+
+Un shader es un programa que corre en la GPU, en paralelo, para cada vértice o cada píxel. Es la herramienta detrás de
+los fondos líquidos, las distorsiones de imágenes y los efectos de luz de los sitios premiados.
+
+
+Vértices y fragmentos                           P
+
+
+El shader de vértices calcula dónde va cada vértice en pantalla; después la GPU rellena los triángulos y el shader de
+fragmentos calcula el color de cada píxel. Tres tipos de datos los alimentan:
+
+        Tipo               Qué es                                                               Ejemplos
+
+        Uniform            Igual para todos los vértices y píxeles de un cuadro                 Tiempo, posición del mouse, resolución
+
+        Atributo           Distinto para cada vértice                                           Posición, normal, coordenadas de textura
+
+        Varying            Valor que el shader de vértices pasa al de fragmentos, interpolado   Coordenadas de textura, normal
+
+
+
+GLSL con WebGLRenderer                                  T
+
+
+              const material = new THREE.ShaderMaterial({
+                uniforms: { uTiempo: { value: 0 } },
+                vertexShader: /* glsl */ `
+                  varying vec2 vUv;
+                     void main() {
+                       vUv = uv;
+                       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                     }`,
+                   fragmentShader: /* glsl */ `
+                     uniform float uTiempo;
+                     varying vec2 vUv;
+                     void main() {
+                      vec3 a = vec3(0.0, 0.4, 1.0);
+                      vec3 b = vec3(1.0, 0.4, 0.0);
+                      float t = 0.5 + 0.5 * sin(uTiempo + vUv.x * 6.2831);
+                      gl_FragColor = vec4(mix(a, b, t), 1.0);
+                     }`,
+              });
+              // En el bucle: material.uniforms.uTiempo.value = tiempoEnSegundos;
+
+
+
+   ShaderMaterial funciona con WebGLRenderer . Con WebGPURenderer se usa TSL.
+
+
+TSL: shaders en JavaScript                              T
+
+
+TSL (Three.js Shading Language) describe shaders como funciones de JavaScript encadenadas; Three.js los compila a WGSL
+para WebGPU o a GLSL cuando recurre a WebGL 2.
+
+              import * as THREE from 'three/webgpu';
+              import { uv, time, sin, mix, color } from 'three/tsl';
+
+              const material = new THREE.MeshStandardNodeMaterial();
+              material.colorNode = mix(
+                   color(0x0066ff),
+                   color(0xff6600),
+                   uv().x.mul(sin(time).mul(0.5).add(0.5))
+              );
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                   211
+Vocabulario de GLSL           P
+
+
+  REFERENCIA RÁPIDA
+
+  GLSL en una tabla
+
+    Elemento                 Ejemplos
+
+    Tipos                     float , vec2 , vec3 , vec4 , mat4 , sampler2D
+
+    Componentes               v.xy , color.rgb , p.zyx (se pueden reordenar)
+
+    Mezcla y umbrales         mix(a, b, t) , step(borde, x) , smoothstep(a, b, x) , clamp(x, a, b)
+
+    Repetición                fract(x) , mod(x, y)
+
+    Geometría                 length(v) , distance(a, b) , dot(a, b) , normalize(v) , cross(a, b)
+
+    Texturas                  texture(mapa, uv)
+
+    Coordenadas               uv de 0 a 1 en la superficie; gl_FragCoord en píxeles de pantalla
+
+
+
+
+Recetas          T
+
+
+  // Círculo con borde suave usando una función de distancia (SDF)
+  float d = length(vUv - 0.5) - 0.25;             // negativo adentro, positivo afuera
+  float circulo = 1.0 - smoothstep(0.0, 0.01, d);
+
+  // Franjas que se repiten
+  float franjas = step(0.5, fract(vUv.x * 10.0));
+
+  // Viñeta: oscurecer los bordes
+  float vineta = smoothstep(0.8, 0.2, length(vUv - 0.5));
+
+
+Efectos frecuentes: distorsionar las coordenadas de una imagen con ruido (ondas, efecto líquido), mezclar dos imágenes con
+una máscara animada, agregar grano y aberración cromática en un postprocesado.
+
+ H · verificado 2026-12-04 · thebookofshaders.com · iquilezles.org · shadertoy.com Para aprender: The Book of Shaders, de
+Patricio Gonzalez Vivo y Jen Lowe (gratuito); los artículos de Inigo Quilez sobre funciones de distancia; y Shadertoy para
+estudiar ejemplos.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                 212

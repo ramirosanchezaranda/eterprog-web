@@ -1,0 +1,3 @@
+# El texto del manual se compara letra por letra: siempre con fin de línea LF
+contenido/manual/*.txt text eol=lf
+contenido/manual/secciones/*.txt text eol=lf

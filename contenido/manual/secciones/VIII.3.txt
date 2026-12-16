@@ -1,0 +1,64 @@
+VIII.3 · Aprendizaje continuo
+
+
+
+
+Este manual va a envejecer; tu forma de aprender no tiene por qué. El objetivo de este capítulo es un sistema que te
+mantenga al día sin perseguir cada novedad.
+
+
+Qué aprender y qué ignorar                         P
+
+
+Las etiquetas del manual ya hacen la mitad del trabajo: lo marcado como principio dura décadas, lo marcado como patrón
+dura años y lo marcado como herramienta fechada hay que verificarlo cada pocos meses (0.1 (p. 7)). En tecnología vale una
+versión del efecto Lindy: lo que lleva mucho tiempo vigente —HTTP, SQL, Git, CSS, la terminal— tiende a seguir vigente.
+
+Antes de invertir tiempo en algo nuevo, preguntate:
+
+        1. ¿Resuelve un problema que tengo hoy?
+        2. ¿Lo piden los avisos que me interesan?
+        3. ¿Lo están adoptando empresas serias, o solo se habla de eso?
+        4. ¿Tiene documentación estable?
+
+Si la respuesta es «no» a casi todo, anotalo y esperá unos meses.
+
+
+Fuentes confiables                   T
+
+
+        Tipo                                               Ejemplos
+
+        Documentación oficial y notas de versión           Las de cada herramienta que usás
+
+        Estándares y referencias                           MDN, web.dev y su estado Baseline, especificaciones del W3C
+
+        Encuestas de la industria                          State of JS, State of CSS, la encuesta de Stack Overflow, la de sysarmy
+
+        Blogs de ingeniería                                Los de los equipos que construyen tus herramientas
+
+        Comunidades                                        Foros y grupos de cada tecnología
+
+
+
+Un sistema semanal                       T
+
+
+        • Una hora por semana de radar: leer notas de versión y novedades, y anotar en una lista lo que vale la pena probar.
+        • Una prueba por mes: elegir un solo ítem de la lista y probarlo en un proyecto de laboratorio.
+        • Cada trimestre: actualizar el Apéndice D (D (p. 331)) y tu plan de carrera.
+        • Todos los días: repasar las tarjetas con el método de 0.3 (p. 10).
+
+
+Aprender con la documentación                          T
+
+
+        1. Empezá por la guía de inicio y después leé los conceptos; la referencia de la API queda para consultar.
+        2. Reproducí los ejemplos oficiales antes de adaptarlos.
+        3. Ante un cambio de versión, leé las notas buscando «breaking changes».
+        4. Si algo falla, buscá en los issues del repositorio y armá una reproducción mínima.
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                    279

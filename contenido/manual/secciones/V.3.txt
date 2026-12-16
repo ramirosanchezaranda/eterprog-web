@@ -1,0 +1,131 @@
+V.3 · Sistema de motion
+
+
+
+
+Así como hay tokens de color y de espaciado, un producto coherente tiene tokens de movimiento: duraciones y curvas
+con nombre, y reglas sobre cuándo usar cada una (IV.12 (p. 179)).
+
+
+Duraciones                           T
+
+
+             REFERENCIA RÁPIDA
+
+             Escala de duraciones de referencia
+
+                    Token                                 Duración                     Uso
+
+                    duration-instant                      0 a 100 ms                   Cambios de color y hover
+
+                    duration-fast                         150 ms                       Botones, interruptores, tooltips
+
+                    duration-base                         250 ms                       Desplegables y elementos chicos que aparecen
+
+                    duration-slow                         400 ms                       Paneles, diálogos, cambios de vista
+
+                    duration-slower                       600 a 800 ms                 Transiciones de página expresivas, entradas de portada
+
+                    stagger                               30 a 60 ms                   Desfase entre elementos de una lista
+
+
+
+
+Curvas                        T
+
+
+
+
+                                         linear                                  ease                                     ease-in                         ease-out
+                                         0, 0,                                   0.25, 0.1,                               0.42, 0,                        0, 0,
+                                         1, 1                                    0.25, 1                                  1, 1                            0.58, 1
+
+
+
+
+                                         ease-in-out                             expo-out                                 back-out                        snappy
+                                         0.42, 0,                                0.16, 1,                                 0.34, 1.56,                     0.2, 0,
+                                         0.58, 1                                 0.3, 1                                   0.64, 1                         0, 1
+
+
+
+
+                      Eje x: tiempo · eje y: progreso. Valores de cubic-bezier(x1, y1, x2, y2). back-out pasa del 100 % y vuelve: usalo con moderación.
+
+
+
+             REFERENCIA RÁPIDA
+
+             Curvas con nombre y su uso
+
+                    Token                                 cubic-bezier            Uso
+
+                    ease-standard                        0.2, 0, 0, 1             Movimiento general dentro de la pantalla (la curva estándar de Material 3)
+
+                    ease-enter                           0, 0, 0, 1               Elementos que entran
+
+                    ease-exit                            0.3, 0, 1, 1             Elementos que salen
+
+                    ease-emphasized-enter                0.05, 0.7, 0.1, 1        Entradas expresivas
+
+                    ease-expo-out                        0.16, 1, 0.3, 1          Sitios de marca: arranque rápido y frenado largo
+
+                    linear                               0, 0, 1, 1               Rotaciones continuas, progreso, scroll
+
+
+
+
+Resortes y física                                T
+
+
+Un resorte se define con masa, rigidez y amortiguación en lugar de duración y curva. Se siente natural y, sobre todo, se adapta
+bien a las interrupciones: si el usuario cambia de idea a mitad de camino, el resorte parte de la velocidad que traía. En CSS, la
+función linear() permite aproximar un resorte con muchos puntos; en JavaScript, Motion y GSAP los ofrecen directamente
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                                             191
+(V.7 (p. 201)).
+
+
+Coreografía                  T
+
+
+ • Una cosa importante por vez; el resto acompaña.
+ • Responde primero lo que la persona tocó; lo relacionado, después.
+ • Continuidad espacial: los elementos compartidos entre vistas se transforman en lugar de desaparecer y reaparecer (View
+             Transitions, Flip de GSAP, animaciones de layout de Motion).
+ • Toda animación debe poder interrumpirse y revertirse sin saltos.
+
+  P L A N T I L L A T- 2 3
+
+  Especificación de motion
+  §t-T-23§
+
+
+
+
+             Campo                     Qué escribir
+
+             Elemento y disparador     Qué se anima y qué lo inicia: clic, hover, scroll, carga, cambio de estado
+
+             Propósito                 Orientar, responder, relacionar, dirigir la atención, comunicar estado o expresar marca
+
+             Propiedades               Qué cambia (posición, escala, opacidad, color, recorte) y entre qué valores
+
+             Duración y retraso        En milisegundos, con su token
+
+             Curva                     Token, cubic-bezier o resorte con sus parámetros
+
+             Coreografía               Orden y desfase respecto de otros elementos
+
+             Interrupción              Qué pasa si la persona actúa a mitad de camino
+
+             Movimiento reducido       La alternativa: un fundido corto o ninguna animación
+
+             Rendimiento               Propiedades usadas, presupuesto y dispositivo de prueba
+
+             Referencia                Video, prototipo o código de ejemplo
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                         192

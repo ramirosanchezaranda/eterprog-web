@@ -1,0 +1,108 @@
+VII.14 · Rutas de carrera en IA
+
+
+
+
+«AI engineer» agrupa perfiles distintos. Elegir una ruta ayuda a priorizar qué estudiar y qué evidencia construir; la
+estrategia general de carrera está en VIII.1 (p. 276).
+
+         Ruta                   Qué hace                                            Base en el manual       Evidencia clave
+
+         Soporte de productos   Soporte técnico de herramientas e integracio-       Parte II y VII.4 a      Base de conocimiento y runbooks de un
+         con IA                 nes de IA                                           VII.8                   producto con IA
+
+         Automatización con     Flujos con n8n o código y modelos para proce-       VI.7, VII.4 a VII.6 y   Tres automatizaciones medidas, con su
+         IA                     sos de negocio                                      VII.12                  retorno
+
+         AI engineer de         Funciones con modelos en productos: RAG, ex-        VII.2 a VII.6 y         Una aplicación con RAG y evaluaciones
+         producto               tracción, clasificación                             VII.11                  en CI
+
+         Agentic AI engineer    Agentes con herramientas, MCP y controles           VII.4 y VII.7 a         Un agente con trazas, evaluaciones y
+                                                                                    VII.10                  controles
+
+         Forward-deployed AI    Implementa soluciones de IA en clientes: téc-       Partes III, VII y       Casos con clientes, del relevamiento a
+         engineer               nica más consultoría                                VIII                    producción
+
+         AI product o design    Interfaces y experiencias con IA                    Partes IV y V, y        Prototipos de experiencias con IA en
+         engineer                                                                   VII.12                  código
+
+         Evaluación y           Evaluaciones, observabilidad y seguridad            VII.6, VII.10 y VI.6    Sets de evaluación y tableros de calidad
+         confiabilidad
+
+
+
+Ejercicio integrador: agente de triage de soporte                               T
+
+
+Este proyecto une las Partes II, III, VI y VII en una sola pieza de portfolio.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                              271
+                                                                            Usuario
+
+
+
+
+                                                                       Formulario o portal
+
+
+
+
+                                                                           webhook
+
+
+
+
+                                                                          Orquestador
+
+
+
+
+                             Clasificar con salida                 Buscar artículos KCS
+                                estructurada                            con RAG                      Trazas y costos
+
+
+
+
+                                                Redactar respuesta
+                                                    sugerida
+
+
+
+
+                                                     Revisión humana
+
+
+
+
+                                  aprobada                                  escalar
+
+
+
+
+                            Responder en el ticket                Paquete T-07 al nivel 2
+
+
+
+                                                      Arquitectura del agente de triage de soporte
+
+
+ 1. Requisitos: escribí la especificación con historias y criterios (T-13 (p. 129)): qué clasifica, con qué matriz de prioridad (II.3
+    (p. 69)) y qué nunca hace solo.
+ 2. Clasificación: salida estructurada con Pydantic (VII.4 (p. 247)).
+ 3. Conocimiento: RAG sobre veinte artículos KCS escritos por vos (T-03 (p. 72)).
+ 4. Respuesta: borrador en voseo, con citas a los artículos y aprobación humana obligatoria.
+ 5. Escalamiento: si no hay artículo que aplique o la prioridad es P1, arma el paquete T-07 (p. 70).
+ 6. Herramientas: un servidor MCP con buscar_articulo y crear_borrador (VII.8 (p. 256)).
+ 7. Evaluaciones: 50 tickets con su clasificación esperada y un juez para las respuestas (T-28 (p. 253)).
+ 8. Operación: trazas, costo por ticket y un postmortem de una falla encontrada por las evaluaciones (T-05 (p. 115)).
+
+Entregables: repositorio con README y diagrama, informe de evaluación, video corto de demostración y un artículo con las
+decisiones de diseño.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                            272

@@ -1,0 +1,181 @@
+II.18 · Repaso de la Parte II
+
+
+
+
+Este capítulo cierra la Parte II con tarjetas para repasar, un checkpoint sin internet ni IA y la lista de evidencias que
+deberías tener al terminar.
+
+TA R J E TA S D E R E PA S O
+
+Tarjetas de la Parte II
+
+         Pregunta                                                      Respuesta
+
+         ¿Qué diferencia hay entre un incidente y una solicitud de     El incidente es una interrupción o degradación no planificada; la solicitud es un
+         servicio?                                                     pedido estándar (un acceso, un equipo, una información).
+
+         ¿Qué es un problema en ITIL?                                  La causa, conocida o no, de uno o más incidentes. Se gestiona para que no se
+                                                                       repitan.
+
+         ¿Qué es un error conocido?                                    Un problema con la causa identificada y, normalmente, un workaround
+                                                                       documentado.
+
+         ¿Cómo se calcula la prioridad de un ticket?                   Con una matriz acordada de impacto por urgencia.
+
+         ¿Qué mide el SLA de primera respuesta?                        El tiempo hasta la primera respuesta humana al usuario, no hasta la solución.
+
+         ¿Qué es FCR?                                                  Resolución en el primer contacto: casos resueltos sin escalar ni volver a
+                                                                       contactar.
+
+         KCS en una frase                                              Capturar y mejorar el conocimiento mientras se resuelven los casos, no
+                                                                       después.
+
+         JQL: mis tickets abiertos                                     assignee = currentUser() AND statusCategory != Done
+
+         JQL: SLA de resolución que vence en menos de dos horas        "Time to resolution" < remaining("2h")
+
+         ¿Qué lleva un paquete de escalamiento?                        Resumen, impacto, pasos para reproducir, evidencia, lo que ya se probó y qué se
+                                                                       necesita del siguiente nivel.
+
+         Un equipo tiene IP 169.254.x.x                                APIPA: no recibió dirección del DHCP.
+
+         Hosts utilizables en una red /26                              62 (2⁶ − 2).
+
+         Funciona por IP pero no por nombre                            Es un problema de DNS.
+
+         Los cuatro mensajes de DHCP                                   Discover, Offer, Request y Acknowledge.
+
+         Puertos de RDP, SMB y HTTPS                                   3389, 445 y 443.
+
+         Probar un puerto desde Windows                                Test-NetConnection host -Port 443
+
+         ¿Por qué importa la hora del equipo en un dominio?            Kerberos rechaza la autenticación si la diferencia de hora supera el margen per-
+                                                                       mitido (5 minutos por defecto).
+
+         Evento de cuenta bloqueada en Active Directory                4740, en el controlador de dominio.
+
+         Desbloquear una cuenta con PowerShell                         Unlock-ADAccount -Identity usuario
+
+         ¿Qué se hace con la cuenta en una baja de personal?           Se bloquea el acceso, se deshabilita y se mueve a la OU de bajas; no se borra el
+                                                                       primer día.
+
+         Código AADSTS53003                                            Inicio de sesión bloqueado por una directiva de acceso condicional.
+
+         ¿En qué orden se usan DISM y sfc?                             Si sfc no logra reparar, primero DISM repara la imagen y después se vuelve a co-
+                                                                       rrer sfc.
+
+         ¿Qué devuelven los cmdlets de PowerShell?                     Objetos con propiedades, no texto.
+
+         Simular un comando de PowerShell sin ejecutarlo               Agregar -WhatIf .
+
+         Reporte de batería en Windows                                 powercfg /batteryreport
+
+         ¿Formatear un disco lo borra de forma segura?                 No. En SSD se usa borrado seguro del fabricante o borrado criptográfico, según
+                                                                       guías como NIST SP 800-88.
+
+         Largo mínimo de una contraseña de un solo factor según NIST   15 caracteres (8 si forma parte de MFA).
+         800-63B rev. 4
+
+         Método de MFA más resistente al phishing                      Llaves FIDO2 y passkeys.
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                      118
+ Pregunta                                                           Respuesta
+
+ Alguien escribió su contraseña en un phishing: primeras acciones   Resetear la contraseña, revocar sesiones, revisar métodos de MFA y reglas de
+                                                                    la bandeja de entrada, escalar a Seguridad.
+
+ Primera acción ante ransomware                                     Aislar el equipo de la red y avisar a Seguridad; no apagarlo si se puede evitar.
+
+ 401 contra 403                                                     401: sin autenticar (sesión o token). 403: autenticado pero sin permiso.
+
+ 502 contra 504                                                     502: el intermediario recibió una respuesta inválida. 504: el servicio de atrás no
+                                                                    respondió a tiempo.
+
+ ¿Qué es un ID de correlación?                                      Un identificador que acompaña a un pedido por todos los servicios y permite
+                                                                    seguirlo en los logs.
+
+ Las cuatro señales doradas                                         Latencia, tráfico, errores y saturación.
+
+ ¿Qué riesgo tiene un archivo HAR?                                  Puede contener cookies, tokens y datos de formularios.
+
+ Regla del SQL en producción                                        Solo lectura con WHERE y LIMIT; cualquier cambio, con aprobación y dentro de
+                                                                    una transacción.
+
+ ¿Qué es un postmortem sin culpables?                               Un análisis que examina sistemas y decisiones, no personas, para que todos
+                                                                    cuenten lo que pasó sin miedo.
+
+ ¿Qué es un runbook?                                                Un procedimiento paso a paso para una situación operativa conocida, con veri-
+                                                                    ficación y vuelta atrás.
+
+
+  CHECKPOINT SIN RED
+
+  Checkpoint de la Parte II
+  Sin internet ni IA, en 90 minutos:
+
+    1. Escribí un ticket completo (T-01 (p. 85)) a partir de «la impresora del tercer piso no anda».
+    2. Asigná prioridad con la matriz a tres casos: un gerente sin correo, una sucursal sin sistema de ventas y un mouse que
+       falla.
+    3. Calculá los hosts de una /26 y decí si 192.168.10.70 y 192.168.10.130 están en la misma /25.
+    4. Escribí tres consultas JQL: mis tickets abiertos por prioridad; SLA en riesgo en las próximas dos horas; tickets
+       creados esta semana sin asignar.
+    5. Explicá a una persona no técnica, en cinco líneas, la diferencia entre incidente, problema y cambio.
+    6. Un usuario tiene la IP 169.254.12.4: listá los pasos de diagnóstico.
+    7. Escribí el procedimiento para verificar la identidad de alguien que pide por teléfono resetear su MFA.
+    8. Leé la línea de log JSON de II.16 (p. 111) e identificá nivel, servicio, ID de correlación y causa probable.
+
+
+  E V I D E N C I A PA R A E L P O R T F O L I O
+
+  Evidencias de la Parte II
+        ☐ Portal de JSM de prueba con tres tipos de solicitud, SLA y dos automatizaciones (capturas y un video corto)
+        ☐ Cinco artículos KCS (T-03 (p. 72)) de fallas reales o de laboratorio
+        ☐ Repositorio de scripts de soporte con README
+        ☐ Informes del laboratorio de red y del dominio de prueba
+        ☐ Colección de Postman con pruebas, ejecutada con Newman
+        ☐ Un postmortem (T-05 (p. 115)) de un incidente simulado
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                   119
+
+
+
+
+PA RT E I I I
+
+
+
+
+Análisis y
+soporte funcional
+Cómo entender un negocio antes de tocar un sistema: relevamiento, requisitos, historias de usuario,
+casos de uso, UML, BPMN, dominios ERP, WMS, TMS y CRM, testing funcional y UAT.
+
+
+
+      III.1    El rol funcional                                                                       121
+
+      III.2    Relevamiento: descubrir la necesidad                                                   123
+
+      III.3    Requisitos y reglas de negocio                                                         125
+
+      III.4    Historias de usuario y criterios de aceptación                                         127
+
+      III.5    Casos de uso                                                                           130
+
+      III.6    UML para analistas                                                                     133
+
+      III.7    BPMN: modelado de procesos                                                             141
+
+      III.8    Dominios de negocio: ERP, WMS, TMS y CRM                                               144
+
+      III.9    Testing funcional y UAT                                                                148
+
+      III.10   Documentación funcional                                                                150
+
+      III.11   Repaso de la Parte III                                                                 152

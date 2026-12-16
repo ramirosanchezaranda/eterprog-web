@@ -1,0 +1,303 @@
+II.11 · Redes para soporte
+
+
+
+
+La mitad de los problemas «de la aplicación» son problemas de red disfrazados. No hace falta ser administrador de
+redes para diagnosticar bien: hace falta entender cómo viaja un pedido desde el equipo hasta el servidor y saber qué
+comando mira cada tramo.
+
+
+El camino de un pedido                                  P
+
+
+Cuando alguien abre https://sistema.empresa.com , pasan cosas en este orden: el equipo tiene una dirección IP (asignada
+por DHCP), pregunta a un servidor DNS qué IP tiene ese nombre, envía el pedido a su puerta de enlace (gateway), el pedido
+atraviesa routers, firewalls y quizás una VPN o un proxy, llega al puerto 443 del servidor, se negocia una conexión cifrada con
+un certificado y recién entonces la aplicación responde. Cada tramo puede fallar, y cada tramo tiene un comando para mirarlo.
+
+             CAPA OSI                                             QUÉ VIVE AHÍ                                    QUÉ REVISAR
+
+                7 Aplicación                                      HTTP, DNS, SMTP                                 nslookup, curl, navegador
+
+                6 Presentación                                    TLS, codificación                               certificado, fecha del equipo
+
+                5 Sesión                                          sesiones, RPC                                   login, tokens, timeouts
+
+                4 Transporte                                      TCP, UDP, puertos                               Test-NetConnection, firewall
+
+                3 Red                                             IP, rutas                                       ipconfig, ping, tracert
+
+                2 Enlace                                          MAC, switch, Wi-Fi                              luces, VLAN, asociación Wi-Fi
+
+                1 Física                                          cable, señal                                    cable, puerto, energía
+             De abajo hacia arriba si nada conecta; de arriba hacia abajo si solo falla una aplicación.
+
+
+
+Direcciones IP, máscaras y gateway                                             P
+
+
+Una dirección IPv4 tiene cuatro números de 0 a 255 (por ejemplo, 192.168.1.25 ). La máscara (o el prefijo CIDR, como /24 )
+indica qué parte identifica a la red y qué parte al equipo. La puerta de enlace es el router por el que salen los paquetes hacia
+otras redes.
+
+            REFERENCIA RÁPIDA
+            Rangos de direcciones que conviene reconocer
+
+             Rango                                                 Qué es                                 Qué te dice en soporte
+
+             10.0.0.0/8, 172.16.0.0/12,                            Redes privadas                         Red interna normal (casa u oficina)
+             192.168.0.0/16
+
+             127.0.0.1                                             Loopback: el propio equipo             Prueba de la pila de red local
+
+             169.254.x.x                                           APIPA: IP automática sin               El equipo no recibió IP del DHCP
+                                                                   DHCP
+
+             100.64.0.0/10                                         NAT de proveedor (CGNAT)               Común en proveedores de internet; complica el acceso
+                                                                                                          entrante
+
+             0.0.0.0                                               Sin dirección / todas las              Configuración incompleta o un servicio escuchando en
+                                                                   interfaces                             todo
+
+             ::1, fe80::/10                                        Loopback y enlace local IPv6           IPv6 activo en la red local
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                             93
+  REFERENCIA RÁPIDA
+  Subredes IPv4 más usadas
+
+    Prefijo          Máscara                            Hosts utilizables            Uso típico
+
+    /16              255.255.0.0                        65 534                       Redes grandes
+
+    /22              255.255.252.0                      1 022                        Campus o piso grande
+
+    /23              255.255.254.0                      510                          Oficina mediana
+
+    /24              255.255.255.0                      254                          Oficina, casa
+
+    /25              255.255.255.128                    126                          Media red /24
+
+    /26              255.255.255.192                    62                           Área o VLAN chica
+
+    /27              255.255.255.224                    30                           Grupo de servidores
+
+    /28              255.255.255.240                    14                           Segmento chico
+
+    /29              255.255.255.248                    6                            Enlaces con pocos equipos
+
+    /30              255.255.255.252                    2                            Enlace punto a punto
+
+
+
+Regla rápida: hosts utilizables = 2^(32 − prefijo) − 2. Se restan dos porque la primera dirección identifica a la red y la última es
+la de difusión (broadcast).
+
+
+DHCP: cómo un equipo consigue su IP                          P
+
+
+DHCP entrega IP, máscara, gateway y servidores DNS en cuatro mensajes: Discover (el equipo pregunta), Offer (el servidor
+ofrece), Request (el equipo acepta) y Acknowledge (el servidor confirma). La dirección se presta por un tiempo (lease). Si el
+equipo muestra una IP 169.254.x.x, ese intercambio falló: cable, Wi-Fi, VLAN o el servidor DHCP.
+
+
+DNS: la guía telefónica de la red                   P
+
+
+DNS traduce nombres en direcciones. El equipo consulta primero su caché y el archivo hosts , después el servidor DNS
+configurado, que a su vez puede preguntar a otros. Cada respuesta tiene un TTL: el tiempo que puede guardarse en caché. Por
+eso un cambio de DNS «tarda en propagarse».
+
+  REFERENCIA RÁPIDA
+  Tipos de registro DNS
+
+    Registro         Qué guarda                                             Ejemplo de uso
+
+    A / AAAA         Nombre → IPv4 / IPv6                                   sistema.empresa.com → 203.0.113.10
+
+    CNAME            Alias de otro nombre                                   www → empresa.com
+
+    MX               Servidor de correo del dominio                         Diagnosticar correo que no llega
+
+    TXT              Texto: SPF, DKIM, DMARC, verificaciones                Correo marcado como spam
+
+    NS               Servidores DNS autoritativos                           Saber quién administra el dominio
+
+    PTR              IP → nombre (DNS inverso)                              Servidores de correo, logs
+
+    SRV              Servicio, puerto y host                                Active Directory, VoIP
+
+
+
+  I D E A C L AV E
+  Si algo funciona por IP pero no por nombre, el problema es DNS. Si un cambio de DNS «no se ve» en un equipo pero sí
+  en otro, es caché: limpiala y volvé a probar.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                              94
+TCP, UDP y puertos                P
+
+
+ • TCP establece una conexión (saludo de tres pasos: SYN, SYN-ACK, ACK) y garantiza el orden y la entrega. Lo usan la web,
+    el correo, SSH y RDP.
+ • UDP envía sin conexión ni garantías, con menos demora. Lo usan DNS, DHCP, la voz y el video en tiempo real.
+ • Un puerto identifica el servicio dentro de un equipo. Un firewall que bloquea un puerto hace que el servicio «no exista»
+    desde afuera.
+
+  REFERENCIA RÁPIDA
+
+  Puertos comunes
+
+    Servicio                                                                       Puerto                 Protocolo
+
+    FTP (datos / control)                                                          20 / 21                TCP
+
+    SSH, SFTP                                                                      22                     TCP
+
+    SMTP (envío entre servidores / con autenticación / SMTPS)                      25 / 587 / 465         TCP
+
+    DNS                                                                            53                     UDP y TCP
+
+    DHCP                                                                           67 / 68                UDP
+
+    HTTP                                                                           80                     TCP
+
+    Kerberos                                                                       88                     TCP y UDP
+
+    POP3 / POP3S                                                                   110 / 995              TCP
+
+    NTP (hora)                                                                     123                    UDP
+
+    IMAP / IMAPS                                                                   143 / 993              TCP
+
+    SNMP                                                                           161 / 162              UDP
+
+    LDAP / LDAPS                                                                   389 / 636              TCP
+
+    HTTPS                                                                          443                    TCP (y UDP para HTTP/3)
+
+    SMB (carpetas compartidas)                                                     445                    TCP
+
+    IPP / impresión directa                                                        631 / 9100             TCP
+
+    SQL Server                                                                     1433                   TCP
+
+    MySQL                                                                          3306                   TCP
+
+    RDP (escritorio remoto)                                                        3389                   TCP
+
+    SIP (telefonía IP)                                                             5060 / 5061            UDP y TCP
+
+    PostgreSQL                                                                     5432                   TCP
+
+    VNC                                                                            5900                   TCP
+
+    HTTP alternativo                                                               8080 / 8443            TCP
+
+
+
+
+Wi-Fi y cableado              P
+
+
+ Tema              Lo esencial
+
+ Bandas            2,4 GHz: más alcance y más interferencia (canales 1, 6 y 11 no se pisan). 5 GHz: más velocidad, menos alcance. 6 GHz: Wi-
+                   Fi 6E y 7, mucho ancho de banda y alcance corto
+
+ Seguridad         WPA2 o WPA3. Personal usa una clave compartida; Enterprise autentica a cada usuario (802.1X con RADIUS)
+
+ Señal             Paredes, distancia, microondas y redes vecinas degradan la conexión; medí la señal antes de culpar a la aplicación
+
+ Cables            Cat5e: 1 Gbps. Cat6: 1 Gbps (10 Gbps en tramos cortos). Cat6a: 10 Gbps hasta 100 m
+
+ Luces del         Sin luz: sin enlace físico. Luz que parpadea: hay tráfico
+ puerto
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                           95
+VPN, proxy, firewall y certificados                        T
+
+
+ Componente           Qué hace                                 Problemas típicos
+
+ VPN                  Conecta el equipo a la red de la         Conecta pero no abre recursos (DNS o rutas); la red de casa usa el mismo rango que
+                      empresa a través de internet             la oficina (por ejemplo 192.168.1.0/24); hora del equipo incorrecta; MFA
+
+ Túnel com-           Todo el tráfico por la VPN, o solo       Internet lento con túnel completo; recursos internos inaccesibles con túnel dividido
+ pleto / dividido     el de la empresa                         mal configurado
+
+ Proxy                Intermediario para salir a               Sitios que no cargan solo dentro de la red; configuración vieja en el equipo
+                      internet
+
+ Firewall             Permite o bloquea tráfico por            «Funciona desde la oficina y no desde casa», o al revés
+                      origen, destino y puerto
+
+ Certificado          Prueba la identidad del servidor         Vencido; nombre que no coincide; autoridad no confiable (certificado propio o ins-
+ TLS                  y cifra la conexión                      pección SSL); reloj del equipo incorrecto
+
+
+
+Comandos de diagnóstico                     P
+
+
+  REFERENCIA RÁPIDA
+
+  Comandos de red por sistema operativo
+
+    Para qué                Windows                                    Linux                                  macOS
+
+    Ver IP, gateway y        ipconfig /all                              ip a · ip route · resolvectl          ifconfig · netstat -nr · scu‐
+    DNS                                                                status                                 til --dns
+
+    Renovar IP               ipconfig /release y ipconfig              Reiniciar la conexión ( nmcli )        Renovar en Ajustes de red
+                            /renew
+
+    Limpiar caché            ipconfig /flushdns                         resolvectl flush-caches               sudo dscacheutil -flushcache
+    DNS
+
+    Probar alcance           ping host                                  ping host                             ping host
+
+    Ver el camino            tracert host · pathping host               traceroute host                       traceroute host
+
+    Consultar DNS            nslookup host · Resolve-Dns‐               dig host · nslookup host              dig host
+                            Name host
+
+    Probar un puerto         Test-NetConnection host -Port              nc -vz host 443                       nc -vz host 443
+                            443
+
+    Puertos en uso           netstat -ano                               ss -tulpn                             lsof -i -P
+
+    Tabla ARP (IP ↔          arp -a                                     ip neigh                              arp -a
+    MAC)
+
+    Estado del Wi-Fi         netsh wlan show interfaces                 nmcli dev wifi                        Opción + clic en el ícono de Wi-Fi
+
+    Probar HTTP              curl -I https://host                       curl -I https://host                  curl -I https://host
+
+
+
+  N O TA
+
+   ping usa ICMP, que muchos firewalls bloquean. Que un servidor no responda al ping no significa que esté caído: probá el
+  puerto del servicio con Test-NetConnection o nc .
+
+
+   EJERCICIO
+   Laboratorio de red en casa
+   Con tu router y dos equipos, provocá y diagnosticá estas fallas, anotando qué comando las delató: (1) cable
+   desconectado; (2) IP fija fuera del rango de la red; (3) DNS configurado con una IP que no existe; (4) dos equipos con la
+   misma IP; (5) un sitio agregado al archivo hosts con una IP equivocada. Escribí un artículo KCS (T-03 (p. 72)) por cada
+   falla.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                  96

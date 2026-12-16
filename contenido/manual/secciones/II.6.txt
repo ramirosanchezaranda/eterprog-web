@@ -1,0 +1,482 @@
+II.6 · Jira y Jira Service Management a fondo
+
+
+
+
+Jira es la herramienta de seguimiento de trabajo más pedida en los avisos de tecnología, y Jira Service Management
+(JSM) es su versión para mesas de ayuda. Este capítulo te lleva del modelo mental a un laboratorio propio que podés
+mostrar en una entrevista.
+
+
+El modelo mental de Jira                             P
+
+
+Jira es una base de datos de elementos de trabajo que pasan por estados según un flujo, y que se buscan con un lenguaje de
+consultas. Todo lo demás (tableros, reportes, automatizaciones) se construye encima de esas cuatro piezas. Si entendés eso,
+cualquier instancia de Jira te resulta familiar aunque esté configurada distinto.
+
+           Pieza                                         Qué es                                                       Pregunta que responde
+
+           Sitio                                         Tu instancia en la nube (por ejemplo                         ¿Dónde está todo?
+                                                          empresa.atlassian.net )
+
+           Proyecto o espacio                            Un contenedor de trabajo con sus reglas                      ¿De qué equipo o servicio es?
+
+           Elemento de trabajo (work item, an-           Una unidad de trabajo: tarea, bug, incidente, solicitud      ¿Qué hay que hacer?
+           tes issue)
+
+           Tipo de trabajo (work type, antes issue       La clase del elemento                                        ¿Es un bug, una historia, un incidente?
+           type)
+
+           Campos                                        Los datos del elemento                                       ¿Quién, cuándo, qué prioridad, qué
+                                                                                                                      versión?
+
+           Flujo de trabajo (workflow)                   Los estados posibles y cómo se pasa de uno a otro            ¿En qué etapa está y qué puede pasar
+                                                                                                                      después?
+
+           JQL                                           El lenguaje de búsqueda                                      ¿Qué elementos cumplen tal condición?
+
+            N O TA
+             H · verificado 2026-12-04 · support.atlassian.com Atlassian viene renombrando términos: issues pasaron a llamarse work
+
+            items (elementos de trabajo), issue types pasaron a ser work types, y en algunas pantallas los proyectos aparecen como
+            spaces. La lógica es la misma, y en JQL se siguen usando los campos project e issuetype (o su alias type ). Si una captura
+            de un curso no coincide con tu pantalla, buscá el concepto, no el botón.
+
+
+Proyectos: gestionados por la empresa o por el equipo                                                T
+
+
+                                Gestionado por la empresa (company-managed)                                        Gestionado por el equipo (team-managed)
+
+           Quién configura      Administradores de Jira                                                            Los administradores del propio proyecto
+
+           Configuración        Esquemas compartidos entre proyectos (flujos, campos, permisos)                    Independiente y más simple
+
+           Cuándo se usa        Organizaciones medianas y grandes, procesos estandarizados                         Equipos chicos o pruebas
+
+           Lo vas a ver en      La mayoría de los trabajos corporativos                                            Startups y equipos nuevos
+
+
+
+Tipos de trabajo y jerarquía                               P
+
+
+La jerarquía estándar es épica → historia / tarea / bug → subtarea. Una épica agrupa trabajo grande (por ejemplo «Nuevo
+checkout»); las historias describen valor para el usuario; las tareas, trabajo técnico; los bugs, defectos; las subtareas dividen un
+elemento en pasos. En los planes pagos se pueden agregar niveles por encima de la épica (iniciativas) para planificar a largo
+plazo.
+
+En JSM los tipos más comunes son: incidente, solicitud de servicio, solicitud con aprobación, problema y cambio. El usuario
+final no ve esos nombres: ve tipos de solicitud con nombres amigables («Pedir ayuda con la computadora») que por detrás
+crean un elemento de cierto tipo.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                            76
+Campos que tenés que dominar                            P
+
+
+ Campo                                 Para qué sirve                                            Error típico
+
+ Resumen (summary)                     Título del elemento                                       Títulos vagos («No anda»)
+
+ Descripción                           El detalle: pasos, contexto, evidencia                    Pegar todo sin estructura
+
+ Responsable (assignee)                Quién lo está trabajando ahora                            Dejarlo vacío o asignado a quien ya no lo trabaja
+
+ Informante (reporter)                 Quién lo pidió o reportó                                  —
+
+ Prioridad                             Orden de atención (Highest, High, Medium, Low, Lo-        Usar Highest para todo
+                                       west por defecto)
+
+ Estado (status)                       En qué etapa del flujo está                               No moverlo cuando cambia la realidad
+
+ Resolución (resolution)               Cómo terminó: resuelto, duplicado, no se puede            Estado «Done» sin resolución: Jira lo cuenta
+                                       reproducir…                                               como no resuelto
+
+ Etiquetas (labels)                    Clasificación libre                                       Inventar variantes del mismo término
+
+ Componentes                           Partes del producto o servicio                            —
+
+ Versiones (fix version, affects       En qué versión se corrige o se detectó                    —
+ version)
+
+ Vencimiento (due date)                Fecha límite                                              —
+
+ Vínculos                              Relaciones: bloquea, es bloqueado por, duplica, se re-    No vincular duplicados y perder el contexto
+                                       laciona con
+
+ Observadores (watchers)               Quiénes reciben notificaciones                            —
+
+
+  AT E N C I Ó N
+
+  La trampa más común de Jira: un elemento en un estado de la categoría «Done» pero con el campo Resolución vacío. Los
+  filtros resolution is EMPTY lo muestran como pendiente y los reportes lo cuentan mal. En un flujo bien configurado, la
+  transición a «Done» completa la resolución con una pantalla o una función posterior.
+
+
+
+Flujos de trabajo             P
+
+
+Un flujo de trabajo es un conjunto de estados y transiciones. Cada estado pertenece a una de tres categorías: To Do (gris), In
+Progress (azul) y Done (verde). Los reportes y JQL ( statusCategory ) usan las categorías, así que funcionan aunque cada
+equipo nombre sus estados como quiera.
+
+ Elemento del flujo                Qué hace                                                     Ejemplo
+
+ Transición                        El paso de un estado a otro                                  «Resolver»: de En curso a Resuelto
+
+ Condición                         Quién puede ver o ejecutar la transición                     Solo el responsable puede resolver
+
+ Validador                         Qué tiene que cumplirse para avanzar                         No se puede resolver sin completar «Causa»
+
+ Función posterior                 Qué pasa automáticamente después                             Completar la resolución, asignar, notificar
+
+ Pantalla de transición            Formulario que se muestra al ejecutar la transición          Pedir el comentario de cierre
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                 77
+                                                                          Escalado
+                                                                       L2 / L3 / proveedor
+
+
+
+
+              Nuevo                       Asignado                        En curso                             Resuelto                           Cerrado
+          registro y triage            responsable claro                  diagnóstico                       solución aplicada                confirmado o vencido
+
+
+
+
+                                                                                                                 reabierto: el usuario dice que sigue
+
+                                                                         Esperando
+                                                                        cliente / tercero
+
+
+   Mientras está en «Esperando», el reloj del SLA suele pausarse. Cada cambio de estado deja una nota: qué se hizo y qué sigue.
+
+
+
+Tableros: Scrum y Kanban                         T
+
+
+Un tablero muestra los elementos que devuelve un filtro JQL, organizados en columnas que agrupan estados.
+
+                          Scrum                                                               Kanban
+
+ Ritmo                    Sprints de duración fija (1 a 4 semanas)                            Flujo continuo
+
+ Planificación            Backlog priorizado y planificación del sprint                       Se toma lo siguiente cuando se libera capacidad
+
+ Límite                   El compromiso del sprint                                            Límites de trabajo en curso (WIP) por columna
+
+ Métricas                 Velocidad, burndown, reporte del sprint                             Tiempo de ciclo, diagrama de flujo acumulado
+
+ Ideal para               Desarrollo de producto                                              Soporte, operaciones, trabajo que entra sin aviso
+
+
+  I D E A C L AV E
+  Una mesa de ayuda casi siempre trabaja en Kanban: los incidentes no esperan al próximo sprint. Si te toca un equipo
+  de desarrollo con Scrum, el trabajo que llega desde soporte entra como bug priorizado al backlog o, si es crítico,
+  interrumpe el sprint con un acuerdo explícito.
+
+
+
+JQL: el lenguaje que te ahorra horas                               P
+
+
+Una consulta JQL tiene la forma campo operador valor, combinada con AND , OR , NOT y paréntesis, y ordenada con ORDER
+BY . Se usa en la búsqueda avanzada, en filtros guardados, en tableros, colas de JSM, SLA y automatizaciones.
+
+
+  project = SOPORTE AND status = "En curso" AND assignee = currentUser() ORDER BY priority DESC, created ASC
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                                78
+  REFERENCIA RÁPIDA
+  Operadores de JQL
+
+    Operador                     Significado                                                           Ejemplo
+
+    =    !=                      Igual / distinto                                                      priority = High
+
+    >    >=   <   <=             Comparación (fechas, números)                                         created >= -7d
+
+    ~    !~                      Contiene / no contiene texto                                          summary ~ "vpn"
+
+    IN    NOT IN                 Está / no está en una lista                                           status IN ("Abierto", "En
+                                                                                                       curso")
+
+    IS EMPTY       IS NOT        Campo vacío / con valor                                               assignee IS EMPTY
+    EMPTY
+
+    WAS     WAS IN     WAS NOT   Tuvo ese valor en algún momento                                       status WAS "Resuelto"
+
+    CHANGED                      El campo cambió (con FROM , TO , BY , DURING , AFTER , BE‐            priority CHANGED FROM Low TO
+                                 FORE )                                                                High
+
+    ORDER BY                     Orden de los resultados                                               ORDER BY updated DESC
+
+
+
+
+  REFERENCIA RÁPIDA
+
+  Funciones de JQL más usadas
+
+    Función                                            Devuelve                                         Ejemplo
+
+    currentUser()                                      El usuario logueado                               assignee = currentUser()
+
+    membersOf("grupo")                                 Usuarios de un grupo                              assignee IN membersOf("mesa-
+                                                                                                        n1")
+
+    now() , startOfDay() , startOfWeek() ,             Fechas relativas (aceptan desplazamiento,         created >= startOfWeek()
+    startOfMonth() , endOfDay() …                      como startOfDay(-1) )
+
+    openSprints() , closedSprints() , futu‐            Sprints                                           sprint IN openSprints()
+    reSprints()
+
+    unreleasedVersions() , releasedVer‐                Versiones                                         fixVersion IN
+    sions()                                                                                             unreleasedVersions()
+
+    linkedIssues("CLAVE-1")                            Elementos vinculados a otro                       issue IN linkedIssues("SD-
+                                                                                                        120")
+
+    breached() , everBreached()                        SLA incumplido en el ciclo actual / alguna        "Time to resolution" =
+                                                       vez (JSM)                                        breached()
+
+    running() , paused() , completed()                 Estado del reloj del SLA (JSM)                    "Time to resolution" =
+                                                                                                        paused()
+
+    remaining("2h") , elapsed("10m")                   Tiempo restante / transcurrido del SLA            "Time to resolution" <
+                                                       (JSM)                                            remaining("2h")
+
+    withinCalendarHours()                              Si el reloj corre según el calendario del SLA     "Time to first response" =
+                                                       (JSM)                                            withinCalendarHours()
+
+
+
+
+Las fechas relativas usan unidades w (semanas), d (días), h (horas) y m (minutos): -7d , -2w , -4h . Para meses o años, usá
+las funciones startOfMonth(-1) o startOfYear() .
+
+  REFERENCIA RÁPIDA
+
+  Consultas JQL para soporte
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                    79
+     -- Mi cola: lo más urgente y lo más antiguo primero
+     assignee = currentUser() AND statusCategory != Done ORDER BY priority DESC, created ASC
+
+     -- Sin asignar en mi proyecto
+     project = SD AND assignee IS EMPTY AND statusCategory != Done ORDER BY created ASC
+
+     -- Incidentes graves de la última semana
+     type = Incident AND priority IN (Highest, High) AND created >= -7d
+
+     -- Estancados: en curso sin novedades hace 14 días
+     statusCategory = "In Progress" AND updated <= -14d
+
+     -- SLA de resolución incumplido / por vencer en 2 horas / en pausa (JSM)
+     "Time to resolution" = breached()
+     "Time to resolution" < remaining("2h") AND "Time to resolution" = running()
+     "Time to resolution" = paused()
+
+     -- Sin primera respuesta y con más de 10 minutos de espera (JSM)
+     "Time to first response" = running() AND "Time to first response" > elapsed("10m")
+
+     -- Conocimiento previo: casos resueltos que mencionan la VPN
+     text ~ "VPN" AND resolution IS NOT EMPTY ORDER BY resolved DESC
+
+     -- Lo que resolví esta semana (para la daily o el informe)
+     assignee = currentUser() AND resolved >= startOfWeek()
+
+     -- Volvieron a abrirse: pasaron por Resuelto y hoy no están cerrados
+     status WAS "Resuelto" AND statusCategory != Done
+
+     -- Pendientes de mi aprobación (JSM)
+     approval = myPending()
+
+     -- Trabajo del sprint actual y versiones por publicar
+     sprint IN openSprints() AND project = WEB
+     fixVersion IN unreleasedVersions() ORDER BY fixVersion ASC
+
+
+
+  N O TA
+
+   H · verificado 2026-12-04 · support.atlassian.com Los nombres de estados ( "Resuelto" , "En curso" ) y de los campos
+  de SLA ( "Time to resolution" , "Time to first response" ) dependen de cómo esté configurada cada instancia y su
+  idioma. Si una consulta no devuelve nada, primero verificá los nombres exactos con el autocompletado del editor de JQL.
+
+
+Jira Service Management: la mesa de ayuda                         T
+
+
+JSM agrega a Jira todo lo necesario para atender a personas que no usan Jira.
+
+ Concepto JSM                      Qué es                                                 Para qué lo usás
+
+ Portal (centro de ayuda)          La web donde los usuarios piden ayuda                  Que el pedido llegue bien categorizado
+
+ Tipo de solicitud                 Un formulario del portal mapeado a un tipo de          Pedir solo los datos necesarios para cada
+                                   trabajo                                                caso
+
+ Cola (queue)                      Una vista de agentes definida por JQL                  Ordenar el trabajo: sin asignar, por vencer,
+                                                                                          esperando cliente
+
+ SLA                               Métricas de tiempo con objetivos por condición JQL     Medir y cumplir primera respuesta y
+                                   y calendario                                           resolución
+
+ Clientes y organizaciones         Usuarios del portal, agrupados por empresa o área      Atender a varios clientes sin mezclar sus
+                                                                                          pedidos
+
+ Agentes y colaboradores           Quienes atienden (con licencia) y quienes ayudan con   Sumar especialistas sin darles licencia de
+                                   notas internas                                         agente
+
+ Comentario interno vs. res-       Dos tipos de comentario con visibilidad distinta       Coordinar con el equipo sin que el usuario lo
+ puesta al cliente                                                                        lea
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                      80
+ Concepto JSM                         Qué es                                                   Para qué lo usás
+
+ Aprobaciones                         Pasos en los que un aprobador acepta o rechaza           Accesos, compras, cambios
+
+ Base de conocimiento                 Un espacio de Confluence conectado al portal             Sugerir artículos antes de que se cree el
+                                                                                               ticket
+
+ Respuestas guardadas                 Textos reutilizables                                     Responder rápido sin perder calidad
+
+ Encuesta de satisfacción             CSAT al resolver                                         Medir la percepción del usuario
+
+ Activos (Assets)                     Inventario de equipos y servicios vinculado a tickets    Saber qué equipo usa quien reporta
+                                      (planes superiores)
+
+
+  AT E N C I Ó N
+
+  El error que más se nota en una mesa de ayuda: escribir una nota interna como respuesta al cliente. Antes de enviar, mirá
+  qué pestaña estás usando. Muchas empresas tienen una regla: nada de opiniones, nombres de colegas ni datos internos
+  en un comentario, aunque sea interno, porque puede terminar exportado o leído por quien no debía.
+
+
+Estados típicos de una solicitud en JSM            T
+
+Los estados varían según la plantilla, pero este recorrido es muy común: Esperando soporte → En curso → Esperando cliente
+→ Resuelto → Cerrado, con Cancelado como salida alternativa y la vuelta a Esperando soporte cuando el cliente responde.
+
+SLA en JSM          T
+
+Cada SLA tiene tres partes: condiciones (cuándo empieza, cuándo se pausa y cuándo se detiene el reloj), objetivos (por
+ejemplo, 4 horas para los elementos que cumplen priority = Highest ) y calendario (horario hábil, feriados, zona horaria).
+Configurá el calendario con la zona horaria de la operación (por ejemplo, Buenos Aires, UTC−3): un calendario mal
+configurado hace que todos los SLA midan mal.
+
+
+Automatización: disparador, condición, acción                             P
+
+
+Las reglas de automatización tienen siempre la misma forma: cuando pasa algo (disparador), si se cumple esto (condición),
+hacé aquello (acción). Usan smart values, variables entre dobles llaves como {{issue.key}} , {{issue.summary}} o
+ {{issue.reporter.displayName}} .
+
+  REFERENCIA RÁPIDA
+
+  Recetas de automatización para una mesa de ayuda
+
+    Regla                   Disparador                                Condición                                Acción
+
+    El cliente              Comentario agregado                       Comentario público del informante y      Pasar a «Esperando
+    respondió                                                         estado «Esperando cliente»               soporte»
+
+    Cierre por falta de     Programado (diario), JQL status =         —                                        Pasar a «Cerrado» y co-
+    respuesta               Resuelto AND updated <= -3d                                                        mentar el motivo
+
+    Asignación por          Elemento creado                           Tipo de solicitud = «Acceso a            Asignar al grupo de acce-
+    tipo                                                              sistemas»                                sos (por turnos)
+
+    Aviso antes de          Umbral de SLA (por ejemplo, vence en      Prioridad alta                           Notificar al responsable y
+    incumplir               30 min)                                                                            al canal del equipo
+
+    Reapertura              Comentario agregado                       Estado «Resuelto» y comentario del       Volver a «En curso» y avi-
+                                                                      cliente                                  sar al responsable
+
+    Pedido incompleto       Elemento creado                           Descripción con menos de 30              Comentar pidiendo los da-
+                                                                      caracteres                               tos que faltan
+
+
+  N O TA
+
+  H · verificado 2026-12-04 · atlassian.com/software/jira/service-management/pricing Las automatizaciones tienen límites
+  mensuales de ejecución según el plan. En el plan Free alcanzan para un laboratorio, no para una operación real. Verificá los
+  límites vigentes en la página de precios antes de diseñar reglas que corren cada pocos minutos.
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                        81
+Confluence: la base de conocimiento                    T
+
+
+Confluence organiza el conocimiento en espacios (por equipo o servicio) y páginas jerárquicas. Para soporte importan cinco
+cosas: las plantillas de artículo (cómo hacer y solución de problemas), las etiquetas para que el portal sugiera artículos, los
+permisos (qué ve el cliente y qué solo el equipo), el historial de versiones y la macro que muestra elementos de Jira dentro de
+una página.
+
+
+Laboratorio: tu mesa de ayuda en el plan Free                     T
+
+
+H · verificado 2026-12-04 · atlassian.com, fuentes secundarias El plan Free de JSM permite hasta 3 agentes y alcanza para
+
+un laboratorio completo. La gestión de cambios avanzada está reservada a los planes superiores: en Free, simulala con un tipo
+de trabajo y un flujo propios.
+
+ 1. Creá el sitio: cuenta en atlassian.com, producto Jira Service Management, plan Free.
+ 2. Creá el espacio de servicio con la plantilla de gestión de servicios de TI.
+ 3. Definí 6 tipos de solicitud con formularios cortos: ayuda con la computadora, acceso a un sistema, alta de usuario, baja de
+    usuario, reportar un incidente, consulta general.
+ 4. Armá 4 colas: sin asignar, mis elementos, por vencer SLA, esperando cliente.
+ 5. Configurá 2 SLA (primera respuesta y resolución) con objetivos por prioridad y un calendario de 9 a 18 h, de lunes a
+    viernes, en UTC−3.
+ 6. Creá 5 automatizaciones de la tabla anterior.
+ 7. Conectá una base de conocimiento con 10 artículos en formato KCS (T-03 (p. 72)).
+ 8. Invitá a dos agentes más (pueden ser cuentas tuyas con otro correo) para practicar asignación y notas internas.
+ 9. Simulá 30 tickets desde el portal con correos distintos (por ejemplo, con el sufijo +cliente1 de Gmail), incluidos dos
+    incidentes mayores y tres pedidos incompletos.
+10. Resolvé todo con método: prioridad, notas internas, respuestas, escalamientos simulados y cierre con resolución.
+
+   CON IA
+
+   Usuarios difíciles a pedido
+   Para que los tickets simulados se parezcan a la realidad, pedile a un asistente: «Actuá como un usuario no técnico,
+   apurado y algo molesto, que reporta un problema con su computadora. Respondé solo lo que te pregunte, con errores de
+   vocabulario típicos. No me des la solución». Pegá sus respuestas en el ticket como si fueran del cliente.
+
+
+  E V I D E N C I A PA R A E L P O R T F O L I O
+  Mesa de ayuda demostrable
+    1. Capturas del portal, las colas, los SLA y las automatizaciones, sin datos personales.
+    2. Un video de tres minutos que muestre un ticket de punta a punta: creación, triage, nota interna, respuesta,
+        escalamiento y cierre con resolución.
+    3. Un documento de una página con tu configuración y las decisiones que tomaste (por qué esas colas, por qué esos
+        objetivos).
+    4. Si rendiste la certificación de JSM para agentes (II.17 (p. 116)), la credencial enlazada.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                          82

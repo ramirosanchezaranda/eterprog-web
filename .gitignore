@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+android/app/build/
+android/.gradle/
+android/local.properties
+**/privado/
+
+# Logs y editores (de eterIng)
+*.log
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store

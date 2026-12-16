@@ -1,0 +1,194 @@
+I.4 · JavaScript: lenguaje y funciones
+
+
+
+
+JavaScript es un lenguaje dinámico y multiparadigma. Se utiliza en navegadores y otros entornos. Esta parte cubre el
+lenguaje y el navegador, sin Node.js.
+
+
+Palabras clave habituales
+        Grupo                 Palabras                                                 Para qué sirven
+
+        Variables                 let , const , var                                    Declarar nombres y valores.
+
+        Decisiones                if , else , switch , case , default                  Elegir caminos.
+
+        Bucles                    for , while , do , break , continue                  Repetir o interrumpir.
+
+        Funciones                 function , return                                    Crear funciones y devolver valores.
+
+        Clases                    class , constructor , new , this , extends , super   Crear objetos y herencia.
+
+        Errores                   try , catch , finally , throw                        Detectar o lanzar errores.
+
+        Módulos                   import , export                                      Compartir código.
+
+        Tipos                     typeof , instanceof , in                             Consultar tipos o propiedades.
+
+        Asincronía                async , await                                        Esperar operaciones asíncronas.
+
+
+
+Tipos primitivos y typeof
+        Tipo                                          Ejemplo
+
+        string                                        "hola"
+
+        number                                        10 , 2.5 , NaN , Infinity
+
+        bigint                                        123n
+
+        boolean                                       true / false
+
+        undefined                                     undefined
+
+        null                                          null
+
+        symbol                                        Symbol("id")
+
+
+
+              typeof 25;             // "number"
+              typeof "hola";         // "string"
+              typeof false;          // "boolean"
+              typeof undefined;      // "undefined"
+              typeof null;           // "object": peculiaridad histórica
+              Array.isArray([]);     // true: comprueba si es array
+
+
+
+
+Template literals
+              const nombre = "Ana";
+              const total = 3600;
+              const texto = `Hola ${nombre}, tu total es $${total}`;
+              // las comillas invertidas permiten insertar expresiones con ${ }
+              // el primer $ es texto literal; ${total} inserta el valor
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                           20
+Scope (ámbito)
+El scope es la región del código donde una variable está disponible. let y const tienen ámbito de bloque; var tiene ámbito
+de función y reglas históricas, por eso se evita en código moderno.
+
+  let afuera = "visible";
+
+  if (true) {
+    let adentro = "solo en este bloque";
+      console.log(afuera); // válido
+      console.log(adentro); // válido
+  }
+
+  console.log(afuera);     // válido
+  // console.log(adentro); // error: fuera del bloque
+
+
+
+
+Funciones: declaración, llamada y retorno
+
+  function sumar(a, b) {
+    const resultado = a + b;
+      return resultado;
+  }
+
+  const total = sumar(4, 6);
+  console.log(total); // 10
+
+
+ function declara una función. sumar es su nombre. a y b son parámetros (nombres que recibirán valores). sumar(4, 6)
+es una llamada: 4 y 6 son argumentos. return devuelve el resultado y termina esa ejecución.
+
+
+Tres formas de escribir funciones
+  // Declaración
+  function saludar(nombre) {
+    return "Hola " + nombre;
+  }
+
+  // Expresión: función guardada en una variable
+  const despedir = function (nombre) {
+     return "Chau " + nombre;
+  };
+
+  // Arrow function
+  const duplicar = (numero) => numero * 2;
+
+
+Una arrow function es una forma abreviada. Si tiene una sola expresión después de => , la devuelve implícitamente. Si abrís
+llaves, necesitás escribir return . Para devolver un objeto literal de forma implícita, envolvelo en paréntesis: () => ({ ok:
+true }) .
+
+
+
+return no es console.log
+  function mostrarSuma(a, b) {
+      console.log(a + b); // muestra, no devuelve
+  }
+  const x = mostrarSuma(2, 3);
+  console.log(x); // undefined
+
+  function devolverSuma(a, b) {
+      return a + b;
+  }
+  const y = devolverSuma(2, 3);
+  console.log(y); // 5
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                              21
+Parámetros por defecto, rest y callback
+  function saludar(nombre = "Invitado") {
+    return `Hola ${nombre}`;
+  }
+
+  function sumarTodos(...numeros) {
+    // ...numeros reúne los argumentos en un array
+       return numeros.reduce((total, n) => total + n, 0);
+  }
+
+  function procesar(valor, callback) {
+       callback(valor * 2);
+  }
+  procesar(5, resultado => console.log(resultado)); // 10
+
+
+Un callback es una función que pasás a otra función para que la ejecute más tarde o en un momento determinado.
+
+
+Objetos y clases
+  const producto = {
+    nombre: "Mouse",
+       precio: 15000,
+       stock: 8,
+  };
+
+  producto.precio;                 // acceso por punto
+  producto["stock"];               // acceso por corchetes
+  producto.stock = 7;              // modifica propiedad
+  producto.color = "negro";        // agrega propiedad
+  delete producto.color;           // elimina propiedad
+
+  class Usuario {
+    constructor(nombre) {
+           this.nombre = nombre;
+       }
+       saludar() {
+         return `Hola ${this.nombre}`;
+       }
+  }
+
+  const ana = new Usuario("Ana");
+  ana.saludar(); // "Hola Ana"
+
+
+Un objeto agrupa propiedades (clave y valor). class define una plantilla. constructor se ejecuta al crear una instancia con
+new . this representa el objeto actual. Un método es una función asociada al objeto.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                        22

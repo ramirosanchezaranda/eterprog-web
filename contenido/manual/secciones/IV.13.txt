@@ -1,0 +1,132 @@
+IV.13 · Figma para UI
+
+
+
+
+Figma es la herramienta dominante de diseño de interfaces y colaboración. Sus conceptos centrales —auto layout,
+componentes, variantes, variables— son los mismos que los del desarrollo moderno, y dominarlos acorta el camino
+entre diseño y producción.
+
+
+Conceptos y su equivalente en código                           P
+
+
+        Concepto                    Qué es                                                               En código
+
+        Frame                       Contenedor con tamaño, relleno y recorte                             Un contenedor
+
+        Auto layout                 Disposición automática en fila, columna o grilla, con separación y   Flexbox y Grid
+                                    relleno
+
+        Redimensionamiento          Ajustar al contenido, ocupar el espacio o tamaño fijo                width: auto , 100 % o fijo
+
+        Componente e instancia      Elemento reutilizable y sus copias                                   Un componente de React
+
+        Variantes                   Versiones de un componente: tamaño, jerarquía, estado                Props con valores definidos
+
+        Propiedades de              Texto, booleano, cambio de instancia                                 Props
+        componente
+
+        Variables y modos           Valores reutilizables que cambian por modo (claro, oscuro, marca)    Variables CSS y tokens
+
+        Estilos                     Textos, efectos y grillas guardados                                  Clases y tokens compuestos
+
+        Bibliotecas                 Componentes y variables compartidos entre archivos                   El paquete del design system
+
+        Dev Mode                    Vista para desarrollo: medidas, variables, código y estado           La especificación
+
+        Prototipo                   Conexiones, interacciones y lógica con variables                     El comportamiento de la
+                                                                                                         interfaz
+
+
+
+Buenas prácticas de archivo                      T
+
+
+        • Páginas ordenadas: portada, exploración, diseño final por flujo, componentes, archivo e historial.
+        • Capas con nombres que significan algo.
+        • Todo con auto layout y variables: nada de valores sueltos.
+        • Componentes con todas sus propiedades y estados.
+        • Contenido real, no texto de relleno.
+        • Las pantallas listas se marcan como «Listas para desarrollo» y se versionan con nombre.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                       182
+Del diseño al código                     T
+
+
+  P L A N T I L L A T- 2 0
+
+  Ficha de componente
+  §t-T-20§
+
+
+
+
+             Campo                                   Qué escribir
+
+             Nombre y propósito                      Qué problema resuelve, en una línea
+
+             Cuándo usarlo y cuándo no               Con alternativas
+
+             Anatomía                                Partes numeradas
+
+             Variantes y propiedades                 Tamaño, jerarquía, estado, ícono
+
+             Estados                                 Reposo, hover, foco, presionado, deshabilitado, cargando, error
+
+             Comportamiento                          Interacciones, teclado, adaptación y animación
+
+             Contenido                               Reglas del texto: largo, mayúsculas, verbo
+
+             Accesibilidad                           Rol, nombre accesible, teclado y contraste
+
+             Tokens                                  Variables que usa
+
+             Código                                  Nombre del componente, props y enlace a su documentación
+
+             Historial                               Versiones y cambios
+
+
+
+  P L A N T I L L A T- 2 1
+
+  Checklist de handoff
+  §t-T-21§
+
+
+
+
+                ☐ Flujos completos con todos sus estados: vacío, carga, error, éxito, sin permiso
+                ☐ Comportamiento definido en cada punto de quiebre
+                ☐ Solo variables y estilos del sistema, sin valores sueltos
+                ☐ Componentes del sistema; los nuevos, con su ficha (T-20 (p. 183))
+                ☐ Interacciones y animaciones especificadas: disparador, duración y curva (T-23 (p. 192))
+                ☐ Textos finales revisados: voz, ortografía y largo
+                ☐ Notas de accesibilidad: orden de foco, nombres accesibles y anuncios
+                ☐ Recursos exportados y optimizados
+                ☐ Marcado como listo para desarrollo y enlazado desde la historia en Jira
+                ☐ Revisión conjunta con desarrollo antes de empezar
+
+
+
+Lo nuevo de Figma                      H · 2026-12
+
+
+H · verificado 2026-12-04 · help.figma.com · figma.com/blog En Config 2026 (24 de junio de 2026), Figma presentó Figma
+Motion (animación con línea de tiempo en el lienzo), sombreadores personalizados como rellenos y efectos, herramientas de
+Weave dentro de Figma Design, plugins generativos creados a partir de texto, mejoras del agente de Figma en archivos de
+diseño (beta abierta) y capas de código (beta cerrada). Las funciones de IA consumen créditos y los administradores pueden
+desactivarlas. Figma también ofrece un servidor MCP que permite a los agentes de código leer diseños, variables y
+componentes (VII.8 (p. 256)).
+
+Las funciones cambian cada año; los conceptos de componentes, variables y auto layout se mantienen. Alternativas: Penpot
+(de código abierto, basado en estándares web e instalable en servidores propios), Sketch (solo macOS) y Framer (diseño que
+se publica como sitio).
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                            183

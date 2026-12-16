@@ -1,0 +1,242 @@
+I.11 · Python moderno: uv, tipos, Pydantic y
+
+
+
+
+FastAPI
+El Python de 2026 se trabaja distinto que hace pocos años: uv reemplazó a la combinación de pip, venv y pyenv; las
+anotaciones de tipos son la norma; Pydantic valida los datos y FastAPI construye APIs con todo eso. Este capítulo
+complementa los capítulos de Python de la Parte I (I.9 (p. 36) y I.10 (p. 40)). H · verificado 2026-12-04 · pypi ·
+python.org Versiones al cierre: Python 3.15.2, uv 0.13, FastAPI 0.165, Pydantic 2.14, Ruff 0.17 y pytest 9.2.
+
+
+
+Versiones de Python                          H · 2026-12
+
+
+   H · verificado 2026-12-04 · python.org/downloads · devguide.python.org/versions
+
+
+        Versión                Estado al cierre                                                                           Fin de soporte
+
+        3.15                   Última versión, publicada en octubre de 2026                                               Octubre de 2031
+
+        3.14                   Correcciones de errores                                                                    Octubre de 2030
+
+        3.13                   Solo parches de seguridad                                                                  Octubre de 2029
+
+
+Para un proyecto nuevo, usá la última versión que soporten todas tus dependencias; en librerías científicas o de IA, a veces eso
+significa quedarse una versión atrás durante algunos meses.
+
+        Ver-         Novedades destacadas
+        sión
+
+        3.14         Template strings ( t"..." ), evaluación diferida de anotaciones, versión sin GIL con soporte oficial, varios intérpretes en la biblio-
+                     teca estándar, compresión Zstandard, except A, B: sin paréntesis
+
+        3.15         Importaciones diferidas explícitas ( lazy import ), modo UTF-8 por defecto y un perfilador por muestreo en la biblioteca están-
+                     dar; verificá los detalles en «What's New in Python 3.15»
+
+
+
+uv: un solo programa para todo                               T
+
+
+uv, de Astral, administra versiones de Python, entornos virtuales, dependencias y herramientas, y lo hace mucho más rápido
+que las herramientas anteriores.
+
+            uv python install 3.14                    # instala una versión de Python
+            uv init api-tickets                       # crea un proyecto con pyproject.toml
+            cd api-tickets
+            uv add "fastapi[standard]" pydantic anthropic                   # dependencias
+            uv add --dev pytest ruff                  # dependencias de desarrollo
+            uv run fastapi dev app/main.py            # ejecuta dentro del entorno del proyecto
+            uv sync --locked                          # instala exactamente lo del lockfile (ideal en CI)
+            uvx ruff check .                          # ejecuta una herramienta sin instalarla en el proyecto
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                                            42
+  REFERENCIA RÁPIDA
+  Equivalencias con las herramientas anteriores
+
+    Antes                                                   Con uv
+
+    pyenv install 3.14                                       uv python install 3.14
+
+    python -m venv .venv                                    Automático; o uv venv
+
+    pip install paquete + requirements.txt                   uv add paquete (escribe pyproject.toml y uv.lock )
+
+    pip install -r requirements.txt                          uv sync
+
+    python script.py dentro del entorno                      uv run script.py
+
+    pipx run herramienta                                     uvx herramienta
+
+    pip install -e .                                        Automático con uv sync
+
+
+
+  [project]
+  name = "api-tickets"
+  version = "0.1.0"
+  requires-python = ">=3.14"
+  dependencies = ["fastapi[standard]>=0.165", "pydantic>=2.14", "anthropic>=2.17"]
+
+  [dependency-groups]
+  dev = ["pytest>=9.2", "ruff>=0.17"]
+
+  [tool.ruff]
+  line-length = 100
+
+  [tool.ruff.lint]
+  select = ["E", "F", "I", "UP", "B"]
+
+
+
+Para un script suelto con dependencias, uv admite metadatos dentro del propio archivo: uv add --script informe.py
+requests agrega el bloque y uv run informe.py crea un entorno temporal con lo necesario.
+
+
+Tipos en Python moderno               P
+
+
+  from typing import Literal, TypedDict
+
+  def promedio(valores: list[float]) -> float | None:
+       return sum(valores) / len(valores) if valores else None
+
+  type Prioridad = Literal["P1", "P2", "P3", "P4"]                # alias de tipo (3.12+)
+
+  def primero[T](items: list[T]) -> T:                            # genéricos con sintaxis nueva (3.12+)
+      return items[0]
+
+  class Usuario(TypedDict):
+       id: int
+       email: str
+
+
+
+Las anotaciones no se verifican al ejecutar: las revisan herramientas como mypy, Pyright o ty (de Astral) y los editores.
+Pydantic sí las usa para validar en tiempo de ejecución.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                          43
+Pydantic         T
+
+
+  from typing import Literal
+  from pydantic import BaseModel, Field, field_validator
+
+  class TicketNuevo(BaseModel):
+       titulo: str = Field(min_length=5, max_length=120)
+       descripcion: str
+       prioridad: Literal["P1", "P2", "P3", "P4"] = "P3"
+       email_contacto: str
+
+       @field_validator("email_contacto")
+       @classmethod
+       def normalizar_email(cls, v: str) -> str:
+           return v.strip().lower()
+
+  t = TicketNuevo.model_validate({"titulo": "Sin VPN", "descripcion": "Error 809",
+                                  "email_contacto": " Ana@Empresa.com "})
+  print(t.model_dump())               # dict validado
+  print(TicketNuevo.model_json_schema())   # esquema JSON: útil para herramientas de IA
+
+
+Para la configuración, pydantic-settings lee y valida variables de entorno con una clase BaseSettings , el equivalente en
+Python de la validación con Zod de VI.1 (p. 225).
+
+
+FastAPI      T
+
+
+  # app/main.py
+  from typing import Literal
+  from fastapi import FastAPI, HTTPException
+  from pydantic import BaseModel, Field
+
+  app = FastAPI(title="API de tickets")
+
+  class TicketNuevo(BaseModel):
+       titulo: str = Field(min_length=5, max_length=120)
+       descripcion: str
+       prioridad: Literal["P1", "P2", "P3", "P4"] = "P3"
+
+  class Ticket(TicketNuevo):
+      id: int
+
+  DB: dict[int, Ticket] = {}
+
+  @app.post("/tickets", status_code=201)
+  async def crear(t: TicketNuevo) -> Ticket:
+      nuevo = Ticket(id=len(DB) + 1, **t.model_dump())
+      DB[nuevo.id] = nuevo
+      return nuevo
+
+  @app.get("/tickets/{ticket_id}")
+  async def obtener(ticket_id: int) -> Ticket:
+      if ticket_id not in DB:
+           raise HTTPException(status_code=404, detail="No existe ese ticket")
+       return DB[ticket_id]
+
+
+
+uv run fastapi dev app/main.py levanta el servidor con recarga automática y la documentación interactiva en /docs .
+FastAPI valida la entrada con los modelos (un título corto devuelve 422 con el detalle del error), documenta la API
+automáticamente y usa los tipos de retorno para filtrar la respuesta.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                      44
+Asincronía        T
+
+
+  import asyncio
+  import httpx
+
+  async def estado(url: str, cliente: httpx.AsyncClient) -> tuple[str, int]:
+       r = await cliente.get(url, timeout=5)
+       return url, r.status_code
+
+  async def main(urls: list[str]):
+       async with httpx.AsyncClient() as cliente:
+           async with asyncio.TaskGroup() as tg:                 # tareas concurrentes con manejo de errores
+               tareas = [tg.create_task(estado(u, cliente)) for u in urls]
+       for t in tareas:
+           print(*t.result())
+
+  asyncio.run(main(["https://ejemplo.com", "https://ejemplo.org"]))
+
+
+La asincronía conviene cuando el programa espera mucho (red, base de datos, APIs de modelos). Para cálculo intensivo, la
+ayuda viene de procesos, de la versión sin GIL o de librerías compiladas como NumPy.
+
+
+Calidad: Ruff         T
+
+
+  uvx ruff check --fix .        # errores, importaciones sin uso, estilo; corrige lo que puede
+  uvx ruff format .             # formato automático, compatible con Black
+
+
+
+Las pruebas con pytest están en I.17 (p. 58).
+
+   EJERCICIO
+   La API de tickets completa
+   Con uv, armá la API de este capítulo, guardá los tickets en Postgres (Supabase) en lugar del diccionario, agregá pruebas
+   con pytest, Ruff en CI y un Dockerfile (VI.2 (p. 227)). Sumale un endpoint que clasifique el ticket con la salida
+   estructurada de VII.4 (p. 247).
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                            45

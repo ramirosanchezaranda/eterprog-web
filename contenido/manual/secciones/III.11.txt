@@ -1,0 +1,176 @@
+III.11 · Repaso de la Parte III
+
+
+
+
+Tarjetas, checkpoint sin red y evidencias para cerrar la parte funcional.
+TA R J E TA S D E R E PA S O
+
+Tarjetas de la Parte III
+
+         Pregunta                                                    Respuesta
+
+         Error de uso contra defecto                                 En el error de uso el sistema hace lo especificado y el usuario esperaba otra
+                                                                     cosa; en el defecto, el sistema no cumple lo especificado.
+
+         ¿Por qué preguntar por hechos pasados y no por hipótesis?   Las personas predicen mal su comportamiento futuro y recuerdan bien lo que
+                                                                     hicieron.
+
+         Contenido mínimo de una minuta                              Participantes, objetivo, lo entendido, decisiones, dudas abiertas con responsa-
+                                                                     ble y próximos pasos con fecha.
+
+         Requisito funcional contra no funcional                     El funcional dice qué hace el sistema; el no funcional, con qué calidad.
+
+         ¿Qué hace verificable a un requisito no funcional?          Una medida concreta con sus condiciones: valor, volumen, percentil o ventana.
+
+         Tabla de decisión                                           Define el resultado para cada combinación de condiciones; cada fila es un caso
+                                                                     de prueba.
+
+         MoSCoW                                                      Must, Should, Could y Won't (por ahora).
+
+         Matriz de trazabilidad                                      Vincula requisitos con historias, casos de prueba y resultados.
+
+         Formato de una historia                                     Como [rol] quiero [acción] para [beneficio].
+
+         Las tres C de una historia                                  Tarjeta, conversación y confirmación.
+
+         INVEST                                                      Independiente, Negociable, Valiosa, Estimable, Pequeña y Testeable.
+
+         Palabras clave de Gherkin en español                        Característica, Escenario, Dado, Cuando, Entonces, Y, Pero, Esquema del esce-
+                                                                     nario, Ejemplos.
+
+         ¿La Definition of Ready es parte de Scrum?                  No, es un acuerdo del equipo. La Definition of Done sí está en la Guía de Scrum.
+
+         Postcondición mínima de un caso de uso                      Lo que queda garantizado aunque el caso de uso falle.
+
+         «include» contra «extend»                                   include: comportamiento obligatorio que se reutiliza. extend: comportamiento
+                                                                     opcional bajo cierta condición.
+
+         Diagrama UML para documentar una integración                El diagrama de secuencia.
+
+         Rombo lleno en un diagrama de clases                        Composición: la parte no existe sin el todo.
+
+         Multiplicidad 1..*                                          Uno o muchos.
+
+         ¿Qué muestra un diagrama de estados?                        Los estados de un objeto y las transiciones permitidas; cada flecha es una regla
+                                                                     de negocio.
+
+         Pata de gallo }o                                            Cero o más.
+
+         BPMN: comunicación entre pools                              Flujo de mensajes (línea punteada); dentro de un pool se usa flujo de secuencia.
+
+         Compuerta exclusiva contra paralela                         La exclusiva elige un solo camino; la paralela abre todos o espera a que todos
+                                                                     terminen.
+
+         AS-IS y TO-BE                                               Proceso actual y proceso futuro; la diferencia entre ambos son las brechas.
+
+         Orden para mejorar un proceso                               Eliminar, simplificar y recién después automatizar.
+
+         Order to cash                                               Cotización, pedido, reserva, preparación, despacho con remito, factura, co-
+                                                                     branza y conciliación.
+
+         Control de tres vías                                        Que coincidan la orden de compra, la recepción y la factura del proveedor antes
+                                                                     de pagar.
+
+         FEFO                                                        Primero vence, primero sale.
+
+         ASN                                                         Aviso anticipado de envío del proveedor, para planificar la recepción.
+
+         POD                                                         Prueba de entrega: firma, foto o código que confirma la entrega.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                                 152
+ Pregunta                                                    Respuesta
+
+ Datos maestros                                              Información de referencia compartida: clientes, artículos, precios, proveedores,
+                                                             unidades de medida.
+
+ Valores límite para un campo de 1 a 999                     0, 1, 2, 998, 999 y 1000.
+
+ Severidad contra prioridad                                  Severidad: impacto técnico. Prioridad: urgencia para el negocio.
+
+ ¿Qué es la UAT?                                             La prueba de aceptación que hacen usuarios clave con escenarios reales antes
+                                                             de producción.
+
+ Contenido de un acta de UAT                                 Alcance probado, resultados, defectos abiertos con workaround, decisión, con-
+                                                             diciones y firmas.
+
+
+  CHECKPOINT SIN RED
+  Checkpoint de la Parte III
+  Sin internet ni IA, en 90 minutos:
+
+    1. Clasificá estos tickets en error de uso, configuración, defecto, dato o pedido nuevo: (a) «no puedo facturar a un
+       cliente nuevo: dice CUIT inválido»; (b) «quiero una columna de margen en el reporte de ventas»; (c) «la factura no
+       suma el IVA de los productos con alícuota del 10,5 %»; (d) «no encuentro dónde se anula un remito»; (e) «el artículo X
+       figura con stock negativo».
+    2. Reescribí como requisitos verificables: «el sistema tiene que ser seguro», «la app debe cargar rápido» y «los reportes
+       tienen que estar siempre actualizados».
+    3. Armá la tabla de decisión del envío gratis: gratis para compras desde 100 000 pesos en el AMBA; en el resto del país,
+       gratis desde 150 000 pesos; los clientes mayoristas nunca pagan envío.
+    4. Escribí una historia de usuario con tres escenarios Gherkin: feliz, de error y de permisos.
+    5. Dibujá a mano el diagrama de estados de una factura: borrador, emitida, anulada, cobrada parcialmente y cobrada.
+    6. Dibujá a mano un BPMN de 6 a 10 elementos para una compra con aprobación por monto.
+    7. Diseñá los casos de prueba de valores límite y de partición de equivalencia para un campo de cantidad que acepta de
+       1 a 999.
+
+
+  E V I D E N C I A PA R A E L P O R T F O L I O
+
+  Evidencias de la Parte III
+        ☐ Minuta y BPMN del proceso actual y futuro de un caso real
+        ☐ Documento de análisis funcional (T-17 (p. 150)) de un caso de estudio
+        ☐ Cinco historias con Gherkin y su matriz de trazabilidad
+        ☐ Repositorio con diagramas Mermaid de actividad, secuencia, clases, estados y entidad-relación
+        ☐ Plan y acta de UAT simulados (T-16 (p. 149))
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                       153
+
+
+
+
+PA RT E I V
+
+
+
+
+UI design
+Diseñar interfaces que se entienden y se pueden construir: percepción, layout, tipografía, color, UX
+esencial, patrones, UX writing, investigación, accesibilidad, design systems y tokens, Figma y portfolio.
+
+
+
+     IV.1    El rol de UI design                                                                            155
+
+     IV.2    Percepción visual y Gestalt                                                                    157
+
+     IV.3    Layout, grillas y espaciado                                                                    158
+
+     IV.4    Tipografía                                                                                     160
+
+     IV.5    Color                                                                                          162
+
+     IV.6    Iconografía e imágenes                                                                         164
+
+     IV.7    UX: heurísticas y leyes                                                                        166
+
+     IV.8    Patrones de interfaz                                                                           168
+
+     IV.9    Escritura para interfaces                                                                      170
+
+     IV.10   Investigación con usuarios                                                                     172
+
+     IV.11   Accesibilidad                                                                                  175
+
+     IV.12   Design tokens y design systems                                                                 179
+
+     IV.13   Figma para UI                                                                                  182
+
+     IV.14   Portfolio de UI                                                                                184
+
+     IV.15   Repaso de la Parte IV                                                                          186

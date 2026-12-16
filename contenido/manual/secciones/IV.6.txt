@@ -1,0 +1,86 @@
+IV.6 · Iconografía e imágenes
+
+
+
+
+Un ícono bien elegido ahorra palabras; uno ambiguo las multiplica. La regla de oro: si hay alguna duda sobre su
+significado, el ícono va acompañado de texto.
+
+
+Principios                P
+
+
+        • Hay pocos íconos universales: buscar, cerrar, inicio, configuración, descargar. Casi todos los demás necesitan etiqueta.
+        • Una sola familia por producto: mismo grosor de trazo, mismo estilo (línea o relleno), misma grilla.
+        • Tamaños habituales: 16, 20 y 24 px, con un área táctil de al menos 24 × 24 px (IV.3 (p. 158)).
+        • Un patrón frecuente en navegación: ícono con relleno para la sección activa y de línea para las inactivas.
+        • El ícono refuerza, el texto explica: en acciones importantes o poco frecuentes, mostrá ambos.
+
+
+Grilla y construcción                    T
+
+
+Los íconos se dibujan sobre una grilla (típicamente de 24 px, con 2 px de margen de seguridad) y con formas clave —círculo,
+cuadrado y rectángulos vertical y horizontal— que igualan su peso óptico. Trazo de 1,5 a 2 px, esquinas y terminaciones
+coherentes en toda la familia.
+
+
+Íconos en código                   T
+
+
+             <!-- Ícono decorativo junto a un texto: se oculta para los lectores de pantalla -->
+             <button type="button">
+               <svg aria-hidden="true" focusable="false" width="20" height="20"><use href="#icon-save"/></svg>
+               Guardar cambios
+             </button>
+
+             <!-- Botón solo con ícono: necesita un nombre accesible -->
+             <button type="button" aria-label="Cerrar diálogo">
+               <svg aria-hidden="true" focusable="false" width="20" height="20"><use href="#icon-close"/></svg>
+             </button>
+
+
+Preferí SVG en línea o un sprite de SVG con currentColor (el ícono hereda el color del texto) antes que las fuentes de íconos,
+que fallan en accesibilidad y en nitidez.
+
+   H · verificado 2026-12-04 · sitios oficiales de cada librería Librerías abiertas muy usadas: Lucide, Material Symbols
+
+(fuente variable con ejes de relleno, peso y tamaño óptico), Phosphor, Heroicons y Tabler Icons. Revisá la licencia de cada una
+antes de usarla en un producto.
+
+
+Imágenes                  T
+
+
+        • Formatos: AVIF o WebP para fotos; SVG para gráficos vectoriales; PNG solo cuando hace falta transparencia sin pérdida.
+        • Rendimiento: srcset y sizes para servir el tamaño justo, loading="lazy" fuera de la primera pantalla y width y
+               height declarados para evitar saltos de diseño (V.14 (p. 217)).
+
+        • Imágenes generadas con IA: revisá derechos y condiciones de uso, coherencia de estilo y defectos típicos (manos, texto
+          dentro de la imagen); si el contexto lo exige, indicá que son generadas.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                    164
+  REFERENCIA RÁPIDA
+  Texto alternativo según el tipo de imagen
+
+    Imagen                              Qué poner en alt
+
+    Foto de producto                    Lo que distingue al producto: «Zapatilla de running azul, vista lateral»
+
+    Logo que enlaza al inicio           El destino: «Inicio de Nombre de la marca»
+
+    Gráfico con datos                   La conclusión principal, con la tabla de datos cerca
+
+    Imagen decorativa                    alt="" (vacío, para que se ignore)
+
+    Ícono con función y sin texto       El nombre de la acción, en aria-label del botón
+
+    Captura con texto importante        El texto o su resumen, si no está en la página
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                  165

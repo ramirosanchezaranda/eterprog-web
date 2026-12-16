@@ -1,0 +1,72 @@
+V.2 · Principios de animación para interfaces
+
+
+
+
+Los doce principios de la animación que describieron Frank Thomas y Ollie Johnston, animadores de Disney, en The
+Illusion of Life (1981) nacieron para el dibujo animado, pero varios se traducen directamente a interfaces. Entenderlos
+es la diferencia entre algo que se mueve y algo que se siente vivo y claro.
+
+
+Los principios útiles en interfaces                      P
+
+
+         Principio                       Qué es                                         En una interfaz
+
+         Tiempo (timing)                 Duración y distribución del movimiento         Duraciones según distancia y tamaño
+
+         Aceleración y desaceleración    Nada arranca ni frena de golpe                 Curvas de easing
+
+         Anticipación                    Un movimiento previo prepara la acción         Un botón que se comprime antes de disparar algo
+
+         Continuidad y superposición     Las partes no terminan todas a la vez          Elementos de una lista que entran escalonados
+
+         Estirar y encoger               Deformación que da masa y elasticidad          Respuesta a la presión, con mucha moderación
+
+         Arcos                           Los movimientos naturales siguen curvas        Trayectorias curvas en lugar de rectas
+
+         Exageración                     Amplificar para comunicar                      Un campo que se sacude ante un error
+
+         Puesta en escena                Una idea clara por vez                         Guiar la atención hacia un solo cambio
+
+         Acción secundaria               Movimientos que apoyan al principal            Un ícono que gira mientras se abre un panel
+
+         Atractivo                       Carácter coherente                             La personalidad de la marca en el movimiento
+
+
+
+Para qué sirve el movimiento                       P
+
+
+         Función                        Ejemplo
+
+         Orientar                       Una transición que muestra de dónde viene y adónde va un elemento
+
+         Responder                      Botón presionado, campo con error, carga en curso
+
+         Mostrar relaciones             Un elemento que se expande desde su origen
+
+         Dirigir la atención            Un solo elemento destacado que se mueve
+
+         Comunicar estado               Progreso, esqueletos de carga
+
+         Expresar la marca              Ritmo y carácter propios
+
+
+
+Reglas prácticas                  P
+
+
+        • Rápido por defecto: la mayoría de las transiciones de interfaz duran entre 150 y 400 ms.
+        • Lo que entra desacelera (ease-out), lo que sale acelera (ease-in) y lo que se mueve dentro de la pantalla hace ambas cosas
+          (ease-in-out).
+        • Más distancia o más tamaño, algo más de duración; las salidas, más rápidas que las entradas.
+        • En listas, entre 30 y 60 ms de desfase por elemento y un tope total.
+        • Animá transform y opacity (V.14 (p. 217)).
+        • Nunca hagas esperar a la persona por una animación decorativa.
+        • Respetá el movimiento reducido (V.15 (p. 219)).
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                  190

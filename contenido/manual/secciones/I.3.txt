@@ -1,0 +1,211 @@
+I.3 · Operadores, condiciones y bucles
+
+
+
+
+Los operadores realizan acciones sobre valores. Los operandos son los valores sobre los que actúan.
+
+
+Operadores aritméticos
+        Operador            Significado                         Ejemplo        Resultado
+
+              +             Suma                                8 + 2              10
+
+              -             Resta                               8 - 2              6
+
+              *             Multiplicación                      8 * 2              16
+
+              /             División                            8 / 2              4
+
+              %             Resto de la división                8 % 3              2
+
+              **            Potencia (JS y Python)              2 ** 3             8
+
+              //            División entera (Python)            7 // 2             3
+
+              ++ / --       Suma / resta 1 (JS)                 x++            x pasa a valer x + 1; la expresión devuelve el valor
+                                                                               anterior
+
+
+
+Incremento: antes o después
+              let x = 5;
+              let a = x++; // a = 5 (devuelve el valor anterior); x ahora vale 6
+              let b = ++x; // b = 7 (incrementa primero);          x ahora vale 7
+              x += 1;      // forma más clara si no necesitás el valor devuelto
+
+
+
+
+Asignación compuesta
+              let saldo = 1000;
+              saldo += 200; // equivale a saldo = saldo + 200
+              saldo -= 50; // equivale a saldo = saldo - 50
+              saldo *= 2;   // equivale a saldo = saldo * 2
+              saldo /= 2;   // equivale a saldo = saldo / 2
+
+
+
+
+Comparadores
+        Operador            Lectura                                        Ejemplo                        Resultado
+
+              ===           Igual en valor y tipo (JS)                     5 === "5"                      false
+
+              !==           Distinto en valor o tipo (JS)                  5 !== "5"                      true
+
+              ==            Igual con posible conversión (JS)              5 == "5"                       true
+
+              >             Mayor que                                      8 > 3                          true
+
+              <             Menor que                                      8 < 3                          false
+
+              >=            Mayor o igual                                  8 >= 8                         true
+
+              <=            Menor o igual                                  4 <= 8                         true
+
+
+Para no confundir < y > : la punta queda del lado del valor menor. 2 < 9 se lee «2 es menor que 9». Una comparación
+devuelve un booleano ( true o false ), no el número comparado. En JavaScript usá === y !== salvo que quieras la
+conversión a propósito.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                    17
+Operadores lógicos
+ Operador            Lectura                    Resultado true cuando…
+
+  &&                 Y / AND                    Las dos condiciones son verdaderas.
+
+  ||                 O / OR                     Al menos una condición es verdadera; pueden ser ambas.
+
+  !                  NO / NOT                   Invierte el valor lógico.
+
+
+  let edad = 30;
+  let tieneEntrada = true;
+
+  edad >= 18 && tieneEntrada; // true && true -> true
+  edad >= 18 || tieneEntrada; // basta con una verdadera
+  !tieneEntrada;              // invierte true -> false
+
+
+
+
+Paréntesis y precedencia
+Los paréntesis agrupan operaciones y fuerzan un orden claro. En expresiones largas, usalos para que no haya dudas sobre qué
+se evalúa primero.
+
+  let resultado = (4 + 2) * 3;
+  // primero (4 + 2) = 6
+  // después 6 * 3 = 18
+
+  let acceso = tieneEntrada && (edad >= 18 || esInvitado);
+  // primero se evalúa lo de adentro del paréntesis
+  // luego se combina con &&
+
+
+
+
+if, else if y else
+  let dinero = 5000;
+  let precio = 4500;
+
+  if (dinero >= precio) {
+    console.log("Podés comprar");
+  } else {
+    console.log("No alcanza el dinero");
+  }
+
+
+
+ if significa «si». La condición entre paréntesis se evalúa como verdadera o falsa. Si es verdadera, se ejecuta el primer bloque;
+si es falsa, se ejecuta else .
+
+  let nota = 8;
+
+  if (nota >= 9) {
+    console.log("Excelente");
+  } else if (nota >= 6) {
+    console.log("Aprobado");
+  } else {
+    console.log("Desaprobado");
+  }
+  // 8 no es >= 9, pero sí es >= 6: muestra Aprobado.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                             18
+switch
+
+  switch (estado) {
+    case "pendiente":
+         console.log("Esperando");
+         break; // sale del switch; sin break "cae" al caso siguiente
+      case "enviado":
+        console.log("En camino");
+        break;
+      default:
+         console.log("Estado desconocido");
+  }
+
+
+
+
+Bucles
+ Bucle                         Uso
+
+  for                          Cuando controlás cuántas veces repetir.
+
+  while                        Repetir mientras una condición sea verdadera.
+
+  do...while                   Ejecutar al menos una vez y después comprobar.
+
+  for...of (JS)                Recorrer valores de una colección iterable (arrays, strings, Map, Set).
+
+  for...in (JS)                Recorrer claves enumerables de un objeto. No lo uses para arrays.
+
+
+  for (let i = 0; i < 3; i++) {
+    console.log(i);
+  }
+  // inicio i=0; condición i<3; actualización i++
+  // salida: 0, 1, 2
+
+  let intentos = 0;
+  while (intentos < 3) {
+      console.log(intentos);
+      intentos++; // sin actualizar, podría repetirse para siempre
+  }
+
+  for (const fruta of ["pera", "uva"]) {
+    console.log(fruta); // pera, uva
+  }
+
+
+
+break sale del bucle. continue omite el resto de la vuelta actual y pasa a la siguiente.
+
+
+Ternario, valores por defecto y encadenamiento opcional
+  const mensaje = edad >= 18 ? "Mayor" : "Menor";
+  // condición ? valor si true : valor si false
+
+  const nombreVisible = nombre ?? "Invitado";
+  // ?? usa el valor derecho solo si el izquierdo es null/undefined
+
+  const ciudad = usuario?.direccion?.ciudad;
+  // ?. devuelve undefined en vez de lanzar error si algo intermedio falta
+
+
+
+
+  ?? no es lo mismo que || : 0 || 10 da 10 (porque 0 es falsy), pero 0 ?? 10 da 0 (porque 0 no es null ni
+  undefined).
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                          19

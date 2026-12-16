@@ -1,0 +1,418 @@
+VII.13 · El curso AI Engineering from Scratch
+
+
+
+
+ H · verificado 2026-12-04 · aiengineeringfromscratch.com AI Engineering from Scratch es un currículo en línea
+organizado en 20 fases y 542 lecciones, con rutas por rol y un catálogo de proyectos. Este manual no lo reemplaza ni lo
+copia: lo usa como plan de estudio detallado para la Parte VII. Las tablas siguientes resumen su estructura tal como
+estaba publicada al cierre de esta edición.
+
+
+Fases y dependencias                        H · 2026-12
+
+
+       Fase         Nombre                                                                 Lecc.   Zona                     Requiere
+
+       00           Setup & Tooling — Configuración y herramientas                         13      Fundamentos              —
+
+       01           Math Foundations — Fundamentos matemáticos                             22      Fundamentos              00
+
+       02           ML Fundamentals — Fundamentos de ML                                    21      Fundamentos              01
+
+       03           Deep Learning Core — Fundamentos del aprendizaje profundo              13      Disciplinas de modelos   02
+
+       04           Computer Vision — Visión por computador                                28      Disciplinas de modelos   03
+
+       05           NLP: Foundations to Advanced — PLN: de los fundamentos a lo avanzado   29      Disciplinas de modelos   03
+
+       06           Speech & Audio — Voz y audio                                           17      Disciplinas de modelos   03
+
+       07           Transformers Deep Dive — Transformers en profundidad                   16      Disciplinas de modelos   05
+
+       08           Generative AI — IA generativa                                          15      Disciplinas de modelos   07
+
+       09           Reinforcement Learning — Aprendizaje por refuerzo                      12      Disciplinas de modelos   03
+
+       10           LLMs from Scratch — LLM desde cero                                     24      Sistemas de ingeniería   07
+
+       11           LLM Engineering — Ingeniería de LLM                                    17      Sistemas de ingeniería   10
+
+       12           Multimodal AI — IA multimodal                                          25      Sistemas de ingeniería   10
+
+       13           Tools & Protocols — Herramientas y protocolos                          45      Sistemas de ingeniería   11
+
+       14           Agent Engineering — Ingeniería de agentes                              54      Sistemas de ingeniería   13
+
+       15           Autonomous Systems — Sistemas autónomos                                22      Sistemas de ingeniería   14
+
+       16           Multi-Agent & Swarms — Sistemas multiagente y enjambres                25      Sistemas de ingeniería   15
+
+       17           Infrastructure & Production — Infraestructura y producción             29      Sistemas de ingeniería   14
+
+       18           Ethics, Safety & Alignment — Ética, seguridad y alineación             30      Sistemas de ingeniería   15
+
+       19           Capstone Projects — Proyectos finales                                  85      Prueba integradora       16, 17, 18
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                  266
+                                                                                                                                             ZONA 01 · FUNDAMENTOS
+                                                                 00 Setup & Tooling · 13
+
+
+
+                                                                      01 Math · 22
+
+
+
+                                                                02 ML Fundamentals · 21
+
+
+                                                                                                                                                 ZONA 02 · MODELOS
+                                                                 03 Deep Learning · 13
+
+
+
+       04 Computer Vision · 28                     05 NLP · 29                            06 Speech & Audio · 17                09 Reinforcement L. · 12
+
+
+
+                                              07 Transformers · 16
+
+
+
+                08 Generative AI · 15                               10 LLMs from Scratch · 24
+
+
+                                                                                                                                                 ZONA 03 · SISTEMAS
+                                                11 LLM Engineering · 17                                    12 Multimodal · 25
+
+
+
+                                                13 Tools & Protocols · 45
+
+
+
+                                               14 Agent Engineering · 54
+
+
+
+                                     15 Autonomous · 22                                                     17 Infra & Production · 29
+
+
+
+        16 Multi-Agent · 25                  18 Safety & Alignment · 30
+
+
+                                                                                                                                                   ZONA 04 · PRUEBA
+                                                          19 Capstones · 85
+
+
+
+
+Cómo combinarlo con este manual                             T
+
+
+ Fases del curso                                                            Capítulos del manual                   Prioridad para un AI engineer de
+                                                                                                                   producto
+
+ 0 · Configuración y herramientas                                           I.15 a I.17                            Alta
+
+ 1 a 3 · Fundamentos matemáticos, de ML y de deep learning                  Consulta según necesidad               Media
+
+ 4 a 9 · Visión, PLN, audio, transformers, IA generativa,                   Consulta según el                      Baja a media
+ refuerzo                                                                   producto
+
+ 10 y 11 · LLM desde cero e ingeniería de LLM                               VII.2 a VII.6                          Alta
+
+ 12 · IA multimodal                                                         VII.2                                  Media
+
+ 13 · Herramientas y protocolos                                             VII.4 y VII.8                          Alta
+
+ 14 a 16 · Agentes, sistemas autónomos y multiagente                        VII.7 y VII.9                          Alta
+
+ 17 · Infraestructura y producción                                          Parte VI y VII.11                      Alta
+
+ 18 · Ética, seguridad y alineación                                         VII.10                                 Alta
+
+ 19 · Proyectos finales                                                     VII.14 y Parte VIII                    Alta
+
+
+
+Rutas por rol          H · 2026-12
+
+
+Despliegue de IA en clientes (forward-deployed AI engineer):
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                                          267
+ #       Lección       Título                                                                             Tiempo
+
+ 1       14.47         Define el resultado antes de elegir el entregable                                  60 min
+
+ 2       14.48         Descubre el flujo de trabajo que las personas realmente siguen                     70 min
+
+ 3       14.49         Enumera las suposiciones y resuelve primero la más arriesgada                      65 min
+
+ 4       14.50         Elige el alcance mínimo capaz de cambiar la decisión                               65 min
+
+ 5       14.51         Escribe especificaciones que preserven el criterio profesional                     75 min
+
+ 6       11.06         RAG: generación aumentada con recuperación                                         90 min
+
+ 7       11.10         Evaluación y pruebas                                                               45 min
+
+ 8       11.13         Construcción de una aplicación LLM para producción                                 120 min
+
+ 9       14.52         Diseña métricas de éxito antes de que exista el resultado                          70 min
+
+ 10      14.53         Elige con intención entre prototipo, piloto y producción                           70 min
+
+ 11      17.20         Despliegues shadow, canary y progresivos                                           60 min
+
+ 12      14.54         Crea un ciclo de mejora continua con responsables y criterios de retirada          75 min
+
+
+Sistemas de agentes (agentic AI engineer):
+
+ #       Lección       Título                                                                             Tiempo
+
+ 1       13.01         La interfaz de las herramientas                                                    45 min
+
+ 2       13.05         Diseño de esquema de herramientas                                                  45 min
+
+ 3       13.06         Fundamentos de MCP: solicitudes sin estado y JSON-RPC                              55 min
+
+ 4       14.01         El ciclo del agente                                                                60 min
+
+ 5       14.06         Uso de herramientas y llamadas de funciones                                        60 min
+
+ 6       11.05         Ingeniería del contexto                                                            90 min
+
+ 7       14.07         Memoria de agentes — contexto virtual y paginación de memoria                      75 min
+
+ 8       14.13         Orquestación mediante grafos con estado — ejecución duradera y puntos de control   75 min
+
+ 9       14.28         Patrones de orquestación — supervisor, enjambre y jerarquía                        60 min
+
+ 10      14.26         Modos de fallo — por qué fallan los agentes                                        60 min
+
+ 11      14.27         Inyección de prompts y defensa PVE                                                 75 min
+
+ 12      14.30         Desarrollo de agentes guiado por evaluaciones                                      60 min
+
+ 13      14.29         Entornos de ejecución en producción — colas, eventos y cron                        60 min
+
+ 14      14.24         Observabilidad de agentes — Langfuse, Phoenix y Opik                               45 min
+
+
+Producto con modelos de lenguaje (applied AI engineer):
+
+ #       Lección       Título                                                                             Tiempo
+
+ 1       11.01         Ingeniería de prompts: técnicas y patrones                                         90 min
+
+ 2       11.03         Resultados estructurados                                                           90 min
+
+ 3       11.04         Embeddings y representaciones vectoriales                                          75 min
+
+ 4       11.05         Ingeniería del contexto                                                            90 min
+
+ 5       11.06         RAG: generación aumentada con recuperación                                         90 min
+
+ 6       11.09         Llamadas a funciones y uso de herramientas                                         75 min
+
+ 7       11.10         Evaluación y pruebas                                                               45 min
+
+ 8       11.11         Caché, limitación de tasa y costos                                                 45 min
+
+ 9       11.12         Salvaguardas y seguridad                                                           45 min
+
+ 10      11.13         Construcción de una aplicación LLM para producción                                 120 min
+
+ 11      17.19         Pasarelas de IA — LiteLLM, Portkey, Kong, Bifrost                                  60 min
+
+ 12      17.20         Despliegues shadow, canary y progresivos                                           60 min
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                             268
+Model Context Protocol:
+
+ #       Lección         Título                                                                                                     Tiempo
+
+ 1       13.06           Fundamentos de MCP: solicitudes sin estado y JSON-RPC                                                      55 min
+
+ 2       13.07           Construcción de un servidor MCP: Python y TypeScript sin estado                                            85 min
+
+ 3       13.08           Construcción de un cliente MCP: descubrimiento, enrutamiento y compatibilidad con ambas                    85 min
+                         generaciones
+
+ 4       13.09           Transportes MCP: stdio y HTTP transmisible sin estado                                                      65 min
+
+ 5       13.10           Recursos y prompts de MCP: contexto direccionable para servidores sin estado                               60 min
+
+ 6       13.11           Entrada de modelos en MCP: migración de sampling y MRTR sin estado                                         75 min
+
+ 7       13.12           Alcance explícito y elicitación sin estado                                                                 60 min
+
+ 8       13.13           Extensión MCP Tasks: trabajo duradero sobre un núcleo sin estado                                           90 min
+
+ 9       13.14           MCP Apps sobre el protocolo sin estado                                                                     75 min
+
+ 10      13.15           Seguridad de MCP: metadatos envenenados, enrutamiento y estado de MRTR                                     60 min
+
+ 11      13.16           Autorización MCP: CIMD, vinculación del emisor, PKCE y Step-Up                                             90 min
+
+ 12      13.18           Autenticación MCP en producción: registro y tokens vinculados al emisor                                    90 min
+
+ 13      13.17           Pasarelas MCP sin estado y admisión al registro                                                            75 min
+
+ 14      13.28           Contratos y contenido de herramientas MCP                                                                  120 min
+
+ 15      13.29           Confiabilidad, cancelación y control de flujo en MCP                                                       120 min
+
+ 16      13.30           Cadena de suministro del registro MCP: admisión, deriva y reversión                                        90 min
+
+ 17      13.31           Ingeniería de conformidad MCP: versiones, evidencias y operaciones                                         100 min
+
+
+Agent Skills:
+
+ #       Lección         Título                                                                                                     Tiempo
+
+ 1       13.22           Agent Skills: contrato portable y límites del entorno de ejecución                                         90 min
+
+ 2       13.24           Descubrimiento de skills y divulgación progresiva                                                          105 min
+
+ 3       13.25           Invocación y enrutamiento de skills                                                                        105 min
+
+ 4       13.26           Permisos, entornos aislados y confianza de las skills                                                      120 min
+
+ 5       13.27           Evaluación, empaquetado y portabilidad de skills                                                           150 min
+
+
+
+Proyectos de los primeros niveles                        H · 2026-12
+
+
+ Proyecto                                        Nivel         Lenguaje                  Qué construís
+
+ Bookmark Path Organizer                         1             TypeScript                Un recorrido de lectura útil a partir de links guardados.
+
+ CSV Repair Workbench                            1             Python                    Arreglar tablas desordenadas sin perder las celdas originales.
+
+ Dataset Split Auditor                           1             Python                    Detecta qué registros filtran información entre train y test.
+
+ Download Folder Sort Desk                       1             Python                    Convierte una carpeta caótica en un plan de archivo
+                                                                                         revisable.
+
+ Glossary Hovercard Publisher                    1             TypeScript                Explica términos difíciles dentro de la página que se está
+                                                                                         leyendo.
+
+ JSON Schema Output Guard                        1             TypeScript                Valida la salida de un modelo contra un esquema y la repara
+                                                                                         con límites.
+
+ Prompt Regression Tester                        1             Python                    Compara versiones de un prompt con chequeos y una puerta
+                                                                                         de release.
+
+ Semantic Notes Search                           1             Python                    Busca en tus notas markdown con puntajes inspeccionables.
+
+ SKILL.md Validator and Loader                   1             Rust                      Valida metadatos de skills y carga solo el contexto necesario.
+
+ Tiny Coding Agent                               1             Python                    Bucle de código acotado que aplica parches y corre tests
+                                                                                         reales.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                                  269
+ Proyecto                                   Nivel   Lenguaje                   Qué construís
+
+ Token Counter and Cost Meter               1       Rust                       Cuenta tokens y controla presupuesto con aritmética entera.
+
+ Vocabulary Autocomplete Pad                1       TypeScript                 Autocompletado que explica de qué palabras aprendió.
+
+ API Tutorial Runner                        2       TypeScript                 Comprueba que un tutorial de API siga funcionando de punta
+                                                                               a punta.
+
+ Calendar Focus Planner                     2       TypeScript                 Encuentra tiempo libre real y ubica tareas por prioridad.
+
+ Catalog Record Linker                      2       Python                     Reconcilia dos catálogos sin fusionar cosas distintas.
+
+ Changelog Writer From Git                  2       Go                         Genera notas de versión estables a partir de commits.
+
+ Chart Storyboard Builder                   2       Python                     Convierte una tabla en una explicación visual inspeccionable.
+
+ Configuration Drift Explainer              2       Go                         Explica por qué dos entornos resuelven distinto la misma
+                                                                               configuración.
+
+ CSV Question Workbench                     2       Python                     Pregunta a un CSV, inspecciona el SQL ejecutado y guarda el
+                                                                               comprobante.
+
+ Dataset Contract Gate                      2       Python                     Pone en cuarentena registros inválidos según reglas
+                                                                               explícitas.
+
+ Diagram Reading Companion                  2       TypeScript                 Da a un diagrama un orden de lectura y una explicación.
+
+ Document Extraction Review Desk            2       Python                     Extrae campos de un documento con la evidencia exacta y
+                                                                               aprobación humana.
+
+ Document QA With Citations and LangChain   2       Python                     Respuestas con citas que separan soporte textual de
+                                                                               relevancia.
+
+ Feedback Theme Board                       2       TypeScript                 Agrupa feedback de producto con evidencia y borradores de
+                                                                               issues.
+
+ Field Notes Map Builder                    2       TypeScript                 Convierte observaciones geolocalizadas en un mapa
+                                                                               reutilizable.
+
+ Inbox Triage Desk                          2       Python                     Cola de revisión de mails con evidencia y borradores sin
+                                                                               enviar.
+
+ Incident Postmortem Writer                 2       Go                         Línea de tiempo de un incidente con afirmaciones
+                                                                               respaldadas.
+
+ Infrastructure Plan Explainer              2       Python                     Explica reemplazos y dependencias antes de un cambio de
+                                                                               infraestructura.
+
+ Local Model Evaluation Harness             2       Python                     Graba y compara modelos locales de forma reproducible.
+
+ Log Volume Reduction Lab                   2       Rust, Python               Reduce logs ruidosos sin perder evidencia de fallas raras.
+
+ Meeting Notes to Actions                   2       Python                     Compromisos de una reunión con fuente y revisión antes de
+                                                                               exportar.
+
+ Plain Language Rewrite Desk                2       TypeScript                 Simplifica un texto y verifica qué cambió.
+
+ PR Review Reporter                         2       Python, TypeScript         Revisión de parches que conserva la evidencia de Git y se in-
+                                                                               tegra a CI.
+
+ Research Report Agent                      2       Rust, Python, TypeScript   Informe a partir de documentos donde cada oración es
+                                                                               verificable.
+
+ Retrieval Evaluation Lab                   2       Python                     Mide la calidad de un ranking: precisión, recall, MRR, nDCG.
+
+ Sensitive Text Redaction Gate              2       Python                     Elimina datos sensibles antes de que entren a un pipeline de
+                                                                               modelo.
+
+ Service Ownership Navigator                2       TypeScript                 Encuentra el dueño y el runbook de un servicio con evidencia.
+
+ Skill Router                               2       TypeScript                 Enruta un pedido a la skill correcta con puntajes explicables y
+                                                                               permisos.
+
+ Source-Grounded Study Coach                2       TypeScript                 Preguntas de práctica con fuentes y calendario de repaso.
+
+ Subtitle Localization Desk                 2       Python                     Traduce subtítulos conservando tiempos y terminología.
+
+ UI String Localization Workbench           2       TypeScript                 Revisa traducciones de interfaz sin romper placeholders.
+
+ Workshop Materials Planner                 2       Python                     Escala un taller y muestra qué materiales faltan.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                       270

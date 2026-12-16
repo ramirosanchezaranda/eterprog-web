@@ -1,0 +1,176 @@
+III.7 · BPMN: modelado de procesos
+
+
+
+
+BPMN (Business Process Model and Notation, versión 2.0, también publicada como norma ISO/IEC 19510) es la
+notación estándar para dibujar procesos de negocio. La entienden tanto el negocio como tecnología, y algunos
+motores, como Camunda, pueden ejecutar los diagramas. En los avisos para analistas funcionales, BPMN aparece casi
+siempre junto a UML.
+
+
+Los elementos que vas a usar casi siempre                                               P
+
+
+
+
+                                                                                                  Tarea                   Subproceso
+
+
+             Evento de inicio      Intermedio (temporizador)        Evento de fin                 Tarea             Subproceso (se expande)          Objeto de datos
+
+
+
+
+           Exclusiva: una salida   Paralela: todas las salidas   Inclusiva: una o más       Flujo de secuencia   Flujo de mensajes (entre pools)Asociación (a datos o notas)
+
+
+
+
+       Elemento                                                            Para qué sirve
+
+       Pool                                                                Un participante: una organización o un sistema
+
+       Carril (lane)                                                       Un rol o un área dentro del participante
+
+       Eventos de inicio, intermedios y de fin                             Algo que pasa: dispara, interrumpe o termina el proceso
+
+       Tarea                                                               Trabajo atómico que hace una persona o un sistema
+
+       Subproceso                                                          Un grupo de tareas que se detalla en otro diagrama
+
+       Compuerta exclusiva                                                 Elige un solo camino según una condición
+
+       Compuerta paralela                                                  Abre caminos que corren a la vez, o espera a que todos terminen
+
+       Compuerta inclusiva                                                 Abre uno o más caminos según condiciones
+
+       Flujo de secuencia                                                  El orden de las actividades dentro de un pool
+
+       Flujo de mensajes                                                   La comunicación entre pools distintos
+
+       Objeto de datos                                                     Un documento o una información que se usa o se produce
+
+
+Las tareas pueden llevar un ícono que indica su tipo: de usuario, de servicio (la hace un sistema), manual, de envío o recepción
+de mensajes, de regla de negocio o de script. Los eventos también tienen tipos: mensaje (sobre), temporizador (reloj), error
+(rayo), señal y condicional. Un evento pegado al borde de una tarea (evento de borde) modela una interrupción, como un plazo
+vencido o un error.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                                                      141
+Un proceso completo                                               T
+
+
+
+                             Cliente
+
+
+                                                          Pide la devolución                                  Despacha
+                                                              en la web                                      el producto
+                                        Quiere devolver
+  Devolución de mercadería
+
+
+
+
+                                                                                ¿Cumple la política?
+
+                                                                                                 Sí       Envía la etiqueta                    Emite la nota
+                                                          Revisa la solicitud
+                             Atención
+
+
+
+
+                                                                                                              de envío                          de crédito
+                                                                                                                                                                    Resuelta
+                                                                                           No
+
+                                                                                               Rechazo notificado
+
+
+
+                                                                                                                                                       Sí
+                             Depósito
+
+
+
+
+                                                                                                                                Recibe e                       No
+                                                                                                                              inspecciona
+                                                                                                                                                                    Se avisa
+                                                                                                                                            ¿Está en condiciones?
+
+
+
+
+El proceso empieza cuando el cliente quiere devolver un producto y recorre tres carriles. La primera compuerta exclusiva
+decide según la política de devoluciones: el camino «No» termina en un evento de fin de mensaje, porque se notifica el
+rechazo. En el depósito, una segunda compuerta decide si se emite la nota de crédito o si se avisa al cliente que el producto no
+está en condiciones.
+
+
+Reglas de buen modelado                                                   P
+
+
+ 1. Un inicio claro y fines con nombre: cada fin dice cómo terminó el proceso.
+ 2. Tareas con verbo y objeto: «Revisar la solicitud», no «Solicitud».
+ 3. Compuertas con una pregunta y salidas etiquetadas.
+ 4. Los caminos que abre una compuerta paralela se cierran con otra compuerta paralela.
+ 5. Flujo de izquierda a derecha y sin cruces innecesarios.
+ 6. Entre pools, solo flujos de mensajes; dentro de un pool, flujos de secuencia.
+ 7. Detalle según la audiencia: un mapa para la dirección; excepciones completas para quien implementa.
+
+  AT E N C I Ó N
+  Errores frecuentes
+  Compuertas sin pregunta, procesos sin fin, flujos de secuencia que cruzan entre pools, tareas que en realidad son estados
+  («Pedido aprobado» no es una tarea) y diagramas que solo muestran el camino feliz.
+
+
+
+Del proceso actual al proceso futuro                                                       T
+
+
+ 1. Modelá el proceso actual (AS-IS) con quien hace el trabajo, incluidos sus atajos reales.
+ 2. Marcá los dolores: esperas, retrabajos, pasos manuales, controles duplicados, cuellos de botella.
+ 3. Medí lo que se pueda: tiempos, volúmenes, errores.
+ 4. Diseñá el proceso futuro (TO-BE): eliminar, simplificar y automatizar, en ese orden.
+ 5. Listá las brechas: qué cambia en personas, procesos, sistemas y datos.
+ 6. Convertí las brechas en requisitos e historias (III.3 (p. 125)).
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                                                      142
+  I D E A C L AV E
+  Eliminar antes que automatizar
+  Automatizar un paso inútil solo lo hace más rápido. La primera pregunta para cada paso es «¿hace falta?»; después,
+  «¿se puede simplificar?»; recién al final, «¿se puede automatizar?». El mismo orden rige para los proyectos de
+  automatización con IA (VII.12 (p. 265)).
+
+
+Para reglas de decisión complejas, BPMN se complementa con DMN (Decision Model and Notation), un estándar de tablas de
+decisión que motores como Camunda ejecutan; la idea es la misma que la de las tablas de III.3 (p. 125).
+
+
+Herramientas          H · 2026-12
+
+
+ H · verificado 2026-12-04 · sitios oficiales Bizagi Modeler (gratuito y muy usado en Latinoamérica), Camunda Modeler
+(gratuito; los diagramas se pueden ejecutar en el motor de Camunda), draw.io (gratuito, con librería BPMN), y Signavio o ARIS
+en grandes empresas. bpmn.io es el editor web de código abierto sobre el que se construye Camunda Modeler. Si automatizás
+procesos con n8n, un BPMN previo ordena el flujo antes de construirlo (VI.7 (p. 237)).
+
+   EJERCICIO
+
+   Del AS-IS al TO-BE
+   Tomá el proceso que relevaste en III.2 (p. 123): dibujá el AS-IS en Bizagi o draw.io, marcá tres dolores, dibujá el TO-BE y
+   listá las brechas como requisitos. Exportá ambos diagramas a PDF para tu portfolio.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                            143

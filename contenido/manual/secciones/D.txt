@@ -1,0 +1,209 @@
+D · Versiones, fechas y actualización
+
+
+
+
+Este apéndice reúne en un solo lugar los datos fechados del manual —versiones, estándares, normas y datos de
+mercado— con su fuente, y describe el procedimiento para actualizarlos cada seis meses. Todo lo que figura acá fue
+verificado el 4 de diciembre de 2026.
+
+
+Paquetes y herramientas                          H · 2026-12
+
+
+   H · verificado 2026-12-04 · npm · PyPI · sitios oficiales
+
+
+        Herramienta                                                  Versión                                                         Capítulo
+
+        next                                                         16.5.0                                                          I.8
+
+        react                                                        19.3.1                                                          I.8
+
+        typescript                                                   7.0.2                                                           I.6
+
+        vite · vitest                                                8.4.1 · 5.1.2                                                   I.17
+
+        @playwright/test                                             1.65.2                                                          I.17
+
+        tailwindcss                                                  4.3.5                                                           IV.12
+
+        astro                                                        7.4.14                                                          —
+
+        zod                                                          4.6.7                                                           VI.1
+
+        gsap · @gsap/react                                           3.15.1 · 2.1.2                                                  V.6
+
+        motion · lenis                                               15.0.0 · 1.3.30                                                 V.7
+
+        three                                                        0.187.0                                                         V.10
+
+        @react-three/fiber · @react-three/drei                       9.8.2 · 10.7.9                                                  V.12
+
+        @gltf-transform/cli                                          4.5.1                                                           V.13
+
+        @lottiefiles/dotlottie-web · @rive-app/canvas                0.83.2 · 2.57.1                                                 V.13
+
+        web-vitals                                                   6.2.3                                                           V.14
+
+        style-dictionary                                             5.8.0                                                           IV.12
+
+        @supabase/supabase-js                                        2.120.0                                                         VI.5
+
+        n8n                                                          2.50.7                                                          VI.7
+
+        newman                                                       6.2.3                                                           II.16
+
+        @anthropic-ai/sdk · anthropic (Python)                       1.17.0 · 2.17.0                                                 VII.2
+
+        @modelcontextprotocol/sdk · mcp (Python)                     1.32.2 · 2.3.0                                                  VII.8
+
+        mermaid (diagramas de este manual)                           12.4.1                                                          III.6
+
+        Python                                                       3.15.2 (3.14 en correcciones; 3.13 solo seguridad)              I.11
+
+        uv · ruff · pytest                                           0.13.13 · 0.17.6 · 9.2.0                                        I.11 y I.17
+
+        fastapi · pydantic · numpy                                   0.165.1 · 2.14.4 · 2.5.5                                        I.11
+
+
+
+Estándares, normas y fechas                           H · 2026-12
+
+
+        Tema                    Estado al cierre                                                                          Fuente
+
+        WCAG                    2.2 (octubre de 2023) es el estándar exigible; 3.0 sigue en borrador de trabajo           w3.org/WAI
+
+        Design tokens           Formato DTCG 2025.10, primera versión estable (28/10/2025)                                designtokens.org
+
+        MCP                     Especificación 2026-07-28                                                                 modelcontextprotocol.io
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                             331
+ Tema                    Estado al cierre                                                                         Fuente
+
+ A2A                     Versión 1.0; en la Agentic AI Foundation desde el 17/08/2026                             a2a-protocol.org
+
+ Agentic AI              Creada el 9/12/2025 con MCP, goose y AGENTS.md; el 22/10/2026 sumó Agent Skills,         linuxfoundation.org
+ Foundation              Open Responses, OpenEnv y OpenSandbox
+
+ OWASP Top 10 para       Edición 2026, publicada el 4/08/2026                                                     genai.owasp.org
+ LLM
+
+ OWASP Top 10 para       Publicado en diciembre de 2025                                                           genai.owasp.org
+ aplicaciones
+ agénticas
+
+ ITIL                    Versión 5 lanzada en 2026; ITIL 4 Foundation sigue siendo válida y PeopleCert no         peoplecert.org
+                         anunció una fecha oficial de retiro (fuentes secundarias mencionan el 31/12/2027)
+
+ Guía de Scrum           La de 2020 sigue vigente; el «Expansion Pack» de 2025 no es oficial                      scrumguides.org
+
+ Contraseñas             NIST SP 800-63B, revisión 4 (agosto de 2025)                                             pages.nist.gov/800-63-4
+
+ Reglamento de IA de     Prohibiciones desde el 2/2/2025; modelos de propósito general desde el 2/8/2025;         eur-lex.europa.eu
+ la UE                   transparencia (artículo 50) desde el 2/8/2026; alto riesgo postergado al 2/12/2027
+                         (anexo III) y al 2/8/2028 (anexo I) por el Reglamento 2026/1744
+
+ Ley Europea de          Aplicable desde el 28/06/2025                                                            eur-lex.europa.eu
+ Accesibilidad
+
+ Datos personales en     Rige la Ley 25.326; los proyectos de reforma de 2026 no fueron sancionados al cierre     argentina.gob.ar
+ Argentina
+
+ Windows 10              Sin soporte general desde el 14/10/2025                                                  support.microsoft.com
+
+ Certificaciones de      MS-900 retirada el 31/03/2026; retiro de MS-102 anunciado para noviembre de 2026         learn.microsoft.com
+ Microsoft
+
+ Certificaciones de      ACA-925 (JSM Agent Essentials); ACA-910 pasó a ACH-815                                   atlassian.com
+ Atlassian
+
+ CompTIA                 A+ 220-1201 y 220-1202 desde el 25/03/2025; Network+ N10-009 desde el                    comptia.org
+                         20/06/2024
+
+ WebGPU                  Chrome y Edge 113+, Firefox 141+ en Windows, Safari 26                                   caniuse.com
+
+ CSS                     Anchor positioning: Baseline desde enero de 2026; animaciones ligadas al scroll: Base-   web.dev/baseline
+                         line desde octubre de 2026
+
+ GSAP                    Gratuito, con todos sus plugins, desde abril de 2025                                     gsap.com
+
+ Figma                   Config 2026 (24/06/2026): Figma Motion, shaders, herramientas de Weave, agente,          help.figma.com
+                         plugins generativos y code layers
+
+
+
+Datos de mercado              H · 2026-12
+
+
+ Dato                                           Valor                                                                        Fuente
+
+ Empleo en software y servicios                 162 391 puestos (primer trimestre de 2026) y 162 708 (segundo                OPSSI ·
+ informáticos                                   trimestre)                                                                   CESSI
+
+ Sueldos                                        Encuesta sysarmy 2026.01 (VIII.2 (p. 278))                                   sysarmy.com
+
+
+
+Procedimiento de actualización semestral                          T
+
+
+Dos veces por año —por ejemplo, en junio y en diciembre— recorré esta lista. Lleva una tarde.
+
+ 1. Versiones de paquetes. Consultá las versiones publicadas y las de tus proyectos:
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                                    332
+   npm view next version                 # versión publicada de un paquete
+   npm outdated                          # dependencias desactualizadas en un proyecto
+   npx npm-check-updates                 # propone actualizaciones, incluidas las mayores
+   uv tree --outdated                    # dependencias de Python desactualizadas (proyecto uv)
+   uv python list                        # versiones de Python disponibles e instaladas
+
+
+  2. Notas de versión. Para cada salto de versión mayor, leé la guía de migración y buscá cambios que rompan compatibilidad.
+  3. Estándares y normas. Revisá las fuentes de la tabla de estándares.
+  4. Navegadores. Verificá el estado Baseline de las funciones de la Parte V.
+  5. Mercado. Buscá la última encuesta de sysarmy y el último informe del OPSSI.
+  6. Certificaciones. Confirmá vigencia y precio de las que estés preparando.
+  7. IA. Revisá modelos vigentes, precios y SDK, y corré tus evaluaciones con los modelos nuevos antes de cambiar (VII.6 (p.
+     252)).
+  8. Sellos. Cambiá la fecha de verificación solo en los datos que efectivamente verificaste.
+  9. Historial. Anotá los cambios en el historial del manual (0.5 (p. 12)).
+
+R E C E TA
+
+Verificar un dato con sello
+  1. Andá a la fuente del sello: la documentación oficial, no un blog.
+  2. Buscá la fecha de la página o de la versión.
+  3. Si el dato cambió, actualizá el texto y el código de ejemplo, y ejecutá el código.
+  4. Si no cambió, actualizá solo la fecha del sello.
+  5. Si la fuente ya no existe, buscá la nueva fuente oficial o marcá el dato como no verificado.
+
+
+
+Señales de que un dato envejeció                     P
+
+
+  Señal                                                             Qué hacer
+
+  El sello tiene más de seis meses                                  Verificarlo antes de usarlo
+
+  Un ejemplo de código falla con la versión actual                  Leer la guía de migración y actualizar el ejemplo
+
+  La documentación marca algo como deprecated                       Buscar el reemplazo recomendado
+
+  Salió una versión mayor                                           Leer sus notas antes de actualizar
+
+  Una norma cambió de número o de fecha                             Actualizar la tabla y los capítulos que la citan
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                     333

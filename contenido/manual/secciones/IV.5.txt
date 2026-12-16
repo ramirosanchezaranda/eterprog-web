@@ -1,0 +1,124 @@
+IV.5 · Color
+
+
+
+
+El color comunica estado, jerarquía y marca, pero es el recurso más fácil de usar mal: poco contraste, demasiados
+acentos o significados transmitidos solo por color. Este capítulo da un método para armar paletas que funcionen en
+tema claro y oscuro y que pasen los criterios de accesibilidad.
+
+
+Modelos de color                         P
+
+
+            Modelo           Cómo describe el color                       Para qué
+
+            HEX y RGB        Mezcla de luz roja, verde y azul             Intercambio y compatibilidad
+
+            HSL              Tono, saturación y luminosidad               Fácil de leer, pero su luminosidad no es perceptual
+
+            OKLCH            Luminosidad perceptual, croma y tono         Escalas parejas, temas claros y oscuros, gamas amplias como Display P3
+
+
+En OKLCH, dos colores con la misma luminosidad se perciben igual de claros, cosa que en HSL no pasa (un amarillo y un azul
+con la misma «L» se ven muy distintos). Por eso es el mejor espacio para construir escalas.
+
+            :root {
+                --brand-100: oklch(0.95 0.03 255);
+                --brand-500: oklch(0.62 0.19 255);
+                --brand-600: oklch(0.55 0.19 255);
+                --surface:   oklch(0.99 0 0);
+                --text:          oklch(0.22 0 0);
+            }
+            .btn-primary { background: var(--brand-600); color: white; }
+            .btn-primary:hover { background: color-mix(in oklch, var(--brand-600), black 12%); }
+
+
+    H · verificado 2026-12-04 · web.dev/baseline                    oklch() y color-mix() son Baseline desde 2023.
+
+
+Construir una paleta                          T
+
+
+        1. Neutros primero: de 10 a 12 pasos de gris para fondos, superficies, bordes y textos.
+        2. Un color de acción con escala de 50 a 950.
+        3. Colores de estado: éxito, advertencia, error e información, cada uno con una escala corta.
+        4. Roles semánticos: fondo, superficie, borde, texto, texto atenuado, acción, acción en hover, foco, peligro. Las pantallas
+           usan roles, nunca colores sueltos (IV.12 (p. 179)).
+        5. Contraste verificado para cada combinación real de texto y fondo.
+        6. Tema oscuro diseñado, no invertido.
+
+Una guía de proporciones útil es la 60-30-10: alrededor de 60 % de neutros (fondos y superficies), 30 % de color estructural
+(texto, bordes) y 10 % de acento (acciones, foco, estados).
+
+
+Contraste y accesibilidad                             P
+
+
+            REFERENCIA RÁPIDA
+
+            Contraste mínimo según WCAG 2.2
+
+                Elemento                                                                                             Nivel AA         Nivel AAA
+
+                Texto normal                                                                                         4,5:1            7:1
+
+                Texto grande (24 px o más, o 18,66 px en negrita)                                                    3:1              4,5:1
+
+                Componentes y gráficos: bordes de campos, íconos que informan, indicador de foco                     3:1              —
+
+                Texto deshabilitado o decorativo                                                                     Sin requisito    —
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                                  162
+ • Nunca uses solo el color para transmitir información (criterio 1.4.1): sumá un ícono, un texto o un patrón. Alrededor del 8
+   % de los hombres y el 0,5 % de las mujeres de ascendencia norte-europea tienen alguna deficiencia en la visión del color.
+ •     H · verificado 2026-12-04 · w3.org/WAI APCA es un método de contraste perceptual propuesto para WCAG 3, que sigue
+
+      siendo un borrador; el requisito exigible hoy es el de WCAG 2.2.
+ • Herramientas: el verificador de contraste de WebAIM, el plugin Stark y el selector de color de DevTools, que muestra la
+      relación de contraste.
+
+
+Color en gráficos            T
+
+
+ • Paletas categóricas de hasta siete u ocho colores; si hay más categorías, agrupá.
+ • Escalas secuenciales para magnitudes y divergentes para valores alrededor de un centro.
+ • Etiquetá directamente las series en vez de depender de una leyenda.
+ • No uses rojo contra verde como única diferencia.
+
+
+Tema oscuro            T
+
+
+ • En aplicaciones, preferí un gris muy oscuro antes que negro puro para los fondos: reduce el halo del texto claro.
+ • Expresá la elevación aclarando las superficies, porque las sombras casi no se ven sobre oscuro.
+ • Bajá la saturación de los colores intensos: sobre fondos oscuros vibran.
+ • Volvé a verificar todos los contrastes.
+
+  :root {
+    color-scheme: light dark;
+      --bg:   light-dark(#ffffff, #121212);
+      --text: light-dark(#1a1a1a, #ececec);
+  }
+  body { background: var(--bg); color: var(--text); }
+
+
+
+H · verificado 2026-12-04 · web.dev/baseline La función light-dark() es Baseline desde 2024. Con color-scheme , el
+
+navegador también adapta los controles nativos y las barras de desplazamiento.
+
+     EJERCICIO
+     Paleta completa en OKLCH
+     Armá una paleta con 11 neutros, una escala de acción y cuatro colores de estado. Definí 12 roles semánticos para tema
+     claro y oscuro, verificá el contraste de cada combinación de texto y fondo, y documentalo en una tabla. Es una pieza de
+     portfolio y la base del ejercicio de tokens (IV.12 (p. 179)).
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                              163

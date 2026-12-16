@@ -1,0 +1,90 @@
+VIII.9 · Trabajo con clientes
+
+
+
+
+Trabajar con clientes —como freelance, desde una agencia o en un rol de consultoría— suma una capa al trabajo
+técnico: vender, acordar el alcance, cobrar y cuidar la relación. La mayoría de los proyectos que fracasan no fallan por
+la técnica, sino por expectativas mal acordadas.
+
+
+Del primer contacto a la entrega                                    T
+
+
+        1. Descubrimiento: entender el negocio y el problema (III.2 (p. 123)).
+        2. Propuesta: alcance, entregables, plazos, precio, supuestos y lo que queda afuera.
+        3. Acuerdo escrito: contrato u orden de trabajo, con la forma de pago y un anticipo.
+        4. Ejecución por hitos, con demostraciones frecuentes.
+        5. Control de cambios: todo cambio de alcance, por escrito y con su impacto en plazo y precio.
+        6. Entrega: documentación, capacitación y traspaso de accesos.
+        7. Soporte posterior: acordado de antemano, con horas y tiempos de respuesta (II.3 (p. 69)).
+        8. Caso de estudio y referencia.
+
+
+Propuesta con retorno                                 T
+
+
+               P L A N T I L L A T- 3 5
+               Propuesta con retorno de la inversión
+               §t-T-35§
+
+
+
+
+                          Sección                         Qué incluir
+
+                          Problema                        En palabras del cliente, con números si existen
+
+                          Situación actual                Cuánto cuesta hoy: horas, errores, ventas perdidas
+
+                          Propuesta                       Qué se hace, por etapas
+
+                          Resultado esperado              La métrica y cómo se va a medir
+
+                          Alcance                         Entregables concretos
+
+                          Fuera de alcance                Lo que no incluye
+
+                          Supuestos y dependencias        Accesos, datos y tiempos que dependen del cliente
+
+                          Plazos                          Hitos con fechas
+
+                          Inversión                       Precio, forma de pago y costos recurrentes (modelos de IA, hosting, licencias)
+
+                          Retorno estimado                Ahorro o ingreso esperado y período de recupero (VII.12 (p. 265))
+
+                          Riesgos                         Cada uno con su mitigación
+
+                          Próximo paso                    Qué tiene que hacer el cliente para empezar
+
+
+
+Formas de cobrar: por hora, por proyecto, por valor o con un abono mensual. Con inflación, acordá una cláusula de
+actualización o una moneda de referencia, y siempre un anticipo.
+
+
+Contratos, datos y licencias                                 P
+
+
+         • Datos del cliente: acuerdo de confidencialidad, acceso mínimo necesario y cumplimiento de la Ley 25.326.
+         • Propiedad intelectual: quién es dueño del código y del diseño, y qué licencias de terceros se usan.
+         • Licencias de las herramientas: algunas tienen condiciones comerciales a revisar, como el plan Hobby de Vercel o la
+           licencia de n8n si se ofrece como servicio (VI.4 (p. 232), VI.7 (p. 237)).
+         • IA: informá al cliente qué modelos y herramientas usás y dónde se procesan sus datos.
+         • Facturación e impuestos: consultá a un contador por tu régimen y por la exportación de servicios. Este manual no
+                          reemplaza asesoramiento legal ni contable.
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                          290
+Comunicación con clientes             T
+
+
+ • Un resumen semanal breve: qué se hizo, qué sigue, qué se necesita del cliente y los riesgos.
+ • Las malas noticias, temprano y con una propuesta.
+ • Demostraciones antes que informes.
+ • Toda decisión importante, confirmada por escrito.
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                 291

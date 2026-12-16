@@ -1,0 +1,68 @@
+IV.2 · Percepción visual y Gestalt
+
+
+
+
+Antes de leer, el ojo agrupa, compara y jerarquiza. Las leyes de la Gestalt y algunos principios de percepción explican
+por qué una interfaz se entiende al instante o se siente desordenada aunque tenga el mismo contenido.
+
+
+Las leyes de la Gestalt en una interfaz                                 P
+
+
+        Principio              Qué dice                                     Aplicación
+
+        Proximidad             Lo cercano se percibe como grupo             El espacio agrupa mejor que las líneas: la etiqueta pegada a su campo
+
+        Semejanza              Lo parecido se percibe relacionado           Todos los enlaces con el mismo estilo; las acciones destructivas,
+                                                                            distintas
+
+        Región común           Lo que comparte un contenedor forma un       Tarjetas y secciones con fondo
+                               grupo
+
+        Continuidad            El ojo sigue líneas y alineaciones           Alinear a una grilla; carruseles que muestran parte del siguiente
+                                                                            elemento
+
+        Cierre                 Completamos las formas incompletas           Íconos simples; contenido cortado que invita a desplazarse
+
+        Figura y fondo         Separamos lo que está adelante               Diálogos con el fondo oscurecido
+
+        Conexión               Lo unido por líneas se relaciona             Los pasos conectados de un asistente
+
+        Destino                Lo que se mueve junto está relacionado       Animaciones coordinadas de un grupo (V.2 (p. 190))
+        común
+
+
+
+Jerarquía visual                      P
+
+
+La jerarquía se construye con tamaño, peso, contraste, color, posición, espacio y profundidad. La regla práctica: una sola cosa
+principal por pantalla o por sección; todo lo demás, subordinado. Para comprobarla, entrecerrá los ojos o desenfocá una
+captura: lo que sigue visible es lo que la pantalla dice primero.
+
+Las investigaciones de seguimiento ocular de Nielsen Norman Group describen patrones de lectura en pantalla: en F para
+texto denso, en capas cuando se escanean títulos y subtítulos, y en Z para páginas con poco texto. La conclusión práctica es la
+misma: la gente escanea; los títulos, las primeras palabras de cada línea y los elementos destacados cargan el significado.
+
+
+Otros principios de percepción                                P
+
+
+        • Contraste simultáneo: un mismo gris parece más claro o más oscuro según el fondo. Probá los colores en su contexto real.
+        • Efecto de aislamiento (Von Restorff): lo distinto se recuerda; por eso la acción principal se diferencia de las secundarias.
+        • Affordances y señales (Don Norman): lo que parece interactivo tiene que serlo, y lo que es interactivo tiene que
+                  parecerlo.
+        • Densidad adecuada: más aire no siempre es mejor. Una herramienta de trabajo diario necesita más información por
+                  pantalla que una landing.
+
+                 EJERCICIO
+
+                 Leer y rehacer una jerarquía
+                 Capturá una pantalla de una app que uses todos los días, desenfocala y numerá el orden en que tu ojo recorre los
+                 elementos. Después rediseñá una sección usando solo espacio, tamaño y peso, sin color, y compará el resultado.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                                   157

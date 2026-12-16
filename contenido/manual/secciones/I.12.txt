@@ -1,0 +1,92 @@
+I.12 · HTML: estructura y accesibilidad
+
+
+
+
+HTML es un lenguaje de marcado. Describe la estructura y el significado del contenido web; no es un lenguaje de
+programación general.
+
+
+Documento mínimo
+              <!doctype html>
+              <html lang="es">
+              <head>
+                <meta charset="UTF-8">
+                  <meta name="viewport" content="width=device-width, initial-scale=1">
+                  <title>Mi página</title>
+              </head>
+              <body>
+                  <header>Cabecera</header>
+                  <main>
+                     <h1>Título</h1>
+                     <p>Contenido.</p>
+                  </main>
+                  <footer>Pie</footer>
+              </body>
+              </html>
+
+
+   doctype declara HTML moderno. html contiene el documento. head contiene metadatos. body contiene el contenido
+visible. lang indica el idioma (lo usan los lectores de pantalla).
+
+
+Elementos semánticos
+        Elemento                              Función
+
+              header                          Cabecera de página o sección.
+
+              nav                             Navegación.
+
+              main                            Contenido principal (uno por página).
+
+              section                         Sección temática.
+
+              article                         Contenido independiente.
+
+              aside                           Contenido complementario.
+
+              footer                          Pie.
+
+              h1 – h6                         Jerarquía de títulos.
+
+              p                               Párrafo.
+
+              a                               Enlace.
+
+              button                          Acción.
+
+              form                            Formulario.
+
+              label                           Etiqueta de control.
+
+              ul / ol / li                    Listas.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                 46
+Atributos y formularios
+  <form action="/registro" method="post">
+    <label for="correo">Correo</label>
+    <input id="correo" name="correo" type="email" required>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <img src="bicicleta.jpg" alt="Bicicleta roja apoyada en una pared">
+
+
+ for conecta el label con el id del input. name identifica el dato enviado. required exige completar el campo. alt
+describe una imagen informativa (en imágenes decorativas, alt="" ). Un botón ejecuta una acción; un enlace navega.
+
+
+Accesibilidad
+ • Usá etiquetas semánticas y títulos en orden lógico.
+ • Asegurá navegación con teclado y foco visible.
+ • Asociá cada control de formulario con un label .
+ • Agregá texto alternativo útil a imágenes informativas.
+ • No comuniques información solamente mediante color.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                   47

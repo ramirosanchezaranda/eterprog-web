@@ -1,0 +1,147 @@
+I.16 · Git en equipo
+
+
+
+
+El capítulo anterior cubre los comandos básicos de Git (I.15 (p. 53)). Este se ocupa de cómo se trabaja con Git en un
+equipo: ramas cortas, pull requests, revisiones de código y cómo salir de los problemas sin perder trabajo.
+
+
+El flujo de trabajo habitual                       T
+
+
+        1. Actualizá la rama principal: git switch main && git pull .
+        2. Creá una rama corta para una sola tarea: git switch -c feat/filtro-tickets .
+        3. Hacé commits chicos y con sentido.
+        4. Subí la rama: git push -u origin feat/filtro-tickets .
+        5. Abrí un pull request con una descripción clara.
+        6. La integración continua corre las pruebas (VI.3 (p. 230)) y alguien revisa.
+        7. Se integra a la rama principal y la rama se borra.
+
+Las ramas que viven pocos días generan pocos conflictos; las que viven semanas, muchos.
+
+
+Mensajes de commit                             P
+
+
+La convención Conventional Commits da un formato legible por personas y por herramientas:
+
+         Tipo                                                               Cuándo
+
+             feat:                                                          Una funcionalidad nueva
+
+             fix:                                                           Una corrección
+
+             docs:                                                          Solo documentación
+
+             refactor:                                                      Cambio interno sin cambiar el comportamiento
+
+             test:                                                          Pruebas
+
+             chore:                                                         Mantenimiento: dependencias, configuración
+
+             feat!: o BREAKING CHANGE: en el cuerpo                         Un cambio que rompe compatibilidad
+
+
+                 fix(tickets): evitar duplicados al reenviar el formulario
+
+                 El botón quedaba habilitado mientras se procesaba la acción.
+                 Ahora se deshabilita con el estado pendiente de useActionState.
+
+                 Closes #142
+
+
+
+
+Comandos para trabajar en equipo                          T
+
+
+                 REFERENCIA RÁPIDA
+
+                 Git más allá de lo básico
+
+                  Comando                                       Para qué
+
+                   git add -p                                   Elegir qué partes de un archivo entran en el commit
+
+                   git commit --amend                           Corregir el último commit (solo si todavía no lo compartiste)
+
+                   git fetch y git rebase origin/main           Traer cambios y poner tu rama encima de la principal
+
+                   git push --force-with-lease                  Subir una rama reescrita sin pisar trabajo ajeno
+
+                   git stash · git stash pop                    Guardar cambios a medio hacer y recuperarlos
+
+                   git restore archivo                          Descartar cambios de un archivo
+
+                   git revert <commit>                          Deshacer un commit creando otro (seguro en ramas compartidas)
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                              56
+    Comando                                            Para qué
+
+     git reset --soft HEAD~1                           Deshacer el último commit conservando los cambios
+
+     git cherry-pick <commit>                          Traer un commit puntual a otra rama
+
+     git log --oneline --graph                         Ver la historia como un gráfico
+
+     git blame archivo                                 Ver quién cambió cada línea y en qué commit
+
+     git bisect                                        Encontrar por búsqueda binaria el commit que introdujo un error
+
+     git reflog                                        Recuperar commits «perdidos» después de un reset o un rebase
+
+
+
+  AT E N C I Ó N
+
+  Nunca reescribas historia compartida
+   rebase , commit --amend y reset reescriben commits. En tu rama local está bien; en una rama que otros ya
+  descargaron, provoca conflictos y pérdidas. Si necesitás deshacer algo compartido, usá git revert .
+
+
+
+Resolver conflictos            T
+
+
+ 1. Git marca los archivos en conflicto; abrilos y buscá las marcas <<<<<<< , ======= y >>>>>>> .
+ 2. Decidí el resultado correcto: a veces es una versión, a veces una combinación de ambas.
+ 3. Borrá las marcas, ejecutá las pruebas y marcá el archivo como resuelto con git add .
+ 4. Continuá con git rebase --continue o completá el merge con un commit.
+
+Si te perdés, git rebase --abort o git merge --abort vuelven al estado anterior.
+
+
+Pull requests y revisión de código                T
+
+
+Quien abre el pull request: cambios chicos y enfocados, una descripción con qué cambia y por qué, cómo probarlo, capturas si
+toca la interfaz y una autorrevisión del diff antes de pedir revisión.
+
+Quien revisa: primero el diseño general, después los detalles; comentarios específicos y con el porqué; distinguir lo que
+bloquea de lo opcional (muchos equipos prefijan con «nit:» las sugerencias menores); y un buen tono, porque se revisa el
+código, no a la persona.
+
+
+Repositorio bien configurado               T
+
+
+ Elemento                             Para qué
+
+  .gitignore                          Excluir dependencias, builds, archivos .env y archivos del sistema
+
+ Protección de la rama principal      Exigir pull request, revisiones y CI en verde
+
+  CODEOWNERS                          Asignar revisores según las carpetas
+
+ Hooks antes del commit               Lint y formato automáticos (husky o lefthook en JavaScript; pre-commit en Python)
+
+ Git LFS                              Archivos binarios grandes, como modelos 3D y texturas (V.13 (p. 215))
+
+ Dependabot o Renovate                Actualizaciones automáticas de dependencias
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                          57

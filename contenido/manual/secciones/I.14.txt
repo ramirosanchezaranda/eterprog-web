@@ -1,0 +1,144 @@
+I.14 · SQL: consultas, relaciones y
+
+
+
+
+transacciones
+SQL es un lenguaje declarativo para consultar y modificar bases de datos relacionales. Describís qué datos necesitás;
+el motor decide cómo obtenerlos.
+
+
+Tabla, fila, columna y claves
+        Término                          Significado
+
+        Tabla                            Conjunto organizado de registros.
+
+        Fila                             Un registro concreto, por ejemplo un producto.
+
+        Columna                          Un campo: nombre, precio, stock.
+
+        PRIMARY KEY                      Identificador único de una fila.
+
+        FOREIGN KEY                      Referencia a una fila de otra tabla.
+
+
+
+SELECT, FROM y WHERE
+              SELECT nombre, precio
+              FROM productos
+              WHERE precio > 10000
+                AND stock > 0
+              ORDER BY precio DESC
+              LIMIT 10;
+
+
+   SELECT elige columnas; FROM indica la tabla; WHERE filtra filas; ORDER BY ordena; DESC es descendente; LIMIT limita la
+cantidad (la sintaxis puede variar entre motores).
+
+
+Operadores SQL y NULL
+        Operador                                       Uso
+
+              = , <> , < , > , <= , >=                 Comparaciones.
+
+              AND / OR / NOT                           Lógica.
+
+              IN                                       Coincide con algún valor de una lista.
+
+              BETWEEN                                  Dentro de un rango inclusivo.
+
+              LIKE                                     Patrón: % representa cualquier secuencia; _ un carácter.
+
+              IS NULL                                  Comprueba ausencia.
+
+              EXISTS                                   Comprueba si una subconsulta devuelve filas.
+
+
+   NULL no es cero ni texto vacío. No se compara con = NULL : se usa IS NULL . Una comparación con NULL produce
+UNKNOWN (desconocido), que WHERE trata como falso.
+
+
+JOIN
+              SELECT p.nombre, c.nombre AS categoria
+              FROM productos AS p
+              INNER JOIN categorias AS c
+                ON p.categoria_id = c.id;
+
+
+   JOIN combina tablas relacionadas. ON define la condición de relación. AS asigna un alias temporal.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                          51
+ JOIN                      Qué devuelve
+
+ INNER                     Solo filas coincidentes en ambas tablas.
+
+ LEFT                      Todas las filas de la izquierda y coincidencias de la derecha.
+
+ RIGHT                     Todas las filas de la derecha y coincidencias de la izquierda.
+
+ FULL OUTER                Todas las filas de ambas; no todos los motores lo soportan.
+
+ CROSS                     Todas las combinaciones posibles.
+
+
+
+Agregaciones
+  SELECT categoria_id,
+         COUNT(*)    AS cantidad,
+         AVG(precio) AS promedio,
+         SUM(stock) AS unidades
+  FROM productos
+  GROUP BY categoria_id
+  HAVING COUNT(*) >= 2;
+
+
+COUNT cuenta; AVG calcula promedio; SUM suma. GROUP BY agrupa filas. WHERE filtra antes de agrupar; HAVING filtra los
+grupos después.
+
+
+INSERT, UPDATE, DELETE y transacciones
+  INSERT INTO productos (nombre, precio, stock)
+  VALUES ('Teclado', 30000, 4);
+
+  UPDATE productos
+  SET precio = 32000
+  WHERE id = 10;
+
+  DELETE FROM productos
+  WHERE id = 10;
+
+  BEGIN;
+  UPDATE cuentas SET saldo = saldo - 100 WHERE id = 1;
+  UPDATE cuentas SET saldo = saldo + 100 WHERE id = 2;
+  COMMIT;
+
+
+
+
+  Nunca ejecutes UPDATE o DELETE sin revisar el WHERE: sin esa condición podés modificar o borrar todas las filas. Las
+  transacciones agrupan operaciones: COMMIT confirma; ROLLBACK revierte cambios no confirmados.
+
+
+
+Restricciones e índices
+ Elemento                        Para qué sirve
+
+  NOT NULL                       Exige un valor.
+
+  UNIQUE                         Evita duplicados.
+
+  CHECK                          Valida una condición.
+
+  DEFAULT                        Valor predeterminado.
+
+  FOREIGN KEY                    Mantiene la integridad referencial.
+
+ Índice                          Acelera búsquedas específicas, pero ocupa espacio y encarece las escrituras.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                       52

@@ -1,0 +1,168 @@
+V.17 · Repaso de la Parte V
+
+
+
+
+Tarjetas, checkpoint sin red y evidencias de la parte creativa.
+TA R J E TA S D E R E PA S O
+
+Tarjetas de la Parte V
+
+        Pregunta                                          Respuesta
+
+        Funciones del movimiento en una interfaz          Orientar, responder, mostrar relaciones, dirigir la atención, comunicar estado y
+                                                          expresar la marca.
+
+        Duración típica de una transición de interfaz     Entre 150 y 400 ms.
+
+        Curva para un elemento que entra                  Desaceleración (ease-out).
+
+        Curva estándar de Material 3                       cubic-bezier(0.2, 0, 0, 1) .
+
+        Ventaja de un resorte sobre una curva fija        Se adapta a las interrupciones y se siente natural.
+
+               @starting-style                            Define el estado inicial para animar la aparición de un elemento.
+
+               animation-timeline: view()                 Liga una animación a la visibilidad del elemento en la ventana.
+
+        Requisito de view-transition-name                 Ser único en la página durante la transición.
+
+        Esperar el final de una animación con WAAPI        await anim.finished .
+
+               "<0.2" en una línea de tiempo de GSAP      0,2 s después del inicio de la animación anterior.
+
+               autoAlpha                                  Anima la opacidad y oculta el elemento con visibility al llegar a cero.
+
+               scrub: 1                                   Liga la animación al scroll con un segundo de suavizado.
+
+        ¿Cuándo llamar a ScrollTrigger.refresh() ?        Después de cambios de layout, como imágenes o fuentes que terminan de
+                                                          cargar.
+
+               scope y contextSafe en useGSAP             Limitan los selectores al contenedor y suman a la limpieza las animaciones
+                                                          creadas en eventos.
+
+               gsap.matchMedia()                          Animaciones según media queries, incluido el movimiento reducido; revierte y
+                                                          recrea al cambiar.
+
+               AnimatePresence                            Permite animar la salida de componentes que se desmontan en React.
+
+               layoutId en Motion                         Anima un elemento compartido entre dos vistas.
+
+        Integración de Lenis con ScrollTrigger             lenis.on("scroll", ScrollTrigger.update) y lenis.raf dentro del tic-
+                                                          ker de GSAP.
+
+               pathLength="1"                             Normaliza el largo de un trazo SVG para animarlo sin medirlo.
+
+        ¿Para qué sirve el tiempo delta?                  Para que la velocidad sea la misma a 60 o a 120 Hz.
+
+        Tope habitual de la densidad de píxeles           2.
+
+        Fórmula de lerp                                   a + (b − a) · t.
+
+               damp contra un factor fijo                  damp usa 1 − e^(−λ·dt), así que el suavizado no depende de los cuadros por
+                                                          segundo.
+
+               Math.atan2                                 Devuelve el ángulo de un vector o entre dos puntos.
+
+        Producto punto                                    Mide cuánto apuntan dos vectores en la misma dirección; es la base de la
+                                                          iluminación.
+
+        Ruido coherente contra Math.random()              El coherente cambia suavemente; el aleatorio no relaciona un valor con el
+                                                          siguiente.
+
+        Malla en Three.js                                 Geometría más material.
+
+        Material PBR estándar de Three.js                  MeshStandardMaterial , con rugosidad y metalicidad.
+
+        Three.js con WebGPU                                import * as THREE from 'three/webgpu' y await renderer.init() .
+
+        Uniform, atributo y varying                       Igual para todos; distinto por vértice; del vértice al fragmento, interpolado.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                   222
+ Pregunta                                                     Respuesta
+
+ TSL                                                          El lenguaje de shaders de Three.js escrito en JavaScript, que compila a WGSL o
+                                                              GLSL.
+
+ Regla de useFrame en R3F                                     Mutar refs; nunca setState en cada cuadro.
+
+ Archivo .glb                                                 glTF binario en un único archivo.
+
+ Memoria de una textura RGBA de 2048 × 2048                   Unos 16 MB en la GPU, más mipmaps, aunque el archivo sea un JPEG liviano.
+
+ Optimizar un glTF                                            gltf-transform optimize con compresión meshopt o draco y texturas
+                                                              webp o ktx2 .
+
+ Presupuesto por cuadro a 60 Hz                               16,7 ms.
+
+ Propiedades baratas de animar                                transform y opacity .
+
+ Umbrales buenos de Core Web Vitals                           LCP de 2,5 s o menos, INP de 200 ms o menos y CLS de 0,1 o menos.
+
+ Destellos según WCAG                                         No más de tres por segundo (criterio 2.3.1).
+
+ Contenido que se mueve solo más de 5 segundos                Necesita un control para pausarlo, detenerlo u ocultarlo (criterio 2.2.2).
+
+
+  CHECKPOINT SIN RED
+
+  Checkpoint de la Parte V
+  Sin internet ni IA, en dos horas:
+
+   1. Escribí de memoria lerp , clamp , mapRange y damp .
+   2. Dibujá en papel las curvas ease-in, ease-out, ease-in-out y back-out.
+   3. Especificá con T-23 (p. 192) la apertura de un menú móvil, con su alternativa de movimiento reducido.
+   4. Escribí una línea de tiempo de GSAP para la entrada de una portada (logo, menú, título por líneas y botón) usando el
+      parámetro de posición.
+   5. Escribí el CSS de una barra de progreso de lectura ligada al scroll, con su comportamiento sin soporte.
+   6. Escribí el esqueleto de una escena de Three.js: renderizador, escena, cámara, luz, malla, bucle y cambio de tamaño.
+   7. Listá ocho optimizaciones para una escena 3D que corre a 25 cuadros por segundo en un celular de gama media.
+   8. Describí la versión con movimiento reducido de un sitio con parallax, scroll suave y una escena 3D que gira sola.
+
+
+  E V I D E N C I A PA R A E L P O R T F O L I O
+  Evidencias de la Parte V
+        ☐ Laboratorio con diez piezas documentadas (T-24 (p. 221)), con demo y video
+        ☐ Un sitio de una página con GSAP, ScrollTrigger y SplitText, accesible y con buen LCP
+        ☐ Una escena de Three.js con un modelo propio de Blender optimizado, con el peso antes y después
+        ☐ Un shader propio (GLSL o TSL) explicado en un desglose técnico
+        ☐ Un informe de rendimiento de una pieza en escritorio y en móvil
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                   223
+
+
+
+
+PA RT E V I
+
+
+
+
+De local a
+producción
+Lo que pasa entre «en mi máquina anda» y «está corriendo, monitoreado y sabemos cuánto cuesta»:
+entornos y secretos, Docker, CI/CD, Vercel, Supabase y pgvector, observabilidad y n8n confiable.
+
+
+
+     VI.1   Entornos y configuración                                                               225
+
+     VI.2   Docker                                                                                 227
+
+     VI.3   Integración y despliegue continuos                                                     230
+
+     VI.4   Vercel y el despliegue de frontends                                                    232
+
+     VI.5   Supabase y Postgres                                                                    233
+
+     VI.6   Observabilidad                                                                         235
+
+     VI.7   Automatización con n8n                                                                 237
+
+     VI.8   Repaso de la Parte VI                                                                  239

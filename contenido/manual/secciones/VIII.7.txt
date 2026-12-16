@@ -1,0 +1,116 @@
+VIII.7 · Inglés técnico
+
+
+
+
+El inglés es el multiplicador más fuerte de un perfil técnico en Argentina: abre empresas internacionales,
+documentación de primera mano y mejores sueldos. No hace falta un inglés perfecto; hace falta poder leer
+documentación, escribir tickets y sostener una conversación de trabajo.
+
+
+Niveles útiles                    P
+
+
+         Habilidad                      Nivel para trabajar                                 Cómo se entrena
+
+         Lectura técnica                B1 a B2                                             Leer documentación oficial todos los días
+
+         Escritura                      B1                                                  Tickets, commits y correos en inglés
+
+         Escucha                        B1 a B2                                             Charlas y tutoriales sin subtítulos en español
+
+         Conversación                   B1 o más para soporte internacional                 Práctica semanal, con personas o con IA por voz
+
+
+
+Frases de trabajo                            T
+
+
+             REFERENCIA RÁPIDA
+
+             Frases de trabajo en inglés
+
+              Situación                              Frase
+
+              Abrir una llamada de soporte           "Hi, this is [name] from IT Support. I'm calling about ticket [number]. Is now a good time?"
+
+              Pedir información                      "Could you tell me exactly what you see on the screen?" · "When did this start?"
+
+              Pedir que repita                       "Sorry, could you say that again a bit more slowly?"
+
+              Confirmar que entendiste               "Just to make sure I understand: …"
+
+              Explicar una espera                    "I'm going to check this with the network team. I'll update you by 3 p.m."
+
+              Escalar                                "I'm escalating this to our level 2 team, who can look into the server side."
+
+              Cerrar                                 "Is there anything else I can help you with today?"
+
+              En la daily                            "Yesterday I worked on…, today I'll…, and I'm blocked by…"
+
+              Pedir ayuda                            "I've tried X and Y. Could you point me in the right direction?"
+
+              Disentir con cuidado                   "I see your point. Have we considered…?"
+
+
+
+             Summary: Sales team cannot access the CRM since 9:15 (HTTP 502)
+             Impact: 14 users blocked; quotes cannot be created
+             Steps to reproduce: 1. Log in to crm.company.com 2. Open "Quotes"                             3. Page shows "502 Bad Gateway"
+             Expected: The quotes list loads
+             Actual: 502 error after about 30 seconds
+             Environment: Chrome, Windows 11, office network and VPN
+             Already tried: cleared cache, another browser, another user (same error)
+             Next step: escalated to L2 (infrastructure) with request ID a1b2c3
+
+
+
+
+Falsos amigos                       T
+
+
+         Inglés                                   No significa                                Significa
+
+         Actually                                 Actualmente                                 En realidad
+
+         Eventually                               Eventualmente                               Finalmente, con el tiempo
+
+         Realize                                  Realizar                                    Darse cuenta
+
+         Support (verbo)                          Soportar, aguantar                          Dar soporte; ser compatible con
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                                   286
+ Inglés                             No significa                        Significa
+
+ Deprecated                         Depreciado                          Obsoleto, desaconsejado
+
+ Library                            Librería, el comercio               Biblioteca de código
+
+ Assist                             Asistir, concurrir                  Ayudar
+
+ Commit to                          Cometer                             Comprometerse con
+
+ Sensible                           Sensible                            Sensato
+
+
+
+Plan de práctica         T
+
+
+ • Todos los días, 20 minutos: diez de lectura de documentación en voz alta, cinco de escritura (un ticket o un commit) y
+    cinco de repetir frases de una charla técnica.
+ • Una vez por semana: una conversación, sea un intercambio de idiomas, una clase o una práctica por voz con IA.
+ • Una vez por mes: grabá una explicación de dos minutos de uno de tus proyectos y escuchala.
+
+   CON IA
+   Practicar con IA por voz
+   Pedí una simulación de llamada de soporte en inglés con correcciones solo al final, y una lista de tus cinco errores más
+   frecuentes. Repetí la misma simulación una semana después y compará.
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                             287

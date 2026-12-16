@@ -1,0 +1,420 @@
+III.6 · UML para analistas
+
+
+
+
+UML (Lenguaje Unificado de Modelado, versión 2.5.1) define catorce tipos de diagramas. En análisis funcional se usan
+cinco o seis: dominarlos alcanza para leer y producir casi toda la documentación que vas a encontrar. Hoy conviene
+escribirlos como código, con Mermaid o PlantUML: se versionan junto al proyecto y una IA puede generar un primer
+borrador para corregir.
+
+
+Qué diagrama usar                     P
+
+
+          Diagrama           Pregunta que responde                               Uso típico del analista
+
+          Casos de uso       ¿Quién usa el sistema y para qué?                   Alcance y actores (III.5 (p. 130))
+
+          Actividad          ¿Cómo fluye el trabajo y dónde se decide?           Flujos dentro del sistema
+
+          Secuencia          ¿Qué se dicen los participantes y en qué orden?     Integraciones, APIs, flujos entre sistemas
+
+          Clases             ¿Qué conceptos existen y cómo se relacionan?        Vocabulario del negocio, base de datos
+
+          Estados            ¿Por qué estados pasa un objeto y qué los cambia?   Pedidos, tickets, facturas, solicitudes
+
+          Entidad-relación   ¿Qué tablas y relaciones hay?                       Diseño de datos y consultas (no es UML, pero se usa junto)
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                         133
+Diagrama de actividad             T
+
+
+
+
+                                                                                                 Inicio
+
+
+
+
+                                                                                          El usuario carga la
+                                                                                               solicitud
+
+
+
+
+                                                                                         ¿Monto mayor a 500
+                                                                                               000?
+  flowchart TD
+      A([Inicio]) --> B[El usuario carga la
+  solicitud]
+       B --> C{¿Monto mayor a 500 000?}
+       C -- Sí --> D[Aprueba la gerencia]
+       C -- No --> E[Aprueba el jefe del área]
+       D --> F[Compras emite la orden]
+       E --> F                                                                 Sí                                      No
+       F --> G([Fin])
+
+
+
+
+                                                                                                                Aprueba el jefe del
+                                                                     Aprueba la gerencia
+                                                                                                                      área
+
+
+
+
+                                                                                           Compras emite la
+                                                                                               orden
+
+
+
+
+                                                                                                   Fin
+
+
+                                                                       Diagrama de actividad: aprobación de una solicitud de compra
+
+
+Sus piezas: inicio y fin, acciones, decisiones (rombos), barras de bifurcación y unión para el trabajo en paralelo y carriles para
+separar responsables. Cuando el proceso cruza áreas u organizaciones, BPMN es más expresivo (III.7 (p. 141)).
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                 134
+Diagrama de secuencia                  T
+
+
+  sequenceDiagram
+      actor C as Cliente
+         participant W as Tienda web
+         participant P as Pasarela de pagos
+         participant E as ERP
+         C->>W: Confirma la compra
+         W->>P: Pide autorización (monto, token)
+         alt Pago aprobado
+               P-->>W: Aprobado (id de operación)
+               W->>E: Registra el pedido
+               E-->>W: Número de pedido
+               W-->>C: Confirmación y comprobante
+         else Pago rechazado
+             P-->>W: Rechazado (motivo)
+               W-->>C: Pide otro medio de pago
+         end
+
+
+
+
+                                                     Tienda web                                Pasarela de pagos   ERP
+               Cliente
+
+                            Confirma la compra
+
+                                                               Pide autorización (monto, token)
+
+                                                                     [Pago aprobado]
+                   alt
+
+                                                                    Aprobado (id de operación)
+
+                                                                                    Registra el pedido
+
+                                                                                        Número de pedido
+
+                         Confirmación y comprobante
+
+                                                                 [Pago rechazado]
+
+                                                                       Rechazado (motivo)
+
+                           Pide otro medio de pago
+
+
+
+
+                                           Diagrama de secuencia: pago en un checkout integrado con el ERP
+
+
+ Notación                                    Significado
+
+ Línea de vida                               Cada participante, con su línea vertical
+
+ Flecha llena                                Mensaje o llamada
+
+ Flecha punteada                             Respuesta
+
+  alt / else                                 Caminos alternativos según una condición
+
+  opt                                        Bloque opcional
+
+  loop                                       Repetición
+
+  par                                        Mensajes en paralelo
+
+ Nota                                        Aclaración sobre un participante o un mensaje
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                    135
+  I D E A C L AV E
+  El diagrama de secuencia es el mejor aliado de application support: cuando una integración falla, dibujar quién llama a
+  quién, en qué orden y con qué datos suele mostrar en qué tramo está el problema (II.16 (p. 111)).
+
+
+
+Diagrama de clases y modelo de dominio                  T
+
+
+
+                                                                                            Cliente
+
+
+                                                                                     +id: int
+                                                                                     +nombre: string
+                                                                                     +email: string
+
+
+
+                                                                                                1
+
+
+
+
+                                                                                            realiza
+
+
+
+
+                                                                                                     0..*
+  classDiagram
+      class Cliente {                                                                       Pedido
+              +id: int
+              +nombre: string                                                     +numero: string
+              +email: string                                                      +fecha: date
+        }                                                                         +estado: EstadoPedido
+        class Pedido {
+            +numero: string
+                                                                                  +total() : decimal
+              +fecha: date
+              +estado: EstadoPedido
+                                                                                            1
+              +total() decimal
+        }
+        class LineaPedido {
+            +cantidad: int                                                                 contiene
+              +precioUnitario: decimal
+        }
+        class Producto {                                                                            1..*
+            +sku: string
+              +descripcion: string                                                       LineaPedido
+        }
+        Cliente "1" --> "0..*" Pedido : realiza                                 +cantidad: int
+        Pedido "1" *-- "1..*" LineaPedido :                                     +precioUnitario: decimal
+  contiene
+      LineaPedido "0..*" --> "1" Producto :
+  refiere a                                                                                 0..*
+
+
+
+
+                                                                                           refiere a
+
+
+
+
+                                                                                                     1
+
+
+                                                                                           Producto
+
+
+                                                                                   +sku: string
+                                                                                   +descripcion: string
+
+
+
+
+                                                                       Diagrama de clases: modelo de dominio de pedidos
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                       136
+  REFERENCIA RÁPIDA
+  Relaciones y multiplicidad en UML
+
+    Notación                            Nombre           Significado
+
+    Línea, con o sin flecha             Asociación       Un objeto conoce o usa a otro
+
+    Rombo vacío                         Agregación       Todo y parte débiles: la parte puede existir sola
+
+    Rombo lleno                         Composición      Todo y parte fuertes: la parte no existe sin el todo
+
+    Triángulo vacío                     Generalización   Herencia, «es un»: un mayorista es un cliente
+
+    Línea punteada con flecha           Dependencia      Uno usa al otro de forma temporal
+
+    1 · 0..1                            Multiplicidad    Exactamente uno · cero o uno
+
+    0..* (o * ) · 1..*                  Multiplicidad    Cero o muchos · uno o muchos
+
+    + · - · #                           Visibilidad      Público · privado · protegido
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                           137
+Diagrama de estados            T
+
+
+
+
+                                                                                       Borrador
+
+
+
+
+                                                                                               confirmar
+
+
+
+
+                                                                                       Confirmado
+
+
+
+  stateDiagram-v2
+      state "En preparación" as EnPreparacion
+                                                                             liberar al depósito
+      [*] --> Borrador
+      Borrador --> Confirmado: confirmar
+      Confirmado --> EnPreparacion: liberar al
+  depósito                                                                 En preparación                          cancelar
+      EnPreparacion --> Despachado: despachar
+      Despachado --> Entregado: confirmar
+  entrega
+      Confirmado --> Cancelado: cancelar
+                                                                     despachar           cancelar con aprobación
+      EnPreparacion --> Cancelado: cancelar con
+  aprobación
+      Entregado --> [*]
+      Cancelado --> [*]
+                                                               Despachado                             Cancelado
+
+
+
+
+                                                                 confirmar entrega
+
+
+
+
+                                                               Entregado
+
+
+
+
+                                                                               Diagrama de estados de un pedido
+
+
+  I D E A C L AV E
+  Los estados son reglas de negocio
+  Cada flecha del diagrama es una regla: qué transición se permite, quién la hace y qué la dispara. Las flechas que faltan
+  también son reglas: un pedido despachado no se puede cancelar. Es la fuente más rica de casos de prueba y de
+  preguntas para el negocio.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                        138
+Diagrama entidad-relación               T
+
+
+
+                                                                          CLIENTE
+
+                                                                 int        id               PK
+
+                                                                 string     nombre
+
+
+  erDiagram                                                      string     email
+      CLIENTE ||--o{ PEDIDO : realiza
+        PEDIDO ||--|{ LINEA_PEDIDO : contiene
+        PRODUCTO ||--o{ LINEA_PEDIDO : "aparece
+                                                                          realiza
+  en"
+        CLIENTE {
+            int id PK
+            string nombre                                                 PEDIDO
+            string email
+        }                                                        string    numero            PK
+        PEDIDO {
+            string numero PK                                     date      fecha                                        PRODUCTO
+            date fecha
+            string estado                                        string    estado                              string    sku           PK
+
+            int cliente_id FK
+                                                                 int       cliente_id        FK                string    descripcion
+        }
+        LINEA_PEDIDO {
+            string pedido_numero FK
+            string sku FK                                                 contiene                                      aparece en
+            int cantidad
+            decimal precio_unitario
+        }
+        PRODUCTO {                                                                                LINEA_PEDIDO
+            string sku PK
+            string descripcion                                                      string         pedido_numero        FK
+        }
+                                                                                    string         sku                  FK
+
+                                                                                    int            cantidad
+
+                                                                                    decimal        precio_unitario
+
+
+                                                                                    Diagrama entidad-relación de pedidos
+
+
+En la notación «pata de gallo», cada extremo indica cuántos registros participan: || exactamente uno, o| cero o uno, }|
+uno o más, }o cero o más. Este diagrama es el puente con las consultas SQL de diagnóstico (II.16 (p. 111)).
+
+
+Herramientas y diagramas como código                     H · 2026-12
+
+
+H · verificado 2026-12-04 · mermaid.js.org · plantuml.com Los diagramas de este manual se generaron con Mermaid 12.4.
+
+GitHub, GitLab, Notion y Obsidian muestran los bloques Mermaid directamente; Confluence necesita una app o una macro.
+PlantUML cubre más tipos de UML (casos de uso, componentes, despliegue) y tiene extensiones para Confluence y VS Code.
+draw.io (diagrams.net) es gratuito y trae librerías de UML y BPMN; Lucidchart y Enterprise Architect aparecen en empresas
+grandes. Para probar Mermaid sin instalar nada, usá el editor de mermaid.live.
+
+   CON IA
+
+   Diagramas con IA
+   Los modelos de lenguaje escriben Mermaid y PlantUML con soltura. Un flujo eficaz: describí el proceso en viñetas (o
+   pegá la minuta, sin datos sensibles), pedí el diagrama en Mermaid, pegalo en un visor y corregí lo que no coincide con el
+   relevamiento. La IA dibuja lo que le contaste, no lo que pasa en la realidad: validá el diagrama con quien hace el proceso.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                                       139
+   EJERCICIO
+   Cuatro diagramas de un mismo sistema
+   Para el sistema de devoluciones de este capítulo, escribí en Mermaid la actividad del operador al revisar una solicitud, la
+   secuencia del reintegro con la pasarela de pagos, el modelo de clases de Solicitud, Compra y Reintegro, y los estados de
+   una Solicitud. Guardalos en un repositorio con un README: es evidencia directa para un puesto funcional.
+
+
+
+
+PARTE III · ANÁLISIS Y SOPORTE FUNCIONAL · EDICIÓN 05                                                                            140

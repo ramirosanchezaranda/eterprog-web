@@ -1,0 +1,214 @@
+E · Rust: tipos, ownership y errores
+
+
+
+
+Rust es un lenguaje compilado y estáticamente tipado. Sus variables son inmutables por defecto y su sistema de
+ownership comprueba la seguridad de memoria al compilar.
+
+
+Variables y tipos
+              let nombre = "Ana";         // inmutable
+              let mut puntos = 10;        // mutable
+              puntos += 1;
+              const MAX: u32 = 3;         // constante con tipo explícito
+
+
+
+        Tipo                                    Familias
+
+        Enteros con signo                       i8 , i16 , i32 , i64 , i128 , isize
+
+        Enteros sin signo                       u8 , u16 , u32 , u64 , u128 , usize
+
+        Decimales                               f32 , f64
+
+        Booleano                                bool
+
+        Carácter Unicode                        char
+
+        Tupla                                   (i32, f64, char)
+
+        Array fijo                              [i32; 3]
+
+        Slice                                   &[i32]
+
+
+
+
+String y funciones
+              let texto: &str = "hola";
+              let mut propio = String::from("Hola");
+              propio.push_str(" mundo");
+
+              fn sumar(a: i32, b: i32) -> i32 {
+                  a + b // expresión final: se devuelve sin ;
+              }
+
+
+
+   String posee su texto dinámico; &str es una referencia a texto UTF-8. -> i32 indica el tipo devuelto. En Rust, la
+expresión final sin punto y coma se devuelve.
+
+
+Condiciones, bucles y match
+              if puntos > 10 {
+                  println!("Muchos");
+              } else {
+                  println!("Pocos");
+              }
+
+              for n in 0..3 {
+                  println!("{}", n); // 0, 1, 2
+              }
+
+              match puntos {
+                  0 => println!("Cero"),
+                  1..=10 => println!("Entre uno y diez"),
+                  _ => println!("Más de diez"),
+              }
+
+
+   0..3 es un rango que excluye el 3; 1..=10 lo incluye. _ captura cualquier otro valor: match exige cubrir todos los casos.
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                         334
+Ownership: propiedad
+Cada valor tiene un propietario (owner). Solo hay un propietario a la vez. Cuando el propietario sale de su ámbito, el valor se
+libera.
+
+  let a = String::from("hola");
+  let b = a;              // move: b pasa a ser dueño
+  // println!("{}", a);       // error: a ya no es válido
+
+  let x = 10;
+  let y = x;                  // i32 implementa Copy; x sigue válido
+
+
+
+
+Borrowing y referencias
+  fn longitud(texto: &String) -> usize {
+      texto.len()         // presta para leer
+  }
+
+  fn agregar(texto: &mut String) {
+      texto.push('!');    // presta para modificar
+  }
+
+  let mut mensaje = String::from("Hola");
+  let n = longitud(&mensaje);
+  agregar(&mut mensaje);
+
+
+
+ &T es una referencia inmutable. &mut T es una referencia mutable exclusiva. Regla: muchas referencias de lectura o una sola
+de escritura, nunca ambas al mismo tiempo.
+
+
+Lifetimes
+  fn mas_largo<'a>(a: &'a str, b: &'a str) -> &'a str {
+          if a.len() > b.len() { a } else { b }
+  }
+
+
+ 'a describe una relación entre la duración de las referencias recibidas y la devuelta. No cambia cuánto vive un valor; ayuda al
+compilador a comprobar que la referencia no sobreviva al dato.
+
+
+Structs, enums, Option y Result
+  struct Producto {
+          nombre: String,
+          stock: u32,
+  }
+
+  enum Estado { Pendiente, Pagado, Cancelado }
+
+  let telefono: Option<&str> = Some("11223344");
+  // Option es Some(valor) o None.
+
+  fn dividir(a: f64, b: f64) -> Result<f64, String> {
+          if b == 0.0 {
+              Err("No se puede dividir por cero".to_string())
+          } else {
+              Ok(a / b)
+          }
+  }
+
+
+
+struct agrupa campos. enum define variantes posibles. Option representa presencia o ausencia. Result representa éxito
+( Ok ) o error ( Err ).
+
+
+APÉNDICES · EDICIÓN 05                                                                                                            335
+El operador ? en acción
+  fn leer_precio(texto: &str) -> Result<f64, std::num::ParseFloatError> {
+      let precio: f64 = texto.trim().parse()?; // si falla, devuelve el Err
+      Ok(precio * 1.21)
+  }
+
+  match leer_precio("100") {
+      Ok(total) => println!("Total: {total}"),
+      Err(e) => println!("Dato inválido: {e}"),
+  }
+
+
+? desarma un Result : si es Ok , sigue con el valor; si es Err , la función termina y devuelve ese error. Evita escribir un
+match por cada operación que puede fallar.
+
+
+Traits e impl
+
+  trait Describible {
+      fn describir(&self) -> String;
+  }
+
+  impl Describible for Producto {
+      fn describir(&self) -> String {
+          format!("{} ({} en stock)", self.nombre, self.stock)
+      }
+  }
+
+
+Un trait define un comportamiento; impl Trait for Tipo lo implementa para un tipo concreto. Es parecido a una interfaz
+de TypeScript, pero se puede implementar para tipos ya existentes.
+
+
+Colecciones
+
+  use std::collections::{HashMap, HashSet};
+
+  let mut lista: Vec<i32> = Vec::new();
+  lista.push(10);
+
+  let mut mapa = HashMap::new();
+  mapa.insert("nombre", "Ana");
+
+  let mut conjunto = HashSet::new();
+  conjunto.insert(1);
+
+
+
+Vec es un vector dinámico; HashMap almacena pares clave-valor; HashSet almacena valores únicos.
+
+
+Cargo
+  cargo new proyecto
+  cargo check                # comprueba sin generar binario (rápido)
+  cargo build
+  cargo build --release      # binario optimizado
+  cargo run
+  cargo test
+  cargo fmt                  # formatea
+  cargo clippy               # sugerencias de calidad
+
+
+Cargo administra proyectos, dependencias y compilación. cargo run compila si hace falta y ejecuta; cargo test ejecuta
+pruebas.
+
+
+
+
+APÉNDICES · EDICIÓN 05                                                                                                        336

@@ -1,0 +1,870 @@
+[
+  {
+    "id": "0.1",
+    "parte": "0",
+    "titulo": "Cómo está armado este manual",
+    "pagina": 7,
+    "archivo": "secciones/0.1.txt"
+  },
+  {
+    "id": "0.2",
+    "parte": "0",
+    "titulo": "Rutas de lectura",
+    "pagina": 9,
+    "archivo": "secciones/0.2.txt"
+  },
+  {
+    "id": "0.3",
+    "parte": "0",
+    "titulo": "Método de estudio",
+    "pagina": 10,
+    "archivo": "secciones/0.3.txt"
+  },
+  {
+    "id": "0.4",
+    "parte": "0",
+    "titulo": "Estudiar con IA",
+    "pagina": 11,
+    "archivo": "secciones/0.4.txt"
+  },
+  {
+    "id": "0.5",
+    "parte": "0",
+    "titulo": "Historial del manual",
+    "pagina": 12,
+    "archivo": "secciones/0.5.txt"
+  },
+  {
+    "id": "I.1",
+    "parte": "I",
+    "titulo": "Fundamentos de programación",
+    "pagina": 14,
+    "archivo": "secciones/I.1.txt"
+  },
+  {
+    "id": "I.2",
+    "parte": "I",
+    "titulo": "Variables, tipos de datos y conversiones",
+    "pagina": 15,
+    "archivo": "secciones/I.2.txt"
+  },
+  {
+    "id": "I.3",
+    "parte": "I",
+    "titulo": "Operadores, condiciones y bucles",
+    "pagina": 17,
+    "archivo": "secciones/I.3.txt"
+  },
+  {
+    "id": "I.4",
+    "parte": "I",
+    "titulo": "JavaScript: lenguaje y funciones",
+    "pagina": 20,
+    "archivo": "secciones/I.4.txt"
+  },
+  {
+    "id": "I.5",
+    "parte": "I",
+    "titulo": "JavaScript: arrays, módulos, errores, asincronía y navegador",
+    "pagina": 23,
+    "archivo": "secciones/I.5.txt"
+  },
+  {
+    "id": "I.6",
+    "parte": "I",
+    "titulo": "TypeScript: tipos, interfaces y generics",
+    "pagina": 26,
+    "archivo": "secciones/I.6.txt"
+  },
+  {
+    "id": "I.7",
+    "parte": "I",
+    "titulo": "React: componentes, JSX, estado y hooks",
+    "pagina": 29,
+    "archivo": "secciones/I.7.txt"
+  },
+  {
+    "id": "I.8",
+    "parte": "I",
+    "titulo": "React 19 y Next.js 16",
+    "pagina": 32,
+    "archivo": "secciones/I.8.txt"
+  },
+  {
+    "id": "I.9",
+    "parte": "I",
+    "titulo": "Python: sintaxis, colecciones y funciones",
+    "pagina": 36,
+    "archivo": "secciones/I.9.txt"
+  },
+  {
+    "id": "I.10",
+    "parte": "I",
+    "titulo": "Python para IA: entornos, NumPy y el puente a la Parte VII",
+    "pagina": 40,
+    "archivo": "secciones/I.10.txt"
+  },
+  {
+    "id": "I.11",
+    "parte": "I",
+    "titulo": "Python moderno: uv, tipos, Pydantic y FastAPI",
+    "pagina": 42,
+    "archivo": "secciones/I.11.txt"
+  },
+  {
+    "id": "I.12",
+    "parte": "I",
+    "titulo": "HTML: estructura y accesibilidad",
+    "pagina": 46,
+    "archivo": "secciones/I.12.txt"
+  },
+  {
+    "id": "I.13",
+    "parte": "I",
+    "titulo": "CSS: diseño, layout y responsive",
+    "pagina": 48,
+    "archivo": "secciones/I.13.txt"
+  },
+  {
+    "id": "I.14",
+    "parte": "I",
+    "titulo": "SQL: consultas, relaciones y transacciones",
+    "pagina": 51,
+    "archivo": "secciones/I.14.txt"
+  },
+  {
+    "id": "I.15",
+    "parte": "I",
+    "titulo": "Git, terminal, testing, HTTP y seguridad",
+    "pagina": 53,
+    "archivo": "secciones/I.15.txt"
+  },
+  {
+    "id": "I.16",
+    "parte": "I",
+    "titulo": "Git en equipo",
+    "pagina": 56,
+    "archivo": "secciones/I.16.txt"
+  },
+  {
+    "id": "I.17",
+    "parte": "I",
+    "titulo": "Testing moderno",
+    "pagina": 58,
+    "archivo": "secciones/I.17.txt"
+  },
+  {
+    "id": "I.18",
+    "parte": "I",
+    "titulo": "Comparación, glosario y checklist",
+    "pagina": 61,
+    "archivo": "secciones/I.18.txt"
+  },
+  {
+    "id": "II.1",
+    "parte": "II",
+    "titulo": "El oficio de soporte",
+    "pagina": 63,
+    "archivo": "secciones/II.1.txt"
+  },
+  {
+    "id": "II.2",
+    "parte": "II",
+    "titulo": "ITIL en la práctica",
+    "pagina": 66,
+    "archivo": "secciones/II.2.txt"
+  },
+  {
+    "id": "II.3",
+    "parte": "II",
+    "titulo": "Prioridad, SLA y escalamiento",
+    "pagina": 69,
+    "archivo": "secciones/II.3.txt"
+  },
+  {
+    "id": "II.4",
+    "parte": "II",
+    "titulo": "Conocimiento y KCS",
+    "pagina": 72,
+    "archivo": "secciones/II.4.txt"
+  },
+  {
+    "id": "II.5",
+    "parte": "II",
+    "titulo": "Métricas de soporte",
+    "pagina": 74,
+    "archivo": "secciones/II.5.txt"
+  },
+  {
+    "id": "II.6",
+    "parte": "II",
+    "titulo": "Jira y Jira Service Management a fondo",
+    "pagina": 76,
+    "archivo": "secciones/II.6.txt"
+  },
+  {
+    "id": "II.7",
+    "parte": "II",
+    "titulo": "Otras herramientas de tickets",
+    "pagina": 83,
+    "archivo": "secciones/II.7.txt"
+  },
+  {
+    "id": "II.8",
+    "parte": "II",
+    "titulo": "Redacción de tickets y reportes de bug",
+    "pagina": 85,
+    "archivo": "secciones/II.8.txt"
+  },
+  {
+    "id": "II.9",
+    "parte": "II",
+    "titulo": "Comunicación con usuarios",
+    "pagina": 87,
+    "archivo": "secciones/II.9.txt"
+  },
+  {
+    "id": "II.10",
+    "parte": "II",
+    "titulo": "Troubleshooting sistemático",
+    "pagina": 89,
+    "archivo": "secciones/II.10.txt"
+  },
+  {
+    "id": "II.11",
+    "parte": "II",
+    "titulo": "Redes para soporte",
+    "pagina": 93,
+    "archivo": "secciones/II.11.txt"
+  },
+  {
+    "id": "II.12",
+    "parte": "II",
+    "titulo": "Windows, identidad y Microsoft 365",
+    "pagina": 97,
+    "archivo": "secciones/II.12.txt"
+  },
+  {
+    "id": "II.13",
+    "parte": "II",
+    "titulo": "PowerShell y Bash para soporte",
+    "pagina": 102,
+    "archivo": "secciones/II.13.txt"
+  },
+  {
+    "id": "II.14",
+    "parte": "II",
+    "titulo": "Hardware y periféricos",
+    "pagina": 105,
+    "archivo": "secciones/II.14.txt"
+  },
+  {
+    "id": "II.15",
+    "parte": "II",
+    "titulo": "Seguridad para soporte",
+    "pagina": 108,
+    "archivo": "secciones/II.15.txt"
+  },
+  {
+    "id": "II.16",
+    "parte": "II",
+    "titulo": "Application support",
+    "pagina": 111,
+    "archivo": "secciones/II.16.txt"
+  },
+  {
+    "id": "II.17",
+    "parte": "II",
+    "titulo": "Certificaciones para soporte",
+    "pagina": 116,
+    "archivo": "secciones/II.17.txt"
+  },
+  {
+    "id": "II.18",
+    "parte": "II",
+    "titulo": "Repaso de la Parte II",
+    "pagina": 118,
+    "archivo": "secciones/II.18.txt"
+  },
+  {
+    "id": "III.1",
+    "parte": "III",
+    "titulo": "El rol funcional",
+    "pagina": 121,
+    "archivo": "secciones/III.1.txt"
+  },
+  {
+    "id": "III.2",
+    "parte": "III",
+    "titulo": "Relevamiento: descubrir la necesidad",
+    "pagina": 123,
+    "archivo": "secciones/III.2.txt"
+  },
+  {
+    "id": "III.3",
+    "parte": "III",
+    "titulo": "Requisitos y reglas de negocio",
+    "pagina": 125,
+    "archivo": "secciones/III.3.txt"
+  },
+  {
+    "id": "III.4",
+    "parte": "III",
+    "titulo": "Historias de usuario y criterios de aceptación",
+    "pagina": 127,
+    "archivo": "secciones/III.4.txt"
+  },
+  {
+    "id": "III.5",
+    "parte": "III",
+    "titulo": "Casos de uso",
+    "pagina": 130,
+    "archivo": "secciones/III.5.txt"
+  },
+  {
+    "id": "III.6",
+    "parte": "III",
+    "titulo": "UML para analistas",
+    "pagina": 133,
+    "archivo": "secciones/III.6.txt"
+  },
+  {
+    "id": "III.7",
+    "parte": "III",
+    "titulo": "BPMN: modelado de procesos",
+    "pagina": 141,
+    "archivo": "secciones/III.7.txt"
+  },
+  {
+    "id": "III.8",
+    "parte": "III",
+    "titulo": "Dominios de negocio: ERP, WMS, TMS y CRM",
+    "pagina": 144,
+    "archivo": "secciones/III.8.txt"
+  },
+  {
+    "id": "III.9",
+    "parte": "III",
+    "titulo": "Testing funcional y UAT",
+    "pagina": 148,
+    "archivo": "secciones/III.9.txt"
+  },
+  {
+    "id": "III.10",
+    "parte": "III",
+    "titulo": "Documentación funcional",
+    "pagina": 150,
+    "archivo": "secciones/III.10.txt"
+  },
+  {
+    "id": "III.11",
+    "parte": "III",
+    "titulo": "Repaso de la Parte III",
+    "pagina": 152,
+    "archivo": "secciones/III.11.txt"
+  },
+  {
+    "id": "IV.1",
+    "parte": "IV",
+    "titulo": "El rol de UI design",
+    "pagina": 155,
+    "archivo": "secciones/IV.1.txt"
+  },
+  {
+    "id": "IV.2",
+    "parte": "IV",
+    "titulo": "Percepción visual y Gestalt",
+    "pagina": 157,
+    "archivo": "secciones/IV.2.txt"
+  },
+  {
+    "id": "IV.3",
+    "parte": "IV",
+    "titulo": "Layout, grillas y espaciado",
+    "pagina": 158,
+    "archivo": "secciones/IV.3.txt"
+  },
+  {
+    "id": "IV.4",
+    "parte": "IV",
+    "titulo": "Tipografía",
+    "pagina": 160,
+    "archivo": "secciones/IV.4.txt"
+  },
+  {
+    "id": "IV.5",
+    "parte": "IV",
+    "titulo": "Color",
+    "pagina": 162,
+    "archivo": "secciones/IV.5.txt"
+  },
+  {
+    "id": "IV.6",
+    "parte": "IV",
+    "titulo": "Iconografía e imágenes",
+    "pagina": 164,
+    "archivo": "secciones/IV.6.txt"
+  },
+  {
+    "id": "IV.7",
+    "parte": "IV",
+    "titulo": "UX: heurísticas y leyes",
+    "pagina": 166,
+    "archivo": "secciones/IV.7.txt"
+  },
+  {
+    "id": "IV.8",
+    "parte": "IV",
+    "titulo": "Patrones de interfaz",
+    "pagina": 168,
+    "archivo": "secciones/IV.8.txt"
+  },
+  {
+    "id": "IV.9",
+    "parte": "IV",
+    "titulo": "Escritura para interfaces",
+    "pagina": 170,
+    "archivo": "secciones/IV.9.txt"
+  },
+  {
+    "id": "IV.10",
+    "parte": "IV",
+    "titulo": "Investigación con usuarios",
+    "pagina": 172,
+    "archivo": "secciones/IV.10.txt"
+  },
+  {
+    "id": "IV.11",
+    "parte": "IV",
+    "titulo": "Accesibilidad",
+    "pagina": 175,
+    "archivo": "secciones/IV.11.txt"
+  },
+  {
+    "id": "IV.12",
+    "parte": "IV",
+    "titulo": "Design tokens y design systems",
+    "pagina": 179,
+    "archivo": "secciones/IV.12.txt"
+  },
+  {
+    "id": "IV.13",
+    "parte": "IV",
+    "titulo": "Figma para UI",
+    "pagina": 182,
+    "archivo": "secciones/IV.13.txt"
+  },
+  {
+    "id": "IV.14",
+    "parte": "IV",
+    "titulo": "Portfolio de UI",
+    "pagina": 184,
+    "archivo": "secciones/IV.14.txt"
+  },
+  {
+    "id": "IV.15",
+    "parte": "IV",
+    "titulo": "Repaso de la Parte IV",
+    "pagina": 186,
+    "archivo": "secciones/IV.15.txt"
+  },
+  {
+    "id": "V.1",
+    "parte": "V",
+    "titulo": "El rol creativo en frontend",
+    "pagina": 189,
+    "archivo": "secciones/V.1.txt"
+  },
+  {
+    "id": "V.2",
+    "parte": "V",
+    "titulo": "Principios de animación para interfaces",
+    "pagina": 190,
+    "archivo": "secciones/V.2.txt"
+  },
+  {
+    "id": "V.3",
+    "parte": "V",
+    "titulo": "Sistema de motion",
+    "pagina": 191,
+    "archivo": "secciones/V.3.txt"
+  },
+  {
+    "id": "V.4",
+    "parte": "V",
+    "titulo": "CSS moderno para interfaces creativas",
+    "pagina": 193,
+    "archivo": "secciones/V.4.txt"
+  },
+  {
+    "id": "V.5",
+    "parte": "V",
+    "titulo": "Web Animations API",
+    "pagina": 196,
+    "archivo": "secciones/V.5.txt"
+  },
+  {
+    "id": "V.6",
+    "parte": "V",
+    "titulo": "GSAP",
+    "pagina": 197,
+    "archivo": "secciones/V.6.txt"
+  },
+  {
+    "id": "V.7",
+    "parte": "V",
+    "titulo": "Motion y Lenis",
+    "pagina": 201,
+    "archivo": "secciones/V.7.txt"
+  },
+  {
+    "id": "V.8",
+    "parte": "V",
+    "titulo": "SVG y Canvas 2D",
+    "pagina": 203,
+    "archivo": "secciones/V.8.txt"
+  },
+  {
+    "id": "V.9",
+    "parte": "V",
+    "titulo": "Matemática para creative coding",
+    "pagina": 205,
+    "archivo": "secciones/V.9.txt"
+  },
+  {
+    "id": "V.10",
+    "parte": "V",
+    "titulo": "Three.js",
+    "pagina": 208,
+    "archivo": "secciones/V.10.txt"
+  },
+  {
+    "id": "V.11",
+    "parte": "V",
+    "titulo": "Shaders",
+    "pagina": 211,
+    "archivo": "secciones/V.11.txt"
+  },
+  {
+    "id": "V.12",
+    "parte": "V",
+    "titulo": "WebGPU y React Three Fiber",
+    "pagina": 213,
+    "archivo": "secciones/V.12.txt"
+  },
+  {
+    "id": "V.13",
+    "parte": "V",
+    "titulo": "Assets 3D: de Blender a la web",
+    "pagina": 215,
+    "archivo": "secciones/V.13.txt"
+  },
+  {
+    "id": "V.14",
+    "parte": "V",
+    "titulo": "Rendimiento en experiencias creativas",
+    "pagina": 217,
+    "archivo": "secciones/V.14.txt"
+  },
+  {
+    "id": "V.15",
+    "parte": "V",
+    "titulo": "Accesibilidad en experiencias creativas",
+    "pagina": 219,
+    "archivo": "secciones/V.15.txt"
+  },
+  {
+    "id": "V.16",
+    "parte": "V",
+    "titulo": "Ecosistema creativo",
+    "pagina": 220,
+    "archivo": "secciones/V.16.txt"
+  },
+  {
+    "id": "V.17",
+    "parte": "V",
+    "titulo": "Repaso de la Parte V",
+    "pagina": 222,
+    "archivo": "secciones/V.17.txt"
+  },
+  {
+    "id": "VI.1",
+    "parte": "VI",
+    "titulo": "Entornos y configuración",
+    "pagina": 225,
+    "archivo": "secciones/VI.1.txt"
+  },
+  {
+    "id": "VI.2",
+    "parte": "VI",
+    "titulo": "Docker",
+    "pagina": 227,
+    "archivo": "secciones/VI.2.txt"
+  },
+  {
+    "id": "VI.3",
+    "parte": "VI",
+    "titulo": "Integración y despliegue continuos",
+    "pagina": 230,
+    "archivo": "secciones/VI.3.txt"
+  },
+  {
+    "id": "VI.4",
+    "parte": "VI",
+    "titulo": "Vercel y el despliegue de frontends",
+    "pagina": 232,
+    "archivo": "secciones/VI.4.txt"
+  },
+  {
+    "id": "VI.5",
+    "parte": "VI",
+    "titulo": "Supabase y Postgres",
+    "pagina": 233,
+    "archivo": "secciones/VI.5.txt"
+  },
+  {
+    "id": "VI.6",
+    "parte": "VI",
+    "titulo": "Observabilidad",
+    "pagina": 235,
+    "archivo": "secciones/VI.6.txt"
+  },
+  {
+    "id": "VI.7",
+    "parte": "VI",
+    "titulo": "Automatización con n8n",
+    "pagina": 237,
+    "archivo": "secciones/VI.7.txt"
+  },
+  {
+    "id": "VI.8",
+    "parte": "VI",
+    "titulo": "Repaso de la Parte VI",
+    "pagina": 239,
+    "archivo": "secciones/VI.8.txt"
+  },
+  {
+    "id": "VII.1",
+    "parte": "VII",
+    "titulo": "Qué es AI engineering",
+    "pagina": 242,
+    "archivo": "secciones/VII.1.txt"
+  },
+  {
+    "id": "VII.2",
+    "parte": "VII",
+    "titulo": "Modelos de lenguaje: lo esencial",
+    "pagina": 243,
+    "archivo": "secciones/VII.2.txt"
+  },
+  {
+    "id": "VII.3",
+    "parte": "VII",
+    "titulo": "Ingeniería de contexto y prompts",
+    "pagina": 245,
+    "archivo": "secciones/VII.3.txt"
+  },
+  {
+    "id": "VII.4",
+    "parte": "VII",
+    "titulo": "Herramientas y salida estructurada",
+    "pagina": 247,
+    "archivo": "secciones/VII.4.txt"
+  },
+  {
+    "id": "VII.5",
+    "parte": "VII",
+    "titulo": "RAG: recuperación aumentada",
+    "pagina": 249,
+    "archivo": "secciones/VII.5.txt"
+  },
+  {
+    "id": "VII.6",
+    "parte": "VII",
+    "titulo": "Evaluaciones",
+    "pagina": 252,
+    "archivo": "secciones/VII.6.txt"
+  },
+  {
+    "id": "VII.7",
+    "parte": "VII",
+    "titulo": "Agentes",
+    "pagina": 254,
+    "archivo": "secciones/VII.7.txt"
+  },
+  {
+    "id": "VII.8",
+    "parte": "VII",
+    "titulo": "MCP: Model Context Protocol",
+    "pagina": 256,
+    "archivo": "secciones/VII.8.txt"
+  },
+  {
+    "id": "VII.9",
+    "parte": "VII",
+    "titulo": "Agentes de código",
+    "pagina": 258,
+    "archivo": "secciones/VII.9.txt"
+  },
+  {
+    "id": "VII.10",
+    "parte": "VII",
+    "titulo": "Seguridad en sistemas con IA",
+    "pagina": 261,
+    "archivo": "secciones/VII.10.txt"
+  },
+  {
+    "id": "VII.11",
+    "parte": "VII",
+    "titulo": "Costos, latencia y límites",
+    "pagina": 263,
+    "archivo": "secciones/VII.11.txt"
+  },
+  {
+    "id": "VII.12",
+    "parte": "VII",
+    "titulo": "IA aplicada a productos y procesos",
+    "pagina": 265,
+    "archivo": "secciones/VII.12.txt"
+  },
+  {
+    "id": "VII.13",
+    "parte": "VII",
+    "titulo": "El curso AI Engineering from Scratch",
+    "pagina": 266,
+    "archivo": "secciones/VII.13.txt"
+  },
+  {
+    "id": "VII.14",
+    "parte": "VII",
+    "titulo": "Rutas de carrera en IA",
+    "pagina": 271,
+    "archivo": "secciones/VII.14.txt"
+  },
+  {
+    "id": "VII.15",
+    "parte": "VII",
+    "titulo": "Repaso de la Parte VII",
+    "pagina": 273,
+    "archivo": "secciones/VII.15.txt"
+  },
+  {
+    "id": "VIII.1",
+    "parte": "VIII",
+    "titulo": "Plan de carrera",
+    "pagina": 276,
+    "archivo": "secciones/VIII.1.txt"
+  },
+  {
+    "id": "VIII.2",
+    "parte": "VIII",
+    "titulo": "El mercado laboral",
+    "pagina": 278,
+    "archivo": "secciones/VIII.2.txt"
+  },
+  {
+    "id": "VIII.3",
+    "parte": "VIII",
+    "titulo": "Aprendizaje continuo",
+    "pagina": 279,
+    "archivo": "secciones/VIII.3.txt"
+  },
+  {
+    "id": "VIII.4",
+    "parte": "VIII",
+    "titulo": "Portfolio y evidencia",
+    "pagina": 280,
+    "archivo": "secciones/VIII.4.txt"
+  },
+  {
+    "id": "VIII.5",
+    "parte": "VIII",
+    "titulo": "Currículum y sistemas ATS",
+    "pagina": 282,
+    "archivo": "secciones/VIII.5.txt"
+  },
+  {
+    "id": "VIII.6",
+    "parte": "VIII",
+    "titulo": "Entrevistas",
+    "pagina": 284,
+    "archivo": "secciones/VIII.6.txt"
+  },
+  {
+    "id": "VIII.7",
+    "parte": "VIII",
+    "titulo": "Inglés técnico",
+    "pagina": 286,
+    "archivo": "secciones/VIII.7.txt"
+  },
+  {
+    "id": "VIII.8",
+    "parte": "VIII",
+    "titulo": "Trabajo en equipo",
+    "pagina": 288,
+    "archivo": "secciones/VIII.8.txt"
+  },
+  {
+    "id": "VIII.9",
+    "parte": "VIII",
+    "titulo": "Trabajo con clientes",
+    "pagina": 290,
+    "archivo": "secciones/VIII.9.txt"
+  },
+  {
+    "id": "VIII.10",
+    "parte": "VIII",
+    "titulo": "Código abierto y comunidad",
+    "pagina": 292,
+    "archivo": "secciones/VIII.10.txt"
+  },
+  {
+    "id": "VIII.11",
+    "parte": "VIII",
+    "titulo": "Repaso de la Parte VIII",
+    "pagina": 293,
+    "archivo": "secciones/VIII.11.txt"
+  },
+  {
+    "id": "A",
+    "parte": "Apéndices",
+    "titulo": "Cuaderno de consulta rápida",
+    "pagina": 296,
+    "archivo": "secciones/A.txt"
+  },
+  {
+    "id": "B",
+    "parte": "Apéndices",
+    "titulo": "Glosario bilingüe",
+    "pagina": 320,
+    "archivo": "secciones/B.txt"
+  },
+  {
+    "id": "C",
+    "parte": "Apéndices",
+    "titulo": "Índice de plantillas",
+    "pagina": 329,
+    "archivo": "secciones/C.txt"
+  },
+  {
+    "id": "D",
+    "parte": "Apéndices",
+    "titulo": "Versiones, fechas y actualización",
+    "pagina": 331,
+    "archivo": "secciones/D.txt"
+  },
+  {
+    "id": "E",
+    "parte": "Apéndices",
+    "titulo": "Rust: tipos, ownership y errores",
+    "pagina": 334,
+    "archivo": "secciones/E.txt"
+  },
+  {
+    "id": "F",
+    "parte": "Apéndices",
+    "titulo": "Fuentes",
+    "pagina": 337,
+    "archivo": "secciones/F.txt"
+  }
+]

@@ -1,0 +1,116 @@
+VIII.4 · Portfolio y evidencia
+
+
+
+
+En tecnología, la evidencia le gana al currículum. Un buen portfolio no muestra todo lo que hiciste: muestra, con
+pruebas, que podés hacer el trabajo del puesto que buscás.
+
+
+Evidencia por rol                                   T
+
+
+         Rol                                            Evidencia que convence
+
+         Soporte L1                                     Laboratorio de JSM con SLA y automatizaciones, artículos KCS, scripts, informes de laboratorio de red y de
+                                                        dominio
+
+         Application support                            Colección de Postman con Newman, SQL de diagnóstico, un postmortem y un runbook
+
+         Soporte o análisis                             Minuta y BPMN del proceso actual y futuro, documento funcional, historias con Gherkin, acta de UAT
+         funcional
+
+         UI                                             Tres casos de estudio, biblioteca de Figma, auditoría de accesibilidad
+
+         Creative frontend                              Laboratorio de piezas, un sitio con motion, desgloses técnicos
+
+         AI engineer                                    El agente de triage, un RAG con evaluaciones, un servidor MCP
+
+
+
+Cada pieza, bien contada                                         T
+
+
+                P L A N T I L L A T- 3 0
+
+                Caso de portfolio
+                §t-T-30§
+
+
+
+
+                           Campo                            Qué escribir
+
+                           Título                           El resultado, no el nombre del proyecto
+
+                           Contexto                         Para quién y qué problema resolvía
+
+                           Tu rol                           Qué hiciste vos
+
+                           Decisiones                       Dos o tres decisiones clave y por qué las tomaste
+
+                           Resultado                        Una métrica, una demo o una captura
+
+                           Pruebas                          Enlaces al repositorio, a la demo y a un video
+
+                           Aprendizaje                      Qué harías distinto
+
+
+
+En un mercado donde cualquiera puede generar código con IA, quien contrata quiere saber si entendés lo que presentás. La
+explicación de autor responde esa pregunta antes de que te la hagan:
+
+                P L A N T I L L A T- 3 1
+
+                Explicación de autor
+                §t-T-31§
+
+
+
+
+                           Campo                                                  Qué escribir
+
+                           Qué construí                                           En dos líneas
+
+                           Arquitectura                                           Un diagrama y por qué es así
+
+                           Lo más difícil                                         El problema, las opciones y la solución elegida
+
+                           Qué hizo la IA y qué hice yo                           Transparente y específico
+
+                           Qué no funciona todavía                                Los límites, con honestidad
+
+                           Cómo lo probaría a escala                              Qué mediría y qué cambiaría
+
+                           Con más tiempo                                         La próxima mejora y por qué
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                                                    280
+Si venís de trabajar por tu cuenta             T
+
+
+La experiencia como freelance o con un emprendimiento propio es experiencia real, pero hay que contarla bien:
+
+ • Describila como un puesto, con responsabilidades y resultados, no solo con el nombre de la marca.
+ • Separá los roles: además de «fundador», qué hacías día a día (desarrollo, atención de clientes, soporte, diseño).
+ • Para puestos de soporte, destacá lo que se parece al soporte: atención de incidencias, capacitación de usuarios,
+    configuración de sistemas, documentación.
+ • Mostrá clientes y resultados (con permiso, o anonimizados) y pedí referencias.
+ • Evitá títulos que asusten en búsquedas junior: el contenido pesa más que el cargo.
+
+
+GitHub y LinkedIn           T
+
+
+ • GitHub: repositorios destacados con un README que explique qué es, por qué existe, cómo correrlo, capturas y
+   decisiones; historial de commits limpio; licencia.
+ • LinkedIn: titular con el rol buscado y sus palabras clave; un «Acerca de» de cuatro a seis líneas; destacados con tu
+   portfolio; experiencia con logros; habilidades alineadas a los avisos; y publicaciones periódicas con lo que aprendés y
+    construís.
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                            281

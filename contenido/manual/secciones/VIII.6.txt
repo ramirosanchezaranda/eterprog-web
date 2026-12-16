@@ -1,0 +1,115 @@
+VIII.6 · Entrevistas
+
+
+
+
+Una entrevista es una conversación para responder tres preguntas: ¿puede hacer el trabajo?, ¿quiere hacerlo?, ¿va a
+funcionar bien con el equipo? Prepararse es convertir tu evidencia en historias claras.
+
+
+Etapas de un proceso                                   P
+
+
+         Etapa                                   Qué evalúan                             Cómo prepararla
+
+         Primera charla con RR.                  Interés, comunicación, expectativas,    Presentación de 60 segundos, rango salarial investigado, preguntas so-
+         HH.                                     inglés                                  bre el puesto
+
+         Entrevista técnica                      Conocimientos y forma de razonar        Repasar la parte del manual del rol y practicar resolver en voz alta
+
+         Ejercicio práctico                      Hacer el trabajo                        Leer bien el enunciado, preguntar lo que no esté claro y entregar con un
+                                                                                         README
+
+         Charla con el equipo                    Colaboración y actitud                  Historias con el método STAR
+
+         Oferta                                  Condiciones                             Negociación con datos (VIII.2 (p. 278))
+
+
+
+Historias STAR                              T
+
+
+Situación, Tarea, Acción y Resultado, más lo que aprendiste. Prepará al menos ocho historias: un usuario difícil, un incidente
+bajo presión, un error tuyo, un desacuerdo, algo que aprendiste rápido, un proceso que mejoraste, una decisión con
+información incompleta y una entrega con plazo ajustado.
+
+              P L A N T I L L A T- 3 2
+
+              Historia STAR bilingüe
+              §t-T-32§
+
+
+
+
+                         Campo                              Español                                                  Inglés
+
+                         Situación                          El contexto, en dos oraciones                            Situation
+
+                         Tarea                              Qué te tocaba resolver                                   Task
+
+                         Acción                             Lo que hiciste vos, en primera persona                   Action
+
+                         Resultado                          Con un número si se puede                                Result
+
+                         Aprendizaje                        Qué harías igual y qué distinto                          What I learned
+
+                         Pregunta que responde              «Contame de una vez que…»                                "Tell me about a time when…"
+
+
+
+
+Preguntas técnicas por rol                                     T
+
+
+              REFERENCIA RÁPIDA
+              Preguntas frecuentes por rol
+
+                         Rol             Ejemplos
+
+                         Soporte L1      Un usuario no tiene internet: ¿qué hacés? · Diferencia entre incidente y problema · ¿Qué es DNS? · ¿Cómo priorizás
+                                         tickets? · Cuenta bloqueada en Active Directory
+
+                         Application     ¿Qué significa un 502? · ¿Cómo investigás un error que le pasa a un solo cliente? · Escribí un SELECT con JOIN ·
+                         support         ¿Qué es un ID de correlación?
+
+                         Funcional       ¿Cómo relevás un proceso? · Escribí una historia con criterios · Caso de uso contra historia · Dibujá un BPMN
+                                         simple
+
+                         Web y UI        Modelo de caja · Flexbox o Grid · Accesibilidad de un diálogo · Estado en React · Estados de un botón
+
+                         AI engineer     ¿RAG o ajuste fino? · ¿Cómo evaluás un asistente? · ¿Cómo prevenís la inyección de instrucciones? · Diseñá un
+                                         agente con controles
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                                               284
+Cuando no sabés algo, decilo y mostrá cómo lo averiguarías: «No lo usé, pero lo resolvería así…» vale más que una respuesta
+inventada.
+
+
+Entrevistas e IA         P
+
+
+ • Muchas empresas piden no usar IA en las entrevistas en vivo; otras la permiten y evalúan cómo la usás. Preguntá las
+    reglas antes y nunca uses ayuda oculta: se nota y es deshonesto.
+ • En ejercicios para hacer en casa, si se permite IA, contá cómo la usaste (T-31 (p. 280)).
+ • Para practicar, la IA es un buen entrevistador: «Actuá como entrevistador técnico de soporte L1. Hacé una pregunta por
+   vez, esperá mi respuesta y al final dame una devolución concreta».
+
+
+Negociar        T
+
+
+ • Investigá rangos con datos (VIII.2 (p. 278)) y avisos que publiquen sueldo.
+ • Proponé un rango basado en esos datos.
+ • Compará el paquete completo: bruto y neto, ajustes por inflación, bonos, cobertura de salud, modalidad, horario,
+   capacitación y equipamiento.
+ • Pedí la oferta por escrito.
+ • En trabajos remotos pagados en dólares, confirmá el tipo de contrato, la forma de cobro, las vacaciones y los feriados que
+   aplican.
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                          285

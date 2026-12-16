@@ -1,0 +1,144 @@
+VII.2 · Modelos de lenguaje: lo esencial
+
+
+
+
+No hace falta saber entrenar un modelo para usarlo bien, pero sí entender lo suficiente de su funcionamiento para
+anticipar dónde va a fallar.
+
+
+Cómo funciona un modelo de lenguaje                                       P
+
+
+         • Predice el siguiente token a partir de los anteriores, con una arquitectura de tipo transformer basada en atención.
+         • Se preentrena con enormes volúmenes de texto y después se ajusta para seguir instrucciones, conversar, usar
+           herramientas y razonar.
+         • Los tokens son fragmentos de palabras; en inglés rondan los cuatro caracteres por token y en español suele haber más
+                  tokens por palabra. Precios y límites se miden en tokens.
+         • La ventana de contexto es cuánto texto (entrada y salida) puede considerar a la vez.
+         • Tiene una fecha de corte: no sabe lo que pasó después, salvo que se lo des con búsqueda, recuperación o herramientas.
+         • No es determinista: la misma pregunta puede dar respuestas distintas.
+         • Alucina: genera texto plausible aunque sea falso, sobre todo cuando le falta información. Se mitiga con contexto, permiso
+                  explícito para decir «no sé», citas y verificación.
+
+                 REFERENCIA RÁPIDA
+                 Vocabulario de modelos de lenguaje
+
+                  Término                                Significado
+
+                  Token                                  La unidad de texto que procesa el modelo
+
+                  Ventana de contexto                    El máximo de tokens que considera a la vez
+
+                  Prompt de sistema                      Instrucciones de base: rol, reglas, formato
+
+                  Temperatura                            Cuánta aleatoriedad tiene la respuesta
+
+                   max_tokens                            El límite de longitud de la respuesta
+
+                  Razón de corte                         Por qué terminó: fin natural, límite de tokens, uso de herramienta
+
+                  Embedding                              Un vector numérico que representa el significado de un texto
+
+                  Razonamiento extendido                 El modelo «piensa» antes de responder, con más costo y latencia
+
+                  Multimodal                             Acepta imágenes, PDF o audio además de texto
+
+                  Ajuste fino                            Seguir entrenando un modelo con datos propios
+
+                  Modelo abierto                         Pesos descargables para correr en infraestructura propia
+
+
+
+
+Elegir un modelo                         T
+
+
+         Criterio                       Pregunta
+
+         Calidad en tu tarea            ¿Qué resultado da en tus evaluaciones, no en un ranking general?
+
+         Latencia                       ¿Cuánto tarda la primera palabra y cuánto la respuesta completa?
+
+         Costo                          ¿Cuánto cuesta por tarea a tu volumen (VII.11 (p. 263))?
+
+         Contexto                       ¿Entra todo lo que necesitás pasarle?
+
+         Capacidades                    ¿Herramientas, visión, salida estructurada, razonamiento?
+
+         Privacidad                     ¿Dónde se procesan los datos? ¿Se usan para entrenar? ¿Hay acuerdo de tratamiento de datos?
+
+         Disponibilidad                 ¿Límites de uso, regiones, estabilidad del servicio?
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                               243
+La regla práctica: demostrá que la tarea es posible con el modelo más capaz y después probá modelos más chicos y baratos
+contra tus evaluaciones. En producción es común enrutar: un modelo chico para los casos fáciles y uno grande para los
+difíciles.
+
+H · verificado 2026-12-04 · docs.claude.com · sitios de cada proveedor Las familias cambian de versión varias veces por
+
+año. En Anthropic, al cierre de esta edición: Claude Opus 5.5, Sonnet 5.5 y Haiku 5.5, y Claude Fable 5.2 en el nivel superior.
+Otros proveedores relevantes son OpenAI y Google; entre los modelos abiertos, Llama, Qwen, DeepSeek, Mistral y Gemma.
+Verificá siempre las versiones vigentes antes de elegir.
+
+
+Prompt, RAG, herramientas o ajuste fino                         P
+
+
+ Necesidad                                                                Primera opción
+
+ Comportamiento, formato, tono                                            Instrucciones y ejemplos
+
+ Conocimiento propio o que cambia                                         Recuperación (VII.5 (p. 249)) o herramientas de búsqueda
+
+ Acciones en otros sistemas                                               Herramientas (VII.4 (p. 247)) y MCP (VII.8 (p. 256))
+
+ Un estilo muy específico a gran escala, o abaratar con un modelo chico   Ajuste fino, recién después de agotar lo anterior
+
+
+
+Primera llamada a la API               T
+
+
+H · verificado 2026-12-04 · pypi · npm · docs.claude.com SDK de Anthropic: anthropic 2.17 para Python y @anthropic-
+
+ai/sdk 1.17 para TypeScript.
+
+
+  import os
+  from anthropic import Anthropic
+
+  client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+
+  respuesta = client.messages.create(
+        model="claude-sonnet-5-5",
+        max_tokens=1024,
+        system="Sos un asistente de soporte técnico. Respondé en voseo, breve y con pasos numerados.",
+        messages=[{"role": "user", "content": "No me anda el wifi en la notebook, ¿qué reviso?"}],
+  )
+  print(respuesta.content[0].text)
+  print(respuesta.usage.input_tokens, respuesta.usage.output_tokens)
+
+
+
+  import Anthropic from "@anthropic-ai/sdk";
+
+  const client = new Anthropic();   // toma ANTHROPIC_API_KEY del entorno
+  const mensaje = await client.messages.create({
+    model: "claude-sonnet-5-5",
+    max_tokens: 1024,
+    messages: [{ role: "user", content: "Resumí este ticket en una línea: ..." }],
+  });
+
+
+
+Para mostrar la respuesta mientras se genera, el SDK de Python ofrece client.messages.stream(...) , que se usa como
+contexto ( with ... as stream ) y entrega el texto por partes en stream.text_stream .
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                              244

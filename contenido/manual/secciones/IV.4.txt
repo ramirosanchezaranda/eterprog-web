@@ -1,0 +1,129 @@
+IV.4 · Tipografía
+
+
+
+
+La mayor parte de una interfaz es texto. Elegir bien la fuente importa, pero importan más el tamaño, el interlineado, el
+largo de línea y una escala coherente: con eso, cualquier fuente correcta se ve profesional.
+
+
+Vocabulario                        P
+
+
+         Término                                      Qué es
+
+         Altura de x                                  Altura de las minúsculas sin ascendentes; con más altura de x, la letra se lee más grande al mismo tamaño
+
+         Interlineado                                 Distancia entre líneas ( line-height )
+
+         Tracking                                     Espaciado uniforme entre letras ( letter-spacing )
+
+         Kerning                                      Ajuste entre pares específicos de letras
+
+         Peso                                         Grosor del trazo: 100 a 900
+
+         Serif, sans serif, monoespaciada             Con remates, sin remates, ancho fijo
+
+         Fuente variable                              Un archivo con ejes ajustables: peso, ancho, tamaño óptico, inclinación
+
+         Números tabulares                            Dígitos de igual ancho, para que las columnas se alineen
+
+
+
+Escalas tipográficas                          P
+
+
+Una escala multiplica el tamaño base por una proporción fija. Las interfaces densas usan proporciones chicas (1,125 a 1,2); las
+editoriales y las landings, grandes (1,333 a 1,618).
+
+         Paso                      Base 16 px × 1,25                                     Uso
+
+         −1                        13 px                                                 Notas, leyendas
+
+         0                         16 px                                                 Texto base
+
+         1                         20 px                                                 Texto destacado, subtítulos
+
+         2                         25 px                                                 Título de tercer nivel
+
+         3                         31 px                                                 Título de segundo nivel
+
+         4                         39 px                                                 Título de pantalla
+
+         5                         49 px                                                 Título de landing
+
+
+
+Reglas de legibilidad                             P
+
+
+                 REFERENCIA RÁPIDA
+
+                 Parámetros tipográficos recomendados
+
+                  Parámetro                       Rango
+
+                  Largo de línea                  45 a 75 caracteres; en CSS, max-width: 65ch
+
+                  Interlineado del cuerpo         1,4 a 1,6
+
+                  Interlineado de títulos         1,1 a 1,25
+
+                  Tamaño base en web              16 px (1rem) o más
+
+                  Espacio entre párrafos          0,75 a 1 vez el tamaño de la letra
+
+                  Tracking                        Positivo en mayúsculas sostenidas y textos chicos; levemente negativo en títulos grandes
+
+                  Alineación                      A la izquierda; evitá el justificado en web
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                                            160
+El criterio 1.4.12 de WCAG exige que el contenido siga funcionando si la persona aumenta el interlineado a 1,5, el espacio
+entre párrafos al doble del tamaño de letra, el espaciado entre letras a 0,12 y entre palabras a 0,16: no fijes alturas que corten
+el texto.
+
+
+Tipografía fluida          T
+
+
+  :root {
+    --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+      --step-2: clamp(1.56rem, 1.4rem + 0.8vw, 2rem);
+      --step-3: clamp(1.95rem, 1.7rem + 1.25vw, 2.67rem);
+  }
+  body { font-size: var(--step-0); line-height: 1.5; }
+  h1 { font-size: var(--step-3); line-height: 1.15; text-wrap: balance; }
+  p    { max-width: 65ch; text-wrap: pretty; }
+
+
+
+Combiná siempre vw con rem dentro de clamp() : si usás solo vw , el texto no crece con el zoom del navegador y fallás el
+criterio 1.4.4 (texto ampliable al 200 %). H · verificado 2026-12-04 · web.dev/baseline text-wrap: balance es Baseline
+desde 2024; text-wrap: pretty todavía funciona como mejora progresiva.
+
+
+Elegir y combinar fuentes              T
+
+
+ • Una familia con buenos pesos suele alcanzar; dos como máximo (titulares y texto).
+ • Verificá tildes, ñ, signos de apertura (¿ ¡), comillas latinas y números tabulares ( font-variant-numeric: tabular-nums )
+      para precios y tablas.
+ • En datos, revisá que se distingan I, l y 1, y O y 0.
+ • Licencias: Google Fonts usa la licencia OFL; otras fuentes gratuitas tienen licencias propias. Confirmá que permitan uso
+   web y en apps.
+ • Rendimiento: archivos WOFF2, subconjuntos de caracteres, font-display: swap , precarga de la fuente principal y
+   fuentes variables para reducir archivos.
+ • En aplicaciones densas, la fuente del sistema ( system-ui ) es una opción legítima.
+
+H · verificado 2026-12-04 · fonts.google.com · vercel.com/font Fuentes muy usadas en interfaces: Inter, Geist, IBM Plex
+
+Sans, Source Sans 3 y Roboto; monoespaciadas: JetBrains Mono, Geist Mono e IBM Plex Mono.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                               161

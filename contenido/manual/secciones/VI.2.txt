@@ -1,0 +1,153 @@
+VI.2 · Docker
+
+
+
+
+Un contenedor empaqueta una aplicación con todo lo que necesita para correr, así funciona igual en tu máquina, en la
+de un compañero y en el servidor. Docker es la herramienta más usada para crear y ejecutar contenedores.
+
+
+Conceptos                 P
+
+
+        Concepto                 Qué es
+
+        Imagen                   Plantilla inmutable, en capas: sistema base, dependencias y código
+
+        Contenedor               Una imagen en ejecución, aislada del resto
+
+        Dockerfile               La receta para construir una imagen
+
+        Registro                 Donde se guardan las imágenes: Docker Hub, GitHub Container Registry
+
+        Volumen                  Almacenamiento persistente fuera del contenedor
+
+        Red                      La comunicación entre contenedores
+
+        Compose                  Varios servicios definidos y levantados juntos con un archivo YAML
+
+
+A diferencia de una máquina virtual, un contenedor comparte el kernel del sistema anfitrión: arranca en segundos y pesa
+mucho menos.
+
+
+Dockerfile en varias etapas para Next.js                               T
+
+
+             # syntax=docker/dockerfile:1
+             FROM node:24-alpine AS deps
+             WORKDIR /app
+             COPY package.json package-lock.json ./
+             RUN npm ci
+
+             FROM node:24-alpine AS build
+             WORKDIR /app
+             COPY --from=deps /app/node_modules ./node_modules
+             COPY . .
+             RUN npm run build
+
+             FROM node:24-alpine AS run
+             WORKDIR /app
+             ENV NODE_ENV=production
+             RUN addgroup -S app && adduser -S app -G app
+             COPY --from=build --chown=app:app /app/.next/standalone ./
+             COPY --from=build --chown=app:app /app/.next/static ./.next/static
+             COPY --from=build --chown=app:app /app/public ./public
+             USER app
+             EXPOSE 3000
+             CMD ["node", "server.js"]
+
+
+
+Requiere output: "standalone" en la configuración de Next.js. H · verificado 2026-12-04 · nodejs.org Usá la versión LTS
+vigente de Node.js; al cierre de esta edición, la imagen de ejemplo usa Node 24.
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                             227
+Dockerfile para FastAPI con uv                T
+
+
+  FROM python:3.14-slim
+  COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+  WORKDIR /app
+  COPY pyproject.toml uv.lock ./
+  RUN uv sync --locked --no-dev --no-install-project
+  COPY . .
+  RUN uv sync --locked --no-dev
+  ENV PATH="/app/.venv/bin:$PATH"
+  EXPOSE 8000
+  CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+
+
+Copiar primero solo los archivos de dependencias aprovecha la caché de capas: si cambia el código pero no las dependencias,
+la instalación no se repite.
+
+
+Docker Compose                 T
+
+
+  services:
+    app:
+       build: .
+       ports: ["3000:3000"]
+       env_file: .env
+       depends_on:
+          db:
+            condition: service_healthy
+     db:
+       image: postgres:18
+       environment:
+         POSTGRES_PASSWORD: local
+         POSTGRES_DB: app
+       volumes: ["datos:/var/lib/postgresql"]        # en Postgres 18 el volumen se monta en esta ruta
+       healthcheck:
+         test: ["CMD-SHELL", "pg_isready -U postgres"]
+         interval: 5s
+         retries: 10
+  volumes:
+    datos:
+
+
+
+  REFERENCIA RÁPIDA
+  Comandos de Docker de todos los días
+
+    Comando                                                         Qué hace
+
+     docker build -t app .                                          Construye una imagen con el nombre «app»
+
+     docker run -p 3000:3000 app                                    Ejecuta un contenedor y publica el puerto
+
+     docker ps · docker ps -a                                       Contenedores en ejecución · todos
+
+     docker logs -f <contenedor>                                    Sigue los logs
+
+     docker exec -it <contenedor> sh                                Abre una terminal dentro del contenedor
+
+     docker compose up -d · docker compose down                     Levanta · baja todos los servicios
+
+     docker system df · docker system prune                         Espacio usado · limpieza de lo que no se usa
+
+
+
+
+Buenas prácticas           P
+
+
+ • Imágenes base chicas y etapas separadas para construir y para ejecutar.
+ • Un usuario sin privilegios, nunca root.
+ • Un .dockerignore que excluya node_modules , .git y los archivos .env .
+ • Nada de secretos dentro de la imagen: se pasan en tiempo de ejecución.
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                            228
+ • Versiones fijas de las imágenes base y chequeos de salud.
+ • Un proceso por contenedor.
+ • Escaneo de vulnerabilidades de las imágenes (Docker Scout, Trivy).
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                           229

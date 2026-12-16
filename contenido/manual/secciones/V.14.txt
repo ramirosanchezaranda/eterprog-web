@@ -1,0 +1,100 @@
+V.14 · Rendimiento en experiencias creativas
+
+
+
+
+Una animación hermosa a 20 cuadros por segundo es una animación rota. El rendimiento no se agrega al final: se
+presupuesta desde el diseño.
+
+
+El presupuesto por cuadro                            P
+
+
+A 60 Hz, cada cuadro dura 16,7 ms; a 120 Hz, 8,3 ms. El navegador necesita parte de ese tiempo, así que tu código tiene
+bastante menos. Si un cuadro se pasa del presupuesto, se pierde y la animación se traba.
+
+
+El recorrido de un cambio visual                            P
+
+
+JavaScript → estilos → layout (geometría) → pintura → composición. Cuanto antes en esa cadena empieza un cambio, más caro
+es.
+
+        Propiedad animada                                                               Qué recalcula                              Costo
+
+            transform , opacity                                                         Solo composición, en la GPU                Bajo
+
+            color , background , box-shadow                                             Pintura y composición                      Medio
+
+            width , height , top , left , margin , font-size                            Layout, pintura y composición              Alto
+
+
+        • Forzar layouts: leer medidas ( offsetWidth , getBoundingClientRect ) y escribir estilos alternadamente dentro de un
+                  bucle obliga al navegador a recalcular el layout cada vez. Agrupá primero todas las lecturas y después todas las escrituras.
+        • will-change : usalo con moderación y solo en lo que está por animarse; cada capa nueva consume memoria.
+
+
+Core Web Vitals                        H · 2026-12
+
+
+   H · verificado 2026-12-04 · web.dev/vitals · npm Umbrales de una experiencia buena, medidos en el percentil 75 de visitas
+
+reales: LCP (carga del contenido principal) de 2,5 s o menos; INP (respuesta a interacciones) de 200 ms o menos; CLS
+(estabilidad visual) de 0,1 o menos. La librería web-vitals (versión 6.2) los mide en producción:
+
+             import { onLCP, onINP, onCLS } from 'web-vitals';
+             onLCP(console.log);
+             onINP(console.log);
+             onCLS(console.log);
+
+
+Los sitios creativos suelen fallar por tres motivos: una escena WebGL pesada que retrasa el LCP, tareas largas de JavaScript
+que empeoran el INP y fuentes o imágenes tardías que mueven el layout. La estrategia es mejora progresiva: primero el HTML
+con el contenido, después la experiencia; la escena 3D se carga cuando el contenido principal ya está visible y con una imagen
+de reemplazo mientras tanto.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                   217
+Lista de control para 3D            T
+
+
+  REFERENCIA RÁPIDA
+
+  Rendimiento de escenas WebGL y WebGPU
+
+    Área                      Acción
+
+    Densidad de píxeles       Limitarla a 2 y bajarla si el rendimiento cae
+
+    Llamadas de dibujo        Fusionar geometrías, usar InstancedMesh para repeticiones, compartir materiales
+
+    Geometría                 Menos triángulos y niveles de detalle según la distancia
+
+    Texturas                  Tamaño justo, KTX2 y mipmaps
+
+    Sombras                   Pocas luces que proyecten, mapas chicos, sombras horneadas
+
+    Postprocesado             Cada pasada recorre la pantalla entera: pocas y a menor resolución
+
+    Bucle                     Dibujar a demanda si la escena está quieta; pausar fuera de pantalla
+
+    Memoria                    dispose() de geometrías, materiales y texturas
+
+    Medición                   renderer.info , stats.js, r3f-perf, Spector.js y la pestaña Performance
+
+
+
+
+Medir en serio            T
+
+
+El panel Performance de DevTools con la CPU ralentizada cuatro o seis veces es un buen primer filtro, pero la prueba real es
+un celular Android de gama media: es el dispositivo de buena parte del público latinoamericano. Medí los cuadros por
+segundo durante los primeros segundos y bajá la calidad (densidad de píxeles, efectos) si el equipo no llega.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                   218

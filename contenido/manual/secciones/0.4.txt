@@ -1,0 +1,65 @@
+0.4 · Estudiar con IA
+
+
+
+
+La IA puede ser el mejor tutor que tuviste o la forma más eficiente de no aprender nada. La diferencia está en quién
+piensa: si la IA piensa por vos, aprende ella; si la usás para pensar mejor, aprendés vos.
+
+
+Lo que dice la evidencia                                P
+
+
+En un experimento publicado por Anthropic en 2026, quienes aprendieron una librería nueva con asistencia de IA obtuvieron
+17 puntos menos en una prueba de comprensión posterior (50 % contra 67 %). En el estudio de METR de 2025,
+desarrolladores experimentados tardaron un 19 % más con herramientas de IA, aunque creían haber sido un 20 % más
+rápidos. Ninguno de los dos dice que la IA no sirva: dicen que la sensación de avanzar no es lo mismo que aprender, y que la
+ayuda inmediata elimina el esfuerzo de recordar, que es justamente lo que fija el conocimiento (VII.9 (p. 258)).
+
+
+Tres modos de uso                             T
+
+
+         Modo       Quién escribe                 Para qué                         Pedido típico
+
+         Tutor      Vos                           Entender conceptos y             «No me des la solución: haceme preguntas que me lleven a encontrar el
+                                                  destrabarte                      error»
+
+         Par        Vos, y la IA revisa           Mejorar tu código y tus textos   «Revisá mi función: ¿qué casos borde no cubre? No la reescribas»
+
+         Piloto     La IA, y vos                  Ir más rápido en lo que ya       «Escribí esta función; después te explico cada línea y me corregís»
+                    explicás                      dominás
+
+
+Para aprender un tema nuevo, modo tutor; para practicar, modo par; para trabajar en lo que ya dominás, modo piloto.
+
+
+Configurar a la IA como tutora                                    T
+
+
+              Estoy aprendiendo [tema]. Actuá como tutor:
+              - Antes de ayudarme, pedime mi intento.
+              - Dame pistas en escalones: primero una pregunta, después una pista,
+                y la solución solo si la pido.
+              - Si escribo código, señalá los errores sin reescribirlo.
+              - Al final, haceme tres preguntas para comprobar que entendí.
+
+
+Guardá ese texto como instrucción de un proyecto o como estilo personal en tu asistente. H · verificado 2026-12-04 ·
+docs.claude.com En Claude Code, los estilos de salida Learning y Explanatory hacen algo parecido dentro del editor: se activan
+con /output-style o desde /config .
+
+
+Reglas de higiene                         P
+
+
+         • Intentá solo entre 15 y 30 minutos antes de pedir ayuda.
+         • Nunca copies código que no podés explicar.
+         • Verificá en la documentación oficial lo que la IA afirma sobre versiones y APIs: suele estar desactualizada.
+         • Hacé los checkpoints sin red.
+         • Escribí tu política personal de uso de IA (T-36 (p. 289)).
+
+
+
+
+PARTE 0 · CÓMO USAR ESTE MANUAL · EDICIÓN 05                                                                                                               11

@@ -1,0 +1,72 @@
+0.3 · Método de estudio
+
+
+
+
+Leer no es estudiar. Este método se apoya en las dos técnicas que mejor resultado muestran en la investigación sobre
+aprendizaje: la práctica de recuperación (recordar sin mirar) y la práctica espaciada (repasar a intervalos crecientes).
+Una revisión muy citada de Dunlosky y colegas (2013) las ubicó entre las técnicas de mayor utilidad, mientras que
+releer y subrayar quedaron entre las de menor.
+
+
+El ciclo de cada capítulo                   T
+
+
+       1. Vista previa (5 minutos): títulos, recuadros y tarjetas, para saber qué vas a encontrar.
+       2. Lectura activa: con preguntas en mente y reproduciendo el código en tu máquina.
+       3. Recuperación: cerrá el manual y escribí o explicá en voz alta lo que recordás. Después compará.
+       4. Práctica: el ejercicio del capítulo.
+       5. Evidencia: si el capítulo lo propone, publicá algo.
+       6. Tarjetas: sumá a tu mazo las tarjetas de la parte.
+
+
+Repasos espaciados                   T
+
+
+Repasá cada tema al día siguiente, a los 3 días, a los 7 y a los 21; después, una vez por mes. Con Anki no hace falta calcularlo: el
+programa agenda cada tarjeta según cómo la respondas ( H · verificado 2026-12-04 · docs.ankiweb.net desde la versión
+23.10 incluye el algoritmo FSRS, que ajusta los intervalos a tu memoria).
+
+
+Una semana tipo                  T
+
+
+       Día                      Actividad                                                                        Tiempo
+
+       Lunes                    Lectura activa de un capítulo                                                    1h
+
+       Martes                   Ejercicio del capítulo                                                           1h
+
+       Miércoles                Lectura activa y recuperación                                                    1h
+
+       Jueves                   Proyecto de evidencia                                                            1,5 h
+
+       Viernes                  Tarjetas y repaso de la semana                                                   1h
+
+       Sábado                   Proyecto de evidencia                                                            3h
+
+       Domingo                  Inglés y planificación de la semana siguiente                                    1,5 h
+
+
+
+Checkpoints sin red                  P
+
+
+Cada parte termina con un checkpoint sin internet ni IA. Mide lo que sabés, no lo que podés buscar: en una entrevista, en una
+guardia o en una llamada con un usuario no siempre hay tiempo de consultar. Si fallás más de un tercio, volvé a los capítulos
+correspondientes antes de seguir.
+
+
+Errores frecuentes al estudiar                       P
+
+
+       • Releer y subrayar: da sensación de dominio, pero recordar sin mirar es lo que fija.
+       • Encadenar tutoriales: seguir pasos ajenos no es lo mismo que resolver un problema propio.
+       • Estudiar todo a la vez: cinco temas a medias no consiguen trabajo; uno terminado con evidencia, sí.
+       • No construir evidencia: lo que no se puede mostrar no existe para quien contrata.
+       • Perfeccionismo: publicá la versión suficiente y mejorala después.
+
+
+
+
+PARTE 0 · CÓMO USAR ESTE MANUAL · EDICIÓN 05                                                                                      10

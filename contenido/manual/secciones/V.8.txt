@@ -1,0 +1,124 @@
+V.8 · SVG y Canvas 2D
+
+
+
+
+SVG y Canvas son las dos formas de dibujar en el navegador sin 3D. SVG describe formas como elementos del
+documento: accesibles, estilables con CSS y nítidas a cualquier tamaño. Canvas pinta píxeles con código: ideal para
+miles de elementos y efectos generativos.
+
+
+Cuándo usar cada uno                           P
+
+
+                                             SVG                                                             Canvas 2D
+
+        Modelo                               Elementos en el DOM                                             Un mapa de píxeles
+
+        Cantidad de elementos                Cientos, quizás algunos miles                                   Miles a decenas de miles
+
+        Interacción                          Eventos en cada elemento                                        Calcular a mano qué se tocó
+
+        Accesibilidad                        Títulos y roles posibles                                        Necesita una alternativa
+
+        Nitidez                              Vectorial                                                       Depende de la densidad de píxeles
+
+        Ideal para                           Íconos, logos, ilustraciones animadas, gráficos                 Partículas, arte generativo, juegos 2D
+
+
+
+SVG animado                         T
+
+
+             REFERENCIA RÁPIDA
+
+             Comandos de un path
+
+                 Comando                                                        Significado
+
+                 M x y                                                          Mover el lápiz sin dibujar
+
+                 L x y · H x · V y                                              Línea · horizontal · vertical
+
+                 C x1 y1 x2 y2 x y                                              Curva de Bézier cúbica
+
+                 Q x1 y1 x y                                                    Curva de Bézier cuadrática
+
+                 A rx ry rot arco sentido x y                                   Arco elíptico
+
+                 Z                                                              Cerrar la forma
+
+                 Minúsculas ( m , l , c …)                                      Coordenadas relativas al punto anterior
+
+
+
+El efecto de «dibujar» un trazo se logra animando el desplazamiento del guion. Con pathLength="1" , no hace falta medir el
+largo con JavaScript:
+
+             <svg viewBox="0 0 200 100"><path class="trazo" pathLength="1" d="M10 80 C 60 10, 140 10, 190 80"/></svg>
+
+
+
+             .trazo {
+               fill: none; stroke: currentColor; stroke-width: 2;
+                 stroke-dasharray: 1; stroke-dashoffset: 1;
+                 animation: dibujar 1.5s ease-out forwards;
+             }
+             @keyframes dibujar { to { stroke-dashoffset: 0; } }
+
+
+Otros recursos: clipPath y mask para revelar contenido, y filtros como feTurbulence con feDisplacementMap para
+distorsiones orgánicas.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                              203
+Canvas 2D          T
+
+
+  const canvas = document.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+
+  function ajustar() {
+      const dpr = Math.min(window.devicePixelRatio, 2);          // nitidez con tope de rendimiento
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  ajustar();
+  addEventListener("resize", ajustar);
+
+  const particulas = Array.from({ length: 400 }, () => ({
+    x: Math.random() * canvas.clientWidth,
+      y: Math.random() * canvas.clientHeight,
+      vx: (Math.random() - 0.5) * 40,
+    vy: (Math.random() - 0.5) * 40,
+  }));
+
+  let anterior = performance.now();
+  function cuadro(ahora) {
+    const dt = Math.min((ahora - anterior) / 1000, 0.05);            // segundos, con tope
+      anterior = ahora;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      for (const p of particulas) {
+          p.x = (p.x + p.vx * dt + w) % w;
+          p.y = (p.y + p.vy * dt + h) % h;
+          ctx.fillRect(p.x, p.y, 2, 2);
+      }
+      requestAnimationFrame(cuadro);
+  }
+  requestAnimationFrame(cuadro);
+
+
+Tres ideas clave del código: el tiempo delta hace que la velocidad sea la misma a 60 o a 120 Hz; la densidad de píxeles se limita
+a 2 para no multiplicar el trabajo en pantallas muy densas; y el bucle se debería pausar cuando el canvas no está a la vista (con
+ IntersectionObserver o con document.hidden ). Para cálculos pesados, OffscreenCanvas permite dibujar desde un Web
+Worker. Un canvas con contenido significativo necesita role="img" y un aria-label , o contenido alternativo dentro de la
+etiqueta.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                      204

@@ -1,0 +1,113 @@
+I.18 · Comparación, glosario y checklist
+
+
+
+
+Mismo concepto, distintas sintaxis
+        Concepto                       JavaScript                     Python                         Rust
+
+        Variable mutable                let x = 1;                     x = 1                          let mut x = 1;
+
+        Inmutable                       const x = 1;                  Convención                      let x = 1;
+
+        Booleanos                       true / false                   True / False                   true / false
+
+        Ausencia                        null / undefined               None                           Option<T> / None
+
+        Función                         function f(x) {}               def f(x):                      fn f(x: T) -> U
+
+        Lista                           [1, 2]                         [1, 2]                         Vec<T> / vec![1, 2]
+
+        Mapa                            Map / objeto                   dict                           HashMap<K, V>
+
+        Transformar lista               xs.map(f)                      [f(x) for x in xs]             xs.iter().map(f)
+
+        Lógica AND                      &&                             and                            &&
+
+        Igualdad                        ===                            ==                             ==
+
+        Bloques                         {}                            Indentación                     {}
+
+        Errores                         try / catch                    try / except                   Result<T, E> y ?
+
+
+
+
+Diferencias que no hay que mezclar
+        • React es una biblioteca de interfaz, no un lenguaje.
+        • HTML estructura contenido; CSS controla la presentación.
+        • TypeScript añade tipos a JavaScript, pero no valida automáticamente datos externos en runtime.
+        • JavaScript distingue null y undefined ; Python utiliza None ; Rust suele usar Option .
+
+El glosario bilingüe completo está en el Apéndice B.
+
+
+Checklist: ¿entendí o solo reconocí?
+     ☐ Puedo definir el concepto con mis palabras.
+     ☐ Puedo identificar cada variable, su tipo y su valor.
+     ☐ Puedo explicar paréntesis, llaves, corchetes y operadores.
+     ☐ Puedo predecir el resultado antes de ejecutar.
+     ☐ Puedo escribir un ejemplo sin copiar.
+     ☐ Puedo modificarlo para un requisito nuevo.
+     ☐ Puedo detectar una entrada inválida y explicar qué pasaría.
+
+
+              Criterio para avanzar: no avances solo porque reconocés una palabra. Avanzá cuando puedas explicarla, predecir qué
+              hace el código, escribir un ejemplo y corregir un error sencillo.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                 61
+
+
+
+
+PA RT E I I
+
+
+
+
+Soporte técnico,
+ITSM y Jira
+El oficio de soporte de punta a punta: ITIL, prioridades y SLA, conocimiento, métricas, Jira y Jira
+Service Management a fondo, redacción de tickets, comunicación, troubleshooting, redes, Windows y
+Microsoft 365, scripting, hardware, seguridad, application support y certificaciones.
+
+
+
+         II.1    El oficio de soporte                                                                 63
+
+         II.2    ITIL en la práctica                                                                  66
+
+         II.3    Prioridad, SLA y escalamiento                                                        69
+
+         II.4    Conocimiento y KCS                                                                   72
+
+         II.5    Métricas de soporte                                                                  74
+
+         II.6    Jira y Jira Service Management a fondo                                               76
+
+         II.7    Otras herramientas de tickets                                                        83
+
+         II.8    Redacción de tickets y reportes de bug                                               85
+
+         II.9    Comunicación con usuarios                                                            87
+
+         II.10   Troubleshooting sistemático                                                          89
+
+         II.11   Redes para soporte                                                                   93
+
+         II.12   Windows, identidad y Microsoft 365                                                   97
+
+         II.13   PowerShell y Bash para soporte                                                       102
+
+         II.14   Hardware y periféricos                                                               105
+
+         II.15   Seguridad para soporte                                                               108
+
+         II.16   Application support                                                                  111
+
+         II.17   Certificaciones para soporte                                                         116
+
+         II.18   Repaso de la Parte II                                                                118

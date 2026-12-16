@@ -1,0 +1,167 @@
+VII.9 · Agentes de código
+
+
+
+
+Los agentes de código —Claude Code, Codex, Cursor, GitHub Copilot y otros— leen un repositorio, proponen cambios,
+ejecutan comandos y prueban. Multiplican la productividad de quien sabe programar y pueden frenar el aprendizaje
+de quien todavía está aprendiendo. Este capítulo cubre cómo usarlos bien en los dos casos.
+
+
+Lo que muestran los estudios                             P
+
+
+        • METR (julio de 2025): en un ensayo controlado con desarrolladores experimentados que trabajaban en sus propios
+          repositorios de código abierto, las tareas hechas con herramientas de IA tardaron un 19 % más, aunque los participantes
+                     creían haber sido un 20 % más rápidos.
+        • Anthropic (2026): en un experimento en el que personas aprendían una librería nueva, quienes trabajaron con asistencia
+                     de IA sacaron 17 puntos menos en una prueba de comprensión posterior (50 % contra 67 %).
+
+La conclusión no es que la IA no sirva: es que la herramienta no garantiza ni velocidad ni aprendizaje. Lo que decide el
+resultado es el método.
+
+
+El flujo que funciona                         T
+
+
+        1. Investigar: el agente lee el código relevante y resume cómo funciona hoy, sin cambiar nada.
+        2. Planificar: un plan escrito con los archivos a tocar, el enfoque, los riesgos y cómo se va a verificar. Lo leés y lo corregís
+           antes de seguir.
+        3. Implementar: en pasos chicos, con commits frecuentes que sirven de puntos de control.
+        4. Verificar: pruebas, lint, tipos, revisión del diff y prueba manual.
+
+
+Instrucciones del repositorio                            T
+
+
+AGENTS.md es un formato abierto para dar instrucciones a agentes de código dentro de un repositorio; CLAUDE.md es el
+archivo equivalente que lee Claude Code (en la raíz del proyecto, en subcarpetas o a nivel de usuario). Conviene mantener uno
+solo con el contenido y referenciarlo desde el otro. Debe ser breve y estar al día: comandos, arquitectura, convenciones,
+reglas y trampas conocidas.
+
+             P L A N T I L L A T- 2 6
+             AGENTS.md o CLAUDE.md
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                    258
+  §t-T-26§
+
+
+
+
+              # Proyecto: <nombre>
+              Una línea sobre qué es y para quién.
+
+              ## Comandos
+              - Instalar: `npm ci`
+              - Desarrollo: `npm run dev`
+              - Pruebas: `npm test` · una sola: `npm test -- ruta/al/archivo`
+              - Calidad: `npm run lint && npm run typecheck`
+
+              ## Arquitectura
+              - `src/app/`: rutas de Next.js (App Router)
+              - `src/lib/`: lógica de negocio, sin dependencias de React
+              - `supabase/migrations/`: todo cambio de base va con una migración
+
+              ## Convenciones
+              - TypeScript estricto; nada de `any`.
+              - Componentes en PascalCase; hooks con el prefijo `use`.
+              - Textos de interfaz en español rioplatense (voseo).
+
+              ## Reglas
+              - No modificar `vendor/` ni migraciones ya aplicadas.
+              - Toda tabla nueva lleva RLS y sus políticas.
+              - Antes de terminar: pruebas, lint y tipos en verde.
+
+              ## Trampas conocidas
+              - La caché de `use cache` se invalida con `revalidateTag`, no sola.
+
+
+
+
+Especificar la tarea                   T
+
+
+  P L A N T I L L A T- 2 7
+
+  Especificación para un agente
+  §t-T-27§
+
+
+
+
+             Campo                         Qué escribir
+
+             Objetivo                      Qué cambia para el usuario, en una frase
+
+             Contexto                      Archivos y documentos relevantes; decisiones previas
+
+             Alcance                       Qué incluye y qué no
+
+             Criterios de aceptación       Verificables: pruebas que deben pasar y comportamiento observable
+
+             Restricciones                 Librerías permitidas, patrones a respetar, rendimiento, accesibilidad
+
+             Plan                          «Proponé el plan antes de tocar código y esperá mi aprobación»
+
+             Verificación                  Comandos que tiene que correr y resultados esperados
+
+             Entrega                       Commits chicos con mensajes claros y un resumen de cambios y riesgos
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                            259
+Revisar lo que hizo el agente                  T
+
+
+  P L A N T I L L A T- 2 9
+
+  Revisión de un diff generado con IA
+  §t-T-29§
+
+
+
+
+             ☐ Entiendo cada línea; si no, pregunto o la reescribo
+             ☐ Hace solo lo pedido: sin cambios colaterales ni archivos tocados de más
+             ☐ Las pruebas prueban algo real y no se modificaron para que pasen
+             ☐ Seguridad: validación de entradas, permisos, secretos, inyección SQL y XSS
+             ☐ Las dependencias nuevas están justificadas
+             ☐ Errores contemplados: red caída, datos vacíos, tiempos de espera
+             ☐ Rendimiento: sin consultas repetidas en bucles ni renders de más
+             ☐ Accesibilidad y textos en los cambios de interfaz
+             ☐ Respeta las convenciones del repositorio
+             ☐ Sin código muerto, duplicado ni abstracciones innecesarias
+             ☐ La documentación quedó al día
+
+
+
+Permisos y seguridad                 P
+
+
+ • Leé los comandos antes de aprobarlos; no actives la aprobación automática de todo.
+ • Un repositorio o un documento de terceros puede traer instrucciones maliciosas para el agente (VII.10 (p. 261)).
+ • Nada de secretos de producción al alcance del agente: usá entornos de prueba.
+ • Trabajá en ramas y con puntos de control para poder volver atrás.
+ • Para tareas largas sin supervisión, un contenedor o un entorno aislado.
+
+
+Aprender sin dejar de aprender                     T
+
+
+El capítulo 0.4 (p. 11) detalla tres modos de estudio con IA: tutor (explica y no escribe código), par (escribís vos y la IA revisa) y
+piloto (la IA escribe y vos explicás cada línea). H · verificado 2026-12-04 · docs.claude.com En Claude Code, los estilos de
+salida Explanatory y Learning convierten al agente en tutor: el segundo deja partes marcadas para que las escribas vos. Se
+cambian con /output-style o desde /config .
+
+  I D E A C L AV E
+  La regla de oro
+  Si no podés explicar el código, no está terminado. Vale para tu trabajo, para una entrevista y para tu portfolio.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                            260

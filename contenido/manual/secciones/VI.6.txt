@@ -1,0 +1,91 @@
+VI.6 · Observabilidad
+
+
+
+
+Observabilidad es la capacidad de entender qué pasa dentro de un sistema a partir de lo que emite: logs, métricas y
+trazas. Sin ella, diagnosticar en producción es adivinar.
+
+
+Las señales                           P
+
+
+         Señal                            Qué es                                           Pregunta que responde
+
+         Logs                             Eventos con fecha y contexto                     ¿Qué pasó exactamente?
+
+         Métricas                         Números agregados en el tiempo                   ¿Cuánto, con qué frecuencia, con qué tendencia?
+
+         Trazas                           El recorrido de un pedido por los servicios      ¿Dónde se fue el tiempo? ¿Qué falló primero?
+
+         Errores                          Excepciones con su contexto                      ¿Qué se rompió, a quién y desde qué versión?
+
+         Monitoreo de usuarios reales     Métricas medidas en los navegadores              ¿Cómo lo vive la gente?
+
+
+OpenTelemetry es el estándar abierto para instrumentar aplicaciones una sola vez y enviar las señales a la herramienta que se
+elija.
+
+
+Logs útiles                       T
+
+
+              import pino from "pino";
+
+              const log = pino({
+                level: process.env.LOG_LEVEL ?? "info",
+                redact: ["req.headers.authorization", "*.password", "*.token"],
+              });
+
+              log.info({ requestId, userId, ms: 182 }, "pedido creado");
+              log.error({ requestId, err }, "falló el cobro");
+
+
+Logs en JSON, con un ID de correlación en cada línea, niveles bien usados y ningún secreto ni dato personal innecesario (II.16
+(p. 111)).
+
+
+SLI, SLO y presupuesto de error                        P
+
+
+        • SLI (indicador): lo que se mide; por ejemplo, el porcentaje de pedidos respondidos con éxito en menos de 300 ms.
+        • SLO (objetivo): el valor que el equipo se propone; por ejemplo, 99,5 % mensual.
+        • SLA (acuerdo): el compromiso contractual con clientes, siempre menos exigente que el SLO interno (II.3 (p. 69)).
+        • Presupuesto de error: lo que el SLO permite fallar. Si se agota, se prioriza la estabilidad sobre las funciones nuevas.
+
+              REFERENCIA RÁPIDA
+
+              Disponibilidad y tiempo de caída mensual permitido
+
+                     Disponibilidad             Caída permitida por mes (unas 730 horas)
+
+                     99 %                       7,3 horas
+
+                     99,5 %                     3,65 horas
+
+                     99,9 %                     43,8 minutos
+
+                     99,95 %                    21,9 minutos
+
+                     99,99 %                    4,4 minutos
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                                                235
+Errores y alertas         T
+
+
+H · verificado 2026-12-04 · sitios oficiales Sentry es la herramienta más difundida para capturar errores con su traza, la
+
+versión desplegada y el recorrido previo del usuario; subí los source maps para ver el código original. Para disponibilidad, los
+chequeos externos periódicos (Better Stack, Checkly, UptimeRobot) avisan antes que los usuarios.
+
+ • Alertá por síntomas que afectan a las personas (errores, latencia), no por cada causa posible.
+ • Cada alerta tiene un responsable y un runbook (T-11 (p. 115)).
+ • Menos alertas y más accionables: la fatiga hace ignorar las importantes.
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                                  236

@@ -1,0 +1,74 @@
+VII.12 · IA aplicada a productos y procesos
+
+
+
+
+El valor de la IA en una empresa no está en la tecnología sino en el problema que resuelve: menos horas en tareas
+repetitivas, respuestas más rápidas, decisiones mejor informadas. Este capítulo ordena cómo detectar oportunidades,
+construir con criterio y medir el resultado.
+
+
+Dónde suele aportar                      P
+
+
+         Tipo de tarea                                    Ejemplos                                        Riesgo
+
+         Clasificar y enrutar                             Tickets, correos, contactos comerciales         Bajo a medio
+
+         Extraer datos de documentos                      Facturas, remitos, formularios, currículums     Medio: validar
+
+         Resumir y redactar borradores                    Minutas, respuestas, informes                   Bajo, con revisión humana
+
+         Responder con una base de conocimiento           Mesa de ayuda, manuales internos                Medio: citas y «no sé»
+
+         Asistir a una persona experta                    Revisión de código o de contratos               Medio
+
+         Automatizar flujos con decisiones                Agentes de operaciones                          Alto: controles y aprobación
+
+         Generar contenido creativo                       Variantes de textos, imágenes                   Derechos y marca
+
+
+No conviene usar un modelo para cálculos deterministas, para decisiones con efectos legales sin revisión humana, donde
+alcanza con una regla simple o donde no hay forma de evaluar el resultado.
+
+
+Del problema al sistema                       T
+
+
+        1. Problema y métrica de negocio: horas, tiempo de respuesta, errores, ventas.
+        2. Línea de base: cómo se hace hoy y cuánto cuesta.
+        3. Proceso: eliminar y simplificar antes de automatizar (III.7 (p. 141)).
+        4. Prototipo con datos reales anonimizados.
+        5. Evaluaciones con casos reales (VII.6 (p. 252)).
+        6. Experiencia: patrones de interfaces con IA y revisión humana donde haga falta (IV.8 (p. 168)).
+        7. Controles y seguridad (VII.10 (p. 261)).
+        8. Piloto con un grupo chico, medido contra la línea de base.
+        9. Escala con monitoreo de calidad, costo y uso.
+
+
+Medir el retorno                     T
+
+
+Ahorro mensual = horas liberadas × costo por hora + errores evitados × costo por error − (costo del modelo +
+infraestructura + mantenimiento).
+
+              E J E M P LO
+
+              Clasificación de tickets
+              Una mesa de ayuda recibe 1200 tickets por mes y tarda dos minutos en clasificar cada uno: 40 horas. Con clasificación
+              automática y una revisión rápida de 30 segundos, pasa a 10 horas: se liberan 30 horas por mes. Con un costo de modelo
+              de centavos de dólar por ticket, el retorno depende sobre todo del costo de implementarlo y mantenerlo. La propuesta
+              comercial completa se arma con T-35 (p. 290).
+
+
+
+Adopción en equipos                       T
+
+
+         • Una política clara de uso de IA (T-36 (p. 289)).
+         • Capacitación práctica y personas referentes en cada área.
+         • Casos de uso documentados, con su medición.
+         • Cambiar los procesos, no solo sumar herramientas.
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                  265

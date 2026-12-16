@@ -1,0 +1,205 @@
+II.14 · Hardware y periféricos
+
+
+
+
+Cada pocos años sale otra generación de hardware, pero la forma de diagnosticar sigue siendo la misma: separar lo
+físico de lo lógico, cambiar una sola variable por vez y probar con un componente que sabés que anda. Este capítulo
+reúne lo que la mesa de ayuda ve todas las semanas.
+
+
+Qué falla y cómo se nota                               P
+
+
+               REFERENCIA RÁPIDA
+
+               Síntoma, causa probable y primera verificación
+
+                Síntoma                               Causa probable                       Primera verificación
+
+                No enciende: sin luces ni             Energía: cable, zapatilla, fuente,   Otro enchufe y otro cable; en notebooks, cargador y batería
+                ventiladores                          botón
+
+                Enciende pero no da imagen            Monitor, cable, RAM, placa de        Otro cable u otro monitor; pitidos o LED de diagnóstico;
+                                                      video                                reasentar la RAM
+
+                Pitidos al arrancar                   El POST detectó una falla            Código de pitidos en el manual del fabricante
+
+                Se apaga solo                         Temperatura, fuente, batería         Polvo y ventiladores; temperaturas; evento 41 de Kernel-
+                                                                                           Power
+
+                Lentitud general                      Disco lleno o dañado, poca RAM,      Administrador de tareas: disco al 100 %, memoria; salud del
+                                                      procesos                             disco
+
+                Pantalla azul (BSOD)                  Drivers, RAM, disco                  Código de detención; volcados en C:\Windows\Minidump ;
+                                                                                           diagnóstico de memoria
+
+                Clics o chasquidos en un disco        Disco fallando                       Copia de seguridad inmediata; datos SMART
+                mecánico
+
+                No reconoce un USB                    Puerto, driver, energía del hub      Otro puerto y otro equipo; Administrador de dispositivos
+
+                Batería que dura poco                 Desgaste                             powercfg /batteryreport : capacidad de diseño contra ca-
+                                                                                           pacidad actual
+
+                Wi-Fi que se corta en un solo         Driver, ahorro de energía del        Actualizar el driver; desactivar el ahorro de energía del
+                equipo                                adaptador                            adaptador
+
+
+
+        Componente                      Lo que conviene saber
+
+        Procesador (CPU)                Generación y modelo definen si un equipo puede actualizarse (por ejemplo, a Windows 11)
+
+        Memoria (RAM)                   DDR4 o DDR5; en notebooks, módulos SO-DIMM o memoria soldada (no ampliable)
+
+        Almacenamiento                  HDD mecánico, SSD SATA o SSD NVMe (M.2). Un SSD en lugar de un HDD es la mejora de velocidad más barata
+
+        Placa madre                     Define qué memoria, discos y puertos admite
+
+        Fuente                          Potencia en watts y certificación de eficiencia; una fuente débil causa apagados y reinicios
+
+        Placa de video (GPU)            Integrada o dedicada; drivers del fabricante para diseño, 3D y video
+
+        Batería                         Se gasta con los ciclos; si se hincha, se reemplaza de inmediato
+
+
+
+Del botón al escritorio                           P
+
+
+El arranque sigue siempre el mismo orden: POST (prueba de hardware) → firmware UEFI (BIOS en equipos viejos) → Secure
+Boot verifica que el cargador sea confiable → cargador de arranque → kernel y servicios → inicio de sesión. El chip TPM 2.0
+guarda claves (BitLocker, Windows Hello). Por eso un cambio de firmware, de disco o de orden de arranque puede hacer que
+BitLocker pida la clave de recuperación (II.12 (p. 97)).
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                     105
+Discos, memoria y batería               T
+
+
+   # Salud de los discos físicos
+   Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus, Size
+
+   # Temperatura, desgaste y errores, si el disco los informa
+   Get-PhysicalDisk | Get-StorageReliabilityCounter |
+     Select-Object DeviceId, Temperature, Wear, ReadErrorsTotal, WriteErrorsTotal
+
+   # Reporte de batería (genera un HTML en el escritorio)
+   powercfg /batteryreport /output "$env:USERPROFILE\Desktop\bateria.html"
+
+   # Diagnóstico de energía durante 60 segundos
+   powercfg /energy
+
+   # Diagnóstico de memoria al reiniciar
+   mdsched.exe
+
+
+
+H · verificado 2026-12-04 · sitios de cada proyecto y fabricante Herramientas externas muy usadas: CrystalDiskInfo
+(SMART), MemTest86 (memoria) y HWiNFO (sensores). Los fabricantes tienen las suyas, con diagnóstico y drivers: Dell
+SupportAssist, Lenovo Vantage, HP Support Assistant.
+
+
+Impresoras: el clásico de la mesa de ayuda                      T
+
+
+Una impresión recorre cinco tramos: aplicación → driver → cola (servicio Spooler) → red (IP de la impresora, puerto 9100 o
+IPP 631) → impresora. Diagnosticá en ese orden. Tres reglas evitan la mitad de los tickets: IP fija o reservada en el DHCP,
+driver del fabricante (o uno universal probado) y nombres claros en el servidor de impresión.
+
+R E C E TA
+
+Cola de impresión trabada en Windows
+
+   Stop-Service Spooler
+   Remove-Item "$env:SystemRoot\System32\spool\PRINTERS\*" -Force
+   Start-Service Spooler
+
+
+Esto borra todos los trabajos pendientes del equipo o del servidor: avisá antes a quienes estén imprimiendo. El árbol completo
+de «no imprime» está en II.10 (p. 89).
+
+
+H · verificado 2026-12-04 · learn.microsoft.com En organizaciones con Microsoft 365, Universal Print reemplaza a los
+servidores de impresión locales por un servicio en la nube. Si tu empresa lo usa, aprendé dónde se registran las impresoras y
+cómo se asignan permisos.
+
+
+Periféricos y puestos de trabajo                 T
+
+
+  Periférico                   Problemas típicos                    Qué mirar
+
+  Monitores                    Sin señal, resolución o escala       Cable (HDMI, DisplayPort, USB-C con video), entrada seleccionada en el
+                               incorrecta                           monitor, configuración de pantalla
+
+  Docks USB-C / Thunderbolt    Pantallas o red que desapare-        Firmware del dock y del equipo, potencia de carga en watts, cable
+                               cen, no carga                        certificado
+
+  Audio y video en reuniones   No se escucha o no toma el           Dispositivo predeterminado en el sistema y en la app; permisos de mi-
+                               micrófono                            crófono y cámara del sistema operativo
+
+  Teclado y mouse              Cortes, demora                       Pilas, receptor, interferencia; probar con cable
+  inalámbricos
+
+  Lectores de código de        No lee o escribe caracteres          Modo teclado (HID), distribución de teclado, sufijo Enter configurado
+  barras                       raros
+
+  Impresoras térmicas (tic-    Imprime en blanco o con carac-       Papel del lado correcto, driver o comandos del modelo, ancho
+  kets, etiquetas)             teres extraños                       configurado
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                        106
+Seguridad física y cuidado del equipo                  P
+
+
+ • Descargá la electricidad estática antes de tocar componentes: pulsera antiestática o, al menos, tocar el chasis metálico.
+ • Desconectá la energía y, si se puede, la batería antes de abrir un equipo.
+ • Una batería de litio hinchada no se carga, no se perfora y no se tira a la basura común: se reemplaza y se lleva a un punto
+   de reciclaje.
+ • Para limpiar polvo, aire comprimido en ráfagas cortas, sosteniendo los ventiladores para que no giren.
+ • No abras equipos en garantía sin autorización: puede anularla.
+
+
+Ciclo de vida de los activos            T
+
+
+Cada equipo pasa por las mismas etapas: compra → recepción y etiquetado → registro en el inventario o la CMDB →
+asignación con acta de entrega firmada → mantenimiento → reasignación → baja con borrado seguro → reciclaje con
+certificado.
+
+ Dato del inventario                                       Por qué importa
+
+ Etiqueta y número de serie                                Identificar el equipo sin dudas
+
+ Modelo y configuración                                    Saber qué piezas y qué sistema admite
+
+ Usuario y ubicación                                       Saber quién lo tiene y dónde está
+
+ Fecha de compra y fin de garantía                         Decidir reparar o reemplazar
+
+ Estado                                                    En uso, en depósito, en reparación, dado de baja
+
+
+  AT E N C I Ó N
+
+  Formatear no es borrar
+  Formatear un disco no elimina los datos de forma segura. Las guías de borrado (como la NIST SP 800-88) distinguen tres
+  niveles: limpiar, purgar y destruir. En SSD, la sobrescritura repetida no es confiable: se usa el borrado seguro del
+  fabricante o el borrado criptográfico (destruir la clave de un disco cifrado). Guardá constancia del método usado.
+
+
+   EJERCICIO
+
+   Un equipo viejo como laboratorio
+   Conseguí un equipo en desuso. Documentá su inventario completo, medí la salud del disco y de la batería con los
+   comandos de este capítulo, reemplazá el disco por un SSD si podés, instalá un sistema limpio y escribí un artículo KCS (T-
+   03 (p. 72)) con el procedimiento.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                            107

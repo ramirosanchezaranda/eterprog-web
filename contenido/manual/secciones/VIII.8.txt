@@ -1,0 +1,163 @@
+VIII.8 · Trabajo en equipo
+
+
+
+
+Casi nadie trabaja solo. Entender cómo se organiza un equipo, cómo comunicarse de forma asincrónica y cómo pedir
+ayuda a tiempo importa tanto como la habilidad técnica.
+
+
+Scrum en una página                                 P
+
+
+   H · verificado 2026-12-04 · scrumguides.org La Guía de Scrum vigente es la de 2020; el «Expansion Pack» de 2025 es un
+
+complemento de la comunidad, no una versión oficial.
+
+        Elemento                         Qué es
+
+        Responsabilidades                Product Owner (valor y backlog), Scrum Master (efectividad del equipo) y desarrolladores (el incremento)
+
+        Sprint                           Ciclo de un mes o menos que contiene todos los eventos
+
+        Planificación                    Qué se hace en el sprint, por qué y cómo, con un objetivo de sprint
+
+        Daily Scrum                      Quince minutos para revisar el avance hacia el objetivo y ajustar el plan
+
+        Revisión                         Mostrar el incremento y adaptar el backlog con los interesados
+
+        Retrospectiva                    Mejorar la forma de trabajar
+
+        Artefactos                       Product Backlog (objetivo de producto), Sprint Backlog (objetivo de sprint) e incremento (Definition of Done)
+
+
+
+Kanban                           P
+
+
+Kanban visualiza el trabajo en un tablero, limita el trabajo en curso (WIP) para que fluya y hace explícitas las reglas de cada
+columna. Se mide con el tiempo de entrega, el tiempo de ciclo y la cantidad de elementos terminados por período. Es el modelo
+habitual de las mesas de ayuda, donde el trabajo llega de forma continua (II.6 (p. 76)).
+
+
+Reuniones que sirven                                    T
+
+
+        • Daily: qué avanzó, qué sigue y qué bloquea; no es un informe para el jefe.
+        • Refinamiento: aclarar historias antes de que entren al sprint (III.4 (p. 127)).
+        • Retrospectiva: formatos simples como «empezar, dejar, continuar», siempre con acciones que tengan responsable.
+
+
+Comunicación asincrónica                                    T
+
+
+En equipos remotos, cada mensaje tiene que poder entenderse solo: contexto, pregunta concreta y para cuándo se necesita la
+respuesta. Las decisiones quedan por escrito en el lugar que todos consultan, y las conversaciones largas van en hilos.
+
+             P L A N T I L L A T- 3 3
+             Daily escrita
+             §t-T-33§
+
+
+
+
+                        • Ayer: lo que terminé o avancé, con enlaces
+                        • Hoy: lo que voy a hacer
+                        • Bloqueos: qué necesito y de quién
+                        • Riesgos: lo que podría demorar algo, aunque todavía no lo haga
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                                        288
+  P L A N T I L L A T- 3 4
+  Pedido de ayuda
+  §t-T-34§
+
+
+
+
+             Campo                                            Qué escribir
+
+             Objetivo                                         Qué intento lograr
+
+             Qué pasa                                         El error o el comportamiento exacto
+
+             Qué probé                                        Cada intento con su resultado
+
+             Hipótesis                                        Lo que creo que pasa
+
+             Pregunta concreta                                Qué necesito de la otra persona
+
+             Urgencia                                         Para cuándo y por qué
+
+
+
+Una regla útil al empezar: intentá resolverlo solo entre 30 y 60 minutos, pero nunca te quedes trabado medio día sin pedir
+ayuda.
+
+  P L A N T I L L A T- 3 6
+
+  Política personal de uso de IA
+  §t-T-36§
+
+
+
+
+             Campo                   Qué escribir
+
+             Para qué uso IA         Usos aceptados: explicar, revisar, borradores, práctica
+
+             Para qué no             Datos de clientes sin autorización, decisiones finales, código que no entiendo
+
+             Herramientas            Las aprobadas por la empresa o elegidas por mí
+
+             Datos                   Lo que nunca comparto
+
+             Verificación            Cómo reviso lo que produce
+
+             Transparencia           Cuándo aviso que usé IA
+
+             Aprendizaje             Cómo evito perder habilidades: modo tutor y práctica sin red (0.4 (p. 11))
+
+             Revisión                Cada cuánto actualizo esta política
+
+
+
+  P L A N T I L L A T- 3 7
+
+  Registro de decisión de arquitectura (ADR)
+  §t-T-37§
+
+
+
+
+             Campo                                   Qué escribir
+
+             Número y título                         ADR-007 · Usar Supabase para la autenticación
+
+             Estado                                  Propuesto, aceptado o reemplazado por otro ADR
+
+             Contexto                                Requisitos, restricciones y situación del equipo
+
+             Decisión                                Qué se decidió
+
+             Alternativas                            Las que se consideraron y por qué no
+
+             Consecuencias                           Positivas, negativas y riesgos; qué habilita y qué complica
+
+             Fecha y participantes                   Quiénes decidieron y cuándo
+
+
+
+
+Dar y recibir devoluciones                       P
+
+
+Para dar una devolución, el modelo SBI ordena el mensaje: la situación concreta, el comportamiento observable y su impacto.
+Para recibirla: escuchar sin defenderse, preguntar para entender, agradecer y decidir qué hacer con ella.
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                            289

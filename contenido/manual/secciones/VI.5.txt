@@ -1,0 +1,146 @@
+VI.5 · Supabase y Postgres
+
+
+
+
+Supabase es una plataforma de backend construida sobre Postgres: base de datos, autenticación, almacenamiento de
+archivos, funciones y tiempo real. Su gran ventaja es que todo es Postgres estándar, así que lo que aprendés sirve en
+cualquier otro lado. H · verificado 2026-12-04 · npm supabase-js 2.120.
+
+
+Piezas                     P
+
+
+        Pieza                                  Qué es
+
+        Base de datos                          Postgres con extensiones como pgvector, pg_cron y PostGIS
+
+        API automática                         REST generada desde el esquema
+
+        Auth                                   Usuarios, sesiones con JWT, proveedores externos y MFA
+
+        Row Level Security                     Políticas de acceso por fila, en la propia base
+
+        Storage                                Archivos con políticas de acceso
+
+        Edge Functions                         Funciones en TypeScript sobre Deno
+
+        Realtime                               Suscripción a cambios y canales
+
+        Vectores                               Búsqueda semántica con pgvector (VII.5 (p. 249))
+
+
+
+Row Level Security                       P
+
+
+Con Supabase, el navegador consulta la base a través de la API usando una clave pública. Eso significa que RLS es la barrera de
+seguridad: una tabla expuesta sin RLS se puede leer y modificar por completo con la clave que está en el código del sitio.
+
+               -- Cada usuario ve y modifica solo sus notas
+               create table public.notas (
+                 id bigint generated always as identity primary key,
+                    usuario_id uuid not null default auth.uid() references auth.users (id),
+                    texto text not null,
+                    creada_en timestamptz not null default now()
+               );
+
+               alter table public.notas enable row level security;
+
+               create policy "ver mis notas" on public.notas
+                    for select to authenticated
+                    using ((select auth.uid()) = usuario_id);
+
+               create policy "crear mis notas" on public.notas
+                    for insert to authenticated
+                    with check ((select auth.uid()) = usuario_id);
+
+               create policy "editar mis notas" on public.notas
+                    for update to authenticated
+                    using ((select auth.uid()) = usuario_id)
+                    with check ((select auth.uid()) = usuario_id);
+
+               create index on public.notas (usuario_id);
+
+
+Envolver auth.uid() en un select hace que se evalúe una vez por consulta y no una vez por fila, y el índice sobre la
+columna de la política evita recorrer toda la tabla.
+
+               AT E N C I Ó N
+               Las dos claves
+               La clave publicable (antes llamada anon) va en el navegador y respeta RLS. La clave secreta (antes service_role) saltea RLS:
+               solo se usa en el servidor y nunca se expone ni se commitea.
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                                             233
+  import { createClient } from "@supabase/supabase-js";
+
+  const supabase = createClient(
+       process.env.NEXT_PUBLIC_SUPABASE_URL!,
+       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+  );
+
+  const { data, error } = await supabase
+    .from("notas")
+    .select("id, texto, creada_en")
+    .order("creada_en", { ascending: false })
+       .limit(20);
+
+
+En Next.js con renderizado en el servidor, usá el paquete @supabase/ssr , que maneja la sesión en cookies.
+
+
+Migraciones y CLI          T
+
+
+  npx supabase init
+  npx supabase start                                # Supabase completo en local, con Docker
+  npx supabase migration new crear_notas            # archivo SQL versionado
+  npx supabase db reset                             # recrea la base local con migraciones y semillas
+  npx supabase db push                    # aplica las migraciones al proyecto remoto
+  npx supabase gen types typescript --local > src/tipos/supabase.ts
+
+
+
+
+Búsqueda vectorial con pgvector                 T
+
+
+  create extension if not exists vector;
+
+  create table documentos (
+    id bigint generated always as identity primary key,
+       contenido text not null,
+       embedding vector(1024)          -- la dimensión depende del modelo de embeddings
+  );
+
+  create index on documentos using hnsw (embedding vector_cosine_ops);
+
+  -- Los cinco fragmentos más parecidos a una consulta
+  select id, contenido, 1 - (embedding <=> $1) as similitud
+  from documentos
+  order by embedding <=> $1
+  limit 5;
+
+
+<=> calcula la distancia coseno; el índice HNSW acelera la búsqueda aproximada. El uso completo en un sistema de
+recuperación está en VII.5 (p. 249).
+
+
+Postgres esencial          P
+
+
+ • Índices: en las columnas de WHERE , JOIN y ORDER BY ; en un índice compuesto, el orden de las columnas importa.
+    EXPLAIN ANALYZE muestra si una consulta los usa.
+
+ • Restricciones: not null , unique , claves foráneas y check protegen los datos mejor que cualquier validación en la
+    aplicación.
+ • Transacciones: varias operaciones que se aplican todas o ninguna.
+ • Conexiones: en entornos serverless, usá el agrupador de conexiones de la plataforma.
+ • Copias: verificá cómo se hacen y probá restaurar una al menos una vez.
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                           234

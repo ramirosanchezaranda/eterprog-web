@@ -1,0 +1,378 @@
+II.16 · Application support
+
+
+
+
+Application support (soporte de aplicaciones, muchas veces el nivel 2) está entre la mesa de ayuda y desarrollo:
+reproduce el problema, lo aísla, propone un workaround y, si hace falta cambiar código, le entrega a desarrollo un caso
+tan claro que se puede arreglar sin hacer preguntas. Es la puerta más natural desde soporte hacia roles técnicos.
+
+
+Aislar la falla                       P
+
+
+             REFERENCIA RÁPIDA
+
+             ¿Dónde está el problema?
+
+                  Pregunta                                                        Si la respuesta es sí, mirá…
+
+                  ¿Le pasa a un solo usuario?                                     Su equipo, su navegador, sus permisos o sus datos
+
+                  ¿Le pasa a todos?                                               Servidor, despliegue reciente, integración, infraestructura
+
+                  ¿Funciona en otro navegador o en una ventana privada?           Caché, cookies o extensiones del navegador
+
+                  ¿La respuesta HTTP es 4xx?                                      El pedido: datos, permisos, sesión
+
+                  ¿La respuesta HTTP es 5xx?                                      El servidor o un servicio del que depende
+
+                  ¿Empezó después de un cambio?                                   El cambio: despliegue, configuración, migración de datos
+
+                  ¿Solo pasa con ciertos datos?                                   Validaciones, datos corruptos, casos borde
+
+                  ¿Es intermitente?                                               Carga, límites de uso (429), un servidor entre varios, tiempos de espera
+
+
+
+
+DevTools para soporte                                 T
+
+
+        Pestaña                                 Para qué                                                Truco
+
+        Console                                 Errores de JavaScript                                   Copiá el mensaje completo y el archivo y la línea
+
+        Network                                 Cada pedido: método, URL, estado, tiempos,              Activá Preserve log, filtrá por Fetch/XHR y mirá Res-
+                                                cuerpo                                                  ponse
+
+        Application                             Cookies, almacenamiento local, sesión                   Borrar los datos del sitio confirma si era caché o sesión
+
+        Performance y                           Lentitud del lado del navegador                         Grabá mientras reproducís el problema
+        Lighthouse
+
+
+             AT E N C I Ó N
+
+             Los archivos HAR contienen secretos
+             Exportar un HAR desde Network es muy útil para desarrollo, pero el archivo puede incluir cookies, tokens y datos de
+             formularios. Antes de adjuntarlo a un ticket, usá la exportación sin datos sensibles si tu navegador la ofrece o limpialo, y
+             compartilo solo por canales internos.
+
+
+
+Códigos de estado HTTP                                     P
+
+
+             REFERENCIA RÁPIDA
+
+             Códigos HTTP y su lectura en soporte
+
+                  Código                            Significado                                      Lectura de soporte
+
+                  200 OK                            Éxito                                            Si «no anda», el problema está en los datos o en la
+                                                                                                     pantalla
+
+                  201 Created                       Recurso creado                                   La operación se registró
+
+                  204 No Content                    Éxito sin cuerpo                                 Normal en borrados y actualizaciones
+
+                  301 / 308                         Redirección permanente                           Direcciones viejas
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                            111
+    Código                       Significado                                  Lectura de soporte
+
+    302 / 307                    Redirección temporal                         Bucles de redirección en el inicio de sesión
+
+    304 Not Modified             Se usa la versión en caché                   Cambios que «no se ven»
+
+    400 Bad Request              Pedido mal formado                           Datos inválidos del formulario o de la integración
+
+    401 Unauthorized             Sin autenticar                               Sesión vencida o token inválido
+
+    403 Forbidden                Autenticado, pero sin permiso                Falta un rol, un grupo o un permiso
+
+    404 Not Found                No existe                                    Dirección o ID equivocados; recurso borrado
+
+    405 Method Not Allowed       Método no permitido                          Una integración usa GET donde va POST
+
+    408 Request Timeout          El cliente tardó demasiado                   Red lenta o inestable
+
+    409 Conflict                 Conflicto de estado                          Edición simultánea, duplicado
+
+    413 Content Too Large        Cuerpo demasiado grande                      Un adjunto supera el límite
+
+    415 Unsupported Media        Formato no aceptado                          Content-Type incorrecto
+    Type
+
+    422 Unprocessable Content    Validación fallida                           La respuesta dice qué campo falló
+
+    429 Too Many Requests        Límite de uso                                Esperar; mirar el encabezado Retry-After
+
+    500 Internal Server Error    Error no controlado                          Escalar con hora exacta e ID de correlación
+
+    502 Bad Gateway              El intermediario recibió una respuesta       Un servicio de atrás está caído
+                                 inválida
+
+    503 Service Unavailable      No disponible                                Mantenimiento o saturación
+
+    504 Gateway Timeout          El servicio de atrás no respondió a tiempo   Consultas lentas, dependencia caída
+
+
+
+
+APIs, autenticación y CORS                P
+
+
+ • REST: recursos manipulados con métodos (GET lee, POST crea, PUT o PATCH actualizan, DELETE borra), casi siempre con
+   JSON.
+ • Encabezados clave: Authorization (por ejemplo, Bearer <token> ), Content-Type , Accept , Cache-Control .
+ • Autenticación: claves de API, OAuth 2.0 y OpenID Connect (tokens de acceso de vida corta y tokens de renovación), JWT
+   (su contenido se puede leer; nunca pegues un token de producción en un decodificador web público).
+ • CORS: el navegador bloquea pedidos a otro dominio si el servidor no los autoriza. El error aparece en Console y no se
+   arregla en el equipo del usuario: es configuración del servidor.
+ • Webhooks: un sistema avisa a otro con un POST cuando pasa algo. Si «no llegó», mirá el registro de entregas y los
+   reintentos del emisor.
+
+
+Postman, Newman y curl                T
+
+
+Postman organiza pedidos en colecciones, con entornos (desarrollo, prueba, producción) y variables como {{baseUrl}} o
+ {{token}} . Cada pedido puede tener scripts previos y pruebas automáticas.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                               112
+  // Pestaña Scripts → Post-response (antes llamada «Tests»)
+  pm.test("responde 200", () => {
+    pm.response.to.have.status(200);
+  });
+
+  pm.test("responde en menos de 800 ms", () => {
+    pm.expect(pm.response.responseTime).to.be.below(800);
+  });
+
+  pm.test("devuelve un id y lo guarda para el siguiente pedido", () => {
+    const body = pm.response.json();
+    pm.expect(body).to.have.property("id");
+    pm.collectionVariables.set("ultimoId", body.id);
+  });
+
+
+Newman ejecuta una colección desde la terminal o desde un pipeline de integración continua:
+
+  npm install -g newman
+  newman run coleccion.json -e entorno.json --reporters cli,junit --reporter-junit-export resultados.xml
+
+
+
+H · verificado 2026-12-04 · npm · postman.com Newman 6.2.3. Postman también ofrece su propia CLI; Bruno, Insomnia y
+Hoppscotch son alternativas (Bruno guarda las colecciones como archivos de texto, cómodos para Git).
+
+Con curl probás lo mismo sin instalar nada:
+
+  curl -i https://api.ejemplo.com/salud
+  curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" https://api.ejemplo.com/salud
+  curl -X POST https://api.ejemplo.com/pedidos \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer $TOKEN" \
+    -d '{"cliente": 123, "items": [1, 2]}'
+
+
+
+
+SQL de diagnóstico, solo lectura                T
+
+
+  -- ¿Existe el usuario y en qué estado está?
+  SELECT id, email, estado, creado_en, ultimo_login
+  FROM usuarios
+  WHERE email = 'usuario@empresa.com';
+
+  -- Pedidos trabados hace más de dos horas (sintaxis de PostgreSQL)
+  SELECT id, estado, actualizado_en
+  FROM pedidos
+  WHERE estado = 'PROCESANDO'
+    AND actualizado_en < NOW() - INTERVAL '2 hours'
+  ORDER BY actualizado_en
+  LIMIT 50;
+
+  -- Duplicados
+  SELECT email, COUNT(*) AS veces
+  FROM clientes
+  GROUP BY email
+  HAVING COUNT(*) > 1;
+
+  -- Pedidos de hoy con su cliente
+  SELECT p.id, p.total, c.nombre
+  FROM pedidos p
+  JOIN clientes c ON c.id = p.cliente_id
+  WHERE p.creado_en >= CURRENT_DATE
+  LIMIT 20;
+
+
+Reglas: siempre WHERE y LIMIT (en SQL Server, TOP ); usá una réplica de lectura si existe; nunca ejecutes UPDATE ni
+DELETE en producción sin un cambio aprobado.
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                  113
+  E J E M P LO
+  Corrección de datos autorizada, con red de seguridad
+
+     BEGIN;
+     SELECT COUNT(*) FROM pedidos WHERE id = 48213 AND estado = 'PROCESANDO'; -- espero 1
+     UPDATE pedidos SET estado = 'CANCELADO' WHERE id = 48213 AND estado = 'PROCESANDO';
+     -- La base responde «UPDATE 1». Si informa otro número de filas: ROLLBACK;
+     COMMIT;
+
+
+
+
+Logs e identificadores de correlación                          P
+
+
+ • Niveles: DEBUG, INFO, WARN, ERROR, FATAL.
+ • Logs estructurados: cada línea es un objeto JSON con campos fijos, fácil de filtrar.
+ • ID de correlación: un identificador que acompaña al pedido por todos los servicios. Con él seguís el recorrido completo.
+    Pedile al usuario la hora exacta y, si la pantalla lo muestra, el código de error o el ID de soporte.
+ • Zonas horarias: los servidores suelen registrar en UTC; Argentina usa UTC−3 todo el año. Un error de las 14:05 en
+   Buenos Aires figura como 17:05 en el log.
+
+  {"ts":"2026-12-04T17:05:12.481Z","level":"ERROR","service":"pedidos-api",
+   "request_id":"7f3c2a9e","user_id":"u_1842","msg":"duplicate key value violates unique constraint
+  \"pedidos_numero_key\""}
+
+
+
+
+Monitoreo y señales doradas                        P
+
+
+Las cuatro señales doradas del libro de SRE de Google resumen la salud de un servicio: latencia, tráfico, errores y saturación.
+Dos variantes útiles: RED (tasa, errores y duración) para servicios, y USE (utilización, saturación y errores) para recursos como
+CPU o disco.
+
+ H · verificado 2026-12-04 · sitios oficiales Herramientas frecuentes: Grafana y Prometheus, Datadog, New Relic, Sentry
+(errores de aplicación), Elastic y Kibana, Azure Monitor, Amazon CloudWatch. Los conceptos se transfieren de una a otra.
+
+
+Incidentes, guardias y cambios                         T
+
+
+  REFERENCIA RÁPIDA
+
+  Niveles de severidad (ejemplo)
+
+    Nivel        Definición                                           Respuesta
+
+    SEV1         Caída total, pérdida de datos o un proceso crítico   Todos los responsables ya; comunicación cada 30 minutos; postmor-
+                 detenido                                             tem obligatorio
+
+    SEV2         Función importante degradada, con workaround         Equipo de guardia; comunicación cada hora
+                 parcial
+
+    SEV3         Problema menor con workaround                        En horario laboral
+
+    SEV4         Detalle cosmético o consulta                         Backlog
+
+
+
+En un incidente mayor hay roles separados: comandante del incidente (decide y coordina), comunicación (actualizaciones con
+T-08 (p. 71)), escriba (línea de tiempo) y especialistas (resuelven).
+
+La gestión de cambios clasifica los cambios en estándar (preaprobados y de bajo riesgo), normales (evaluados y aprobados, a
+veces por un comité) y de emergencia. Leé las notas de versión antes de cada despliegue: te anticipan los tickets de la semana.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                      114
+Postmortem y runbooks                                T
+
+
+  P L A N T I L L A T- 0 5
+
+  Postmortem sin culpables
+  §t-T-05§
+
+
+
+
+             Campo                               Qué escribir
+
+             Título y severidad                  Qué falló, en una línea, y su nivel
+
+             Duración e impacto                  Desde y hasta (con zona horaria); usuarios o procesos afectados; costo si se conoce
+
+             Resumen                             Tres líneas: qué pasó, por qué y cómo se resolvió
+
+             Línea de tiempo                     Detección, escalamiento, mitigación y resolución, con hora
+
+             Causa raíz                          La técnica y la de proceso (usá los «5 porqués»)
+
+             Factores contribuyentes             Lo que agravó o demoró
+
+             Qué funcionó bien                   Para repetirlo
+
+             Qué no funcionó                     Para corregirlo
+
+             Acciones                            Cada una con responsable, fecha y ticket
+
+             Regla                               Se analizan sistemas y decisiones con la información de ese momento, no personas
+
+
+
+  P L A N T I L L A T- 1 1
+
+  Runbook
+  §t-T-11§
+
+
+
+
+             Campo                                            Qué escribir
+
+             Nombre y última verificación                     Fecha y quién lo probó por última vez
+
+             Cuándo usarlo                                    Alerta o síntoma que lo dispara
+
+             Impacto si no se actúa                           Qué se rompe y para quién
+
+             Requisitos                                       Accesos, herramientas y permisos
+
+             Diagnóstico                                      Pasos con el comando exacto y el resultado esperado
+
+             Resolución                                       Pasos numerados; cada uno con cómo verificar que funcionó
+
+             Vuelta atrás                                     Cómo deshacer cada paso
+
+             Escalamiento                                     A quién, cuándo y con qué datos (paquete T-07 (p. 70))
+
+             Historial                                        Cambios al runbook, con fecha
+
+
+
+     EJERCICIO
+
+     Caso integrador de application support
+     Desde las 10:00, varios usuarios reportan «Error al guardar el pedido». En Network ves un 500 al hacer POST a
+         /pedidos , con request_id 7f3c2a9e. El log muestra la línea JSON de este capítulo. A las 9:45 hubo un despliegue.
+     Escribí: (1) el paquete de escalamiento con T-07 (p. 70); (2) un workaround para los usuarios, si existe; (3) la primera
+     actualización de incidente con T-08 (p. 71); (4) la hipótesis de causa y cómo la confirmarías con una consulta SQL de solo
+     lectura.
+
+
+    E V I D E N C I A PA R A E L P O R T F O L I O
+    Portfolio de application support
+    Una colección de Postman pública con pruebas y su ejecución con Newman en GitHub Actions; tres consultas SQL de
+    diagnóstico documentadas sobre una base de ejemplo; un postmortem simulado pero realista con T-05 (p. 115).
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                   115

@@ -1,0 +1,124 @@
+I.2 · Variables, tipos de datos y conversiones
+
+
+
+
+Una variable es un nombre que permite guardar o referirse a un dato. El nombre lo elegís vos; el valor es la
+información.
+
+
+Anatomía de una variable
+              let edad = 30;
+              // let = declara una variable reasignable
+              // edad = identificador (nombre de la variable)
+              // =    = asignación (guarda el valor)
+              // 30   = valor numérico
+              // ;    = final de la instrucción
+
+              edad = 31; // reasignación: ahora edad vale 31
+
+
+Una variable no es el dato en sí: es el nombre con el que accedemos a él. Reasignar significa guardar otro valor en ese nombre.
+
+
+Cómo se declaran según el lenguaje
+        Tecnología          Reasignable             Constante                       Aclaración
+
+        JavaScript           let x = 1;              const x = 1;                   const impide reasignar; un objeto const puede
+                                                                                    mutar por dentro.
+
+        TypeScript           let x: number = 1;      const x: number = 1;           Añade tipos estáticos a JavaScript.
+
+        Python               x = 1                   MAX = 1 (convención)           No hay constante real; typing.Final solo avisa a
+                                                                                    las herramientas.
+
+        Rust                 let mut x = 1;          let x = 1; / const X: u32 =    Inmutable por defecto.
+                                                    1;
+
+        CSS                  --color: white;        —                               Custom properties: variables de estilos, no de
+                                                                                    programa.
+
+        SQL                 Depende del motor       Depende del motor               Las variables procedurales no son iguales en todos
+                                                                                    los motores.
+
+
+
+Reglas para nombrar
+        • Elegí nombres claros: precioFinal mejor que x si representa el precio final.
+        • No empieces un identificador con un número ni uses palabras reservadas.
+        • JavaScript, TypeScript, Python y Rust distinguen mayúsculas: edad y Edad son nombres diferentes.
+        • Usá convenciones consistentes: camelCase en JS/TS, snake_case en Python y Rust, PascalCase para clases, tipos y
+          componentes.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                       15
+Tipos de datos comunes
+ Tipo                       Qué representa                                       Ejemplos
+
+ Entero                     Número sin parte decimal.                            12 , -4 , 0
+
+ Decimal                    Número con parte fraccionaria.                       3.14 , 0.5
+
+ Texto / string             Letras o símbolos tratados como texto.               'Hola' , "123"
+
+ Booleano                   Verdadero o falso.                                   true / false
+
+ Nulo                       Ausencia intencional.                                null (JS), None (Python)
+
+ Indefinido                 Valor no asignado o inexistente.                     undefined (JS)
+
+ Colección                  Varios valores agrupados.                            array, list, tuple, Vec
+
+ Objeto / registro          Datos con campos o propiedades.                      { nombre: "Ana" }
+
+
+
+Texto no es número
+  let precioTexto = "1500"; // texto por las comillas
+  let precioNumero = 1500; // número
+
+  console.log(precioTexto + 500);       // "1500500": concatena
+  console.log(precioNumero + 500); // 2000: suma
+
+
+Aunque se vean parecidos, "1500" y 1500 son distintos: uno es texto y el otro número. En JavaScript, el operador +
+concatena si interviene texto.
+
+
+Conversiones explícitas en JavaScript
+  Number("42");           // 42: texto a número
+  Number("42px");         // NaN: no es un número válido
+  String(42);             // "42": número a texto
+  Boolean(1);           // true: conversión a booleano
+  parseInt("42px", 10); // 42: lee el entero inicial en base 10
+  parseFloat("3.5");      // 3.5: lee decimal
+
+
+ NaN significa Not a Number: el resultado de una conversión numérica que falló. Se comprueba con Number.isNaN(valor) ,
+nunca con === NaN .
+
+
+null y undefined
+  let telefono;                      // existe, pero no tiene asignación
+  console.log(telefono);             // undefined
+
+  let segundoTelefono = null;        // ausencia intencional
+  console.log(segundoTelefono);      // null
+
+
+
+ undefined suele indicar que falta una asignación o propiedad. null suele representar una ausencia elegida
+intencionalmente. No son equivalentes.
+
+
+Constante no siempre significa objeto inmutable
+  const usuario = { nombre: "Ana" };
+  usuario.nombre = "Eva"; // permitido: cambia una propiedad
+  // usuario = {};        // error: reasignar la constante
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                       16

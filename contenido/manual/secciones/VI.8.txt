@@ -1,0 +1,135 @@
+VI.8 · Repaso de la Parte VI
+
+
+
+
+Tarjetas, checkpoint sin red y evidencias de la parte de plataforma.
+TA R J E TA S D E R E PA S O
+
+Tarjetas de la Parte VI
+
+         Pregunta                                                         Respuesta
+
+         Factor 3 de Twelve-Factor                                        La configuración va en variables de entorno, no en el código.
+
+         Para qué sirve .env.example                                      Lista los nombres de las variables sin sus valores.
+
+         Variables con prefijo NEXT_PUBLIC_                               Next.js las expone al navegador: nunca secretos.
+
+         Si se filtra una clave                                           Revocarla y rotarla de inmediato; borrar el commit no alcanza.
+
+                ^1.4.2 en package.json                                    Acepta versiones menores y parches por debajo de 2.0.0.
+
+                npm ci contra npm install                                  npm ci instala exactamente lo del lockfile y falla si no coincide.
+
+         Imagen contra contenedor                                         La imagen es la plantilla; el contenedor, la imagen en ejecución.
+
+         Construcción en varias etapas                                    Construir en una etapa y copiar solo lo necesario a una imagen final chica.
+
+         Por qué un usuario sin privilegios en Docker                     Para que el proceso no corra como root.
+
+                docker compose up -d                                      Levanta todos los servicios del archivo en segundo plano.
+
+         CI contra CD                                                     CI construye y prueba cada cambio; CD lo deja listo o lo despliega.
+
+                permissions en GitHub Actions                             Limita al mínimo lo que el flujo puede hacer.
+
+         Despliegue de preview                                            Una dirección propia para cada rama o pull request.
+
+         Expandir y contraer en migraciones                               Primero agregar lo nuevo compatible, después eliminar lo viejo.
+
+         Plan Hobby de Vercel                                             Para uso personal no comercial.
+
+         RLS                                                              Políticas de Postgres que limitan qué filas puede ver o modificar cada usuario.
+
+         Clave secreta de Supabase                                        Saltea RLS: solo en el servidor.
+
+                (select auth.uid()) en una política                       Se evalúa una vez por consulta y mejora el rendimiento.
+
+         Operador <=> de pgvector                                         Distancia coseno.
+
+         Logs, métricas y trazas                                          Qué pasó; cuánto y con qué tendencia; dónde se fue el tiempo.
+
+         SLI, SLO y SLA                                                   Lo que se mide, el objetivo interno y el compromiso contractual.
+
+         Caída mensual permitida con 99,9 %                               Unos 43 minutos.
+
+         Presupuesto de error agotado                                     Se prioriza la estabilidad sobre las funciones nuevas.
+
+         Idempotencia                                                     Procesar dos veces el mismo evento no duplica sus efectos.
+
+         Error Workflow en n8n                                            Un flujo global que se ejecuta cuando otro falla y avisa con el enlace a la
+                                                                          ejecución.
+
+
+                CHECKPOINT SIN RED
+                Checkpoint de la Parte VI
+                Sin internet ni IA, en 90 minutos:
+
+                 1. Escribí de memoria un Dockerfile en varias etapas para una aplicación Node.
+                 2. Escribí un flujo de GitHub Actions con lint, pruebas y build, con permisos mínimos.
+                 3. Escribí la tabla y las políticas RLS para «proyectos», donde cada usuario ve los suyos.
+                 4. Calculá el tiempo de caída mensual que permite un SLO de 99,95 %.
+                 5. Diseñá en papel un flujo de n8n que reciba un formulario, deduplique, guarde en una planilla y avise por correo, con
+                    manejo de errores e idempotencia.
+                 6. Completá T-25 (p. 232) para uno de tus proyectos.
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                                                                                               239
+  E V I D E N C I A PA R A E L P O R T F O L I O
+  Evidencias de la Parte VI
+        ☐ Un repositorio con Dockerfile, Compose e integración continua en verde
+        ☐ Un proyecto en Vercel con previews por pull request
+        ☐ Un backend en Supabase con RLS y pruebas de sus políticas
+        ☐ Monitoreo de errores y de disponibilidad en un proyecto propio
+        ☐ Tres automatizaciones de n8n documentadas con sus patrones de confiabilidad
+
+
+
+
+PARTE VI · DE LOCAL A PRODUCCIÓN · EDICIÓN 05                                           240
+
+
+
+
+PA RT E V I I
+
+
+
+
+AI engineering
+Construir con modelos de lenguaje de forma confiable: cómo funciona un LLM, contexto, tool calling,
+RAG, evals, agentes, MCP y A2A, desarrollo con agentes de código, seguridad OWASP, costos y la ruta
+de estudio externa AI Engineering from Scratch.
+
+
+
+     VII.1    Qué es AI engineering                                                                   242
+
+     VII.2    Modelos de lenguaje: lo esencial                                                        243
+
+     VII.3    Ingeniería de contexto y prompts                                                        245
+
+     VII.4    Herramientas y salida estructurada                                                      247
+
+     VII.5    RAG: recuperación aumentada                                                             249
+
+     VII.6    Evaluaciones                                                                            252
+
+     VII.7    Agentes                                                                                 254
+
+     VII.8    MCP: Model Context Protocol                                                             256
+
+     VII.9    Agentes de código                                                                       258
+
+     VII.10   Seguridad en sistemas con IA                                                            261
+
+     VII.11   Costos, latencia y límites                                                              263
+
+     VII.12   IA aplicada a productos y procesos                                                      265
+
+     VII.13   El curso AI Engineering from Scratch                                                    266
+
+     VII.14   Rutas de carrera en IA                                                                  271
+
+     VII.15   Repaso de la Parte VII                                                                  273

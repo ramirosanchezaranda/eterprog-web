@@ -1,0 +1,176 @@
+IV.15 · Repaso de la Parte IV
+
+
+
+
+Tarjetas, checkpoint sin red y evidencias de la parte de UI.
+TA R J E TA S D E R E PA S O
+
+Tarjetas de la Parte IV
+
+         Pregunta                                             Respuesta
+
+         Fases del doble diamante                             Descubrir, definir, desarrollar y entregar.
+
+         Ley de proximidad                                    Lo cercano se percibe como grupo; el espacio agrupa mejor que las líneas.
+
+         ¿Cómo se comprueba la jerarquía visual?              Entrecerrando los ojos o desenfocando una captura: lo que sigue visible es lo
+                                                              que la pantalla dice primero.
+
+         Regla de espaciado entre grupos                      El espacio dentro de un grupo es menor que el espacio entre grupos.
+
+         Columnas de grilla en móvil, tablet y escritorio     4, 8 y 12.
+
+         Container queries                                    Estilos según el ancho del contenedor, no de la ventana.
+
+         Tamaño mínimo de un objetivo táctil en WCAG 2.2 AA   24 × 24 px CSS (criterio 2.5.8).
+
+         Largo de línea recomendado                           De 45 a 75 caracteres; max-width: 65ch .
+
+         Interlineado del texto de cuerpo                     Entre 1,4 y 1,6.
+
+         ¿Por qué combinar rem y vw en clamp() ?              Para que el texto crezca con el zoom del navegador (criterio 1.4.4).
+
+         Números tabulares                                    font-variant-numeric: tabular-nums : dígitos de igual ancho para tablas y
+                                                              precios.
+
+         Ventaja de OKLCH                                     Su luminosidad es perceptual: escalas parejas y temas más fáciles de construir.
+
+         Contraste AA para texto normal y grande              4,5:1 y 3:1.
+
+         Contraste para componentes y foco                    3:1 (criterio 1.4.11).
+
+         Regla 60-30-10                                       Neutros, color estructural y acento.
+
+                light-dark()                                  Función CSS que elige un valor según el esquema claro u oscuro.
+
+         Botón con solo un ícono                              Necesita aria-label ; el SVG lleva aria-hidden="true" .
+
+                alt de una imagen decorativa                  Vacío: alt="" .
+
+         Primera heurística de Nielsen                        Visibilidad del estado del sistema.
+
+         Ley de Hick                                          Más opciones, más tiempo para decidir.
+
+         Ley de Jakob                                         La gente espera que tu producto funcione como los otros que usa.
+
+         Ley de Tesler                                        La complejidad no desaparece: que la absorba el sistema.
+
+         Umbral de Doherty                                    Responder en menos de unos 400 ms mantiene el ritmo de trabajo.
+
+         ¿Deshacer o confirmar?                               Para acciones reversibles, deshacer: protege sin interrumpir.
+
+         El texto de ejemplo como etiqueta                    Es un error: desaparece al escribir y falla en accesibilidad.
+
+         Fórmula de un mensaje de error                       Qué pasó y cómo seguir; el porqué, solo si ayuda.
+
+         1234567,89 en formato argentino                      1.234.567,89.
+
+         Participantes por ronda de prueba de usabilidad      Unos cinco por perfil; mejor varias rondas chicas.
+
+         Puntaje SUS promedio                                 Alrededor de 68 sobre 100.
+
+         POUR                                                 Perceptible, operable, comprensible y robusto.
+
+         Primera regla de uso de ARIA                         Si un elemento HTML nativo hace lo que necesitás, usá ese elemento.
+
+         Criterio 2.4.11                                      El elemento con foco no puede quedar tapado por encabezados fijos ni banners.
+
+         Criterio 3.3.8                                       No exigir pruebas cognitivas para autenticarse sin alternativa; permitir pegar y
+                                                              gestores de contraseñas.
+
+         Niveles de tokens                                    Primitivos, semánticos y de componente.
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                             186
+ Pregunta                                                    Respuesta
+
+ DTCG 2025.10                                                Primera versión estable del formato estándar de design tokens (octubre de
+                                                             2025).
+
+ Auto layout equivale a…                                     Flexbox (y Grid) en CSS.
+
+ Variables con modos en Figma                                Valores que cambian según el modo: tema claro u oscuro, o marca.
+
+ Lo esencial de un caso de estudio                           Problema, tu rol, decisiones con su porqué y resultado.
+
+
+  CHECKPOINT SIN RED
+
+  Checkpoint de la Parte IV
+  Sin internet ni IA, en 90 minutos:
+
+    1. Dibujá en papel una pantalla de inicio de sesión completa: jerarquía, error de credenciales, enlace de recuperación y
+       notas de accesibilidad.
+    2. Calculá una escala tipográfica de base 16 px y proporción 1,2: cinco pasos hacia arriba y uno hacia abajo.
+    3. Escribí, en voseo, cinco mensajes de error para un formulario de alta de cliente.
+    4. Hacé una evaluación heurística de la pantalla principal de una app que uses: cinco problemas con su heurística y su
+       severidad.
+    5. Definí diez tokens semánticos y su valor en tema claro y oscuro.
+    6. Escribí el plan de una prueba de usabilidad con tres tareas para una app de turnos médicos.
+    7. Listá los requisitos de accesibilidad de un diálogo modal: foco, teclado, nombre y cierre.
+
+
+   E V I D E N C I A PA R A E L P O R T F O L I O
+
+   Evidencias de la Parte IV
+         ☐ Tres casos de estudio con T-22 (p. 184): uno funcional, uno visual y uno de sistema
+         ☐ Paleta en OKLCH, tokens DTCG y salida de Style Dictionary en un repositorio
+         ☐ Biblioteca de Figma con variables, modos y diez componentes con ficha (T-20 (p. 183))
+         ☐ Informe de prueba de usabilidad con SUS (T-19 (p. 173))
+         ☐ Auditoría de accesibilidad de un sitio real, con recomendaciones priorizadas
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                        187
+
+
+
+
+PA RT E V
+
+
+
+
+Creative frontend
+y design engineering
+Interfaces con movimiento, carácter y rendimiento: principios de animación, CSS moderno, Web
+Animations, GSAP, Motion, SVG y Canvas, matemáticas, Three.js, shaders, WebGPU, assets 3D, Core
+Web Vitals y accesibilidad en sitios experimentales.
+
+
+
+        V.1    El rol creativo en frontend                                                        189
+
+        V.2    Principios de animación para interfaces                                            190
+
+        V.3    Sistema de motion                                                                  191
+
+        V.4    CSS moderno para interfaces creativas                                              193
+
+        V.5    Web Animations API                                                                 196
+
+        V.6    GSAP                                                                               197
+
+        V.7    Motion y Lenis                                                                     201
+
+        V.8    SVG y Canvas 2D                                                                    203
+
+        V.9    Matemática para creative coding                                                    205
+
+        V.10   Three.js                                                                           208
+
+        V.11   Shaders                                                                            211
+
+        V.12   WebGPU y React Three Fiber                                                         213
+
+        V.13   Assets 3D: de Blender a la web                                                     215
+
+        V.14   Rendimiento en experiencias creativas                                              217
+
+        V.15   Accesibilidad en experiencias creativas                                            219
+
+        V.16   Ecosistema creativo                                                                220
+
+        V.17   Repaso de la Parte V                                                               222

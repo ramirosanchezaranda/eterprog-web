@@ -1,0 +1,133 @@
+I.10 · Python para IA: entornos, NumPy y el
+
+
+
+
+puente a la Parte VII
+Reúne lo mínimo de Python que la ingeniería de IA da por sabido: entornos virtuales, NumPy, vectores y llamadas a
+APIs. La forma actual de manejar versiones, entornos y dependencias, con uv, está en I.11.
+
+
+Entorno virtual: un Python aislado por proyecto
+              uv init proyecto && cd proyecto     # crea el proyecto y su entorno
+              uv add numpy                        # instala y registra la dependencia
+              uv run python script.py             # ejecuta dentro del entorno
+
+              # Con las herramientas estándar de Python:
+              python3 -m venv .venv             # crea el entorno en la carpeta .venv
+              source .venv/bin/activate           # macOS y Linux (en Windows: .venv\Scripts\activate)
+              python -m pip install numpy         # instala solo dentro del entorno
+              deactivate                          # sale del entorno
+
+
+Un entorno virtual evita que las dependencias de un proyecto rompan otro. Cuando está activo, la terminal muestra (.venv) .
+Con uv no hace falta activarlo: uv run usa siempre el entorno del proyecto (I.11).
+
+
+NumPy: arrays, forma y operaciones vectorizadas
+              import numpy as np
+
+              v = np.array([1.0, 2.0, 3.0])         # vector, shape (3,)
+              M = np.array([[1, 0, 2],
+                            [0, 1, 1]])              # matriz, shape (2, 3)
+
+              v * 2          # [2. 4. 6.]     operación elemento a elemento
+              v + v          # [2. 4. 6.]
+              v @ v          # 14.0           producto punto: 1*1 + 2*2 + 3*3
+              M @ v          # [7. 5.]        matriz × vector
+              M.shape        # (2, 3)         filas, columnas
+              M.T.shape      # (3, 2)         traspuesta
+              v.mean(), v.sum(), v.max()
+
+
+ shape describe las dimensiones. @ es multiplicación matricial. Para que M @ v funcione, las columnas de M (3) deben
+coincidir con el largo de v (3). La mayoría de los errores del principio son de forma: leé siempre el shape antes de operar.
+
+
+El mismo cálculo, desde cero y con biblioteca
+              # Build It: sin bibliotecas
+              def matriz_por_vector(M, v):
+                  return [sum(fila[j] * v[j] for j in range(len(v))) for fila in M]
+
+              print(matriz_por_vector([[1, 0, 2], [0, 1, 1]], [1, 2, 3]))     # [7, 5]
+
+              # Use It: con NumPy
+              import numpy as np
+              print(np.array([[1, 0, 2], [0, 1, 1]]) @ np.array([1, 2, 3]))      # [7 5]
+
+
+Este es exactamente el método del curso: primero escribís la versión pequeña para entender qué pasa, después usás la
+biblioteca de producción. Una capa de una red neuronal es, en esencia, una matriz por un vector más un sesgo.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                             40
+Similitud coseno: la base de la búsqueda semántica
+  import numpy as np
+
+  def coseno(a, b):
+      return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))
+
+  perro = np.array([0.9, 0.1, 0.3])
+  gato    = np.array([0.8, 0.2, 0.35])
+  auto    = np.array([0.1, 0.9, 0.0])
+
+  coseno(perro, gato)           # cercano a 1: parecidos
+  coseno(perro, auto)           # más bajo: distintos
+
+
+
+Un embedding representa un texto como vector. Dos textos con significado parecido quedan con vectores que apuntan en
+direcciones parecidas. RAG y los buscadores semánticos se apoyan en esta operación.
+
+
+Llamar a una API de modelo: HTTP + JSON
+
+  import json, os, urllib.request
+
+  cuerpo = {"model": "nombre-del-modelo",
+                "messages": [{"role": "user", "content": "Hola"}]}
+
+  pedido = urllib.request.Request(
+      "https://api.ejemplo.com/v1/chat",                    # URL del proveedor
+         data=json.dumps(cuerpo).encode("utf-8"),
+         headers={"Content-Type": "application/json",
+                  "Authorization": f"Bearer {os.environ['API_KEY']}"},
+         method="POST",
+  )
+  with urllib.request.urlopen(pedido, timeout=30) as resp:
+         datos = json.loads(resp.read())
+
+
+
+El esquema es siempre el mismo: método POST , cuerpo JSON, cabecera con la clave y respuesta JSON. La URL, el nombre del
+modelo y la forma exacta del cuerpo dependen de cada proveedor: consultá su documentación. La clave sale de una variable
+de entorno, nunca del código.
+
+
+  Nunca subas una clave de API a un repositorio ni la pongas en código de frontend. Guardala en una variable de entorno
+  o en un archivo .env que esté en .gitignore.
+
+
+
+Mapa: de este manual a las lecciones del curso
+ Si dominás…                                               …estás listo para
+
+ I.9 a I.11 (Python, uv, NumPy)                            Fase 00 · lecciones 06 y 13; Fase 01 · lecciones 01–02.
+
+ JSON, HTTP y claves (I.5, I.10 e I.15)                    Fase 00 · lección 04 «APIs y claves»; Fase 11 · lección 03 «Resultados
+                                                           estructurados».
+
+ Git y terminal (I.15 e I.16)                              Fase 00 · lecciones 02 y 10.
+
+ TypeScript y validación con unknown (I.6)                 Fase 13 · lecciones 04–05 (salidas estructuradas y esquemas de
+                                                           herramientas).
+
+ Testing (I.15 e I.17)                                     Evaluación de modelos y graders de los proyectos (Fase 02 · 09; Fase 11 ·
+                                                           10).
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                     41

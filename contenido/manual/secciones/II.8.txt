@@ -1,0 +1,141 @@
+II.8 · Redacción de tickets y reportes de bug
+
+
+
+
+Un ticket es un mensaje para alguien que no estuvo ahí: un colega del turno siguiente, un especialista de L2 o vos
+mismo dentro de un mes. Escribirlo bien es la habilidad de soporte que más se nota y la que menos se enseña.
+
+
+Los cinco principios de un buen ticket                                  P
+
+
+        1. Un ticket, un problema. Si el usuario reporta dos cosas, son dos tickets vinculados.
+        2. Hechos antes que interpretaciones. «El sistema muestra Error 403 al abrir Compras» es un hecho; «El usuario no tiene
+           permisos» es una hipótesis. Escribí las dos, pero separadas.
+        3. Reproducible. Alguien que no habló con el usuario tiene que poder repetir el problema con tus pasos.
+        4. Completo, no largo. Toda la información necesaria, ordenada, y nada de relleno.
+        5. Sin datos sensibles. Nunca pegues contraseñas, tokens ni datos personales innecesarios. Si una captura los muestra,
+           tapalos.
+
+
+El título dice qué, dónde y a quién                                 T
+
+
+        Mal                                        Bien
+
+        No anda                                    Outlook no sincroniza el correo desde las 9:00 · usuario de Ventas
+
+        Error                                      Error 500 al guardar un pedido en el ERP · sucursal Morón
+
+        Urgente!!!                                 Caja 3 no imprime tickets fiscales · local Ramos Mejía
+
+        Problema con la VPN                        VPN conecta pero no abre recursos internos · 4 usuarios en casa
+
+
+                P L A N T I L L A T- 0 1
+                Ticket de incidente
+                §t-T-01§
+
+
+
+
+                           Campo                      Qué escribir
+
+                           Resumen                    Qué falla + dónde + a quién, en una línea
+
+                           Impacto                    Cuántas personas o procesos, qué tan crítico
+
+                           Urgencia                   Qué pasa si se resuelve en 1 h, en 1 día
+
+                           Pasos para reproducir      Numerados, desde un estado conocido
+
+                           Esperado vs. obtenido      Qué debería pasar y qué pasa (mensaje textual)
+
+                           Entorno                    Usuario, equipo, SO, navegador, versión de la app, red
+
+                           Evidencia                  Capturas, ID de request, extracto de log, hora con zona horaria
+
+                           Workaround                 Si existe y si se está usando
+
+                           Próximo paso               Qué sigue, quién lo hace y para cuándo
+
+
+
+
+Reportes de bug para desarrollo                                 T
+
+
+Cuando el caso llega a desarrollo (L3), el ticket se convierte en un reporte de bug. Desarrollo necesita lo mismo que L2 y algo
+más: severidad técnica, frecuencia y si es una regresión.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                              85
+  P L A N T I L L A T- 0 2
+  Reporte de bug para desarrollo
+  §t-T-02§
+
+
+
+
+             Campo                  Qué escribir
+
+             Título                 Comportamiento incorrecto + condición: «El total no incluye el descuento cuando se aplica un cupón y se
+                                    paga en cuotas»
+
+             Severidad              Bloqueante / crítica / mayor / menor / cosmética
+
+             Frecuencia             Siempre / intermitente (n de m intentos) / una vez
+
+             Regresión              ¿Funcionaba antes? ¿Desde qué versión o fecha falla?
+
+             Pasos                  Numerados, con los datos de prueba exactos
+
+             Esperado vs.           Con capturas o valores
+             obtenido
+
+             Entorno                Ambiente (producción, staging), versión, navegador, dispositivo
+
+             Evidencia técnica      ID de request, log, respuesta de la API, consulta SQL usada
+
+             Impacto en el          Quiénes y cuántos, ventas o procesos afectados
+             negocio
+
+             Tickets relacionados   Incidentes vinculados
+
+
+
+
+Notas internas, respuestas y tono                              T
+
+
+ • Nota interna: para el equipo. Es técnica, concreta y profesional. Imaginá que la va a leer el cliente, porque a veces pasa.
+ • Respuesta al usuario: clara, sin jerga, con próximo paso y tiempo estimado.
+ • Nota de cierre: qué se hizo, por qué funcionó y cómo evitar que vuelva a pasar. Es el insumo del artículo de conocimiento.
+
+ Situación                   Respuesta             Respuesta buena
+                             pobre
+
+ Hay que esperar             «Lo escalé.»          «Ya lo pasé al equipo de aplicaciones con todos los datos. Te escribo antes de las 15 con novedades,
+ a L2                                              aunque todavía no esté resuelto.»
+
+ Falta                       «Mandá más            «Para avanzar necesito dos cosas: una captura del mensaje completo y el número del pedido que
+ información                 datos.»               intentaste guardar.»
+
+ Se resolvió                 «Listo.»              «Restablecí tu acceso a Compras. Probá entrar y confirmame. Si en 3 días hábiles no tengo res-
+                                                   puesta, cierro el ticket.»
+
+
+     EJERCICIO
+
+     Reescribí cinco tickets malos
+     Tomá cinco tickets reales o inventados con títulos como «No anda», «Urgente» o «Error». Reescribilos con T-01,
+     inventando datos razonables donde falten, y marcá con otro color qué preguntas tendrías que hacerle al usuario para
+     completarlos de verdad.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                      86

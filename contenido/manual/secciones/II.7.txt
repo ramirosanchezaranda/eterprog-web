@@ -1,0 +1,144 @@
+II.7 · Otras herramientas de tickets
+
+
+
+
+Cada empresa usa su herramienta, pero todas resuelven los mismos problemas con nombres distintos. Si sabés
+traducir conceptos, aprendés cualquiera en un día.
+
+
+Tabla de equivalencias                                    T
+
+
+             REFERENCIA RÁPIDA
+
+             Equivalencias entre herramientas de ITSM
+
+                         Concepto        Jira Service             ServiceNow                   Zendesk                     Freshservice       GLPI
+                                         Management
+
+                         Caso            Elemento de trabajo      Incident (INC), Re-          Ticket                      Ticket             Ticket
+                                         (solicitud, incidente)   quest (REQ/RITM)
+
+                         Bandeja de      Cola                     Lista filtrada, grupo de     Vista                       Vista              Lista / bús-
+                         trabajo                                  asignación                                                                  queda
+                                                                                                                                              guardada
+
+                         Formulario de   Tipo de solicitud        Ítem de catálogo             Formulario de ticket        Ítem del catá-     Plantilla de
+                         pedido                                                                                            logo de            ticket
+                                                                                                                           servicios
+
+                         Equipo          Equipo / grupo           Grupo de asignación          Grupo                       Grupo              Grupo técnico
+                         resolutor
+
+                         Acuerdo de      SLA                      Definición de SLA            Política de SLA             Política de SLA    SLA / OLA
+                         tiempos
+
+                         Base de         Confluence               Knowledge (KB)               Guide (centro de ayuda)     Soluciones         Base de
+                         conocimiento                                                                                                         conocimiento
+
+                         Reglas          Automatización           Flow Designer / reglas       Triggers (eventos) y au-    Workflow           Reglas de
+                         automáticas                              de negocio                   tomatizaciones (tiempo)     automator          negocio
+
+                         Respuestas      Respuestas               Plantillas                   Macros                      Respuestas         Plantillas de
+                         guardadas       guardadas                                                                         predefinidas       seguimiento
+
+                         Inventario      Assets                   CMDB (CI)                    Integraciones               Activos            Inventario (con
+                                                                                                                                              GLPI Agent)
+
+                         Problema /      Tipos de trabajo         PRB / CHG con CAB            No nativo                   Problemas /        Problemas /
+                         cambio                                                                                            cambios            cambios
+
+
+
+
+Las herramientas que más vas a ver en Argentina                                                   H · 2026-12
+
+
+        Herramienta                         Qué es                             Dónde aparece                Cómo practicar
+
+        ServiceNow                          Plataforma ITSM corpora-           Bancos, multinacionales,     Instancia personal de desarrollo gratuita (PDI) en
+                                            tiva líder                         consultoras                  developer.servicenow.com
+
+        Jira Service                        ITSM de Atlassian                  Empresas de software,        Plan Free (este capítulo)
+        Management                                                             startups, consultoras
+
+        Zendesk                             Soporte a clientes, fuerte         SaaS, e-commerce             Prueba gratuita
+                                            en atención externa
+
+        Freshservice                        ITSM de Freshworks, para           Empresas medianas            Prueba gratuita
+                                            empresas medianas
+
+        GLPI                                ITSM e inventario de código        Sector público, pymes,       Instalación local con Docker
+                                            abierto                            universidades
+
+        InvGate Service                     ITSM de origen argentino           Empresas de la región        Demo y documentación pública
+        Management
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                                             83
+ Herramienta            Qué es                            Dónde aparece               Cómo practicar
+
+ ManageEngine Ser-      ITSM con inventario               Empresas medianas de la     Prueba gratuita
+ viceDesk Plus                                            región
+
+ Znuny (heredero de     Ticketing de código abierto       Equipos técnicos, sector    Instalación local
+ OTRS)                                                    público
+
+
+H · verificado 2026-12-04 · sitios oficiales de cada producto Las condiciones de prueba y de instancias gratuitas cambian
+seguido; confirmalas antes de planificar tu práctica.
+
+
+Vocabulario de ServiceNow                   H · 2026-12
+
+
+ServiceNow tiene su propio idioma y aparece mucho en consultoras. Lo mínimo:
+
+ Término                           Qué es
+
+ INC                               Incidente
+
+ REQ, RITM, SCTASK                 Solicitud, ítem solicitado y tarea de catálogo (un pedido puede tener varios ítems y cada ítem varias
+                                   tareas)
+
+ PRB                               Problema
+
+ CHG y CAB                         Cambio y comité asesor de cambios
+
+ Assignment group                  Grupo de asignación: el equipo responsable
+
+ CI y CMDB                         Elemento de configuración y la base que los registra con sus relaciones
+
+ KB                                Base de conocimiento
+
+ Service Portal / Employee         Portal de autoservicio
+ Center
+
+
+
+Cómo aprender cualquier herramienta en un día                               T
+
+
+ 1. Encontrá cómo se crea un caso desde el lado del usuario y desde el lado del agente.
+ 2. Encontrá la bandeja de trabajo y cómo se filtra.
+ 3. Seguí un caso por todos sus estados.
+ 4. Encontrá dónde se ven los SLA y qué los pausa.
+ 5. Encontrá la diferencia entre nota interna y respuesta pública.
+ 6. Encontrá la base de conocimiento y cómo se vincula un artículo a un caso.
+ 7. Encontrá cómo se escala y se reasigna.
+ 8. Encontrá un reporte o tablero estándar.
+ 9. Encontrá una regla automática existente y leela.
+10. Anotá en tu propia tabla de equivalencias los nombres que usa esta herramienta.
+
+  I D E A C L AV E
+  En una entrevista, «no usé ServiceNow, pero trabajé con JSM y sé que el grupo de asignación equivale a la cola de un
+  equipo y el RITM al ítem del pedido» vale más que mentir que lo usaste. Los conceptos se transfieren; los clics se
+  aprenden en una semana.
+
+
+
+
+PARTE II · SOPORTE TÉCNICO, ITSM Y JIRA · EDICIÓN 05                                                                                       84

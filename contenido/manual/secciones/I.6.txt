@@ -1,0 +1,198 @@
+I.6 · TypeScript: tipos, interfaces y generics
+
+
+
+
+TypeScript añade comprobación de tipos a JavaScript. Los tipos ayudan durante el desarrollo, pero desaparecen al
+generar JavaScript y no validan automáticamente datos externos en tiempo de ejecución.
+
+
+Anotaciones e inferencia
+              let nombre: string = "Ada";
+              let edad: number = 30;
+              let activo: boolean = true;
+
+              let ciudad = "Buenos Aires"; // inferencia: string
+              // ciudad = 10;              // error de tipos
+
+
+
+Los dos puntos introducen una anotación. nombre: string significa que nombre debe contener texto. La inferencia es
+cuando TypeScript deduce el tipo sin que lo escribas.
+
+
+Tipos principales
+        Tipo                                Qué representa
+
+              string                        Texto.
+
+              number                        Números.
+
+              boolean                        true o false .
+
+              bigint                        Enteros grandes.
+
+              symbol                        Símbolos únicos.
+
+              any                           Desactiva las comprobaciones para ese valor.
+
+              unknown                       Desconocido; obliga a validar antes de usar.
+
+              void                          Función sin retorno útil.
+
+              never                         Valor imposible: una función que nunca termina normalmente o un caso que no puede ocurrir.
+
+              null / undefined              Ausencia de valor.
+
+
+Preferí unknown antes que any . unknown obliga a comprobar el tipo; any permite operar sin seguridad y desactiva buena
+parte de la ayuda del compilador.
+
+
+Arrays, tuplas y objetos
+              let edades: number[] = [20, 30, 40];
+              let punto: [number, number] = [-34.6, -58.4];
+
+              type Usuario = {
+                   id: number;
+                   nombre: string;
+                   email?: string;          // ? = propiedad opcional
+                   readonly creado: Date;   // no permite reasignar la propiedad
+              };
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                       26
+Uniones y narrowing
+  type Estado = "pendiente" | "pagado" | "cancelado";
+
+  function imprimir(valor: string | number) {
+    if (typeof valor === "string") {
+        console.log(valor.toUpperCase());
+      } else {
+          console.log(valor.toFixed(2));
+      }
+  }
+
+
+
+ | significa unión (puede ser uno u otro tipo). typeof permite distinguir el tipo concreto. Narrowing significa reducir las
+posibilidades del tipo mediante comprobaciones.
+
+
+interface y type
+  interface Producto {
+      id: number;
+      nombre: string;
+      precio: number;
+  }
+
+  interface ProductoConStock extends Producto {
+      stock: number;
+  }
+
+  type ID = string | number;
+  type EstadoSimple = "activo" | "inactivo";
+
+
+interface y type pueden describir objetos. type también permite crear uniones, intersecciones y otros tipos compuestos.
+extends amplía una interfaz.
+
+
+Funciones tipadas
+  function sumar(a: number, b: number): number {
+      return a + b;
+  }
+
+  type Validador = (texto: string) => boolean;
+  const noVacio: Validador = texto => texto.length > 0;
+
+
+El tipo después de los paréntesis indica el valor de retorno. => boolean significa que la función devuelve un booleano.
+
+
+Generics
+  function identidad<T>(valor: T): T {
+    return valor;
+  }
+
+  const texto = identidad<string>("hola");
+  const numero = identidad(42); // T se infiere como number
+
+  function primero<T>(lista: T[]): T | undefined {
+      return lista[0];
+  }
+
+
+T es un parámetro de tipo. Permite reutilizar una función con distintos tipos sin perder la información del tipo concreto.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                            27
+Validar datos externos: unknown + type guard
+  type Respuesta = { texto: string; tokens: number };
+
+  function esRespuesta(dato: unknown): dato is Respuesta {
+    return (
+           typeof dato === "object" && dato !== null &&
+           typeof (dato as Respuesta).texto === "string" &&
+           typeof (dato as Respuesta).tokens === "number"
+      );
+  }
+
+  const crudo: unknown = JSON.parse(cuerpo);
+  if (esRespuesta(crudo)) {
+    console.log(crudo.texto); // acá TypeScript ya sabe el tipo
+  } else {
+      throw new Error("Respuesta con formato inesperado");
+  }
+
+
+
+dato is Respuesta es un type guard: si la función devuelve true , TypeScript estrecha el tipo. Es el patrón base para validar
+la salida JSON de un modelo de IA. En proyectos reales se usan bibliotecas de esquemas (por ejemplo Zod) que generan la
+validación y el tipo a la vez.
+
+
+Utility types
+ Tipo                                    Qué hace
+
+  Partial<T>                             Vuelve opcionales todas las propiedades.
+
+  Required<T>                            Vuelve obligatorias todas las propiedades.
+
+  Readonly<T>                            Marca propiedades como solo lectura.
+
+  Pick<T, K>                             Selecciona propiedades.
+
+  Omit<T, K>                             Excluye propiedades.
+
+  Record<K, T>                           Objeto con claves K y valores T.
+
+  Exclude<T, U>                          Quita de T los tipos incluidos en U.
+
+  Extract<T, U>                          Conserva de T los tipos incluidos en U.
+
+  NonNullable<T>                         Quita null y undefined .
+
+  ReturnType<T>                          Obtiene el tipo de retorno de una función.
+
+  Parameters<T>                          Obtiene los tipos de los parámetros.
+
+
+   H · verificado 2026-12-04 · npm · devblogs.microsoft.com TypeScript 7 es la reescritura nativa del compilador: compila varias
+  veces más rápido y el lenguaje no cambia. Las opciones de configuración más antiguas que la versión 6 marcó como obsoletas ya no
+  existen: si un proyecto viejo no compila, revisá primero el tsconfig.json .
+
+
+Configuración strict
+En tsconfig.json , strict activa un conjunto de comprobaciones estrictas. noImplicitAny evita any implícito;
+ strictNullChecks obliga a considerar null y undefined ; target define la versión de JavaScript emitida; module y
+ moduleResolution controlan módulos; outDir define la carpeta de salida.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                                 28

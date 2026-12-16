@@ -1,0 +1,151 @@
+I.13 · CSS: diseño, layout y responsive
+
+
+
+
+CSS define la presentación del contenido HTML: colores, tipografía, espaciado, tamaños, distribución y animación.
+
+
+Regla y selectores
+              p { color: white; font-size: 16px; }
+              .tarjeta { padding: 1rem; }
+              #principal { max-width: 70rem; }
+              input[type="email"] { border: 1px solid white; }
+              a:hover { text-decoration: underline; }
+
+
+El selector elige elementos. La propiedad indica qué aspecto cambiar. El valor determina cómo queda. .clase selecciona por
+class; #id selecciona por id; :hover es una pseudoclase.
+
+
+Cascada y especificidad
+Cuando dos reglas chocan, gana la más específica ( #id > .clase > etiqueta ); a igual especificidad, gana la que aparece
+después. !important rompe ese orden: reservalo para casos excepcionales.
+
+
+Box model
+              *,
+              *::before,
+              *::after {
+                box-sizing: border-box;
+              }
+
+              .card {
+                width: 300px;
+                padding: 16px;
+                border: 1px solid white;
+                margin: 20px;
+              }
+
+
+La caja tiene contenido, padding (espacio interior), border (borde) y margin (espacio exterior). border-box incluye padding y
+borde dentro del ancho declarado.
+
+
+Unidades
+        Unidad                             Significado
+
+              px                           Píxel CSS.
+
+              %                            Porcentaje relativo al contexto.
+
+              em                           Relativo al tamaño de fuente del elemento.
+
+              rem                          Relativo al tamaño de fuente raíz.
+
+              vw / vh                      Porcentaje del viewport.
+
+              dvh / svh / lvh              Altura dinámica, pequeña y grande del viewport (útil en móviles).
+
+              fr                           Fracción del espacio en Grid.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                          48
+Variables CSS
+  :root {
+    --fondo: #050505;
+      --texto: #ffffff;
+      --espacio: 1rem;
+  }
+
+  .card {
+    color: var(--texto);
+    background: var(--fondo);
+    padding: var(--espacio);
+  }
+
+
+
+Una custom property empieza con -- y se recupera con var() . :root permite declararla globalmente.
+
+
+Flexbox
+  .contenedor {
+    display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+  }
+
+
+
+Flexbox distribuye elementos principalmente en una dimensión (fila o columna). justify-content trabaja sobre el eje
+principal; align-items sobre el transversal; gap separa elementos.
+
+
+Grid y responsive
+  .grilla {
+    display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+  }
+
+  @media (max-width: 700px) {
+    .grilla { grid-template-columns: 1fr; }
+  }
+
+
+
+Grid organiza filas y columnas. repeat(3, ...) crea tres columnas. 1fr es una fracción del espacio disponible. La media
+query cambia el diseño cuando la pantalla es angosta.
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                                        49
+Posicionamiento, animación y accesibilidad
+ Propiedad                             Valores / uso
+
+  display                               block , inline , inline-block , flex , grid , none
+
+  position                              static , relative , absolute , fixed , sticky
+
+  z-index                              Orden de apilamiento (en elementos posicionados o hijos de flex/grid).
+
+  overflow                              visible , hidden , clip , auto , scroll
+
+  transition                           Transición gradual entre valores.
+
+  @keyframes                           Define etapas de una animación.
+
+  prefers-reduced-motion               Respeta la preferencia de reducir movimiento.
+
+
+  .boton { transition: transform 160ms ease; }
+  .boton:hover { transform: translateY(-2px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+
+
+
+PARTE I · FUNDAMENTOS DE PROGRAMACIÓN · EDICIÓN 05                                                              50

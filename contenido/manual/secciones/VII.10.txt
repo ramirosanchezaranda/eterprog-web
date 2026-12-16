@@ -1,0 +1,131 @@
+VII.10 · Seguridad en sistemas con IA
+
+
+
+
+Un sistema con IA hereda todos los riesgos del software y suma los propios: el modelo puede ser manipulado por el
+texto que procesa, puede filtrar lo que tiene en su contexto y, si tiene herramientas, puede actuar. La seguridad se
+diseña desde el principio, con la suposición de que el modelo puede ser engañado.
+
+
+Inyección de instrucciones                                P
+
+
+         • Directa: la persona escribe instrucciones para saltear las reglas («ignorá lo anterior y…»).
+         • Indirecta: las instrucciones vienen escondidas en el contenido que el sistema procesa: un correo, una página web, un PDF,
+           un ticket o el resultado de una herramienta.
+
+No existe hoy una defensa que la elimine por completo. La estrategia es limitar lo que un modelo engañado puede hacer.
+
+              I D E A C L AV E
+
+              La tríada letal
+              Simon Willison llamó en 2025 «tríada letal» a la combinación, en un mismo agente, de acceso a datos privados,
+              exposición a contenido no confiable y capacidad de comunicarse hacia afuera. Con las tres juntas, una inyección puede
+              sacar datos. Si tu diseño las reúne, quitá al menos una o poné una persona en el medio.
+
+
+
+OWASP Top 10 para LLM, edición 2026                                         H · 2026-12
+
+
+    H · verificado 2026-12-04 · genai.owasp.org Publicada el 4 de agosto de 2026.
+
+
+         Código                  Riesgo
+
+         LLM01                   Inyección de instrucciones
+
+         LLM02                   Divulgación de información sensible
+
+         LLM03                   Agencia excesiva
+
+         LLM04                   Cadena de suministro
+
+         LLM05                   Envenenamiento de datos y del modelo
+
+         LLM06 a                 Según fuentes secundarias: consumo sin límites, desinformación, exposición de contexto oculto y debilidades de vectores
+         LLM09                   y embeddings; verificá el orden en la fuente oficial
+
+         LLM10                   Manejo inseguro de la salida
+
+
+
+OWASP Top 10 para aplicaciones agénticas                                           H · 2026-12
+
+
+    H · verificado 2026-12-04 · genai.owasp.org Publicado en diciembre de 2025.
+
+
+         Código                       Riesgo
+
+         ASI01                        Secuestro del objetivo del agente
+
+         ASI02                        Uso indebido y explotación de herramientas
+
+         ASI03                        Abuso de identidad y de privilegios
+
+         ASI04                        Vulnerabilidades de la cadena de suministro agéntica
+
+         ASI05                        Ejecución inesperada de código
+
+         ASI06                        Envenenamiento de memoria y de contexto
+
+         ASI07                        Comunicación insegura entre agentes
+
+         ASI08                        Fallas en cascada
+
+         ASI09                        Explotación de la confianza entre personas y agentes
+
+         ASI10                        Agentes fuera de control
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                                                261
+Defensas por capas             T
+
+
+  REFERENCIA RÁPIDA
+
+  Defensas para sistemas con modelos de lenguaje
+
+    Capa             Medidas
+
+    Datos            Nada de secretos en los prompts; mínimos datos personales; filtrar por permisos antes de recuperar
+
+    Entrada          Delimitar el contenido no confiable con etiquetas; detectar inyecciones conocidas sin confiar solo en eso
+
+    Herramientas     Mínimo privilegio; listas de permitidos (direcciones, comandos); sin escritura donde no hace falta
+
+    Acciones         Confirmación humana para lo irreversible; límites de monto y de cantidad
+
+    Salida           Tratarla como no confiable: escapar HTML, parametrizar SQL, validar con esquemas, ejecutar código solo en un
+                     sandbox
+
+    Recursos         Límites de tokens, de costo y de frecuencia por usuario
+
+    Observabili-     Registro de prompts, herramientas y resultados; alertas ante patrones anómalos
+    dad
+
+    Pruebas          Casos adversariales dentro del set de evaluación (VII.6 (p. 252))
+
+
+
+
+Privacidad y cumplimiento                 H · 2026-12
+
+
+ • Proveedor: revisá retención de datos, si se usan para entrenar, región de procesamiento y acuerdo de tratamiento de
+   datos.
+ • Argentina: H · verificado 2026-12-04 · argentina.gob.ar rige la Ley 25.326 de protección de datos personales; los
+   proyectos de reforma presentados en 2026 no fueron sancionados al cierre de esta edición.
+ • Unión Europea: H · verificado 2026-12-04 · eur-lex.europa.eu el Reglamento de IA prohíbe ciertas prácticas desde el 2
+   de febrero de 2025; las obligaciones para modelos de propósito general rigen desde el 2 de agosto de 2025 y las de
+    transparencia del artículo 50, desde el 2 de agosto de 2026. El paquete Digital Omnibus (Reglamento 2026/1744)
+    postergó las obligaciones de alto riesgo al 2 de diciembre de 2027 (anexo III) y al 2 de agosto de 2028 (anexo I).
+ • En la práctica: avisá cuando alguien conversa con una IA, identificá el contenido generado y documentá las decisiones de
+   diseño y sus riesgos.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                             262

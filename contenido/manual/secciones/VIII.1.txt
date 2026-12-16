@@ -1,0 +1,105 @@
+VIII.1 · Plan de carrera
+
+
+
+
+Este manual cubre cuatro áreas que parecen distintas —soporte, análisis funcional, diseño y frontend creativo,
+inteligencia artificial— y que en realidad se potencian entre sí. Este capítulo propone recorrerlas por etapas, con
+evidencia en cada una, en lugar de estudiarlo todo a la vez.
+
+
+                        0–6 meses                                         6–18 meses                                  18–36 meses                                    3+ años
+
+
+
+                       Soporte L1                                     Soporte L2 + UI                               Design engineer                            AI product /
+                   Application support                                Web/UI junior                                Creative frontend                        solutions engineer
+
+                      Partes II · III · VIII                             Partes II · IV · VI                          Partes V · VI · VII                         Partes VII · VIII
+
+
+
+
+                                               Cada etapa deja evidencia verificable: tickets, artículos KCS, casos de UI, un Lab público, un agente con evals.
+
+
+
+
+Por qué estas áreas se combinan                                                   P
+
+
+         • Soporte enseña a diagnosticar, a comunicarse con personas que tienen un problema y a trabajar con tickets, procesos y
+           herramientas como Jira.
+         • Análisis funcional enseña a entender un negocio y a convertir necesidades en requisitos verificables.
+         • UI y frontend creativo enseñan a construir interfaces claras y memorables.
+         • AI engineering multiplica todo lo anterior: casi todos los productos con IA necesitan a alguien que entienda al usuario, al
+                   negocio y a la tecnología.
+
+Ese perfil combinado es escaso. Un recorrido conocido en la industria va de soporte a application support y de ahí a roles de
+solutions o forward-deployed engineering, donde se resuelven problemas reales de clientes con tecnología.
+
+
+Etapas                        T
+
+
+         Etapa                     Rol objetivo                                                      Partes del             Evidencia para avanzar
+                                                                                                     manual
+
+         0 a 6 meses               Soporte L1, application support o soporte funcio-                 II, III y VIII         Laboratorio de JSM, cinco artículos KCS, scripts, in-
+                                   nal, trainee o junior                                                                    glés técnico B1 o más
+
+         6 a 18                    Soporte L2 con foco web, o web y UI junior                        II, IV y VI            Postman y SQL, casos de UI, despliegues propios
+         meses
+
+         18 a 36                   Design engineer o creative frontend                               V, VI y VII            Laboratorio de piezas, sitio con motion,
+         meses                                                                                                              componentes
+
+         Más de 3                  AI product engineer, solutions o forward-                         VII y VIII             Agente de triage, casos con clientes
+         años                      deployed
+
+
+El plan es un mapa, no una vía de tren: si aparece primero una oportunidad de frontend o de IA, se toma y se ajustan las etapas.
+
+
+Plan de 90 días                                  T
+
+
+         Sema-                Foco                                                                   Resultado
+         nas
+
+         1a4                  Fundamentos del rol objetivo y la primera pieza de                     Pieza publicada; CV y LinkedIn actualizados
+                              evidencia
+
+         5a8                  Segunda pieza de evidencia y postulaciones                             De 10 a 20 postulaciones adaptadas; dos conversaciones con personas
+                              semanales                                                              del rubro
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                                                                                     276
+ Sema-      Foco                                               Resultado
+ nas
+
+ 9 a 12     Entrevistas, práctica y ajustes                    Historias STAR listas; lecciones aprendidas de cada proceso
+
+
+Un ritmo realista con trabajo y familia: unas diez horas por semana. Por ejemplo, cuatro de estudio activo con el manual y sus
+tarjetas, tres de proyecto, dos de postulaciones y contactos, y una de inglés. Sostener diez horas durante doce semanas rinde
+más que treinta horas durante dos.
+
+
+Revisión trimestral            T
+
+
+Una vez por trimestre, respondé por escrito:
+
+ 1. ¿Qué evidencia nueva tengo y dónde está publicada?
+ 2. ¿Qué aprendí que ya uso, y qué estudié que no usé?
+ 3. ¿Qué avisos me interesaron y qué le faltaba a mi perfil para ellos?
+ 4. ¿Qué dejo de estudiar?
+ 5. ¿Qué cambió en las herramientas y versiones del Apéndice D (D (p. 331))?
+
+
+
+
+PARTE VIII · CARRERA · EDICIÓN 05                                                                                            277

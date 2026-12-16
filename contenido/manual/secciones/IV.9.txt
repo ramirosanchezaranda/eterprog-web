@@ -1,0 +1,127 @@
+IV.9 · Escritura para interfaces
+
+
+
+
+Los textos son parte del diseño: un botón con el verbo correcto ahorra un tutorial, y un buen mensaje de error
+convierte una frustración en un paso más. En español hay además una decisión de voz que conviene tomar a
+conciencia: vos, tú o usted.
+
+
+Voz y tono                 P
+
+
+La voz es la personalidad constante del producto (cercana, experta, sobria). El tono se adapta a cada situación: no se escribe
+igual un mensaje de bienvenida que un error en un pago o un aviso legal.
+
+
+Vos, tú o usted                    T
+
+
+         Opción                        Cuándo                                                              Ejemplo
+
+         Vos                           Productos para Argentina y Uruguay con tono cercano                 «Ingresá tu correo», «Elegí un plan»
+
+         Tú                            Productos para varios países con tono cercano                       «Ingresa tu correo», «Elige un plan»
+
+         Usted                         Contextos formales: bancos, salud, Estado                           «Ingrese su correo»
+
+         Infinitivo o sustantivo       Botones y etiquetas neutras                                         «Guardar cambios», «Continuar»
+
+
+Una vez elegida, la forma se aplica en todo el producto: pantallas, correos, notificaciones y errores. En voseo, cuidá las tildes
+del imperativo: ingresá, elegí, tocá, revisá.
+
+
+Botones y acciones                         P
+
+
+        • Verbo y objeto: «Guardar cambios», «Crear cuenta», «Eliminar 3 archivos».
+        • En confirmaciones, evitá «Aceptar» y «Cancelar»: usá «Eliminar proyecto» y «Conservar».
+        • La misma acción se llama siempre igual.
+        • Dejá margen para traducciones: otros idiomas pueden ocupar un 30 % más.
+
+
+Mensajes de error                      T
+
+
+La fórmula: qué pasó + cómo seguir, y el porqué solo si ayuda. Sin culpar, sin jerga y sin humor en errores graves.
+
+         En lugar de                   Escribí
+
+         Error de validación           El CUIT tiene 10 números. Revisá que estén los 11.
+
+         La operación falló            No pudimos guardar porque se cortó la conexión. Tus datos siguen acá: probá de nuevo.
+
+         Contraseña inválida           La contraseña necesita al menos 15 caracteres.
+
+         Acceso denegado               No tenés permiso para ver esta página. Pedíselo a quien administra tu equipo.
+
+         Error 500                     Algo falló de nuestro lado y ya nos avisaron. Probá en unos minutos. Código: 7F3C2A9E
+
+
+
+Estados vacíos, confirmaciones y cargas                                T
+
+
+        • Vacío: qué es este lugar, por qué está vacío y cuál es la primera acción. «Todavía no tenés pedidos. Cuando registres uno, lo
+          vas a ver acá.» [Crear pedido]
+        • Éxito: el resultado concreto. «Pedido 4821 creado.»
+        • Carga larga: qué está pasando y cuánto falta.
+        • Acción destructiva: el objeto y la consecuencia. «¿Eliminar el proyecto Rediseño 2026? Se borran 14 archivos y no se
+          puede deshacer.»
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                                 170
+Formatos para Argentina                 P
+
+
+  REFERENCIA RÁPIDA
+
+  Formatos de datos en español de Argentina
+
+    Dato          Formato                                                            Ejemplo
+
+    Números       Punto para miles, coma decimal                                     1.234.567,89
+
+    Moneda        Signo antes del número; aclarar la moneda si hay ambigüedad        $ 12.500,00 · US$ 150
+
+    Fecha         Día, mes y año                                                     04/12/2026 · 4 de diciembre de 2026
+
+    Hora          Formato de 24 horas                                                17:05
+
+    Teléfono      Código de área y número                                            11 4123-4567 · +54 9 11 4123-4567
+
+
+
+No armes estos formatos a mano en el código: usá las APIs de internacionalización.
+
+  new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(12500);
+  // "$ 12.500,00"
+  new Intl.DateTimeFormat('es-AR', { dateStyle: 'long' }).format(new Date(2026, 11, 4));
+  // "4 de diciembre de 2026"
+
+
+
+
+Claridad e inclusión           P
+
+
+ • Frases cortas, una idea por oración, sin siglas sin explicar.
+ • Enlaces que dicen adónde llevan («Ver el reglamento», no «hacé clic acá»).
+ • Para no asumir el género de quien lee, muchas guías recomiendan reformular con sustantivos colectivos o dirigirse en
+   segunda persona («Al registrarte…»); el criterio de estilo lo define cada marca.
+
+   CON IA
+
+   Microcopy con IA
+   Pedí varias opciones con restricciones concretas: «cinco variantes de este error, voseo, máximo 70 caracteres, sin
+   culpar». Después elegí y ajustá contra la guía de voz del producto. Revisá siempre que la IA respete la forma elegida:
+   suele mezclar vos y tú.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                           171

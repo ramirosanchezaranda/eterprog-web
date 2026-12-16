@@ -1,0 +1,87 @@
+V.13 · Assets 3D: de Blender a la web
+
+
+
+
+En la web, cada megabyte cuenta. Un modelo que en Blender pesa cientos de megas tiene que llegar al navegador en
+uno o dos sin perder lo que importa visualmente. Este capítulo cubre el camino de Blender a un glTF optimizado.
+
+
+glTF, el formato de la web                        P
+
+
+glTF 2.0 (del consorcio Khronos) es el estándar para transmitir 3D: mallas, materiales PBR, texturas, animaciones, esqueletos
+y cámaras. Viene en dos variantes: .gltf (JSON con archivos aparte) y .glb (un único archivo binario, la opción habitual en
+la web). Sus extensiones agregan compresión de geometría (Draco, Meshopt), texturas comprimidas para la GPU (KTX2) y
+materiales avanzados (transmisión, barniz, brillo).
+
+
+Exportar desde Blender                        T
+
+
+        1. Escala real: una unidad, un metro. Aplicá las transformaciones (Ctrl+A → All Transforms).
+        2. Origen de cada objeto en un punto lógico, como su base.
+        3. Normales correctas: activá Face Orientation y corregí las caras invertidas.
+        4. Materiales con Principled BSDF, el nodo que el exportador entiende, y texturas en nodos de imagen simples.
+        5. Lo que glTF no soporta (nodos procedurales, iluminación compleja) se hornea en texturas.
+        6. Reducí polígonos donde no se nota (Decimate) y horneá el detalle de la versión de alta resolución en mapas de normales.
+        7. Animaciones como acciones con nombre.
+        8. File → Export → glTF 2.0, formato .glb , solo lo seleccionado y con Y hacia arriba (la opción por defecto).
+
+
+Optimizar con glTF Transform                             T
+
+
+   H · verificado 2026-12-04 · npm · gltf-transform.dev @gltf-transform/cli 4.5.
+
+
+                npx @gltf-transform/cli inspect modelo.glb
+                npx @gltf-transform/cli optimize modelo.glb modelo-opt.glb --compress meshopt --texture-compress webp
+
+
+   inspect muestra mallas, texturas, tamaños y extensiones; optimize elimina duplicados y datos sin uso, suelda vértices,
+comprime la geometría ( draco o meshopt ) y las texturas ( webp , avif o ktx2 ; esta última requiere tener instaladas las
+herramientas de KTX). Comparar el peso antes y después es una evidencia de portfolio excelente.
+
+                I D E A C L AV E
+
+                La memoria de las texturas
+                El peso del archivo no es la memoria que ocupa una textura en la GPU. Una imagen de 2048 × 2048 en RGBA ocupa
+                unos 16 MB al descomprimirse (más un tercio adicional con mipmaps), aunque el archivo sea un JPEG de 300 KB.
+                KTX2 mantiene la textura comprimida también en la GPU: en móviles es la diferencia entre una escena que anda y una
+                que se cierra.
+
+
+                REFERENCIA RÁPIDA
+
+                Presupuestos orientativos para una escena web
+
+                  Elemento                        Referencia
+
+                  Peso total                      De 1 a 5 MB; menos en móvil
+
+                  Triángulos                      Cientos de miles en escritorio; bastante menos en móvil
+
+                  Texturas                        1024 a 2048 px, potencias de dos, KTX2 cuando se pueda
+
+                  Llamadas de dibujo              Menos de 100 a 200 por cuadro
+
+                  Materiales                      Pocos y compartidos
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                             215
+Otras herramientas de assets               H · 2026-12
+
+
+H · verificado 2026-12-04 · npm y sitios oficiales Spline diseña escenas 3D en el navegador y las exporta a la web con su
+
+runtime. Rive crea animaciones vectoriales interactivas con máquinas de estado (runtime @rive-app/canvas 2.57). Lottie lleva
+animaciones de After Effects a la web como JSON, o como .lottie comprimido con el reproductor @lottiefiles/dotlottie-
+web 0.83. model-viewer, de Google, es un componente web para mostrar modelos con realidad aumentada en pocas líneas.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                 216

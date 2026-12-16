@@ -1,0 +1,99 @@
+V.16 · Ecosistema creativo
+
+
+
+
+El desarrollo creativo tiene sus propias vitrinas, referencias y herramientas. Conocerlas te ayuda a encontrar
+inspiración, estudiar técnicas y, sobre todo, mostrar tu trabajo donde lo ven quienes contratan.
+
+
+Vitrinas y aprendizaje                                H · 2026-12
+
+
+   H · verificado 2026-12-04 · sitios oficiales
+
+
+         Recurso                                                                       Para qué
+
+         Awwwards, The FWA, CSS Design Awards                                          Premios y vitrinas de sitios destacados
+
+         Codrops                                                                       Tutoriales y demos de efectos con código
+
+         CodePen y Shadertoy                                                           Estudiar código ajeno (respetando sus licencias)
+
+         Three.js Journey                                                              Curso pago de referencia sobre Three.js
+
+         The Book of Shaders                                                           Introducción gratuita a los shaders
+
+         Documentación y ejemplos de Three.js y GSAP                                   La fuente más confiable y actualizada
+
+
+
+Herramientas complementarias                                        H · 2026-12
+
+
+         Herramienta                                                 Para qué
+
+         Blender                                                     Modelado, texturizado, animación y render 3D, libre
+
+         Spline                                                      3D colaborativo en el navegador, exportable a la web
+
+         Rive                                                        Animación interactiva con máquinas de estado
+
+         Lottie                                                      Animaciones de After Effects para web y apps
+
+         Figma Motion                                                Animación con línea de tiempo dentro de Figma (IV.13 (p. 182))
+
+         After Effects, Cinema 4D, Houdini                           Producción profesional, pagas
+
+
+
+Mostrar tu trabajo                                T
+
+
+        • Videos cortos, de 10 a 20 segundos y en bucle, de cada experimento.
+        • Una página del laboratorio con las demos funcionando.
+        • El código en GitHub cuando se pueda.
+        • Un desglose técnico escrito: cómo lo hiciste, qué decisiones tomaste y qué rendimiento logra. Es lo que más valoran los
+                          equipos técnicos al contratar.
+        • Postulaciones a premios solo con proyectos terminados y cuidados: cuestan dinero y tiempo.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                  220
+  P L A N T I L L A T- 2 4
+  Ficha de pieza del laboratorio
+  §t-T-24§
+
+
+
+
+             Campo                  Qué escribir
+
+             Nombre y fecha         Cómo se llama y cuándo la hiciste
+
+             Idea                   Qué querías explorar, en una línea
+
+             Referencias            Inspiración, con crédito
+
+             Técnica                Librerías, shaders y matemática usadas
+
+             Cómo funciona          El algoritmo o la escena, en tres a cinco pasos
+
+             Decisiones de diseño   Color, ritmo, interacción
+
+             Rendimiento            Cuadros por segundo en escritorio y en un celular de gama media; peso total
+
+             Accesibilidad          Movimiento reducido, alternativa, teclado
+
+             Aprendizajes           Lo que te llevás
+
+             Próximo paso           Variación o mejora posible
+
+             Enlaces                Demo, código y video
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                          221

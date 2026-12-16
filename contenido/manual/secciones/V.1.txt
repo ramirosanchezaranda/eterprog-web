@@ -1,0 +1,72 @@
+V.1 · El rol creativo en frontend
+
+
+
+
+El creative developer (o creative frontend) construye experiencias web donde el movimiento, la interacción y a veces
+el 3D son parte del mensaje: lanzamientos de producto, sitios de marca, portfolios, experiencias inmersivas y
+visualizaciones. Es un nicho exigente que combina criterio de diseño, matemática aplicada y una atención obsesiva al
+rendimiento.
+
+
+Dónde trabaja                       P
+
+
+         Contexto                                     Trabajo típico
+
+         Estudios y agencias digitales                Sitios de marca y campañas con mucho motion
+
+         Equipos de producto                          Microinteracciones, onboarding, visualizaciones, componentes animados
+
+         Freelance                                    Landings, portfolios y experiencias de lanzamiento
+
+         Juegos, medios y comercio                    Experiencias WebGL, configuradores de producto en 3D
+
+
+
+El espectro de habilidades                           P
+
+
+         Área                    Nivel inicial                                    Nivel avanzado
+
+         Diseño                  Jerarquía, tipografía, ritmo                     Dirección de arte, relato con movimiento
+
+         Animación               Transiciones CSS, duración y curvas              Coreografía, física, líneas de tiempo complejas
+
+         Código                  DOM, CSS moderno, JavaScript                     GSAP avanzado, canvas, WebGL y WebGPU, shaders
+
+         Matemática              Interpolación, mapeo de rangos                   Vectores, matrices, ruido, campos de distancia
+
+         3D                      Escenas simples, modelos glTF                    Materiales, iluminación, postprocesado, optimización
+
+         Rendimiento             Animar transform y opacity                       Presupuestos por cuadro y perfilado de GPU
+
+         Accesibilidad           Movimiento reducido                              Experiencias alternativas completas
+
+
+
+El principio rector                      P
+
+
+El movimiento tiene que orientar, explicar, responder o expresar. Si no cumple ninguna de esas funciones, distrae. Y lo
+creativo no excusa lo roto: rendimiento, accesibilidad y posicionamiento en buscadores siguen siendo requisitos en un sitio de
+premio.
+
+
+Un recorrido posible                         T
+
+
+Frontend con buen ojo → microinteracciones y motion en producto → sitios de marca con GSAP → WebGL con Three.js →
+shaders y dirección técnica creativa. La progresión completa de carrera está en VIII.1 (p. 276).
+
+              I D E A C L AV E
+
+              Un laboratorio personal
+              Las carreras creativas se construyen con piezas chicas y frecuentes. Un experimento por semana, documentado con T-
+              24 (p. 221), vale más que un proyecto enorme que nunca se termina. El laboratorio es tu cuaderno de bocetos público y
+              tu mejor evidencia.
+
+
+
+
+PARTE V · CREATIVE FRONTEND · EDICIÓN 05                                                                                                 189

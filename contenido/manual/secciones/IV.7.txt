@@ -1,0 +1,113 @@
+IV.7 · UX: heurísticas y leyes
+
+
+
+
+La usabilidad tiene décadas de investigación detrás. Las diez heurísticas de Nielsen y un puñado de leyes de UX
+permiten evaluar una interfaz en minutos y explicar por qué algo no funciona sin recurrir al gusto personal.
+
+
+Las diez heurísticas de Nielsen                        P
+
+
+          REFERENCIA RÁPIDA
+
+          Heurísticas de usabilidad (Jakob Nielsen, 1994)
+
+           N.º   Heurística                       Pregunta de control                          Ejemplo de violación
+
+           1     Visibilidad del estado del       ¿La persona sabe qué está pasando?           Un botón que no da ninguna señal al hacer clic
+                 sistema
+
+           2     Relación con el mundo real       ¿Habla el idioma de quien lo usa?            «Error 0x80070057»
+
+           3     Control y libertad               ¿Se puede deshacer y salir?                  Un asistente sin «Atrás»
+
+           4     Consistencia y estándares        ¿Lo mismo se ve y funciona igual en todas    Dos íconos distintos para guardar
+                                                  partes?
+
+           5     Prevención de errores            ¿El diseño evita el error antes de que       Una fecha como texto libre
+                                                  ocurra?
+
+           6     Reconocer antes que              ¿Está a la vista lo que hace falta?          Pedir un código que se mostró en otra
+                 recordar                                                                      pantalla
+
+           7     Flexibilidad y eficiencia        ¿Hay atajos para quien lo usa mucho?         Ningún atajo de teclado en una herramienta
+                                                                                               diaria
+
+           8     Estética y minimalismo           ¿Sobra información?                          Diez acciones con el mismo peso visual
+
+           9     Ayuda ante los errores           ¿El error dice qué pasó y cómo seguir?       «Datos inválidos», sin decir cuál
+
+           10    Ayuda y documentación            ¿Hay ayuda en contexto cuando se necesita?   La ayuda está solo en un PDF externo
+
+
+
+
+Evaluación heurística                         T
+
+
+         1. De tres a cinco evaluadores revisan la interfaz por separado, recorriendo las tareas clave.
+         2. Cada problema se registra con la heurística que viola, la pantalla, una captura y su severidad: 0 (no es un problema), 1
+            (cosmético), 2 (menor), 3 (mayor) o 4 (catastrófico).
+         3. Se consolidan los hallazgos, se eliminan duplicados y se priorizan por severidad y frecuencia.
+
+Es rápida y barata, pero no reemplaza probar con personas reales (IV.10 (p. 172)).
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                               166
+Leyes de UX         P
+
+
+  REFERENCIA RÁPIDA
+
+  Leyes de UX más útiles
+
+    Ley                 Enunciado                                           Aplicación
+
+    Fitts               El tiempo para alcanzar un objetivo depende de su   Acciones frecuentes grandes y cerca de donde está la
+                        distancia y su tamaño                               mano o el cursor
+
+    Hick                Más opciones, más tiempo para decidir               Pocas opciones visibles; destacar la recomendada
+
+    Jakob               La gente pasa la mayor parte del tiempo en otros    Seguir las convenciones conocidas
+                        sitios
+
+    Miller              La memoria de trabajo es limitada                   Agrupar información en bloques (no es una regla de
+                                                                            «siete ítems por menú»)
+
+    Tesler              La complejidad no desaparece: alguien la absorbe    Que la absorba el sistema, no la persona
+
+    Umbral de           Las respuestas en menos de unos 400 ms mantienen    Respuesta optimista, esqueletos de carga
+    Doherty             el ritmo de trabajo
+
+    Pico y final        Se recuerda el momento más intenso y el final       Cuidar el cierre de cada flujo
+
+    Estética y          Lo atractivo se percibe más fácil de usar           Pulir la estética sin tapar problemas reales
+    usabilidad
+
+    Zeigarnik           Se recuerdan las tareas incompletas                 Barras de progreso, listas por completar
+
+    Von Restorff        Lo distinto se recuerda                             Una sola acción principal destacada
+
+    Postel              Aceptar con flexibilidad, entregar con precisión    Aceptar teléfonos con o sin guiones y normalizarlos
+
+
+
+
+Modelos mentales y carga cognitiva                       P
+
+
+ • Modelo mental: lo que la persona cree que va a pasar. Diseñá a favor del modelo que ya tiene; si necesitás uno nuevo,
+    enseñalo con cuidado.
+ • Carga cognitiva: parte es propia de la tarea y parte la agrega el diseño (ruido, decisiones innecesarias). Tu trabajo es
+    eliminar la segunda.
+ • Revelación progresiva: mostrar lo básico y dejar lo avanzado a un clic.
+ • Valores por defecto inteligentes: la mayoría de la gente nunca cambia un valor por defecto, así que elegilo bien.
+
+
+
+
+PARTE IV · UI DESIGN · EDICIÓN 05                                                                                                  167

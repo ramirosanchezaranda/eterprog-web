@@ -1,0 +1,102 @@
+0.5 · Historial del manual
+
+
+
+
+Cada edición corrige, actualiza y amplía la anterior. Este historial sirve para saber qué cambió y qué conviene volver a
+leer.
+
+        Edi-           Fecha               Cambios principales
+        ción
+
+        01 a           Anteriores          Programming Cheatsheet: fundamentos de programación en varios lenguajes
+        03
+
+        —              Anterior            Guía de estudio de AI Engineering from Scratch, como documento independiente
+
+        04             Diciembre de        Fusión de ambos documentos y actualización con el currículo de aiengineeringfromscratch.com
+                       2026
+
+        05             4 de diciembre de   Tech Career Manual: ocho partes, etiquetas P, T y H con sellos de verificación, 37 plantillas, Cuaderno, tar-
+                       2026                jetas y versión imprimible
+
+
+
+Qué cambió en la Edición 05                           T
+
+
+        • Nuevas partes: soporte técnico e ITSM con Jira, análisis funcional, UI design, frontend creativo, plataforma y carrera
+          profesional.
+        • Parte I actualizada: React 19 y Next.js 16, Python moderno con uv, Git en equipo y testing actual, con correcciones de la
+          edición anterior.
+        • Parte VII reescrita: contexto, herramientas, RAG, evaluaciones, agentes, MCP, agentes de código, seguridad y costos; el
+          curso externo pasó a ser un capítulo de resumen y rutas.
+        • Reorganización: Rust pasó al Apéndice E y el índice completo de 542 lecciones del curso externo se reemplazó por sus
+          fases, rutas y proyectos.
+        • Para durar: etiquetas de vigencia, sellos con fecha y fuente, y un procedimiento semestral de actualización en el Apéndice
+          D.
+
+
+Cómo mantenerlo vivo                          T
+
+
+Cada seis meses, seguí el procedimiento del Apéndice D. Mientras tanto, sumá tus propias tarjetas, anotá en los márgenes de
+la versión imprimible lo que cambió en tu trabajo y marcá las secciones que ya no te sirven: un manual de carrera es un
+documento personal.
+
+
+
+
+PARTE 0 · CÓMO USAR ESTE MANUAL · EDICIÓN 05                                                                                                               12
+
+
+
+
+PA RT E I
+
+
+
+
+Fundamentos de
+programación
+La base que se usa en todas las demás partes: variables, control de flujo, funciones, JavaScript,
+TypeScript, React y Next.js, Python, HTML, CSS, SQL, Git, testing y HTTP. Corregido y actualizado a
+las versiones de diciembre de 2026.
+
+
+
+        I.1    Fundamentos de programación                                                            14
+
+        I.2    Variables, tipos de datos y conversiones                                               15
+
+        I.3    Operadores, condiciones y bucles                                                       17
+
+        I.4    JavaScript: lenguaje y funciones                                                       20
+
+        I.5    JavaScript: arrays, módulos, errores, asincronía y navegador                           23
+
+        I.6    TypeScript: tipos, interfaces y generics                                               26
+
+        I.7    React: componentes, JSX, estado y hooks                                                29
+
+        I.8    React 19 y Next.js 16                                                                  32
+
+        I.9    Python: sintaxis, colecciones y funciones                                              36
+
+        I.10   Python para IA: entornos, NumPy y el puente a la Parte VII                             40
+
+        I.11   Python moderno: uv, tipos, Pydantic y FastAPI                                          42
+
+        I.12   HTML: estructura y accesibilidad                                                       46
+
+        I.13   CSS: diseño, layout y responsive                                                       48
+
+        I.14   SQL: consultas, relaciones y transacciones                                             51
+
+        I.15   Git, terminal, testing, HTTP y seguridad                                               53
+
+        I.16   Git en equipo                                                                          56
+
+        I.17   Testing moderno                                                                        58
+
+        I.18   Comparación, glosario y checklist                                                      61

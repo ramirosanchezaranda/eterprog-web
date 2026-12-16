@@ -1,0 +1,138 @@
+VII.4 · Herramientas y salida estructurada
+
+
+
+
+El uso de herramientas (tool use o function calling) le permite al modelo pedir que tu código ejecute una función —
+consultar una base, llamar a una API, hacer un cálculo— y usar el resultado. Es la base de los agentes y de cualquier
+integración seria.
+
+
+El ciclo                 P
+
+
+        1. Le pasás al modelo la lista de herramientas: nombre, descripción y esquema JSON de los parámetros.
+        2. El modelo decide si usar alguna y responde con un pedido de uso ( tool_use ) y sus argumentos.
+        3. Tu código ejecuta la función: el modelo nunca ejecuta nada por su cuenta.
+        4. Le devolvés el resultado ( tool_result ) y el modelo sigue: usa otra herramienta o responde.
+
+
+Un ejemplo completo                          T
+
+
+            import json
+            from anthropic import Anthropic
+
+            client = Anthropic()
+
+            herramientas = [{
+                "name": "consultar_pedido",
+                "description": "Devuelve el estado de un pedido por su número. Usala cuando el usuario pregunte por un
+            pedido concreto.",
+                    "input_schema": {
+                        "type": "object",
+                         "properties": {"numero": {"type": "string", "description": "Número de pedido, por ejemplo 4821"}},
+                         "required": ["numero"],
+                    },
+            }]
+
+            def consultar_pedido(numero: str) -> dict:
+                    return {"numero": numero, "estado": "Despachado", "entrega_estimada": "2026-12-06"}
+
+            mensajes = [{"role": "user", "content": "¿Dónde está mi pedido 4821?"}]
+
+            for _ in range(5):                                   # tope de vueltas: nunca un bucle infinito
+                resp = client.messages.create(model="claude-sonnet-5-5", max_tokens=1024,
+                                                  tools=herramientas, messages=mensajes)
+                    mensajes.append({"role": "assistant", "content": resp.content})
+                    if resp.stop_reason != "tool_use":
+                        break
+                    resultados = []
+                    for bloque in resp.content:
+                         if bloque.type == "tool_use":
+                             salida = consultar_pedido(**bloque.input)
+                             resultados.append({"type": "tool_result", "tool_use_id": bloque.id,
+                                                "content": json.dumps(salida, ensure_ascii=False)})
+                    mensajes.append({"role": "user", "content": resultados})
+
+            print("".join(b.text for b in resp.content if b.type == "text"))
+
+
+
+
+Diseñar buenas herramientas                               P
+
+
+            Regla                                                                 Por qué
+
+            Nombre y descripción claros, con cuándo usarla y cuándo no            El modelo elige a partir de la descripción
+
+            Parámetros con tipos, descripciones y valores posibles                Menos argumentos inválidos
+
+            Pocas herramientas y sin solapamientos                                Menos confusión al elegir
+
+            Resultados concisos y con significado                                 Menos tokens y mejores decisiones
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                        247
+ Regla                                                                      Por qué
+
+ Errores útiles: qué falló y cómo corregirlo                                El modelo puede reintentar bien
+
+ Resultados grandes paginados o recortados                                  Cuidar el contexto
+
+ Permisos mínimos y confirmación para acciones con efectos                  Seguridad (VII.10 (p. 261))
+
+ Acciones idempotentes                                                      Reintentar sin duplicar efectos
+
+
+
+Salida estructurada              T
+
+
+Para integrar al modelo con código, necesitás datos con forma garantizada. Un patrón robusto: forzar el uso de una
+herramienta cuyo esquema sale de un modelo de Pydantic y validar la respuesta ( H · verificado 2026-12-04 · pypi pydantic
+2.14):
+
+  from typing import Literal
+  from pydantic import BaseModel
+  from anthropic import Anthropic
+
+  class Clasificacion(BaseModel):
+      categoria: Literal["acceso", "hardware", "red", "aplicacion", "consulta"]
+         prioridad: Literal["P1", "P2", "P3", "P4"]
+         motivo: str
+
+  client = Anthropic()
+  texto = "Desde las 9 nadie de la sucursal Norte puede entrar al sistema de ventas."
+
+  resp = client.messages.create(
+      model="claude-haiku-5-5",
+         max_tokens=512,
+         tools=[{
+               "name": "clasificar_ticket",
+               "description": "Registra la clasificación de un ticket de soporte.",
+               "input_schema": Clasificacion.model_json_schema(),
+         }],
+         tool_choice={"type": "tool", "name": "clasificar_ticket"},
+         messages=[{"role": "user", "content": f"Clasificá este ticket:\n<ticket>{texto}</ticket>"}],
+  )
+
+  bloque = next(b for b in resp.content if b.type == "tool_use")
+  clasificacion = Clasificacion.model_validate(bloque.input)   # valida y tipa
+
+
+Si la validación falla, reintentá una vez incluyendo el error en el mensaje. Algunos proveedores ofrecen además modos nativos
+de salida estructurada: revisá la documentación vigente.
+
+  AT E N C I Ó N
+
+  El modelo propone, tu código decide
+  Nunca ejecutes lo que pide el modelo sin validar los argumentos: tipos, rangos y, sobre todo, permisos del usuario actual.
+  Una herramienta borrar_cliente(id) tiene que verificar que quien conversa puede borrar ese cliente, igual que lo
+  haría un endpoint de tu API.
+
+
+
+
+PARTE VII · AI ENGINEERING · EDICIÓN 05                                                                                        248
