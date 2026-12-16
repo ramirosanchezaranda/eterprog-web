@@ -1,0 +1,104 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+import {
+  construirSistema, extraerJson, normalizarTurno, citaVerificada, PALABRAS_MIN_CITA, nota, esNota, historialParaEnviar,
+} from '../src/domain/profe.js';
+
+const indice = JSON.parse(fs.readFileSync('contenido/manual/indice.json', 'utf8'));
+const I7 = { id: 'I.7', titulo: 'React: componentes, JSX, estado y hooks', pagina: 29 };
+
+test('construirSistema trae el índice de la v1, la sección y lo flojo', () => {
+  const s = construirSistema({ seccion: I7, texto: 'TEXTO DE I.7', indice, perfil: { flojas: ['I.15'] } });
+  assert.match(s, /I\.7 · React: componentes, JSX, estado y hooks/);
+  assert.ok(!s.includes('IV.1 ·'));
+  assert.ok(s.includes('TEXTO DE I.7'));
+  assert.match(s, /Flojo en el diagnóstico: I\.15/);
+});
+
+test('construirSistema sin sección pide no explicar contenido', () => {
+  const s = construirSistema({ seccion: null, texto: '', indice, perfil: null });
+  assert.match(s, /Sección actual: ninguna todavía/);
+  assert.match(s, /Sin diagnóstico todavía\./);
+});
+
+test('normalizarTurno lee el JSON completo', () => {
+  const crudo = JSON.stringify({
+    reply: 'Bien. ¿Y useEffect?',
+    evaluacion: { correcto: true, detalle: 'Es así según el manual.' },
+    cita: { seccion: 'I.7', texto: 'useState guarda el valor entre renders' },
+    accion: { tipo: 'abrir_seccion', seccion: 'I.8' },
+  });
+  assert.deepEqual(normalizarTurno(crudo), {
+    reply: 'Bien. ¿Y useEffect?',
+    evaluacion: { correcto: true, detalle: 'Es así según el manual.' },
+    cita: { seccion: 'I.7', texto: 'useState guarda el valor entre renders' },
+    accion: { tipo: 'abrir_seccion', seccion: 'I.8' },
+  });
+});
+
+test('normalizarTurno con texto sin JSON lo usa como reply', () => {
+  assert.deepEqual(normalizarTurno('Hola, che'), { reply: 'Hola, che', evaluacion: null, cita: null, accion: null });
+});
+
+test('normalizarTurno con JSON roto lo muestra como texto', () => {
+  const t = normalizarTurno('{"reply": "se cortó');
+  assert.equal(t.reply, '{"reply": "se cortó');
+  assert.equal(t.evaluacion, null);
+});
+
+test('normalizarTurno encuentra el JSON dentro de ```json y con texto alrededor', () => {
+  const t = normalizarTurno('Acá va:\n```json\n{"reply": "Hola", "evaluacion": null, "cita": null, "accion": null}\n```\nChau');
+  assert.equal(t.reply, 'Hola');
+});
+
+test('normalizarTurno descarta evaluacion sin booleano y accion de otro tipo', () => {
+  const t = normalizarTurno(JSON.stringify({ reply: 'x', evaluacion: { correcto: 'sí', detalle: 'd' }, accion: { tipo: 'borrar', seccion: 'I.1' } }));
+  assert.equal(t.evaluacion, null);
+  assert.equal(t.accion, null);
+});
+
+test('extraerJson devuelve null sin objeto o con JSON inválido', () => {
+  assert.equal(extraerJson('sin llaves'), null);
+  assert.equal(extraerJson('{no es json}'), null);
+  assert.deepEqual(extraerJson('antes {"a": 1} después'), { a: 1 });
+});
+
+test('citaVerificada encuentra una cita cortada por el PDF', () => {
+  assert.ok(citaVerificada({ seccion: 'II.3', texto: 'supera el margen permitido de cinco minutos para la respuesta' }, 'supera el margen per-\n   mitido de cinco minutos para la respuesta'));
+});
+
+test('citaVerificada rechaza una paráfrasis y una cita corta', () => {
+  assert.ok(!citaVerificada({ seccion: 'I.7', texto: 'el estado es la memoria del componente de React' }, 'useState guarda el valor entre renders'));
+  assert.ok(!citaVerificada({ seccion: 'I.7', texto: 'el estado' }, 'el estado cambia'));
+  assert.equal(PALABRAS_MIN_CITA, 6);
+  assert.ok(!citaVerificada(null, 'x'));
+});
+
+test('nota y esNota se reconocen entre sí', () => {
+  assert.equal(nota('hola'), '(Nota de la app: hola)');
+  assert.ok(esNota(nota('hola')));
+  assert.ok(!esNota('Nota de la app: no empieza con paréntesis'));
+});
+
+test('historialParaEnviar no pasa el tope con la sección más larga', () => {
+  const sistema = 'x'.repeat(30_500);
+  const mensajes = Array.from({ length: 30 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: String(i).padEnd(3_000, '.') }));
+  const out = historialParaEnviar(sistema, mensajes);
+  assert.equal(out[0].role, 'system');
+  assert.equal(out.at(-1), mensajes.at(-1));
+  assert.ok(out.length <= 21);
+  assert.ok(out.reduce((n, m) => n + m.content.length, 0) <= 100_000);
+});
+
+test('historialParaEnviar descarta lo viejo pero nunca el último mensaje', () => {
+  const sistema = 'x'.repeat(30_000);
+  const mensajes = Array.from({ length: 20 }, (_, i) => ({ role: 'user', content: String(i).padEnd(10_000, '.') }));
+  const out = historialParaEnviar(sistema, mensajes);
+  assert.equal(out.at(-1), mensajes.at(-1));
+  assert.ok(out.reduce((n, m) => n + m.content.length, 0) <= 100_000);
+  assert.ok(out.length < 21);
+  const solo = historialParaEnviar('x'.repeat(200_000), [{ role: 'user', content: 'hola' }]);
+  assert.equal(solo.at(-1).content, 'hola');
+});

@@ -1,8 +1,7 @@
 // ── Progreso: el dashboard de eterProg (boceto 5) ──────────────────────────
-import { escapeHtml as esc } from './messages.js';
-import { getIntentos, getPracticeDates, getVocabulary } from '../db.js';
+import { escapeHtml as esc } from './html.js';
+import { getIntentos, getPracticeDates } from '../db.js';
 import { computeStreak, toDateKey } from '../domain/streak.js';
-import { countDue } from '../domain/srs.js';
 import { avancePorParte, aciertos, paraReforzar } from '../domain/avance.js';
 import { CONTENIDOS } from './estudio.js';
 import indice from '../../contenido/manual/indice.json';
@@ -10,15 +9,15 @@ import indice from '../../contenido/manual/indice.json';
 /**
  * Dibuja racha, secciones, aciertos, avance por parte y temas para reforzar.
  * El reto de 21 días lo sigue dibujando renderChallenge debajo de este panel.
+ * El botón «Repasar N tarjetas» vuelve con la Fase 2.
  */
-export async function renderProgress(root, { abrirSeccion = () => {}, irARepaso = () => {} } = {}) {
+export async function renderProgress(root, { abrirSeccion = () => {} } = {}) {
   if (!root) return;
 
   let intentos = [];
   let dates = [];
-  let palabras = [];
   try {
-    [intentos, dates, palabras] = await Promise.all([getIntentos(), getPracticeDates(toDateKey), getVocabulary()]);
+    [intentos, dates] = await Promise.all([getIntentos(), getPracticeDates(toDateKey)]);
   } catch (err) {
     console.warn('progreso: no pude leer los datos', err);
   }
@@ -29,9 +28,9 @@ export async function renderProgress(root, { abrirSeccion = () => {}, irARepaso 
   const total = partes.reduce((a, p) => a + p.total, 0);
   const pct = aciertos(intentos);
   const reforzar = paraReforzar(CONTENIDOS, intentos);
-  const pendientes = countDue(palabras);
 
-  const stat = (num, rotulo, sub) => `<div class="stat-box">
+  let n = 0; // cada tarjeta entra 40 ms después de la anterior
+  const stat = (num, rotulo, sub) => `<div class="stat-box tarjeta" style="--i:${n++}">
       <div class="stat-num">${esc(String(num))}</div>
       <div class="stat-label">${esc(rotulo)}</div>
       <div class="stat-sub">${esc(sub)}</div>
@@ -44,18 +43,16 @@ export async function renderProgress(root, { abrirSeccion = () => {}, irARepaso 
       ${stat(pct === null ? '—' : `${pct}%`, 'Aciertos', 'últimos 7 días')}
     </div>
 
-    ${pendientes ? `<button type="button" class="btn-primary dash-repasar" data-dash="repaso">Repasar ${pendientes} ${pendientes === 1 ? 'tarjeta' : 'tarjetas'}</button>` : ''}
-
     <div class="dash-bloque">
       <span class="dash-titulo">Avance por parte del manual</span>
       ${partes.map(p => `
-        <div class="dash-parte">
+        <div class="dash-parte tarjeta" style="--i:${n++}">
           <div class="dash-parte-fila">
             <span class="dash-parte-nombre">${esc(p.parte)} · ${esc(p.nombre)}</span>
             <span class="dash-parte-pct">${p.porcentaje}%</span>
           </div>
           <div class="dash-barra" role="progressbar" aria-label="Parte ${esc(p.parte)}" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.completadas}">
-            <div style="width:${p.porcentaje}%"></div>
+            <div class="barra-relleno" style="width:${p.porcentaje}%"></div>
           </div>
         </div>`).join('')}
     </div>
@@ -71,6 +68,5 @@ export async function renderProgress(root, { abrirSeccion = () => {}, irARepaso 
     const b = ev.target.closest('button');
     if (!b) return;
     if (b.dataset.seccion) abrirSeccion(b.dataset.seccion);
-    else if (b.dataset.dash === 'repaso') irARepaso();
   };
 }

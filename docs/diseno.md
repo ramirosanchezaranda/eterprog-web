@@ -72,7 +72,7 @@ Ramiro los pidió pero no los definió. Propuesta de Claude:
 - Negocio: un caso de análisis funcional de la Parte III. El profe hace de cliente con un problema y Ramiro arma requisitos, historias de usuario o un flujo. El profe lo corrige al final.
 
 ### Dashboard
-Pestañas Aprender, Practicar, Repaso y Progreso. Progreso muestra la racha, las tarjetas dominadas de 236, el porcentaje de aciertos, el avance en cada parte del manual, los temas para reforzar y el reto de 21 días.
+Pestañas Inicio, Repaso y Progreso (se sacó «Practicar» el 2026-12-15 [Ramiro]; antes eran Aprender, Practicar, Repaso y Progreso). Progreso muestra la racha, las tarjetas dominadas de 236, el porcentaje de aciertos, el avance en cada parte del manual, los temas para reforzar y el reto de 21 días.
 
 ## El manual como base del contenido
 
@@ -148,6 +148,74 @@ Fecha: 2026-12-15. Ramiro pidió la misma app en el navegador, en PC y en celula
 - Fuente de verdad del contenido: **abierto**. Mientras existan los dos repos (`eterprog` y `eterprog-web`), cada sección nueva hay que cargarla en los dos.
 - Lo que dice este documento sobre el APK sigue valiendo para el repo `eterprog`.
 
+## Rediseño: el profe en el chat (2026-12-15)
+
+Ramiro, al revisar la web: «se copió demasiado de eterIng; yo lo que quería era el estilo, solamente. Necesito que sea un profesor tipo chat para estudiar programación con el libro». Esta sección reemplaza «Plataforma y stack» en lo que se contradigan. Plan: `docs/plans/2026-12-15-profe-en-el-chat.md`.
+
+**De eterIng queda solo el estilo [Ramiro]:** los tokens y las clases de `src/style.css`, Inter Tight y el tema claro y oscuro. Se borra el código para aprender idiomas: idiomas, pronunciación, vocabulario, modos (charla libre, eco, shadowing, entrevista en inglés), roles de trabajo, traducción de la interfaz, clave propia de Groq y proveedor local. Copiar ese código fue decisión de Claude y queda corregida.
+
+**La pantalla principal es el chat con el profe (boceto 1).** Ramiro ya lo había decidido («todo pasa en una conversación con el profe»), pero la Fase 1 armó la lista de secciones con el menú de eterIng.
+
+**Se conserva lo hecho para eterProg:** el formato de contenido y el verificador de citas, la corrección de ejercicios, el avance por parte, las pantallas de carta y ejercicios (bocetos 2 a 4), Progreso (boceto 5), la racha, el reto de 21 días y el servidor que habla con Groq.
+
+Cómo enseña el profe
+- Cada momento de la conversación está anclado en una sección del manual. El profe recibe el texto de esa sección y el índice de la v1, y nada más.
+- Si algo no está en la sección, lo dice y nombra la sección del índice que lo trata. Si no está en el manual, dice que no está.
+- Cada explicación o corrección trae una cita literal de la sección. La app la busca en el texto del manual: si la encuentra, muestra la fuente («Manual · I.2 · p. 15»); si no, muestra «Sin cita del manual».
+- Primera vez: diagnóstico de 5 preguntas, una por sección: I.2, I.4, I.9, I.15 y II.3 **[propuesta]**. Al final, qué está firme, qué está flojo y los temas para elegir.
+- Temas → secciones **[propuesta]**: React I.7–I.8; Python I.9–I.11; Lógica I.1–I.5; Soporte IT II.1–II.17; Problemas de negocio III.1–III.10; Entrevista VIII.1–VIII.10, hasta que la Fase 4 traiga la entrevista de práctica. Cualquier otra sección de la v1 se pide escribiendo.
+- Dentro de un tema, la próxima sección es la primera floja del diagnóstico y, si no hay, la primera sin dominar.
+- Las secciones con cartas y ejercicios (hoy solo I.7) se abren desde el chat y, al terminar, el profe comenta el resultado. Las demás se estudian conversando.
+- Cada respuesta que el profe evalúa se guarda como intento (`<id>-profe`). Una sección sin cartas cuenta como dominada con 3 respuestas correctas **[propuesta]**, y así se mueve la barra de su parte en Progreso.
+- Cuenta como día de práctica también responderle 5 preguntas al profe en el día **[propuesta]**.
+- Voz: como en «Voz», arriba. Whisper siempre en español.
+- Sin internet, el chat lo avisa y ofrece las cartas de las secciones que ya están cargadas.
+
+Pantallas
+- La barra de pestañas del boceto 5 va también arriba del chat **[propuesta]**: el boceto 1 no muestra cómo llegar a Progreso.
+- «Practicar» se saca [Ramiro, 2026-12-15]. Repaso no se muestra hasta la Fase 2 **[propuesta]**: hoy no tiene nada propio de eterProg. La entrevista de práctica (Fase 4) entra por el tema «Entrevista» de Inicio **[propuesta]**.
+- Cuando la sección tiene contenido, el mensaje del profe lleva el botón «Abrir las cartas (N)» **[propuesta]**: ningún boceto muestra el paso del chat a la carta.
+
+Stack y repo
+- Sigue JavaScript sin framework con Vite y sin librerías nuevas de interfaz (`src/CLAUDE.md`). Pasar a React o Next.js sería otro plan.
+- `eterprog-web` pasa a ser la fuente de verdad del producto y del contenido **[propuesta]**. El repo `eterprog` (APK) se congela; más adelante el APK puede envolver esta web con Capacitor.
+
+## Rediseño: tarjetas, sombras y movimiento (2026-12-15)
+
+Ramiro, al ver la PR #2: «eterProg tiene dentro la app de eterIng. Hay que sacar la charla libre y que tenga otro diseño». Pasó tres capturas de referencia (apps de finanzas y fitness: tarjetas grandes y redondeadas, números grandes, barras de porcentaje, barra de navegación flotante). Pidió algo parecido, no una copia, con sombras marcadas y animaciones al cambiar de pantalla y al tocar botones, estilo iOS. Esta sección corrige «Rediseño: el profe en el chat» en lo que se contradigan. Plan: `docs/plans/2026-12-15-rediseno-tarjetas.md`.
+
+**Decidido [Ramiro]**
+- Paleta y tipografía: las de hoy (tokens de `src/style.css`: naranja `#f47520`, Inter Tight, tema claro y oscuro). Las capturas guían solo la forma.
+- Animaciones con la View Transitions API y CSS puro. Sin librerías de animación: se descartó Motion.
+- Sombras marcadas y movimiento en los cambios de pantalla y en cada toque.
+
+**«Charla libre» [Ramiro, con captura de producción]**: era el modo de práctica de eterIng (Charla libre, Entrevista en inglés, Repetición, Shadowing, Idioma, «El tutor habla»). Ese código ya se borró en la rama `profe-chat` (PR #2, Tarea 1). Se sigue viendo en eterprog-web.vercel.app porque producción quedó en el primer commit de la Fase 1 (`6bc7ec9`): se corrige al fusionar las PR #1 y #2. El chat con el profe se queda: es la sesión de estudio. Lo que cambia es que se entra desde Inicio, no desde una pestaña «Aprender».
+
+**Pantallas [propuesta]**. Las capturas no son bocetos del proyecto: antes de codear se arman bocetos nuevos de estas cuatro y Ramiro los aprueba.
+- **Inicio** (reemplaza a Aprender): saludo; tarjeta principal naranja «Seguí con <sección>» con su porcentaje, o «Hacé el diagnóstico» la primera vez; dos tarjetas de números (racha y secciones dominadas); los 6 temas como tarjetas apiladas, cada una con su porcentaje y una barra.
+- **Sesión con el profe**: pantalla completa con «‹ Volver». Lo que dice el profe va en tarjetas, no en burbujas; lo del alumno, en una etiqueta chica a la derecha. La cita del manual y «Abrir las cartas (N)» siguen como hoy.
+- **Cartas y ejercicios**: las cartas de la sección arriba como niveles 01–06, con tilde las hechas (como «Levels» de la tercera captura). Los ejercicios igual.
+- **Progreso**: una tarjeta por parte del manual con número grande y barra que se llena; racha y reto de 21 días debajo.
+- **Navegación**: barra flotante abajo (Inicio y Progreso) con sombra fuerte. Ajustes y tema siguen en el encabezado. Sin «Practicar»; Repaso queda oculto hasta la Fase 2.
+
+**Sombras**: cuatro niveles hechos de dos capas (una cercana y nítida, otra lejana y suave). La tarjeta principal lleva sombra teñida de naranja. En el tema oscuro una sombra negra casi no se ve sobre `#111115`, así que ahí se suma un borde de luz de 1 px por dentro.
+
+**Movimiento** (curva de iOS `cubic-bezier(.32,.72,0,1)`)
+- Cambio de pantalla: View Transitions. Desliza desde la derecha al entrar y hacia la izquierda al volver, 320 ms.
+- Toque en botón o tarjeta: baja a 0,97 en 120 ms y vuelve con rebote (resorte con `linear()` de CSS, 400 ms).
+- Entrada de tarjetas: suben 12 px y aparecen, escalonadas de a 40 ms.
+- Barras de porcentaje: se llenan de 0 al valor en 700 ms. Los números cuentan con `@property`.
+- Mensaje del profe: aparece creciendo desde 0,96, con puntos de «escribiendo» mientras llega.
+- Ejercicio: acierto = pulso verde; error = sacudida de 300 ms.
+- Con `prefers-reduced-motion`: sin movimiento, solo un fundido de 100 ms.
+- Si el navegador no tiene View Transitions, `linear()` o `@property`, la pantalla cambia sin animar y todo sigue andando. **Abierto:** probarlo en el WebView del OPPO.
+
+**Vidrio [Ramiro, 2026-12-15]**: detalles de vidrio como en iOS, solo en lo que flota sobre el contenido: la barra de navegación, la caja de texto del chat y el botón «Volver». Es un fondo translúcido (72 % de opacidad) con desenfoque y saturación del fondo, borde de luz de 1 px y un brillo en el canto de arriba. Las tarjetas de contenido siguen sólidas: el texto tiene que leerse sobre un fondo parejo. Sin `backdrop-filter`, o con «reducir transparencia» activado en el sistema, el vidrio pasa a color sólido y todo se lee igual. Los bocetos se actualizaron con esto.
+
+**Modelos por API [Ramiro, 2026-12-15]**: el profe se conecta por API a los modelos conocidos, principalmente Groq, y más adelante también a un modelo en el celular (Gemma de Google). El rediseño no toca eso: `src/chat.js` (`enviar(mensajes, onParcial, opciones)`) sigue siendo el único punto por el que la app habla con un modelo, y el servidor (`lib/config.js`) decide qué modelos de Groq se permiten. **[propuesta]** Cuando llegue Gemma, entra como otra implementación con la misma firma de `enviar`, elegida por un ajuste; la pantalla no cambia. No se construye ahora: lo pide la fase de Gemma (después de la v1) y antes hay que medir el modelo en el OPPO.
+
+**No cambia**: la lógica de `src/domain/`, el contrato JSON del profe, el servidor, el contenido, la voz y IndexedDB.
+
 ## Restricciones
 
 La más dura es el procesador del celular: tiene RAM de sobra para Gemma, pero es de gama de entrada y puede hacer lento al profe sin internet.
@@ -164,6 +232,10 @@ La más dura es el procesador del celular: tiene RAM de sobra para Gemma, pero e
 
 Ramiro decidió: nombre eterProg, proyecto principal, absorbe AutoCompleteHelp; APK para Android; v1 con las Partes I, II, III y VIII; Gemma después de la v1; gasto chico por mes para Groq pago y búsqueda; un comentario arriba de cada línea de código; exámenes después de la v1; chat con un profe de IA que habla, como eterIng, mismo estilo visual; el manual es la base de toda la app; diagnóstico, elección de tema, cartas y ejercicios estilo Duolingo; dashboard; voz en presentación, frases de guía y preguntas teóricas; entrevista desde la captura del aviso con búsqueda y tres bloques; Gemma dentro de la app.
 Claude decidió: esquema híbrido; temas → partes; entrevista en español; citas verificadas por script y revisión por muestra; contenido nuevo con APK nuevo; cursos de AutoCompleteHelp fuera de la v1; copia del código de eterIng + Capacitor; contenido armado antes y empaquetado; ejercicios de código sin voz; comparación del aviso con el progreso; devolución al final; qué se trae de AutoCompleteHelp; formato de lógica y negocio.
+
+2026-12-15, Ramiro decidió: de eterIng solo el estilo; la app es un profe en el chat que enseña con el manual. Esto corrige «copia del código de eterIng». Detalle y propuestas de Claude en «Rediseño: el profe en el chat».
+
+2026-12-15 (más tarde), Ramiro decidió: sacar la charla libre y darle otro diseño, con tarjetas, sombras marcadas y animaciones estilo iOS hechas con View Transitions y CSS puro (sin librerías), y la paleta que ya tiene la app. Detalle y propuestas de Claude en «Rediseño: tarjetas, sombras y movimiento».
 
 Para quien construya
 - El plugin para correr Gemma y el tamaño del modelo, después de medir en el celular.

@@ -1,26 +1,24 @@
 // ── Text-to-Speech module ────────────────────────────
 
-import { getLanguage, DEFAULT_LANGUAGE } from './languages.js';
-
 let synth = null;
 let currentUtterance = null;
-let defaultLang = DEFAULT_LANGUAGE;
-// Bumped on every speak()/stop() so a multi-part utterance stops when
-// something else starts speaking or the student interrupts.
+// Se suma en cada speak()/stop() para que una lectura vieja no pise a la nueva.
 let generation = 0;
 
-const SPANISH = { locale: 'es-ES', preferredVoices: ['Google español de Estados Unidos', 'Google español'] };
+// Voces preferidas, en orden: rioplatense primero.
+const LOCALES = ['es-AR', 'es-419', 'es-US', 'es-ES'];
 
 /**
  * Clean text before feeding it to the SpeechSynthesis engine.
  * Browser TTS verbalizes emojis as their Unicode names ("smiling face",
- * "headphones") which is terrible in a language-learning app. We strip
+ * "headphones"), which is terrible when reading a lesson. We strip
  * pictographs, variation selectors and zero-width joiners, then collapse
  * the whitespace left behind. Regular punctuation is preserved.
  */
 export function stripForTts(text) {
   if (!text) return '';
-  const s = String(text);
+  // El código no se lee en voz alta: ni los bloques (también uno cortado a la mitad) ni el de una línea.
+  const s = String(text).replace(/```[\s\S]*?(```|$)/g, ' ').replace(/`[^`\n]*`/g, ' ');
 
   // Use Unicode property escapes — Extended_Pictographic covers every
   // pictographic emoji across all blocks, including supplementals and
@@ -30,7 +28,7 @@ export function stripForTts(text) {
   return s
     .replace(/\p{Extended_Pictographic}/gu, '')
     .replace(/\p{Regional_Indicator}/gu, '')
-    .replace(/[\uFE00-\uFE0F\u200D]/g, '')
+    .replace(/[︀-️‍]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -40,28 +38,24 @@ export function initTTS() {
   synth = window.speechSynthesis;
 }
 
-/** Language used by speak() when no language is given (the target language). */
-export function setTtsLanguage(code) {
-  defaultLang = code || DEFAULT_LANGUAGE;
+/** La mejor voz en español de la lista: es-AR, es-419, es-US, es-ES y, si no, cualquier es-*; null si no hay. */
+export function elegirVoz(voces) {
+  // Android escribe es_AR; se compara siempre con guion.
+  const idioma = (v) => String(v.lang ?? '').replace('_', '-');
+  for (const locale of LOCALES) {
+    const v = voces.find(x => idioma(x) === locale && x.localService) || voces.find(x => idioma(x) === locale);
+    if (v) return v;
+  }
+  return voces.find(x => idioma(x).startsWith('es')) || null;
 }
 
-function pickVoice({ locale, preferredVoices = [] }) {
-  const voices = synth?.getVoices?.() || [];
-  const prefix = locale.slice(0, 2);
-  return preferredVoices.map(name => voices.find(v => v.name.includes(name))).find(Boolean)
-    || voices.find(v => v.lang === locale && v.localService)
-    || voices.find(v => v.lang === locale)
-    || voices.find(v => v.lang?.startsWith(prefix))
-    || null;
-}
-
-function speakOne(text, rate, voiceSpec, gen) {
+function speakOne(text, rate, gen) {
   const clean = stripForTts(text);
   if (!clean || gen !== generation) return Promise.resolve();
 
   return new Promise((resolve) => {
     // Some engines never fire onend (e.g. Chrome on long utterances), which
-    // would leave the turn loop waiting forever. Resolve after a generous
+    // would leave the caller waiting forever. Resolve after a generous
     // estimate of the speaking time instead.
     const maxMs = 4000 + (clean.length * 90) / Math.max(0.5, rate);
     const guard = setTimeout(() => finish(), maxMs);
@@ -72,8 +66,9 @@ function speakOne(text, rate, voiceSpec, gen) {
     };
 
     currentUtterance = new SpeechSynthesisUtterance(clean);
-    currentUtterance.voice = pickVoice(voiceSpec);
-    currentUtterance.lang = voiceSpec.locale;
+    const voz = elegirVoz(synth.getVoices?.() || []);
+    currentUtterance.voice = voz;
+    currentUtterance.lang = voz?.lang || 'es-AR';
     currentUtterance.rate = rate;
     currentUtterance.pitch = 1;
     currentUtterance.onend = finish;
@@ -83,45 +78,11 @@ function speakOne(text, rate, voiceSpec, gen) {
   });
 }
 
-/** Speak text aloud in `lang` (default: the target language). Rate 0.5–1.5. */
-export function speak(text, rate = 0.9, lang = defaultLang) {
+/** Lee `texto` en voz alta, en español. Velocidad 0.5–1.5. */
+export function speak(text, rate = 0.9) {
   if (!synth) initTTS();
   stop();
-  return speakOne(text, rate, getLanguage(lang), generation);
-}
-
-/**
- * Split a guided-mode reply into Spanish and target-language parts: text in
- * double quotes (" " “ ” « ») is the target language, the rest is Spanish.
- * Parenthesized readings right after a quote (romaji) are dropped.
- */
-export function splitMixed(text) {
-  const parts = [];
-  const re = /["“”«»]([^"“”«»]+)["“”«»]/g;
-  let pos = 0;
-  let m;
-  while ((m = re.exec(text))) {
-    if (m.index > pos) parts.push({ text: text.slice(pos, m.index), quoted: false });
-    parts.push({ text: m[1], quoted: true });
-    pos = m.index + m[0].length;
-    const reading = /^\s*\([^)]*\)/.exec(text.slice(pos));
-    if (reading) pos += reading[0].length;
-  }
-  if (pos < text.length) parts.push({ text: text.slice(pos), quoted: false });
-  return parts.filter(p => /[\p{L}\p{N}]/u.test(p.text));
-}
-
-/** Speak a Spanish text whose quoted parts are in the target language. */
-export async function speakMixed(text, rate = 0.9, lang = defaultLang) {
-  if (!synth) initTTS();
-  stop();
-  const gen = generation;
-  const target = getLanguage(lang);
-  for (const part of splitMixed(stripForTts(text))) {
-    if (gen !== generation) return;
-    // Target phrases a little slower, so they can be repeated.
-    await speakOne(part.text, part.quoted ? Math.max(0.5, rate - 0.1) : rate, part.quoted ? target : SPANISH, gen);
-  }
+  return speakOne(text, rate, generation);
 }
 
 /** Stop speaking */
