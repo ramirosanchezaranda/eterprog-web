@@ -1,7 +1,7 @@
 // ── eterProg service worker ─────────────────────────────────────────────────
 // Makes the app open offline. Everything that needs the model (/api/*) always
-// goes to the network; the app shell and hashed assets are cached so Review,
-// saved lessons, history and the tech terms list keep working offline.
+// goes to the network; the app shell and hashed assets are cached so the
+// cards, the exercises and Progreso keep working offline.
 
 const VERSION = 'v1';
 const SHELL_CACHE = `eterprog-shell-${VERSION}`;

@@ -1,9 +1,9 @@
-// ── Aprender: lista de secciones y sesión de estudio (bocetos 2, 3 y 4) ────
-import { escapeHtml as esc } from './messages.js';
+// ── Sesión de estudio: cartas y ejercicios de una sección (bocetos 2, 3 y 4) ────
+import { escapeHtml as esc } from './html.js';
 import { validarSeccion } from '../domain/contenido.js';
 import { corregir, separarEscrito } from '../domain/ejercicios.js';
-import { seccionCompleta, NOMBRES_PARTE, PARTES_V1 } from '../domain/avance.js';
-import { saveIntento, getIntentos } from '../db.js';
+import { resultadoDeCorrida } from '../domain/avance.js';
+import { saveIntento } from '../db.js';
 import indice from '../../contenido/manual/indice.json';
 
 const archivos = import.meta.glob('../../contenido/secciones/*.json', { eager: true, import: 'default' });
@@ -19,45 +19,58 @@ export const CONTENIDOS = Object.fromEntries(
 const PAUSA_MS = 400;
 const DATOS = Object.fromEntries(indice.map(s => [s.id, s]));
 
-const ICONO_ESCUCHAR = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
-const ICONO_LIBRO = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>';
+export const ICONO_ESCUCHAR = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+export const ICONO_LIBRO = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>';
 
 /**
- * `listaRoot`: la pestaña Aprender. `sesionRoot`: la pantalla de estudio.
- * `abrir()` / `cerrar()` cambian de pantalla; `onPracticeDay()` se llama al terminar una sección.
+ * `sesionRoot`: la pantalla de estudio.
+ * `abrir()` muestra la pantalla de estudio; `onPracticeDay()` se llama al terminar una sección.
+ * `alSalir(evento)`: el alumno sale hacia el chat. evento = { tipo: 'volver' | 'preguntar' | 'terminar' | 'progreso',
+ * seccion, carta?, resultado? }. Con 'volver' y 'preguntar' la sección queda pausada y `seguir()` la retoma.
  */
-export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onPracticeDay, abrir, cerrar }) {
+export function initEstudio(sesionRoot, { speak, stop = () => {}, onPracticeDay, abrir, alSalir }) {
   let s = null; // estado de la sesión
   let vista = ''; // qué se está mostrando, para mover el foco solo cuando cambia
 
-  async function renderLista() {
-    const intentos = await getIntentos();
-    const partes = PARTES_V1.map(p => ({ p, secciones: indice.filter(x => x.parte === p && CONTENIDOS[x.id]) }))
-      .filter(g => g.secciones.length);
-    listaRoot.innerHTML = partes.length ? partes.map(({ p, secciones }) => `
-      <div class="estudio-parte">Parte ${p} · ${esc(NOMBRES_PARTE[p])}</div>
-      ${secciones.map(x => {
-        const c = CONTENIDOS[x.id];
-        const hecha = seccionCompleta(c, intentos);
-        return `<button type="button" class="estudio-seccion" data-seccion="${esc(x.id)}">
-          <span class="estudio-seccion-id">${esc(x.id)}</span>
-          <span class="estudio-seccion-titulo">${esc(x.titulo)}</span>
-          <span class="estudio-seccion-meta">${hecha ? 'Completa' : `${c.cartas.length} cartas · ${c.ejercicios.length} ejercicios`}</span>
-        </button>`;
-      }).join('')}`).join('')
-      : '<p class="lesson-hint">Todavía no hay secciones cargadas.</p>';
-  }
-
   function empezar(id) {
-    s = { seccion: CONTENIDOS[id], fase: 'carta', i: 0, releer: null, elegida: null, huecos: [], modo: 'fichas', escrito: '', resultado: null };
+    s = { seccion: CONTENIDOS[id], fase: 'carta', i: 0, releer: null, elegida: null, huecos: [], modo: 'fichas', escrito: '', resultado: null, corrida: [] };
     abrir();
     render();
+  }
+
+  // Retoma la sección que quedó pausada con «Volver al chat»; false si no hay ninguna.
+  function seguir() {
+    if (!s) return false;
+    vista = '';
+    abrir();
+    render();
+    return true;
+  }
+
+  // Resultado de lo hecho hasta ahora, contando el primer intento de cada ejercicio.
+  const resultadoActual = () => resultadoDeCorrida(s.corrida);
+
+  // Cierra la sección (terminada o abandonada) y avisa al chat con el resultado.
+  async function terminar(tipo) {
+    const evento = { tipo, seccion: s.seccion.id, resultado: resultadoActual() };
+    stop();
+    s = null;
+    vista = '';
+    sesionRoot.innerHTML = '';
+    await alSalir(evento);
+  }
+
+  // La sección queda como está: el alumno va al chat y vuelve con seguir().
+  function pausar(evento) {
+    stop();
+    alSalir({ seccion: s.seccion.id, ...evento });
   }
 
   // ── Piezas ──
   const total = () => s.seccion.cartas.length + s.seccion.ejercicios.length;
   const paso = () => (s.fase === 'carta' ? s.i : s.seccion.cartas.length + s.i) + 1;
   const ejercicio = () => s.seccion.ejercicios[s.i];
+  const ultimo = () => s.i + 1 === s.seccion.ejercicios.length;
   const cartaPorId = (id) => s.seccion.cartas.find(c => c.id === id);
 
   function barra() {
@@ -75,6 +88,7 @@ export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onP
     const d = DATOS[s.seccion.id];
     return `${barra()}
       <article class="estudio-carta">
+        <span class="estudio-nivel" aria-hidden="true">${String(s.seccion.cartas.indexOf(c) + 1).padStart(2, '0')}</span>
         <span class="estudio-rotulo">Concepto</span>
         <h2 tabindex="-1">${esc(c.titulo)}</h2>
         <p>${esc(c.texto)}</p>
@@ -86,6 +100,7 @@ export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onP
         </div>
       </article>
       <div class="estudio-acciones">
+        <button type="button" class="btn-secondary" data-accion="preguntar">Preguntarle al profe</button>
         <button type="button" class="btn-primary" data-accion="${volver ? 'volver' : 'siguiente'}">${volver ? 'Volver al ejercicio' : 'Siguiente'}</button>
       </div>`;
   }
@@ -140,7 +155,9 @@ export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onP
       ? `<div class="estudio-acciones"><button type="button" class="btn-primary" data-accion="comprobar" ${listo ? '' : 'disabled'}>Comprobar</button></div>`
       : r.correcto
         ? `<div class="estudio-panel ok" tabindex="-1"><strong>¡Bien!</strong><span>${esc(e.explicacion)}</span>
-             <button type="button" class="btn-primary" data-accion="continuar">Continuar</button></div>`
+             ${ultimo()
+               ? '<button type="button" class="btn-primary" data-accion="progreso">Terminar y ver mi progreso</button>'
+               : '<button type="button" class="btn-primary" data-accion="continuar">Continuar</button>'}</div>`
         : `<div class="estudio-panel mal" tabindex="-1"><strong>No exactamente</strong><span>${esc(e.explicacion)}</span>
              <span class="estudio-esperado">Respuesta: ${esc(r.esperado)}</span>
              <div class="estudio-panel-botones">
@@ -150,24 +167,17 @@ export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onP
     return `${barra()}<div class="estudio-ejercicio">${cuerpo}</div>${pie}`;
   }
 
-  function vistaFin() {
-    return `<div class="estudio-fin">
-      <span class="estudio-rotulo">Sección terminada</span>
-      <h2 tabindex="-1">${esc(s.seccion.id)} · ${esc(s.seccion.titulo)}</h2>
-      <p>Hiciste las ${s.seccion.cartas.length} cartas y los ${s.seccion.ejercicios.length} ejercicios. Tu avance ya está en Progreso.</p>
-      <button type="button" class="btn-primary" data-accion="cerrar">Volver a las secciones</button>
-    </div>`;
-  }
-
   function render() {
     const nueva = `${s.fase}|${s.i}|${s.releer}|${!!s.resultado}`;
     if (nueva !== vista) stop(); // cambiar de carta o de ejercicio corta la voz
     if (s.releer) sesionRoot.innerHTML = vistaCarta(cartaPorId(s.releer), { volver: true });
     else if (s.fase === 'carta') sesionRoot.innerHTML = vistaCarta(s.seccion.cartas[s.i], { volver: false });
-    else if (s.fase === 'ejercicio') sesionRoot.innerHTML = vistaEjercicio(ejercicio());
-    else sesionRoot.innerHTML = vistaFin();
-    // Al cambiar de vista, el foco va al resultado o al título (no en cada ficha).
+    else sesionRoot.innerHTML = vistaEjercicio(ejercicio());
+    // Al cambiar de vista, la carta entra, el acierto pulsa y el error sacude (no en cada ficha).
     if (nueva !== vista) {
+      sesionRoot.querySelectorAll('.estudio-carta, .estudio-ejercicio').forEach(el => el.classList.add('entra'));
+      sesionRoot.querySelector('.estudio-panel.ok')?.classList.add('pulso');
+      sesionRoot.querySelector('.estudio-panel.mal')?.classList.add('sacudir');
       sesionRoot.scrollTop = 0;
       sesionRoot.querySelector('.estudio-panel, h2')?.focus({ preventScroll: true });
     }
@@ -184,6 +194,7 @@ export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onP
       : s.modo === 'fichas' ? s.huecos : separarEscrito(s.escrito);
     s.resultado = corregir(e, respuesta);
     s.corregidoEn = Date.now();
+    s.corrida.push({ ejercicio: e.id, correcto: s.resultado.correcto });
     render();
     await saveIntento({ seccion: s.seccion.id, ejercicio: e.id, correcto: s.resultado.correcto, fecha: new Date().toISOString() });
   }
@@ -191,21 +202,12 @@ export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onP
   async function siguiente() {
     if (s.fase === 'carta' && s.i + 1 < s.seccion.cartas.length) s.i++;
     else if (s.fase === 'carta') Object.assign(s, { fase: 'ejercicio', i: 0 });
-    else if (s.i + 1 < s.seccion.ejercicios.length) s.i++;
-    else {
-      s.fase = 'fin';
-      onPracticeDay();
-    }
+    else s.i++; // el último ejercicio sale por «Terminar y ver mi progreso», no por acá
     limpiarRespuesta();
     render();
   }
 
   // ── Eventos ──
-  listaRoot.addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-seccion]');
-    if (b) empezar(b.dataset.seccion);
-  });
-
   sesionRoot.addEventListener('input', (ev) => {
     if (ev.target.id !== 'estudio-escrito') return;
     const antes = s.escrito.trim() !== '';
@@ -233,7 +235,14 @@ export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onP
     if (accion === 'reintentar') { limpiarRespuesta(); return render(); }
     if (accion === 'releer') { s.releer = e.carta; return render(); }
     if (accion === 'volver') { s.releer = null; limpiarRespuesta(); return render(); }
-    if (accion === 'cerrar') return salir();
+    if (accion === 'preguntar') {
+      const c = s.releer ? cartaPorId(s.releer) : s.seccion.cartas[s.i];
+      return pausar({ tipo: 'preguntar', carta: { id: c.id, titulo: c.titulo } });
+    }
+    if (accion === 'progreso') {
+      onPracticeDay();
+      return terminar('progreso');
+    }
     if (s.resultado) return;
     if (opcion !== undefined) s.elegida = Number(opcion);
     else if (modo) s.modo = modo;
@@ -244,19 +253,12 @@ export function initEstudio(listaRoot, sesionRoot, { speak, stop = () => {}, onP
     render();
   });
 
-  async function salir() {
-    stop();
-    s = null;
-    vista = '';
-    sesionRoot.innerHTML = '';
-    cerrar();
-    await renderLista();
-  }
-
   return {
-    refresh: renderLista,
     activa: () => !!s,
-    salir,
     abrirSeccion: empezar,
+    seguir,
+    // Botones del header: «Volver al chat» pausa; «Terminar sesión» cierra con lo hecho hasta ahí.
+    volver: () => s && pausar({ tipo: 'volver', resultado: resultadoActual() }),
+    terminarSesion: () => s && terminar('terminar'),
   };
 }

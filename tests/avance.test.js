@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-import { PARTES_V1, seccionCompleta, avancePorParte, aciertos, paraReforzar } from '../src/domain/avance.js';
+import { PARTES_V1, CORRECTAS_PARA_DOMINAR, seccionCompleta, seccionDominada, resultadoDeCorrida, avancePorParte, aciertos, paraReforzar } from '../src/domain/avance.js';
 
 const indice = JSON.parse(fs.readFileSync('contenido/manual/indice.json', 'utf8'));
 const seccion = {
@@ -45,4 +45,25 @@ test('aciertos de los últimos 7 días', () => {
   const intentos = [bien('I.7-e1'), mal('I.7-e2'), bien('I.7-e2'), bien('I.7-e1'), mal('I.7-e1', '2026-12-01T10:00')];
   assert.equal(aciertos(intentos, hoy), 75);
   assert.equal(aciertos([], hoy), null);
+});
+
+const profe = (id, correcto) => ({ seccion: id, ejercicio: `${id}-profe`, correcto, fecha: new Date('2026-12-15T10:00').toISOString() });
+
+test('seccionDominada: con contenido por ejercicios, sin contenido por respuestas al profe', () => {
+  assert.equal(CORRECTAS_PARA_DOMINAR, 3);
+  assert.equal(seccionDominada('I.7', { 'I.7': seccion }, []), false);
+  assert.equal(seccionDominada('I.7', { 'I.7': seccion }, [bien('I.7-e1'), bien('I.7-e2')]), true);
+  assert.equal(seccionDominada('I.2', {}, [profe('I.2', true), profe('I.2', true), profe('I.2', true)]), true);
+  assert.equal(seccionDominada('I.2', {}, [profe('I.2', true), profe('I.2', true), profe('I.2', false)]), false);
+  assert.equal(seccionDominada('I.2', {}, [profe('I.2', true), profe('I.2', true)]), false);
+});
+
+test('avancePorParte cuenta una sección dominada en el chat', () => {
+  const intentos = [profe('I.2', true), profe('I.2', true), profe('I.2', true)];
+  assert.equal(avancePorParte(indice, {}, intentos)[0].completadas, 1);
+});
+
+test('resultadoDeCorrida cuenta el primer intento de cada ejercicio', () => {
+  const i = (ejercicio, correcto) => ({ ejercicio, correcto });
+  assert.deepEqual(resultadoDeCorrida([i('e1', true), i('e2', false), i('e2', true), i('e3', true)]), { bien: 2, total: 3, fallados: ['e2'] });
 });

@@ -27,6 +27,7 @@ Plan: `docs/plans/2026-12-14-fase-1-estudio.md`. Se usa sin internet y sin clave
 
 - [x] App de la Fase 1 portada sin Capacitor (2026-12-15, `npm test` y `npm run build` verdes)
 - [x] Deploy en Vercel (2026-12-15, proyecto `eterprog-web`, `eterprog-web.vercel.app`, deployment `dpl_F8Ger5ihge9he6FXB6LHvTyS2T9Y` en READY; sirve el mismo bundle que el build local)
+- [x] Rediseño con tarjetas, sombras, vidrio y movimiento; se saca Practicar (2026-12-15, rama `rediseno-tarjetas`; `npm test` 125/125, `vite build` OK; recorrido en Chromium a 390 × 844 en claro y oscuro, con movimiento reducido y sin red; bocetos aprobados por Ramiro; falta probarlo en Safari y en el WebView del OPPO)
 - [ ] Probar en Chrome y Safari, PC y celular: voz y service worker sin internet
 - [ ] Decidir la fuente de verdad del contenido entre `eterprog` y `eterprog-web`
 
@@ -38,10 +39,10 @@ Plan: `docs/plans/2026-12-14-fase-1-estudio.md`. Se usa sin internet y sin clave
 
 ## Fase 3 · El profe
 
-- [ ] Proyecto `eterprog` en Vercel con su clave de Groq
-- [ ] Chat con el profe que usa la sección como contexto y no inventa
-- [ ] Diagnóstico inicial y elección de tema
-- [ ] Voz: el profe habla y las preguntas teóricas se responden hablando
+- [ ] Proyecto `eterprog-web` en Vercel con su clave de Groq (falta cargar `GROQ_API_KEY`: la carga Ramiro)
+- [x] Chat con el profe que usa la sección como contexto y no inventa (2026-12-15, `src/ui/chat.js`, `domain/profe.js`; `npm test` 114/114; recorrido en el navegador con `/api/chat` simulado, citas verificadas contra el texto de la sección; falta probarlo contra Groq real)
+- [x] Diagnóstico inicial y elección de tema (2026-12-15, `domain/sesion.js` con test; diagnóstico de 5 preguntas y 6 temas recorridos en el navegador con el servidor simulado; falta probarlo con Groq real)
+- [x] Voz: el profe habla y las preguntas teóricas se responden hablando (2026-12-15, `tts.js` con `elegirVoz` y `audio.js`; dictado de un toque, corte a los 60 s y sin permiso probados en Chromium con micrófono falso y `/api/stt` simulado; falta probar la voz real y Whisper con clave, y en Safari y celular)
 
 ## Fase 4 · Entrevistas (cierra la v1)
 

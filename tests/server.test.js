@@ -6,7 +6,6 @@ import { hitRateLimit, _resetMemoryRateLimit } from '../lib/rate-limit.js';
 import {
   HttpError,
   isOriginAllowed,
-  resolveLocalUrl,
   sanitizeChatBody,
   groqModelOptions,
   handleChat,
@@ -14,7 +13,7 @@ import {
   withApi,
 } from '../lib/handlers.js';
 
-const ENV_KEYS = ['VERCEL', 'NODE_ENV', 'ALLOWED_ORIGINS', 'ALLOW_LOCAL_PROVIDER', 'GROQ_API_KEY', 'RATE_MAX', 'LOCAL_LLM_HOSTS'];
+const ENV_KEYS = ['VERCEL', 'NODE_ENV', 'ALLOWED_ORIGINS', 'GROQ_API_KEY', 'RATE_MAX'];
 
 beforeEach(() => {
   for (const k of ENV_KEYS) delete process.env[k];
@@ -48,17 +47,13 @@ function chatBody(overrides = {}) {
 
 // ── config ───────────────────────────────────────────
 
-test('config: dev allows the Vite origin and the local provider', () => {
-  const cfg = getConfig();
-  assert.ok(cfg.allowedOrigins.includes('http://localhost:5173'));
-  assert.equal(cfg.localProviderEnabled, true);
+test('config: dev allows the Vite origin', () => {
+  assert.ok(getConfig().allowedOrigins.includes('http://localhost:5173'));
 });
 
-test('config: on Vercel no extra origins and no local provider by default', () => {
+test('config: on Vercel no extra origins by default', () => {
   process.env.VERCEL = '1';
-  const cfg = getConfig();
-  assert.deepEqual(cfg.allowedOrigins, []);
-  assert.equal(cfg.localProviderEnabled, false);
+  assert.deepEqual(getConfig().allowedOrigins, []);
 });
 
 // ── origin check ─────────────────────────────────────
@@ -85,40 +80,16 @@ test('withApi rejects foreign origins with 403 and answers preflight', async () 
   assert.equal(pre.headers['access-control-allow-origin'], 'https://app.example.com');
 });
 
-// ── local provider (SSRF guard) ──────────────────────
-
-test('local url: loopback allowed, other hosts rejected', () => {
-  const cfg = getConfig();
-  assert.equal(resolveLocalUrl('http://localhost:1234/', cfg), 'http://localhost:1234/v1/chat/completions');
-  assert.equal(resolveLocalUrl('http://127.0.0.1:11434', cfg), 'http://127.0.0.1:11434/v1/chat/completions');
-  assert.throws(() => resolveLocalUrl('http://169.254.169.254', cfg), HttpError);
-  assert.throws(() => resolveLocalUrl('file:///etc/passwd', cfg), HttpError);
-  assert.throws(() => resolveLocalUrl('http://localhost.evil.example', cfg), HttpError);
-});
-
-test('local url: extra hosts via LOCAL_LLM_HOSTS', () => {
-  process.env.LOCAL_LLM_HOSTS = '192.168.1.50';
-  assert.equal(resolveLocalUrl('http://192.168.1.50:1234', getConfig()), 'http://192.168.1.50:1234/v1/chat/completions');
-});
-
-test('local url: disabled in production', () => {
-  process.env.VERCEL = '1';
-  assert.throws(() => resolveLocalUrl('http://localhost:1234', getConfig()), (e) => e.status === 403);
-});
-
 // ── chat body sanitation ─────────────────────────────
 
-test('sanitize: shared key only allows listed models', () => {
-  const cfg = getConfig();
-  assert.throws(() => sanitizeChatBody(chatBody({ model: 'some-huge-model' }), cfg, { restrictModel: true }),
+test('sanitize: only listed models are allowed', () => {
+  assert.throws(() => sanitizeChatBody(chatBody({ model: 'some-huge-model' }), getConfig()),
     (e) => e.status === 400);
-  assert.equal(sanitizeChatBody(chatBody({ model: 'some-huge-model' }), cfg, { restrictModel: false }).model,
-    'some-huge-model');
 });
 
 test('sanitize: caps max_tokens, clamps temperature and drops unknown fields', () => {
   const out = sanitizeChatBody(chatBody({ max_tokens: 999_999, temperature: 9, tools: [{}], n: 50 }),
-    getConfig(), { restrictModel: true });
+    getConfig());
   assert.equal(out.max_tokens, 2048);
   assert.equal(out.temperature, 2);
   assert.equal(out.tools, undefined);
@@ -127,30 +98,30 @@ test('sanitize: caps max_tokens, clamps temperature and drops unknown fields', (
 
 test('sanitize: rejects bad roles, too many messages and oversized input', () => {
   const cfg = getConfig();
-  assert.throws(() => sanitizeChatBody(chatBody({ messages: [{ role: 'tool', content: 'x' }] }), cfg, { restrictModel: false }));
+  assert.throws(() => sanitizeChatBody(chatBody({ messages: [{ role: 'tool', content: 'x' }] }), cfg));
   const many = Array.from({ length: cfg.maxMessages + 1 }, () => ({ role: 'user', content: 'x' }));
-  assert.throws(() => sanitizeChatBody(chatBody({ messages: many }), cfg, { restrictModel: false }), (e) => e.status === 413);
+  assert.throws(() => sanitizeChatBody(chatBody({ messages: many }), cfg), (e) => e.status === 413);
   const huge = [{ role: 'user', content: 'x'.repeat(cfg.maxInputChars + 1) }];
-  assert.throws(() => sanitizeChatBody(chatBody({ messages: huge }), cfg, { restrictModel: false }), (e) => e.status === 413);
+  assert.throws(() => sanitizeChatBody(chatBody({ messages: huge }), cfg), (e) => e.status === 413);
 });
 
-test('sanitize: one inline image allowed, only with the vision model on the shared key', () => {
+test('sanitize: one inline image allowed, only with the vision model', () => {
   const cfg = getConfig();
   const img = (url) => [{ role: 'user', content: [{ type: 'text', text: 'what is this?' }, { type: 'image_url', image_url: { url } }] }];
   const dataUrl = 'data:image/jpeg;base64,AAAA';
 
-  const ok = sanitizeChatBody(chatBody({ model: cfg.visionModel, messages: img(dataUrl) }), cfg, { restrictModel: true });
+  const ok = sanitizeChatBody(chatBody({ model: cfg.visionModel, messages: img(dataUrl) }), cfg);
   assert.equal(ok.messages[0].content[1].image_url.url, dataUrl);
 
-  assert.throws(() => sanitizeChatBody(chatBody({ messages: img(dataUrl) }), cfg, { restrictModel: true }),
-    (e) => e.status === 400, 'text model cannot take images with the shared key');
-  assert.throws(() => sanitizeChatBody(chatBody({ model: cfg.visionModel, messages: img('https://example.com/x.jpg') }), cfg, { restrictModel: true }),
+  assert.throws(() => sanitizeChatBody(chatBody({ messages: img(dataUrl) }), cfg),
+    (e) => e.status === 400, 'text model cannot take images');
+  assert.throws(() => sanitizeChatBody(chatBody({ model: cfg.visionModel, messages: img('https://example.com/x.jpg') }), cfg),
     (e) => e.status === 400, 'remote image URLs are rejected');
-  assert.throws(() => sanitizeChatBody(chatBody({ model: cfg.visionModel, messages: [...img(dataUrl), ...img(dataUrl)] }), cfg, { restrictModel: true }),
+  assert.throws(() => sanitizeChatBody(chatBody({ model: cfg.visionModel, messages: [...img(dataUrl), ...img(dataUrl)] }), cfg),
     (e) => e.status === 400, 'only one image');
-  assert.throws(() => sanitizeChatBody(chatBody({ model: cfg.visionModel, messages: img('data:image/jpeg;base64,' + 'A'.repeat(cfg.maxImageChars)) }), cfg, { restrictModel: true }),
+  assert.throws(() => sanitizeChatBody(chatBody({ model: cfg.visionModel, messages: img('data:image/jpeg;base64,' + 'A'.repeat(cfg.maxImageChars)) }), cfg),
     (e) => e.status === 413);
-  assert.throws(() => sanitizeChatBody(chatBody({ model: cfg.visionModel, messages: [{ role: 'user', content: [] }] }), cfg, { restrictModel: true }));
+  assert.throws(() => sanitizeChatBody(chatBody({ model: cfg.visionModel, messages: [{ role: 'user', content: [] }] }), cfg));
 });
 
 // ── rate limit ───────────────────────────────────────
@@ -166,7 +137,7 @@ test('rate limit: blocks after max hits within the window, resets after', async 
   assert.equal((await hitRateLimit('1.2.3.4', opts, 1001)).ok, true);
 });
 
-test('chat: shared key is rate limited per IP; own key is not', async () => {
+test('chat: the server key is rate limited per IP', async () => {
   process.env.GROQ_API_KEY = 'server-key';
   process.env.RATE_MAX = '1';
   const realFetch = globalThis.fetch;
@@ -187,10 +158,7 @@ test('chat: shared key is rate limited per IP; own key is not', async () => {
     assert.equal(second.statusCode, 429);
     assert.ok(second.headers['retry-after']);
 
-    const own = mockRes();
-    await handleChat(req({ 'x-api-key': 'user-key' }), own);
-    assert.equal(own.statusCode, 200);
-    assert.equal(calls, 2);
+    assert.equal(calls, 1);
   } finally {
     globalThis.fetch = realFetch;
   }
@@ -209,7 +177,7 @@ test('groq: reasoning models get options that keep the reply as plain JSON', () 
   assert.deepEqual(groqModelOptions('some-other-model'), {});
 });
 
-test('chat: Groq requests carry the model options; local requests do not', async () => {
+test('chat: Groq requests carry the model options', async () => {
   process.env.GROQ_API_KEY = 'server-key';
   const realFetch = globalThis.fetch;
   const sent = [];
@@ -221,10 +189,6 @@ test('chat: Groq requests carry the model options; local requests do not', async
     await handleChat({ method: 'POST', headers: {}, body: chatBody(), ip: '7.7.7.7' }, mockRes());
     assert.equal(sent[0].reasoning_effort, 'low');
     assert.equal(sent[0].include_reasoning, false);
-
-    await handleChat({ method: 'POST', headers: { 'x-provider': 'local', 'x-local-url': 'http://localhost:1234' }, body: chatBody(), ip: '7.7.7.8' }, mockRes());
-    assert.equal(sent[1].reasoning_effort, undefined);
-    assert.equal(sent[1].include_reasoning, undefined);
   } finally {
     globalThis.fetch = realFetch;
   }
@@ -265,12 +229,117 @@ test('stt: validates raw audio size and forwards the declared type', async () =>
     assert.deepEqual(ok.body, { text: 'hello' });
     assert.equal(sent.type, 'audio/mp4');
     assert.equal(sent.name, 'audio.mp4');
-    assert.equal(sentLanguage, null, 'no language header → auto-detect');
+    assert.equal(sentLanguage, 'es');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
 
-    await handleStt({ method: 'POST', headers: { 'x-stt-language': 'ja' }, body: Buffer.alloc(2000), ip: '1.1.1.2' }, mockRes());
-    assert.equal(sentLanguage, 'ja');
-    await handleStt({ method: 'POST', headers: { 'x-stt-language': 'xx' }, body: Buffer.alloc(2000), ip: '1.1.1.3' }, mockRes());
-    assert.equal(sentLanguage, null, 'unknown languages are ignored');
+// ── solo la clave del servidor ───────────────────────
+
+test('una clave propia en X-Api-Key no saltea el límite ni la lista de modelos', async () => {
+  process.env.GROQ_API_KEY = 'server-key';
+  process.env.RATE_MAX = '1';
+  const realFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return new Response(JSON.stringify({ choices: [] }), { status: 200 }); };
+  try {
+    const req = (body) => ({ method: 'POST', headers: { 'x-api-key': 'user-key' }, body, ip: '8.8.8.8' });
+
+    const fuera = mockRes();
+    await handleChat(req(chatBody({ model: 'some-huge-model' })), fuera);
+    assert.ok([400, 403].includes(fuera.statusCode), 'el modelo fuera de la lista se rechaza igual');
+    assert.equal(calls, 0);
+
+    await handleChat(req(chatBody()), mockRes());
+    const segundo = mockRes();
+    await handleChat(req(chatBody()), segundo);
+    assert.equal(segundo.statusCode, 429, 'el límite por IP también vale con X-Api-Key');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('stt siempre pide español a Whisper', async () => {
+  process.env.GROQ_API_KEY = 'server-key';
+  const realFetch = globalThis.fetch;
+  let language;
+  globalThis.fetch = async (_url, init) => { language = init.body.get('language'); return new Response(JSON.stringify({ text: 'hola' }), { status: 200 }); };
+  try {
+    await handleStt({ method: 'POST', headers: { 'x-stt-language': 'en' }, body: Buffer.alloc(2000), ip: '2.2.2.2' }, mockRes());
+    assert.equal(language, 'es');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('un pedido con X-Provider: local va a Groq', async () => {
+  process.env.GROQ_API_KEY = 'server-key';
+  const realFetch = globalThis.fetch;
+  let url;
+  globalThis.fetch = async (u) => { url = String(u); return new Response(JSON.stringify({ choices: [] }), { status: 200 }); };
+  try {
+    await handleChat({ method: 'POST', headers: { 'x-provider': 'local', 'x-local-url': 'http://localhost:1234' }, body: chatBody(), ip: '3.3.3.3' }, mockRes());
+    assert.equal(url, 'https://api.groq.com/openai/v1/chat/completions');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+// ── clave propia cargada en Configuración ────────────
+
+const CLAVE_PROPIA = 'gsk_' + 'a'.repeat(52);
+
+test('sin clave en el servidor, el chat usa la clave propia de X-Groq-Key', async () => {
+  const realFetch = globalThis.fetch;
+  let auth;
+  globalThis.fetch = async (_url, init) => { auth = init.headers.Authorization; return new Response(JSON.stringify({ choices: [] }), { status: 200 }); };
+  try {
+    const res = mockRes();
+    await handleChat({ method: 'POST', headers: { 'x-groq-key': CLAVE_PROPIA }, body: chatBody(), ip: '6.6.6.6' }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(auth, `Bearer ${CLAVE_PROPIA}`);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('la clave del servidor tiene prioridad sobre la propia', async () => {
+  process.env.GROQ_API_KEY = 'server-key';
+  const realFetch = globalThis.fetch;
+  let auth;
+  globalThis.fetch = async (_url, init) => { auth = init.headers.Authorization; return new Response(JSON.stringify({ choices: [] }), { status: 200 }); };
+  try {
+    await handleChat({ method: 'POST', headers: { 'x-groq-key': CLAVE_PROPIA }, body: chatBody(), ip: '5.5.5.5' }, mockRes());
+    assert.equal(auth, 'Bearer server-key');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('una clave propia que no parece de Groq da 401 sin llamar a Groq', async () => {
+  const realFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return new Response('{}', { status: 200 }); };
+  try {
+    const res = mockRes();
+    await handleChat({ method: 'POST', headers: { 'x-groq-key': 'cualquier cosa' }, body: chatBody(), ip: '4.4.4.4' }, res);
+    assert.equal(res.statusCode, 401);
+    assert.equal(calls, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('el dictado también usa la clave propia', async () => {
+  const realFetch = globalThis.fetch;
+  let auth;
+  globalThis.fetch = async (_url, init) => { auth = init.headers.Authorization; return new Response(JSON.stringify({ text: 'hola' }), { status: 200 }); };
+  try {
+    const res = mockRes();
+    await handleStt({ method: 'POST', headers: { 'x-groq-key': CLAVE_PROPIA }, body: Buffer.alloc(2000), ip: '3.3.3.3' }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(auth, `Bearer ${CLAVE_PROPIA}`);
   } finally {
     globalThis.fetch = realFetch;
   }
