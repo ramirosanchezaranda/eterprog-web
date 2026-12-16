@@ -1,65 +1,77 @@
 // ── IndexedDB persistence layer ──────────────────────
 const DB_NAME = 'eterProg';
-const DB_VERSION = 5;
 
-// Stores de eterIng que eterProg ya no usa; la v5 los borra al actualizar.
+// Stores que usa la app. Si ya están, la base se abre en la versión que tenga
+// (sin pedir actualización), así una pestaña vieja abierta no la traba.
+const STORES = ['settings', 'intentos', 'challenge_days'];
+
+// Stores de eterIng que eterProg ya no usa; se borran cuando la base se actualiza.
 const STORES_VIEJOS = ['sessions', 'vocabulary', 'errors', 'exercises', 'saved_lessons'];
 
 let dbInstance = null;
+let abriendo = null;
 let alBloquear = () => {};
 
 /** Avisa cuando otra pestaña con una versión vieja de la base frena la actualización. */
 export function siBloquea(fn) { alBloquear = fn; }
 
-function open() {
-  if (dbInstance) return Promise.resolve(dbInstance);
+function crearStores(db) {
+  for (const name of STORES_VIEJOS) {
+    if (db.objectStoreNames.contains(name)) db.deleteObjectStore(name);
+  }
 
+  // User settings store
+  if (!db.objectStoreNames.contains('settings')) {
+    db.createObjectStore('settings', { keyPath: 'key' });
+  }
+
+  // Respuestas a los ejercicios del manual y al profe
+  if (!db.objectStoreNames.contains('intentos')) {
+    const intentos = db.createObjectStore('intentos', { keyPath: 'id', autoIncrement: true });
+    intentos.createIndex('fecha', 'fecha');
+  }
+
+  // 21-day challenge day tracking
+  if (!db.objectStoreNames.contains('challenge_days')) {
+    const days = db.createObjectStore('challenge_days', { keyPath: 'id' });
+    days.createIndex('challengeId', 'challengeId');
+    days.createIndex('dayNumber', 'dayNumber');
+    days.createIndex('date', 'date');
+  }
+}
+
+/** Abre la base; sin versión, en la que ya tiene (una base nueva arranca en la 1). */
+function abrir(version) {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-
-    req.onupgradeneeded = (e) => {
-      const db = e.target.result;
-
-      if (e.oldVersion < 5) {
-        for (const name of STORES_VIEJOS) {
-          if (db.objectStoreNames.contains(name)) db.deleteObjectStore(name);
-        }
-        // La clave de Groq que guardaba eterIng ya no se usa: no se deja huérfana en el navegador.
-        if (db.objectStoreNames.contains('settings')) e.target.transaction.objectStore('settings').delete('groq_api_key');
-      }
-
-      // User settings store
-      if (!db.objectStoreNames.contains('settings')) {
-        db.createObjectStore('settings', { keyPath: 'key' });
-      }
-
-      // Respuestas a los ejercicios del manual y al profe
-      if (!db.objectStoreNames.contains('intentos')) {
-        const intentos = db.createObjectStore('intentos', { keyPath: 'id', autoIncrement: true });
-        intentos.createIndex('fecha', 'fecha');
-      }
-
-      // 21-day challenge day tracking
-      if (!db.objectStoreNames.contains('challenge_days')) {
-        const days = db.createObjectStore('challenge_days', { keyPath: 'id' });
-        days.createIndex('challengeId', 'challengeId');
-        days.createIndex('dayNumber', 'dayNumber');
-        days.createIndex('date', 'date');
-      }
-    };
-
-    // Otra pestaña abierta con la versión anterior frena la actualización hasta que se cierre.
+    const req = version ? indexedDB.open(DB_NAME, version) : indexedDB.open(DB_NAME);
+    req.onupgradeneeded = (e) => crearStores(e.target.result);
+    // Otra pestaña abierta con una versión vieja frena la actualización hasta que se cierre.
     req.onblocked = () => alBloquear();
-
-    req.onsuccess = (e) => {
-      dbInstance = e.target.result;
-      // Si una versión nueva de la app pide actualizar la base, esta pestaña la suelta en vez de trabarla.
-      dbInstance.onversionchange = () => { dbInstance.close(); dbInstance = null; };
-      resolve(dbInstance);
-    };
-
+    req.onsuccess = (e) => resolve(e.target.result);
     req.onerror = (e) => reject(e.target.error);
   });
+}
+
+async function conectar() {
+  let db = await abrir();
+  // Solo se pide actualizar la base si le falta algún store
+  if (STORES.some(s => !db.objectStoreNames.contains(s))) {
+    const version = db.version + 1;
+    db.close();
+    db = await abrir(version);
+  }
+  // Si otra pestaña pide actualizar la base, esta la suelta en vez de trabarla.
+  db.onversionchange = () => { db.close(); dbInstance = null; };
+  // La clave de Groq que guardaba eterIng ya no se usa: no se deja huérfana en el navegador.
+  db.transaction('settings', 'readwrite').objectStore('settings').delete('groq_api_key');
+  dbInstance = db;
+  return db;
+}
+
+function open() {
+  if (dbInstance) return Promise.resolve(dbInstance);
+  abriendo ??= conectar().finally(() => { abriendo = null; });
+  return abriendo;
 }
 
 // ── Generic helpers ───────────────────────────────────
