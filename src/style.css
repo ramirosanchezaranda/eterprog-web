@@ -998,3 +998,19 @@ button.chat-fuente::before { content: ''; position: absolute; inset: -10px -4px;
 @media (prefers-reduced-transparency: reduce) {
   .vidrio { background: var(--vidrio-solido); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* ── Cambio de pantalla (View Transitions): empuja como iOS ── */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: var(--dur-pantalla);
+  animation-timing-function: var(--ease-ios);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+:root[data-nav="adelante"]::view-transition-old(root) { animation-name: nav-sale-izq; }
+:root[data-nav="adelante"]::view-transition-new(root) { animation-name: nav-entra-der; }
+:root[data-nav="atras"]::view-transition-old(root) { animation-name: nav-sale-der; }
+:root[data-nav="atras"]::view-transition-new(root) { animation-name: nav-entra-izq; }
+@keyframes nav-entra-der { from { transform: translateX(100%); } }
+@keyframes nav-sale-izq { to { transform: translateX(-30%); opacity: 0.6; } }
+@keyframes nav-entra-izq { from { transform: translateX(-30%); opacity: 0.6; } }
+@keyframes nav-sale-der { to { transform: translateX(100%); } }
