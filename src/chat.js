@@ -61,3 +61,30 @@ export async function enviar(mensajes, onParcial, { modelo = 'openai/gpt-oss-120
     clearTimeout(corte);
   }
 }
+
+/**
+ * Pedido corto y sin streaming que espera un JSON (la corrección del diagnóstico).
+ * Temperatura 0 y modo JSON de Groq. Devuelve el texto del modelo; lanza si falla el pedido.
+ */
+export async function pedirJson(mensajes, { modelo = 'openai/gpt-oss-120b', timeoutMs = 20_000 } = {}) {
+  const ctrl = new AbortController();
+  const corte = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    let res;
+    try {
+      res = await fetch(apiUrl('/api/chat'), {
+        method: 'POST',
+        headers: cabeceras({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ model: modelo, messages: mensajes, temperature: 0, max_tokens: 600, stream: false, response_format: { type: 'json_object' } }),
+        signal: ctrl.signal,
+      });
+    } catch (err) {
+      throw new Error(mensajeDeError(err?.name === 'AbortError' ? 'tiempo' : 'red'));
+    }
+    if (!res.ok) throw new Error(mensajeDeError(res.status));
+    const datos = await res.json();
+    return String(datos?.choices?.[0]?.message?.content ?? '');
+  } finally {
+    clearTimeout(corte);
+  }
+}

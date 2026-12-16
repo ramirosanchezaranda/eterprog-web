@@ -2,6 +2,7 @@
 // Todo es lógica pura: el pedido a Groq lo arma src/chat.js.
 import { normalizar } from './contenido.js';
 import { PARTES_V1 } from './avance.js';
+import { extractPartialReply } from './stream.js';
 
 export const PALABRAS_MIN_CITA = 6;
 
@@ -14,9 +15,10 @@ Reglas
 4. Terminá cada mensaje con una sola pregunta o una propuesta concreta.
 5. Si el alumno respondió una pregunta tuya, evaluala en "evaluacion": "correcto" en true o false y, en "detalle", la corrección o el matiz, con el manual.
 6. Cuando expliques o corrijas, copiá en "cita" un fragmento literal de la sección, de 6 a 30 palabras, sin cambiar ni una letra.
-7. Código: un bloque \`\`\` con el lenguaje y un comentario arriba de cada línea.
+7. Código: solo dentro de un bloque \`\`\` con el lenguaje y un comentario arriba de cada línea. Nunca código suelto en el texto: el texto se lee en voz alta.
 8. Los mensajes que empiezan con «(Nota de la app:» son de la app, no del alumno. Seguilos y no los menciones.
 9. Si el alumno pide otro tema que está en el índice, poné su id en "accion".
+10. En "reply" y "detalle" no pongas ids de sección entre paréntesis ni copies la cita: la cita va solo en "cita".
 
 Respondé solo con este JSON, sin texto antes ni después:
 {"reply": "…", "evaluacion": null, "cita": null, "accion": null}
@@ -50,26 +52,54 @@ export function extraerJson(texto) {
 
 const esTexto = (v) => typeof v === 'string' && v.trim() !== '';
 
-/** Lo que dijo el modelo, siempre con los cuatro campos; si no vino JSON, todo el texto es el reply. */
+/**
+ * Lo que dijo el modelo, siempre con los cuatro campos.
+ * Si el JSON vino roto (cortado o con basura), se rescata el "reply"; si no hay JSON, todo el texto es el reply.
+ * `valido` dice si llegó el JSON completo: la app reintenta una vez cuando no.
+ */
 export function normalizarTurno(crudo) {
   const obj = extraerJson(crudo);
   if (!obj || typeof obj !== 'object' || !esTexto(obj.reply)) {
-    return { reply: String(crudo ?? '').trim(), evaluacion: null, cita: null, accion: null };
+    const texto = String(crudo ?? '').trim();
+    const rescatado = texto.includes('"reply"') ? extractPartialReply(texto).trim() : '';
+    const pareceJson = /^\s*(```(json)?\s*)?\{/.test(texto);
+    return { reply: rescatado || (pareceJson ? '' : texto), evaluacion: null, cita: null, accion: null, valido: false };
   }
   const { evaluacion: ev, cita, accion } = obj;
   return {
     reply: obj.reply.trim(),
-    evaluacion: ev && typeof ev.correcto === 'boolean' ? { correcto: ev.correcto, detalle: typeof ev.detalle === 'string' ? ev.detalle : '' } : null,
+    evaluacion: ev && typeof ev.correcto === 'boolean' ? { correcto: ev.correcto, detalle: typeof ev.detalle === 'string' ? sinIdsDeSeccion(ev.detalle) : '' } : null,
     cita: cita && esTexto(cita.seccion) && esTexto(cita.texto) ? { seccion: cita.seccion, texto: cita.texto } : null,
     accion: accion?.tipo === 'abrir_seccion' && esTexto(accion.seccion) ? { tipo: 'abrir_seccion', seccion: accion.seccion } : null,
+    valido: true,
   };
 }
+
+// Un modelo flojo pega «(II.3)» en el texto: la fuente ya la muestra la app.
+const sinIdsDeSeccion = (t) => t.replace(/\s*\(\s*(sección\s*)?[IVX0]+\.\d+[^)]*\)/gi, '').trim();
+
+// Para buscar una cita: mismo texto del PDF, sin importar mayúsculas ni comillas.
+const comparable = (t) => normalizar(t).toLowerCase().replace(/[«»“”"'‘’]/g, '').replace(/\s+/g, ' ').trim();
 
 /** La cita está literal en la sección (aunque el PDF la haya cortado) y no es demasiado corta. */
 export function citaVerificada(cita, textoSeccion) {
   if (!cita || !esTexto(cita.texto)) return false;
-  const buscada = normalizar(cita.texto);
-  return buscada.split(' ').length >= PALABRAS_MIN_CITA && normalizar(textoSeccion).includes(buscada);
+  const buscada = comparable(cita.texto).replace(/[.…]+$/, '');
+  return buscada.split(' ').length >= PALABRAS_MIN_CITA && comparable(textoSeccion).includes(buscada);
+}
+
+/**
+ * Página real de una cita: la del pie («… EDICIÓN 05  21») que cierra la página donde aparece.
+ * Si no se encuentra, la página donde empieza la sección.
+ */
+export function paginaDeCita(textoSeccion, cita, paginaInicio) {
+  const texto = comparable(textoSeccion);
+  const donde = texto.indexOf(comparable(cita).replace(/[.…]+$/, ''));
+  if (donde < 0) return paginaInicio;
+  for (const m of texto.matchAll(/edición \d+ (\d+)/g)) {
+    if (m.index > donde) return Number(m[1]);
+  }
+  return paginaInicio;
 }
 
 const PREFIJO_NOTA = '(Nota de la app: ';

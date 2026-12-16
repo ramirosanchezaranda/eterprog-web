@@ -8,27 +8,64 @@ let generation = 0;
 // Voces preferidas, en orden: rioplatense primero.
 const LOCALES = ['es-AR', 'es-419', 'es-US', 'es-ES'];
 
+// Una línea que parece código: termina en llave o punto y coma, tiene =>, ==, +=, una llamada suelta,
+// o arranca con una palabra de código seguida de algo de sintaxis (def f(, const x =, if x:, git commit…).
+const LINEA_DE_CODIGO = [
+  /[{};]\s*$/,
+  /^\s*[}\])]/,
+  /=>|===?|!==?|\+=|-=|::|->/,
+  /^\s*(def|class|function|const|let|var|import|from|return|if|elif|else|for|while|try|except|print|console\.log|async|await|SELECT|INSERT|UPDATE)\b[^.?!¿¡]*[(:=\[{]/,
+  /^\s*[\w.$]+\s*\([^)]*\)\s*[;:]?\s*(#.*|\/\/.*)?$/,
+  /^\s*[\w.$\[\]"']+\s*=\s*\S/,
+  /^\s*(\$|>>>|>)\s/,
+  /^\s*(git|npm|npx|pip|python3?|node|cd|ls|mkdir)\s+-?\w/,
+  /^\s*\/\//,
+];
+
+/** Lo que tiene sentido decir en voz alta de una palabra de código en línea: un nombre corto sí, una expresión no. */
+const codigoEnLinea = (_, c) => (/^[\p{L}_$][\w.$]{0,24}$/u.test(c.trim()) ? c.trim() : ' ');
+
 /**
- * Clean text before feeding it to the SpeechSynthesis engine.
- * Browser TTS verbalizes emojis as their Unicode names ("smiling face",
- * "headphones"), which is terrible when reading a lesson. We strip
- * pictographs, variation selectors and zero-width joiners, then collapse
- * the whitespace left behind. Regular punctuation is preserved.
+ * Texto del profe a texto para la voz. No se lee código (bloques, líneas de código sin bloque ni
+ * expresiones en línea), ni markdown (asteriscos, numerales, viñetas, tablas, links), ni JSON que se
+ * haya colado, ni emojis (el motor los dice por su nombre: «smiling face»).
  */
 export function stripForTts(text) {
   if (!text) return '';
-  // El código no se lee en voz alta: ni los bloques (también uno cortado a la mitad) ni el de una línea.
-  const s = String(text).replace(/```[\s\S]*?(```|$)/g, ' ').replace(/`[^`\n]*`/g, ' ');
+  let s = String(text)
+    // bloques ```…``` (también uno cortado a la mitad)
+    .replace(/```[\s\S]*?(```|$)/g, '\n')
+    .replace(/`([^`\n]*)`/g, codigoEnLinea)
+    // links: se lee el texto, no la dirección
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, ' ');
 
-  // Use Unicode property escapes — Extended_Pictographic covers every
-  // pictographic emoji across all blocks, including supplementals and
-  // later additions. Regional indicators (flags) are handled by
-  // \p{Regional_Indicator}. Variation selectors (FE00-FE0F) and ZWJ
-  // (200D) glue multi-codepoint emojis together, so we drop them too.
+  // Una línea con sangría justo debajo de una de código es parte del mismo bloque.
+  let anteriorEsCodigo = false;
+  s = s.split('\n')
+    .filter(linea => {
+      const codigo = LINEA_DE_CODIGO.some(r => r.test(linea)) || (anteriorEsCodigo && /^(\s{2,}|\t)\S/.test(linea));
+      if (linea.trim()) anteriorEsCodigo = codigo;
+      return !codigo;
+    })
+    .map(linea => linea
+      .replace(/^\s*#{1,6}\s+(.*)$/, '$1.') // título de markdown
+      .replace(/^\s*([-*+•]|\d+[.)])\s+/, '') // viñetas
+      .replace(/^\s*>\s?/, '') // cita de markdown
+      .replace(/\|/g, ', ')) // tablas
+    .join('\n');
+
   return s
+    .replace(/\*\*|__|~~|\*/g, '')
+    .replace(/[{}[\]<>\\#=|]/g, ' ')
+    .replace(/"(reply|evaluacion|cita|accion|correcto|detalle)"\s*:/g, ' ')
+    // Extended_Pictographic cubre todos los emojis; Regional_Indicator, las banderas.
+    // Los selectores de variante y el ZWJ pegan emojis compuestos.
     .replace(/\p{Extended_Pictographic}/gu, '')
     .replace(/\p{Regional_Indicator}/gu, '')
-    .replace(/[︀-️‍]/g, '')
+    .replace(/[\uFE00-\uFE0F\u200D]/g, '')
+    .replace(/\s+([.,;:!?])/g, '$1')
+    .replace(/([.,;:])(\s*[.,;:])+/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }

@@ -65,8 +65,31 @@ test('stripForTts no lee código', () => {
   const limpio = stripForTts('Mirá:\n```js\nconst a = 1;\n```\nListo');
   assert.ok(!limpio.includes('const'));
   assert.equal(limpio, 'Mirá: Listo');
-  // El código en línea tampoco se lee.
-  assert.equal(stripForTts('Usá `useState` acá'), 'Usá acá');
+  // De lo que está en línea se lee un nombre corto, no una expresión.
+  assert.equal(stripForTts('Usá `useState` acá'), 'Usá useState acá');
+  assert.equal(stripForTts('Probá `a + b` y listo'), 'Probá y listo');
   // Un bloque que todavía no cerró (texto cortado) tampoco.
   assert.equal(stripForTts('Mirá:\n```js\nconst a = 1;'), 'Mirá:');
+});
+
+test('stripForTts no lee código que vino sin bloque', () => {
+  assert.equal(stripForTts('Con **def** se declara:\ndef sumar(a, b):\n    return a + b\n¿Probás?'), 'Con def se declara: ¿Probás?');
+  assert.equal(stripForTts('function sumar(a, b) {\n  const r = a + b;\n  return r;\n}\nListo.'), 'Listo.');
+  assert.equal(stripForTts('if edad >= 18:\n    print("Mayor")\nEso es un if.'), 'Eso es un if.');
+  assert.equal(stripForTts('git commit -m "feat"\nRegistra una instantánea.'), 'Registra una instantánea.');
+});
+
+test('stripForTts deja el texto común aunque nombre código', () => {
+  for (const t of [
+    'class define una plantilla. constructor se ejecuta al crear una instancia.',
+    '¿Qué da "1500" + 500 y por qué?',
+    'Impacto: cuánto daño hace. Urgencia: qué tan rápido crece.',
+    'El snake_case se usa en Python.',
+  ]) assert.equal(stripForTts(t), t);
+});
+
+test('stripForTts saca el markdown, los links y un JSON colado', () => {
+  assert.equal(stripForTts('## Funciones\n- return devuelve.\n- console.log muestra.'), 'Funciones. return devuelve. console.log muestra.');
+  assert.equal(stripForTts('Mirá [la doc](https://x.com) y https://y.com'), 'Mirá la doc y');
+  assert.equal(stripForTts('{"reply": "hola"}'), '');
 });

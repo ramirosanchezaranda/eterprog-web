@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import {
-  construirSistema, extraerJson, normalizarTurno, citaVerificada, PALABRAS_MIN_CITA, nota, esNota, historialParaEnviar,
+  construirSistema, extraerJson, normalizarTurno, citaVerificada, paginaDeCita, PALABRAS_MIN_CITA, nota, esNota, historialParaEnviar,
 } from '../src/domain/profe.js';
 
 const indice = JSON.parse(fs.readFileSync('contenido/manual/indice.json', 'utf8'));
@@ -35,17 +35,26 @@ test('normalizarTurno lee el JSON completo', () => {
     evaluacion: { correcto: true, detalle: 'Es así según el manual.' },
     cita: { seccion: 'I.7', texto: 'useState guarda el valor entre renders' },
     accion: { tipo: 'abrir_seccion', seccion: 'I.8' },
+    valido: true,
   });
 });
 
 test('normalizarTurno con texto sin JSON lo usa como reply', () => {
-  assert.deepEqual(normalizarTurno('Hola, che'), { reply: 'Hola, che', evaluacion: null, cita: null, accion: null });
+  assert.deepEqual(normalizarTurno('Hola, che'), { reply: 'Hola, che', evaluacion: null, cita: null, accion: null, valido: false });
 });
 
-test('normalizarTurno con JSON roto lo muestra como texto', () => {
-  const t = normalizarTurno('{"reply": "se cortó');
-  assert.equal(t.reply, '{"reply": "se cortó');
+test('normalizarTurno con JSON roto rescata el reply y no muestra las llaves', () => {
+  const t = normalizarTurno('{"reply": "se cortó", "cita": {"seccion": "I.');
+  assert.equal(t.reply, 'se cortó');
   assert.equal(t.evaluacion, null);
+  assert.equal(t.valido, false);
+  // JSON sin reply: no hay nada que mostrar, la app reintenta
+  assert.equal(normalizarTurno('{"respuesta": "otra clave"').reply, '');
+});
+
+test('normalizarTurno saca del detalle los ids de sección que pega el modelo', () => {
+  const t = normalizarTurno(JSON.stringify({ reply: 'x', evaluacion: { correcto: false, detalle: 'Es por la urgencia (II.3).' } }));
+  assert.equal(t.evaluacion.detalle, 'Es por la urgencia.');
 });
 
 test('normalizarTurno encuentra el JSON dentro de ```json y con texto alrededor', () => {
@@ -67,6 +76,17 @@ test('extraerJson devuelve null sin objeto o con JSON inválido', () => {
 
 test('citaVerificada encuentra una cita cortada por el PDF', () => {
   assert.ok(citaVerificada({ seccion: 'II.3', texto: 'supera el margen permitido de cinco minutos para la respuesta' }, 'supera el margen per-\n   mitido de cinco minutos para la respuesta'));
+});
+
+test('citaVerificada no se fija en mayúsculas, comillas ni el punto final', () => {
+  assert.ok(citaVerificada({ seccion: 'I.4', texto: '«Return devuelve el resultado y termina esa ejecución»' }, 'es una llamada: 4 y 6 son argumentos. return devuelve el resultado y termina esa ejecución.'));
+});
+
+test('paginaDeCita da la página real según el pie, no la de inicio de la sección', () => {
+  const texto = fs.readFileSync('contenido/manual/secciones/I.4.txt', 'utf8');
+  assert.equal(paginaDeCita(texto, 'return devuelve el resultado y termina esa ejecución.', 20), 21);
+  assert.equal(paginaDeCita(texto, 'JavaScript es un lenguaje dinámico y multiparadigma.', 20), 20);
+  assert.equal(paginaDeCita(texto, 'esto no está', 20), 20);
 });
 
 test('citaVerificada rechaza una paráfrasis y una cita corta', () => {

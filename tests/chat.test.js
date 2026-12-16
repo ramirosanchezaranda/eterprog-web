@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { enviar, mensajeDeError } from '../src/chat.js';
+import { enviar, pedirJson, mensajeDeError } from '../src/chat.js';
 
 // Respuesta SSE con un delta por evento, como la que arma el servidor.
 function sse(deltas) {
@@ -75,4 +75,29 @@ test('con una clave propia cargada, enviar la manda en X-Groq-Key', async () => 
 
 test('sin clave (401) el mensaje lleva a Configuración', () => {
   assert.match(mensajeDeError(401), /Configuración/);
+});
+
+test('pedirJson pide sin streaming, en modo JSON y a temperatura 0', async () => {
+  const original = globalThis.fetch;
+  let pedido;
+  globalThis.fetch = async (url, init) => {
+    pedido = JSON.parse(init.body);
+    return new Response(JSON.stringify({ choices: [{ message: { content: '{"correcto": true, "detalle": "Bien."}' } }] }), { status: 200 });
+  };
+  try {
+    assert.equal(await pedirJson([{ role: 'user', content: 'x' }]), '{"correcto": true, "detalle": "Bien."}');
+    assert.deepEqual([pedido.stream, pedido.temperature, pedido.response_format], [false, 0, { type: 'json_object' }]);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test('pedirJson con 401 lanza', async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => new Response('{}', { status: 401 });
+  try {
+    await assert.rejects(pedirJson([{ role: 'user', content: 'x' }]), { message: mensajeDeError(401) });
+  } finally {
+    globalThis.fetch = original;
+  }
 });
