@@ -6,6 +6,10 @@ const DB_VERSION = 5;
 const STORES_VIEJOS = ['sessions', 'vocabulary', 'errors', 'exercises', 'saved_lessons'];
 
 let dbInstance = null;
+let alBloquear = () => {};
+
+/** Avisa cuando otra pestaña con una versión vieja de la base frena la actualización. */
+export function siBloquea(fn) { alBloquear = fn; }
 
 function open() {
   if (dbInstance) return Promise.resolve(dbInstance);
@@ -44,8 +48,13 @@ function open() {
       }
     };
 
+    // Otra pestaña abierta con la versión anterior frena la actualización hasta que se cierre.
+    req.onblocked = () => alBloquear();
+
     req.onsuccess = (e) => {
       dbInstance = e.target.result;
+      // Si una versión nueva de la app pide actualizar la base, esta pestaña la suelta en vez de trabarla.
+      dbInstance.onversionchange = () => { dbInstance.close(); dbInstance = null; };
       resolve(dbInstance);
     };
 

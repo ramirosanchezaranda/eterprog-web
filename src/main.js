@@ -1,6 +1,7 @@
 // ── eterProg: arranque, pestañas, configuración y copia de seguridad ──────────
 import { initTTS, speak, stop as stopTTS } from './tts.js';
-import { setSetting, getSetting, recordPracticeDay, exportAll, importAll } from './db.js';
+import { usarClave } from './api.js';
+import { setSetting, getSetting, recordPracticeDay, exportAll, importAll, siBloquea } from './db.js';
 import { toDateKey } from './domain/streak.js';
 import { renderChallenge } from './ui/challenge.js';
 import { renderProgress } from './ui/progress.js';
@@ -67,10 +68,37 @@ async function initSettings() {
     ttsSpeedVal.textContent = `${ttsSpeed}x`;
     await setSetting('voz_velocidad', ttsSpeed);
   });
+  initClave(await getSetting('groq_clave'));
   document.getElementById('btn-settings').addEventListener('click', openSettings);
   document.getElementById('btn-close-settings').addEventListener('click', closeSettings);
   settingsOverlay.addEventListener('click', (e) => { if (e.target === settingsOverlay) closeSettings(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
+}
+
+// ── Clave de Groq propia (se usa solo si el servidor no tiene una) ──
+function initClave(guardada) {
+  const campo = document.getElementById('settings-clave');
+  const status = document.getElementById('clave-status');
+  usarClave(guardada);
+  // el campo no muestra la clave: solo avisa si hay una guardada
+  status.textContent = guardada ? 'Hay una clave guardada.' : 'Sin clave guardada.';
+  document.getElementById('btn-guardar-clave').addEventListener('click', async () => {
+    const nueva = campo.value.trim();
+    if (!/^gsk_[A-Za-z0-9]{20,100}$/.test(nueva)) {
+      status.textContent = 'Eso no parece una clave de Groq (empieza con gsk_).';
+      return;
+    }
+    await setSetting('groq_clave', nueva);
+    usarClave(nueva);
+    campo.value = '';
+    status.textContent = 'Clave guardada. Ya podés hablar con el profe.';
+  });
+  document.getElementById('btn-borrar-clave').addEventListener('click', async () => {
+    await setSetting('groq_clave', '');
+    usarClave('');
+    campo.value = '';
+    status.textContent = 'Clave borrada.';
+  });
 }
 
 // ── Copia de seguridad (exportar / importar) ─────────
@@ -172,6 +200,11 @@ function initTabs() {
 
 // ── Initialize ───────────────────────────────────────
 async function init() {
+  // Si otra pestaña con la versión anterior traba la base, se avisa en vez de quedar en blanco
+  siBloquea(() => {
+    const aviso = document.getElementById('pantalla-inicio');
+    aviso.innerHTML = '<div class="tarjeta aviso-bloqueo"><strong>Hay otra pestaña de eterProg abierta con la versión anterior.</strong><p>Cerrala (o cerrá la app instalada) y esta pantalla sigue sola.</p></div>';
+  });
   initTTS();
   await initTheme();
   await initSettings();

@@ -1,5 +1,5 @@
 // ── Cliente del chat con el profe: pedido con streaming a /api/chat ──────────
-import { apiUrl } from './api.js';
+import { apiUrl, cabeceras } from './api.js';
 import { parseSseChunk, extractPartialReply } from './domain/stream.js';
 
 /** Texto para el alumno según por qué falló el pedido. */
@@ -7,6 +7,7 @@ export function mensajeDeError(motivo) {
   if (motivo === 'red') return 'Sin conexión: el profe necesita internet. Las cartas y los ejercicios siguen andando.';
   if (motivo === 'tiempo') return 'El profe tardó demasiado. Probá de nuevo.';
   if (motivo === 429) return 'El profe está con muchas preguntas. Esperá un minuto y probá de nuevo.';
+  if (motivo === 401) return 'Falta la clave de Groq. Cargala en Configuración (la rueda de arriba a la derecha).';
   if (motivo === 413) return 'La charla quedó muy larga. Empezá de nuevo desde un tema.';
   return `El profe no está disponible ahora (error ${motivo}).`;
 }
@@ -24,7 +25,7 @@ export async function enviar(mensajes, onParcial, { modelo = 'openai/gpt-oss-120
     try {
       res = await fetch(apiUrl('/api/chat'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: cabeceras({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ model: modelo, messages: mensajes, temperature: 0.4, max_tokens: 1200, stream: true }),
         signal: ctrl.signal,
       });

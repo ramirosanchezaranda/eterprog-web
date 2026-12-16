@@ -230,6 +230,8 @@ La más dura es el procesador del celular: tiene RAM de sobra para Gemma, pero e
 
 ## Decisiones y lo que queda abierto
 
+- **Clave de Groq en Configuración [Ramiro, 2026-12-15].** Si el servidor no tiene `GROQ_API_KEY`, el profe y el dictado usan la clave que el alumno carga en Configuración. Queda solo en ese navegador (IndexedDB), viaja en `X-Groq-Key` y el servidor solo acepta el formato `gsk_…`. La del servidor siempre tiene prioridad. El límite por IP y la lista de modelos valen igual.
+
 Ramiro decidió: nombre eterProg, proyecto principal, absorbe AutoCompleteHelp; APK para Android; v1 con las Partes I, II, III y VIII; Gemma después de la v1; gasto chico por mes para Groq pago y búsqueda; un comentario arriba de cada línea de código; exámenes después de la v1; chat con un profe de IA que habla, como eterIng, mismo estilo visual; el manual es la base de toda la app; diagnóstico, elección de tema, cartas y ejercicios estilo Duolingo; dashboard; voz en presentación, frases de guía y preguntas teóricas; entrevista desde la captura del aviso con búsqueda y tres bloques; Gemma dentro de la app.
 Claude decidió: esquema híbrido; temas → partes; entrevista en español; citas verificadas por script y revisión por muestra; contenido nuevo con APK nuevo; cursos de AutoCompleteHelp fuera de la v1; copia del código de eterIng + Capacitor; contenido armado antes y empaquetado; ejercicios de código sin voz; comparación del aviso con el progreso; devolución al final; qué se trae de AutoCompleteHelp; formato de lógica y negocio.
 

@@ -54,6 +54,17 @@
             </button>
           </div>
           <div class="modal-body">
+            <!-- Clave de Groq propia: se usa solo si el servidor no tiene una -->
+            <div class="settings-group">
+              <label for="settings-clave">Clave de Groq</label>
+              <small class="settings-hint">Queda guardada solo en este navegador. Sacala gratis en console.groq.com → API Keys.</small>
+              <input id="settings-clave" class="settings-clave" type="password" placeholder="gsk_..." autocomplete="off" spellcheck="false" autocapitalize="off" />
+              <div class="backup-actions">
+                <button type="button" class="btn-secondary" id="btn-guardar-clave">Guardar</button>
+                <button type="button" class="btn-secondary" id="btn-borrar-clave">Borrar</button>
+              </div>
+              <div id="clave-status" class="backup-status" aria-live="polite"></div>
+            </div>
             <div class="settings-group">
               <label class="check-row" for="settings-voz-profe">
                 <input id="settings-voz-profe" type="checkbox" checked />

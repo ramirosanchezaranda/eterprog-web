@@ -54,3 +54,25 @@ test('mensajeDeError', () => {
   assert.equal(mensajeDeError(413), 'La charla quedó muy larga. Empezá de nuevo desde un tema.');
   assert.equal(mensajeDeError(502), 'El profe no está disponible ahora (error 502).');
 });
+
+test('con una clave propia cargada, enviar la manda en X-Groq-Key', async () => {
+  const { usarClave } = await import('../src/api.js');
+  const original = globalThis.fetch;
+  let cabeceras;
+  globalThis.fetch = async (_url, init) => { cabeceras = init.headers; return sse(['{"reply":"ok"}']); };
+  try {
+    usarClave('gsk_prueba');
+    await enviar([{ role: 'user', content: 'hola' }]);
+    assert.equal(cabeceras['X-Groq-Key'], 'gsk_prueba');
+    usarClave('');
+    await enviar([{ role: 'user', content: 'hola' }]);
+    assert.equal(cabeceras['X-Groq-Key'], undefined);
+  } finally {
+    globalThis.fetch = original;
+    usarClave('');
+  }
+});
+
+test('sin clave (401) el mensaje lleva a Configuración', () => {
+  assert.match(mensajeDeError(401), /Configuración/);
+});

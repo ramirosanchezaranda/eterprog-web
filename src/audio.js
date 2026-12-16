@@ -1,5 +1,5 @@
 // ── Dictado: graba con el micrófono y transcribe en el servidor (Whisper, siempre en español) ──
-import { apiUrl } from './api.js';
+import { apiUrl, cabeceras } from './api.js';
 
 let grabador = null;
 let partes = [];
@@ -45,9 +45,9 @@ export function releaseAudio() {
 export async function transcribe(blob) {
   const res = await fetch(apiUrl('/api/stt'), {
     method: 'POST',
-    headers: { 'Content-Type': 'application/octet-stream', 'X-Audio-Type': blob.type || 'audio/webm' },
+    headers: cabeceras({ 'Content-Type': 'application/octet-stream', 'X-Audio-Type': blob.type || 'audio/webm' }),
     body: blob,
   });
-  if (!res.ok) throw new Error(res.status === 429 ? 'Hay muchas transcripciones ahora. Esperá un minuto o escribí.' : 'No pude entender el audio. Escribí tu respuesta.');
+  if (!res.ok) throw new Error(res.status === 401 ? 'Falta la clave de Groq: cargala en Configuración o escribí tu respuesta.' : res.status === 429 ? 'Hay muchas transcripciones ahora. Esperá un minuto o escribí.' : 'No pude entender el audio. Escribí tu respuesta.');
   return (await res.json()).text || '';
 }
