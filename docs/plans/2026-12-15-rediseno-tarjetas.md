@@ -144,7 +144,7 @@ Reglas: `porcentaje` de un tema es el entero redondeado de secciones dominadas s
 
 **Archivos:** modificar `docs/roadmap.md`, `src/CLAUDE.md`, `CONTEXT.md` si habla de pestañas.
 
-- [ ] **Paso 1:** `src/CLAUDE.md`: reemplazar «Aprender» por Inicio y la sesión anclada; nombrar `transicion.js`; aclarar que los bocetos son los aprobados en la Tarea 1.
+- [ ] **Paso 1:** `src/CLAUDE.md`: reemplazar «Aprender» por Inicio y la sesión con el profe; nombrar `transicion.js`; aclarar que los bocetos son los aprobados en la Tarea 1.
 - [ ] **Paso 2:** `docs/roadmap.md`: agregar la tarea «Rediseño con tarjetas» tildada con fecha y evidencia (commits y capturas).
 - [ ] **Paso 3:** `npm test`, `npx vite build` y revisión final de las capturas contra los bocetos con la skill `verification-before-completion`. Anotar lo que no se pudo probar (WebView del OPPO, Safari).
 - [ ] **Paso 4:** push de la rama y PR contra `profe-chat`, por REST (`gh api repos/.../pulls`). Las fusiona Ramiro.
