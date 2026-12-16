@@ -189,7 +189,7 @@ Ramiro, al ver la PR #2: «eterProg tiene dentro la app de eterIng. Hay que saca
 - Animaciones con la View Transitions API y CSS puro. Sin librerías de animación: se descartó Motion.
 - Sombras marcadas y movimiento en los cambios de pantalla y en cada toque.
 
-**«Sacar la charla libre» [propuesta de Claude, a confirmar]**: ya no hay un chat abierto como pantalla principal. Toda sesión con el profe nace anclada: el diagnóstico, un tema o una sección del manual. Se saca la pestaña «Aprender» (caja de texto siempre abierta y chips de temas dentro del chat). El profe sigue evaluando, citando el manual y contestando dudas, pero solo de la sección de la sesión. Si «charla libre» era otra cosa, se corrige acá antes de codear.
+**«Charla libre» [Ramiro, con captura de producción]**: era el modo de práctica de eterIng (Charla libre, Entrevista en inglés, Repetición, Shadowing, Idioma, «El tutor habla»). Ese código ya se borró en la rama `profe-chat` (PR #2, Tarea 1). Se sigue viendo en eterprog-web.vercel.app porque producción quedó en el primer commit de la Fase 1 (`6bc7ec9`): se corrige al fusionar las PR #1 y #2. El chat con el profe se queda: es la sesión de estudio. Lo que cambia es que se entra desde Inicio, no desde una pestaña «Aprender».
 
 **Pantallas [propuesta]**. Las capturas no son bocetos del proyecto: antes de codear se arman bocetos nuevos de estas cuatro y Ramiro los aprueba.
 - **Inicio** (reemplaza a Aprender): saludo; tarjeta principal naranja «Seguí con <sección>» con su porcentaje, o «Hacé el diagnóstico» la primera vez; dos tarjetas de números (racha y secciones dominadas); los 6 temas como tarjetas apiladas, cada una con su porcentaje y una barra.

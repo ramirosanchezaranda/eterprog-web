@@ -2,11 +2,13 @@
 
 > **Para quien lo ejecute:** hacé las tareas en orden. Los pasos usan casillas (`- [ ]`). Las tareas 2 y 3 son TDD: el test se ve fallar antes de escribir el código.
 
-**Meta:** que eterProg deje de parecerse a eterIng: sin charla libre, con pantallas de tarjetas grandes, sombras marcadas y animaciones estilo iOS, con la paleta de hoy.
+**Meta:** que eterProg deje de parecerse a eterIng: con pantallas de tarjetas grandes, sombras marcadas y animaciones estilo iOS, con la paleta de hoy.
 
 **Arquitectura:** JavaScript sin framework y Vite, como ahora. La lógica nueva va en `src/domain/` con test. El movimiento sale de CSS puro más la View Transitions API, con un único envoltorio de JS (`src/ui/transicion.js`). No cambian `src/domain/` (salvo el archivo nuevo), el contrato del profe, el servidor, el contenido, la voz ni IndexedDB.
 
 **Stack:** Vite 7, JS, `node --test`, Playwright (solo para capturas, como en la Fase 3). Sin dependencias nuevas.
+
+**Antes de empezar:** los modos de eterIng (charla libre, shadowing, idioma) ya no existen en esta rama; si aparecen en eterprog-web.vercel.app es porque producción sigue en `6bc7ec9` hasta que Ramiro fusione las PR #1 y #2. No hay que borrar nada más de eterIng.
 
 **Diseño:** `docs/diseno.md`, sección «Rediseño: tarjetas, sombras y movimiento (2026-12-15)». Parte de la rama `profe-chat` (PR #2, sin fusionar): esta rama sale de ahí.
 
@@ -109,17 +111,17 @@ Reglas: `porcentaje` de un tema es el entero redondeado de secciones dominadas s
 - [ ] **Paso 4:** correr `npm run dev`, sacar captura a 390 × 844 en claro y en oscuro y compararla con el boceto aprobado. Apagar la red del navegador y comprobar que Inicio y Progreso siguen abriendo. Parar solo lo que arrancaste, por pid.
 - [ ] **Paso 5:** `npm test` y `npx vite build`. Commit `feat(inicio): pantalla de tarjetas y barra flotante`.
 
-### Tarea 6: Sesión anclada con el profe
+### Tarea 6: Sesión con el profe
 
 **Archivos:** modificar `src/ui/chat.js`, `src/main.js`, `src/style.css`. Leer antes `src/CLAUDE.md` y el flujo actual de `initChat`.
 
-**Cambia:** `initChat(root, deps)` devuelve `{ arrancar(destino), volverDeEstudio }`, donde `destino` es `{ tipo: 'diagnostico' } | { tipo: 'tema', id: string } | { tipo: 'seccion', id: string }`. Ya no hay pantalla de chat suelta ni chips de temas dentro del chat: al terminar el diagnóstico, «Volver» lleva a Inicio con los temas. Lo que dice el profe se dibuja como `.tarjeta-profe` (aparece creciendo desde 0,96, con puntos mientras llega); lo del alumno, como etiqueta a la derecha. La lógica del profe, la evaluación, las citas y la voz no cambian.
+**Cambia:** `initChat(root, deps)` devuelve `{ arrancar(destino), volverDeEstudio }`, donde `destino` es `{ tipo: 'diagnostico' } | { tipo: 'tema', id: string } | { tipo: 'seccion', id: string }`. Ya no hay pestaña «Aprender» ni chips de temas dentro del chat; la caja de texto y las preguntas al profe se quedan: al terminar el diagnóstico, «Volver» lleva a Inicio con los temas. Lo que dice el profe se dibuja como `.tarjeta-profe` (aparece creciendo desde 0,96, con puntos mientras llega); lo del alumno, como etiqueta a la derecha. La lógica del profe, la evaluación, las citas y la voz no cambian.
 
-- [ ] **Paso 1:** adaptar `chat.js` a `arrancar(destino)` y sacar los chips de temas y el modo sin ancla. Conectar Inicio: `abrirDiagnostico`, `abrirTema` y `abrirSeccion` llaman a `arrancar`.
+- [ ] **Paso 1:** adaptar `chat.js` a `arrancar(destino)` y sacar los chips de temas del chat (ahora están en Inicio). La caja de texto se queda: el alumno puede preguntarle al profe dentro de la sesión. Conectar Inicio: `abrirDiagnostico`, `abrirTema` y `abrirSeccion` llaman a `arrancar`.
 - [ ] **Paso 2:** estilos de `.tarjeta-profe` y de la etiqueta del alumno; botón «‹ Volver» arriba.
 - [ ] **Paso 3:** repetir con `/api/chat` simulado el recorrido de `/home/claude/scratch/chat_flow.py`, ajustado a las pantallas nuevas: diagnóstico, cita verificada, tema, «Abrir las cartas», error 429 con «Reintentar». Esperado: 0 errores en consola.
 - [ ] **Paso 4:** capturas a 390 × 844 en claro y en oscuro; comparar con el boceto aprobado.
-- [ ] **Paso 5:** `npm test`. Commit `feat(chat): sesión anclada con tarjetas del profe`.
+- [ ] **Paso 5:** `npm test`. Commit `feat(chat): sesión con el profe en tarjetas`.
 
 ### Tarea 7: Cartas y ejercicios con niveles
 
