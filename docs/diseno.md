@@ -210,6 +210,8 @@ Ramiro, al ver la PR #2: «eterProg tiene dentro la app de eterIng. Hay que saca
 - Con `prefers-reduced-motion`: sin movimiento, solo un fundido de 100 ms.
 - Si el navegador no tiene View Transitions, `linear()` o `@property`, la pantalla cambia sin animar y todo sigue andando. **Abierto:** probarlo en el WebView del OPPO.
 
+**Vidrio [Ramiro, 2026-12-15]**: detalles de vidrio como en iOS, solo en lo que flota sobre el contenido: la barra de navegación, la caja de texto del chat y el botón «Volver». Es un fondo translúcido (72 % de opacidad) con desenfoque y saturación del fondo, borde de luz de 1 px y un brillo en el canto de arriba. Las tarjetas de contenido siguen sólidas: el texto tiene que leerse sobre un fondo parejo. Sin `backdrop-filter`, o con «reducir transparencia» activado en el sistema, el vidrio pasa a color sólido y todo se lee igual. Los bocetos se actualizaron con esto.
+
 **Modelos por API [Ramiro, 2026-12-15]**: el profe se conecta por API a los modelos conocidos, principalmente Groq, y más adelante también a un modelo en el celular (Gemma de Google). El rediseño no toca eso: `src/chat.js` (`enviar(mensajes, onParcial, opciones)`) sigue siendo el único punto por el que la app habla con un modelo, y el servidor (`lib/config.js`) decide qué modelos de Groq se permiten. **[propuesta]** Cuando llegue Gemma, entra como otra implementación con la misma firma de `enviar`, elegida por un ajuste; la pantalla no cambia. No se construye ahora: lo pide la fase de Gemma (después de la v1) y antes hay que medir el modelo en el OPPO.
 
 **No cambia**: la lógica de `src/domain/`, el contrato JSON del profe, el servidor, el contenido, la voz y IndexedDB.

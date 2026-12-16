@@ -16,6 +16,7 @@
 
 - Paleta y tipografía: las de `src/style.css` (naranja `#f47520`, Inter Tight, tema claro y oscuro). No se agregan colores.
 - Sin librerías de animación ni de interfaz.
+- Vidrio solo en lo que flota (barra de navegación, caja de texto del chat, botón «Volver»), con la clase `.vidrio`. Las tarjetas son sólidas. Sin `backdrop-filter` o con `prefers-reduced-transparency`, fondo sólido.
 - Curva `cubic-bezier(.32,.72,0,1)`. Cambio de pantalla 320 ms, toque 120 ms ida y 400 ms vuelta, barras 700 ms, escalonado de 40 ms.
 - Con `prefers-reduced-motion: reduce` no hay movimiento, solo un fundido de 100 ms.
 - Sin View Transitions, `linear()` o `@property`, la app cambia sin animar y sigue andando.
@@ -49,7 +50,7 @@ Verificación: Ramiro aprueba los cuatro. Sin ese OK no se pasa a la Tarea 2.
 
 **Archivos:** modificar `src/style.css`. Test: `tests/estilos.test.js`.
 
-**Produce:** variables `--shadow-sm`, `--shadow-md`, `--shadow-lg` (ya existen, se rehacen con dos capas) y `--shadow-xl`; `--ease-ios`, `--dur-toque`, `--dur-pantalla`, `--dur-barra`, `--resorte` (un `linear()` con rebote); clases `.tarjeta` y `.presionable`; `@keyframes entrar`, `pulso` y `sacudir`; un bloque `@media (prefers-reduced-motion: reduce)`. En oscuro, `.tarjeta` suma un borde de luz de 1 px por dentro.
+**Produce:** la clase `.vidrio` con sus tokens `--vidrio-bg`, `--vidrio-borde`, `--vidrio-brillo` y `--vidrio-blur`, y un respaldo sólido (`@supports not` y `prefers-reduced-transparency`); variables `--shadow-sm`, `--shadow-md`, `--shadow-lg` (ya existen, se rehacen con dos capas) y `--shadow-xl`; `--ease-ios`, `--dur-toque`, `--dur-pantalla`, `--dur-barra`, `--resorte` (un `linear()` con rebote); clases `.tarjeta` y `.presionable`; `@keyframes entrar`, `pulso` y `sacudir`; un bloque `@media (prefers-reduced-motion: reduce)`. En oscuro, `.tarjeta` suma un borde de luz de 1 px por dentro.
 
 - [ ] **Paso 1:** escribir `tests/estilos.test.js` con dos pruebas sobre el texto de `src/style.css`: `incluye el bloque de movimiento reducido` (busca `@media (prefers-reduced-motion: reduce)`) y `define los tokens de movimiento` (busca `--ease-ios`, `--resorte` y `--shadow-xl`).
 - [ ] **Paso 2:** `node --test tests/estilos.test.js`. Esperado: FALLA porque faltan.

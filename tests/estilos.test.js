@@ -16,3 +16,9 @@ test('define los tokens de movimiento', () => {
     assert.ok(css.includes(`${token}:`), `falta ${token}`);
   }
 });
+
+test('el vidrio tiene respaldo sólido sin blur y con transparencia reducida', () => {
+  assert.match(css, /\.vidrio\s*\{[^}]*backdrop-filter/);
+  assert.match(css, /@supports not \(\(backdrop-filter: blur\(1px\)\) or \(-webkit-backdrop-filter: blur\(1px\)\)\)/);
+  assert.match(css, /@media \(prefers-reduced-transparency: reduce\)/);
+});

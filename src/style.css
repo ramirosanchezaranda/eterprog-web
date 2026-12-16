@@ -8,6 +8,7 @@
   --dur-vuelta: 400ms;
   --dur-pantalla: 320ms;
   --dur-barra: 700ms;
+  --vidrio-blur: blur(24px) saturate(180%);
   /* resorte con rebote: sube pasado de 1 y se asienta */
   --resorte: linear(0, 0.42 6%, 0.86 13%, 1.08 21%, 1.12 26%, 1.06 34%, 0.98 44%, 0.99 52%, 1 65%, 1);
 }
@@ -43,6 +44,10 @@
   --shadow-xl: 0 4px 8px rgba(0,0,0,0.10), 0 28px 56px rgba(0,0,0,0.20);
   --shadow-accent: 0 2px 4px rgba(244,117,32,0.30), 0 16px 32px rgba(244,117,32,0.32);
   --luz-borde: 0 0 0 0 transparent;
+  --vidrio-bg: rgba(255, 255, 255, 0.72);
+  --vidrio-borde: rgba(255, 255, 255, 0.70);
+  --vidrio-brillo: rgba(255, 255, 255, 0.90);
+  --vidrio-solido: #ffffff;
   --radius: 16px;
   --radius-sm: 10px;
   --radius-xs: 6px;
@@ -84,6 +89,10 @@
   --shadow-accent: 0 2px 4px rgba(244,117,32,0.30), 0 16px 32px rgba(244,117,32,0.32);
   /* en oscuro una sombra negra casi no se ve: se suma un borde de luz por dentro */
   --luz-borde: inset 0 0 0 1px rgba(255,255,255,0.06);
+  --vidrio-bg: rgba(30, 30, 36, 0.72);
+  --vidrio-borde: rgba(255, 255, 255, 0.10);
+  --vidrio-brillo: rgba(255, 255, 255, 0.16);
+  --vidrio-solido: #1e1e24;
   --msg-user-bg: var(--accent);
   --msg-user-color: #ffffff;
   --glass-bg: rgba(17, 17, 21, 0.50);
@@ -973,3 +982,19 @@ button.chat-fuente::before { content: ''; position: absolute; inset: -10px -4px;
   .pulso, .sacudir { animation: none; }
 }
 @keyframes fundido { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Vidrio: solo para lo que flota sobre el contenido ── */
+.vidrio {
+  background: var(--vidrio-bg);
+  -webkit-backdrop-filter: var(--vidrio-blur);
+  backdrop-filter: var(--vidrio-blur);
+  /* sombra fuerte, borde de luz y brillo en el canto de arriba */
+  box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--vidrio-borde), inset 0 1px 0 var(--vidrio-brillo);
+}
+/* sin desenfoque en el navegador, o con transparencia reducida: fondo sólido */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vidrio { background: var(--vidrio-solido); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vidrio { background: var(--vidrio-solido); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
