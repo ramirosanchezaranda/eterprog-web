@@ -1,6 +1,17 @@
 /* ── eterProg — Redesign ───────────────────────────── */
 /* Inter Tight loaded in index.html via Google Fonts   */
 
+/* ── Movimiento (iguales en claro y oscuro) ───────── */
+:root {
+  --ease-ios: cubic-bezier(.32, .72, 0, 1);
+  --dur-toque: 120ms;
+  --dur-vuelta: 400ms;
+  --dur-pantalla: 320ms;
+  --dur-barra: 700ms;
+  /* resorte con rebote: sube pasado de 1 y se asienta */
+  --resorte: linear(0, 0.42 6%, 0.86 13%, 1.08 21%, 1.12 26%, 1.06 34%, 0.98 44%, 0.99 52%, 1 65%, 1);
+}
+
 /* ── Light theme (default — Sinqlo-inspired) ─────── */
 :root,
 [data-theme="light"] {
@@ -26,9 +37,12 @@
   --success-soft: rgba(26, 138, 92, 0.08);
   --challenge-color: #7c5cbf;
   --challenge-soft: rgba(124, 92, 191, 0.08);
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
-  --shadow-lg: 0 8px 28px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.06), 0 3px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 1px 2px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.09);
+  --shadow-lg: 0 2px 6px rgba(0,0,0,0.08), 0 18px 40px rgba(0,0,0,0.16);
+  --shadow-xl: 0 4px 8px rgba(0,0,0,0.10), 0 28px 56px rgba(0,0,0,0.20);
+  --shadow-accent: 0 2px 4px rgba(244,117,32,0.30), 0 16px 32px rgba(244,117,32,0.32);
+  --luz-borde: 0 0 0 0 transparent;
   --radius: 16px;
   --radius-sm: 10px;
   --radius-xs: 6px;
@@ -63,9 +77,13 @@
   --success-soft: rgba(52, 211, 153, 0.10);
   --challenge-color: #a78bfa;
   --challenge-soft: rgba(167, 139, 250, 0.10);
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.20);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.30);
-  --shadow-lg: 0 8px 28px rgba(0,0,0,0.40);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.50), 0 3px 8px rgba(0,0,0,0.35);
+  --shadow-md: 0 1px 2px rgba(0,0,0,0.50), 0 10px 28px rgba(0,0,0,0.45);
+  --shadow-lg: 0 2px 4px rgba(0,0,0,0.50), 0 18px 40px rgba(0,0,0,0.60);
+  --shadow-xl: 0 4px 8px rgba(0,0,0,0.55), 0 28px 56px rgba(0,0,0,0.70);
+  --shadow-accent: 0 2px 4px rgba(244,117,32,0.30), 0 16px 32px rgba(244,117,32,0.32);
+  /* en oscuro una sombra negra casi no se ve: se suma un borde de luz por dentro */
+  --luz-borde: inset 0 0 0 1px rgba(255,255,255,0.06);
   --msg-user-bg: var(--accent);
   --msg-user-color: #ffffff;
   --glass-bg: rgba(17, 17, 21, 0.50);
@@ -928,3 +946,30 @@ button.chat-fuente::before { content: ''; position: absolute; inset: -10px -4px;
 .check-row { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font-weight: 600; }
 .check-row input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--accent); }
 .check-row small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--text-2); }
+
+/* ── Tarjetas, toque y animaciones del rediseño ─────── */
+.tarjeta {
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow-md), var(--luz-borde);
+  /* entran subiendo, escalonadas de a 40 ms con --i */
+  animation: entrar var(--dur-pantalla) var(--ease-ios) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.presionable { transition: transform var(--dur-vuelta) var(--resorte); }
+.presionable:active { transform: scale(0.97); transition: transform var(--dur-toque) var(--ease-ios); }
+
+@keyframes entrar { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pulso { 40% { transform: scale(1.03); box-shadow: 0 0 0 6px var(--success-soft); } }
+@keyframes sacudir { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+.pulso { animation: pulso 400ms var(--ease-ios); }
+.sacudir { animation: sacudir 300ms var(--ease-ios); }
+
+/* sin movimiento: solo un fundido corto */
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta { animation: fundido 100ms linear both; animation-delay: 0s; }
+  .presionable, .presionable:active { transform: none; transition: none; }
+  .pulso, .sacudir { animation: none; }
+}
+@keyframes fundido { from { opacity: 0; } to { opacity: 1; } }
