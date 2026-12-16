@@ -782,12 +782,12 @@ body {
 .estudio-barra-tema { max-width: 40%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .estudio-barra-paso { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .estudio-barra-pista { flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--border); overflow: hidden; }
-.estudio-barra-pista > div { height: 100%; border-radius: var(--radius-pill); background: var(--accent); transition: width 0.25s ease; }
+.estudio-barra-pista > div { height: 100%; border-radius: var(--radius-pill); background: var(--accent); transition: width var(--dur-pantalla) var(--ease-ios); }
 
 .estudio-rotulo { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); }
 .estudio-carta {
   flex: 1; display: flex; flex-direction: column; gap: 14px; margin: 14px 16px 0; padding: 22px 20px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md);
+  background: var(--surface); border: 0; border-radius: 28px; box-shadow: var(--shadow-lg), var(--luz-borde);
 }
 .estudio-carta h2, .estudio-fin h2 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .estudio-carta p, .estudio-fin p { margin: 0; font-size: 15px; line-height: 1.55; }
@@ -1061,3 +1061,30 @@ button.chat-fuente::before { content: ''; position: absolute; inset: -10px -4px;
   .chat-mensajes .message.entra { animation: fundido 100ms linear both; }
   .barra-relleno { animation: none; }
 }
+
+/* ── Cartas y ejercicios: nivel grande, entrada y toque ── */
+.estudio-nivel { font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--accent-text); }
+.estudio-carta.entra, .estudio-ejercicio.entra { animation: entrar var(--dur-pantalla) var(--ease-ios) both; }
+.estudio-opcion, .estudio-ficha, .estudio-hueco, .estudio-acciones button, .estudio-panel button { transition: transform var(--dur-vuelta) var(--resorte), background-color var(--dur-toque) linear, border-color var(--dur-toque) linear; }
+.estudio-opcion:active, .estudio-ficha:active:not(:disabled), .estudio-acciones button:active:not(:disabled), .estudio-panel button:active { transform: scale(0.97); transition-duration: var(--dur-toque), var(--dur-toque), var(--dur-toque); }
+.estudio-opcion { border: 0; border-radius: 20px; box-shadow: var(--shadow-md), var(--luz-borde); }
+.estudio-opcion.elegida { box-shadow: 0 0 0 2px var(--accent), var(--shadow-md); }
+.estudio-opcion.ok { box-shadow: 0 0 0 2px var(--success); }
+.estudio-opcion.mal { box-shadow: 0 0 0 2px var(--error); }
+.estudio-ficha { border: 0; border-radius: 22px; box-shadow: var(--shadow-md), var(--luz-borde); }
+@media (prefers-reduced-motion: reduce) {
+  .estudio-carta.entra, .estudio-ejercicio.entra { animation: fundido 100ms linear both; }
+  .estudio-opcion, .estudio-ficha, .estudio-hueco, .estudio-acciones button, .estudio-panel button { transition: none; }
+  .estudio-opcion:active, .estudio-ficha:active, .estudio-acciones button:active, .estudio-panel button:active { transform: none; }
+  .estudio-panel.pulso, .estudio-panel.sacudir { animation: none; }
+}
+
+/* ── Progreso: tarjetas con número grande y barras que se llenan ── */
+.dash-parte { padding: 14px 16px; border-radius: 22px; gap: 10px; }
+.dash-parte-nombre { font-size: 15px; font-weight: 600; }
+.dash-parte-pct { font-size: 22px; font-weight: 800; color: var(--text); }
+.dash-barra { height: 8px; }
+.dash-barra > div { animation: llenar var(--dur-barra) var(--ease-ios) both; }
+.dash-stats .stat-box { border: 0; border-radius: 22px; box-shadow: var(--shadow-md), var(--luz-borde); }
+.dash-stats .stat-num { font-size: 30px; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .dash-barra > div { animation: none; } }

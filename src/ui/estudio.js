@@ -88,6 +88,7 @@ export function initEstudio(sesionRoot, { speak, stop = () => {}, onPracticeDay,
     const d = DATOS[s.seccion.id];
     return `${barra()}
       <article class="estudio-carta">
+        <span class="estudio-nivel" aria-hidden="true">${String(s.seccion.cartas.indexOf(c) + 1).padStart(2, '0')}</span>
         <span class="estudio-rotulo">Concepto</span>
         <h2 tabindex="-1">${esc(c.titulo)}</h2>
         <p>${esc(c.texto)}</p>
@@ -172,8 +173,11 @@ export function initEstudio(sesionRoot, { speak, stop = () => {}, onPracticeDay,
     if (s.releer) sesionRoot.innerHTML = vistaCarta(cartaPorId(s.releer), { volver: true });
     else if (s.fase === 'carta') sesionRoot.innerHTML = vistaCarta(s.seccion.cartas[s.i], { volver: false });
     else sesionRoot.innerHTML = vistaEjercicio(ejercicio());
-    // Al cambiar de vista, el foco va al resultado o al título (no en cada ficha).
+    // Al cambiar de vista, la carta entra, el acierto pulsa y el error sacude (no en cada ficha).
     if (nueva !== vista) {
+      sesionRoot.querySelectorAll('.estudio-carta, .estudio-ejercicio').forEach(el => el.classList.add('entra'));
+      sesionRoot.querySelector('.estudio-panel.ok')?.classList.add('pulso');
+      sesionRoot.querySelector('.estudio-panel.mal')?.classList.add('sacudir');
       sesionRoot.scrollTop = 0;
       sesionRoot.querySelector('.estudio-panel, h2')?.focus({ preventScroll: true });
     }

@@ -29,7 +29,8 @@ export async function renderProgress(root, { abrirSeccion = () => {} } = {}) {
   const pct = aciertos(intentos);
   const reforzar = paraReforzar(CONTENIDOS, intentos);
 
-  const stat = (num, rotulo, sub) => `<div class="stat-box">
+  let n = 0; // cada tarjeta entra 40 ms después de la anterior
+  const stat = (num, rotulo, sub) => `<div class="stat-box tarjeta" style="--i:${n++}">
       <div class="stat-num">${esc(String(num))}</div>
       <div class="stat-label">${esc(rotulo)}</div>
       <div class="stat-sub">${esc(sub)}</div>
@@ -45,13 +46,13 @@ export async function renderProgress(root, { abrirSeccion = () => {} } = {}) {
     <div class="dash-bloque">
       <span class="dash-titulo">Avance por parte del manual</span>
       ${partes.map(p => `
-        <div class="dash-parte">
+        <div class="dash-parte tarjeta" style="--i:${n++}">
           <div class="dash-parte-fila">
             <span class="dash-parte-nombre">${esc(p.parte)} · ${esc(p.nombre)}</span>
             <span class="dash-parte-pct">${p.porcentaje}%</span>
           </div>
           <div class="dash-barra" role="progressbar" aria-label="Parte ${esc(p.parte)}" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.completadas}">
-            <div style="width:${p.porcentaje}%"></div>
+            <div class="barra-relleno" style="width:${p.porcentaje}%"></div>
           </div>
         </div>`).join('')}
     </div>
