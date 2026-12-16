@@ -1,4 +1,4 @@
-// ── Chat con el profe: pantalla del boceto 1 ─────────────────────────────────
+// ── Sesión con el profe: se abre desde Inicio, anclada al diagnóstico, a un tema o a una sección ──
 // El flujo (qué pregunta sigue, qué sección toca) lo decide domain/sesion.js; acá solo hay entrada y salida.
 import { escapeHtml as esc, textoAHtml } from './html.js';
 import { CONTENIDOS, ICONO_ESCUCHAR, ICONO_LIBRO } from './estudio.js';
@@ -6,7 +6,7 @@ import { enviar, mensajeDeError } from '../chat.js';
 import { DATOS, INDICE_V1, textoSeccion } from '../manual.js';
 import { construirSistema, normalizarTurno, citaVerificada, nota, historialParaEnviar } from '../domain/profe.js';
 import {
-  DIAGNOSTICO, TEMAS, RESPUESTAS_PARA_DIA, estadoInicial, alEvaluar, alElegirTema, alAbrirSeccion,
+  DIAGNOSTICO, RESPUESTAS_PARA_DIA, estadoInicial, alEvaluar, alElegirTema, alAbrirSeccion,
   notaDeArranque, notaFinDiagnostico, notaDeEstudio, respuestasAlProfeHoy,
 } from '../domain/sesion.js';
 import { seccionDominada } from '../domain/avance.js';
@@ -24,13 +24,13 @@ const ICONOS_ENTRADA = {
 /**
  * `root`: el contenedor del chat. `estudio`: { abrirSeccion, seguir, activa }.
  * `voz`: { hablar(texto), callar(), activa() } (activa: el profe lee en voz alta cada respuesta). `alDiaDePractica()` se llama al llegar a 5 respuestas al profe en el día.
- * `irAProgreso()` abre la pestaña Progreso.
+ * `irAProgreso()` abre la pestaña Progreso. `alInicio()` vuelve a Inicio, donde están los temas.
  */
-export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
+export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alInicio }) {
   root.innerHTML = `
     <div class="chat-diag hidden" id="chat-diag"></div>
     <div class="chat-mensajes" id="chat-mensajes" aria-live="polite"></div>
-    <form class="chat-entrada" id="chat-entrada">
+    <form class="chat-entrada vidrio" id="chat-entrada">
       <button type="button" class="chat-hablar" data-accion="hablar" aria-label="Hablar">${ICONOS_ENTRADA.hablar}</button>
       <input id="chat-texto" aria-label="Tu respuesta" placeholder="Escribí tu respuesta…" autocomplete="off">
       <button type="submit" class="chat-enviar" aria-label="Enviar">${ICONOS_ENTRADA.enviar}</button>
@@ -48,6 +48,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
   let historial = []; // lo que ve el modelo: solo mensajes, sin sistema
   let items = []; // lo que ve el alumno
   let ocupado = false;
+  let sesionId = 0; // cambia al abrir otra sesión: lo que llegue de la anterior se descarta
   let diagTerminado = false; // el resumen del diagnóstico sigue en pantalla
   let diaAvisado = false;
   let grabando = false; // el micrófono está escuchando
@@ -73,14 +74,6 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
   const botonChip = (accion, datos, etiqueta, clase = '') =>
     `<button type="button" class="chat-chip${clase}" data-accion="${accion}" ${datos}>${etiqueta}</button>`;
 
-  function chipsDeTemas() {
-    const sugerido = TEMAS.find(t => t.secciones.some(id => perfil?.flojas?.includes(id)))?.id;
-    const seguir = ultima && DATOS[ultima]
-      ? botonChip('seguir', `data-id="${esc(ultima)}"`, `Seguir con ${esc(ultima)} · ${esc(DATOS[ultima].titulo)}`, ' sugerido') : '';
-    return `<div class="chat-chips">${seguir}${TEMAS.map(t =>
-      botonChip('tema', `data-tema="${t.id}"`, esc(t.nombre), t.id === sugerido && !seguir ? ' sugerido' : '')).join('')}</div>`;
-  }
-
   function lineaDeFuente(it, i) {
     if (it.fuente) {
       return `<button type="button" class="chat-fuente" data-accion="cita" data-i="${i}" aria-expanded="${!!it.citaAbierta}">${ICONO_LIBRO}Manual · ${esc(it.fuente.id)} · p. ${it.fuente.pagina}</button>
@@ -99,8 +92,8 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
     const c = it.seccionId && CONTENIDOS[it.seccionId];
     const cartas = final && ultimo && c
       ? botonChip('cartas', `data-id="${esc(it.seccionId)}"`, estudio.activa() ? 'Seguir con las cartas' : `Abrir las cartas (${c.cartas.length})`, ' sugerido') : '';
-    const chips = final && ultimo && it.chips ? chipsDeTemas() : '';
-    return `<div class="message profe${chips ? ' ancho' : ''}">
+    const chips = final && ultimo && it.chips ? `<div class="chat-chips">${botonChip('inicio', '', 'Elegir un tema', ' sugerido')}</div>` : '';
+    return `<div class="message profe${chips ? ' ancho' : ''}${it.visto ? '' : ' entra'}">
       ${it.etiqueta ? `<span class="estudio-rotulo">${esc(it.etiqueta)}</span>` : ''}${cuerpo}${ev}
       ${final ? lineaDeFuente(it, i) : ''}${chips}${cartas ? `<div class="chat-chips">${cartas}</div>` : ''}
       ${final && it.reply ? `<button type="button" class="estudio-escuchar chat-escuchar" data-accion="escuchar" data-i="${i}">${ICONO_ESCUCHAR}Escuchar</button>` : ''}
@@ -120,8 +113,10 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
     filaDiagnostico();
     const ultimoProfe = items.findLastIndex(i => i.tipo === 'profe');
     mensajes.innerHTML = items.map((it, i) =>
-      it.tipo === 'alumno' ? `<div class="message user">${esc(it.texto)}</div>`
+      it.tipo === 'alumno' ? `<div class="message user${it.visto ? '' : ' entra'}">${esc(it.texto)}</div>`
         : it.tipo === 'aviso' ? htmlAviso(it) : htmlProfe(it, i, i === ultimoProfe)).join('');
+    // la animación de entrada corre una sola vez, aunque el streaming repinte
+    items.forEach(it => { it.visto = true; });
     mensajes.scrollTop = mensajes.scrollHeight;
     entrada.querySelector('.chat-enviar').disabled = ocupado;
     const hablar = entrada.querySelector('.chat-hablar');
@@ -146,6 +141,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
   async function pedir({ etiqueta } = {}) {
     if (ocupado) return;
     ocupado = true;
+    const miSesion = sesionId;
     sinAvisos();
     const it = { tipo: 'profe', reply: '', escribiendo: true, etiqueta, seccionId: seccion?.id ?? null, chips: estado.modo === 'tema' };
     items.push(it);
@@ -157,12 +153,14 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
       t = normalizarTurno(crudo);
       if (!t.reply) throw new Error('El profe no respondió. Probá de nuevo.');
     } catch (err) {
+      if (miSesion !== sesionId) return;
       items = items.filter(x => x !== it);
       items.push({ tipo: 'aviso', texto: err.message, etiqueta, offline: navigator.onLine === false || err.message === mensajeDeError('red') });
       ocupado = false;
       render();
       return;
     }
+    if (miSesion !== sesionId) return;
     // En el historial va solo el reply: si el modelo ve su propio JSON, lo copia y se desvía.
     historial.push({ role: 'assistant', content: t.reply });
     Object.assign(it, { reply: t.reply, escribiendo: false, evaluacion: t.evaluacion });
@@ -228,24 +226,6 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
     return turno(nota(notaDeArranque(estado, ctx())));
   }
 
-  async function elegirTema(id) {
-    const intentos = await getIntentos();
-    const dominadas = INDICE_V1.filter(s => seccionDominada(s.id, CONTENIDOS, intentos)).map(s => s.id);
-    const nuevo = alElegirTema(estado, id, { dominadas, flojas: perfil?.flojas ?? [] });
-    if (nuevo === estado) return;
-    sinAvisos();
-    items.push({ tipo: 'alumno', texto: TEMAS.find(t => t.id === id).nombre });
-    return abrirSeccion(nuevo.seccion, nuevo);
-  }
-
-  async function seguirUltima(id) {
-    const nuevo = alAbrirSeccion(estado, id, Object.values(DATOS));
-    if (!nuevo) return;
-    sinAvisos();
-    items.push({ tipo: 'alumno', texto: `Seguir con ${id} · ${DATOS[id].titulo}` });
-    return abrirSeccion(id, nuevo);
-  }
-
   // ── Eventos ──
   // El alumno manda un mensaje, escrito o dictado.
   function enviarTexto(dicho) {
@@ -308,7 +288,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
   mensajes.addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-accion]');
     if (!b) return;
-    const { accion, id, tema, i } = b.dataset;
+    const { accion, id, i } = b.dataset;
     if (accion === 'cita') { items[Number(i)].citaAbierta = !items[Number(i)].citaAbierta; return render(); }
     if (accion === 'escuchar') return voz.hablar(items[Number(i)].reply);
     if (accion === 'cartas') return estudio.activa() && estudio.seguir() ? undefined : estudio.abrirSeccion(id);
@@ -316,21 +296,34 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso }) {
       const aviso = items.findLast(x => x.tipo === 'aviso');
       return pedir({ etiqueta: aviso?.etiqueta });
     }
-    if (ocupado) return;
-    if (accion === 'tema') return elegirTema(tema);
-    if (accion === 'seguir') return seguirUltima(id);
+    if (accion === 'inicio') return alInicio();
   });
 
   return {
-    // Primer mensaje del día: el diagnóstico si no hay perfil, o el saludo con los temas.
-    async arrancar() {
+    // ¿Ya hay una sesión abierta? Si no, el alumno entró a las cartas desde Progreso.
+    iniciado: () => estado !== null,
+    // Abre una sesión: la prueba de nivel, un tema (su sección siguiente) o una sección puntual.
+    async arrancar(destino = { tipo: 'diagnostico' }) {
+      sesionId++;
+      ocupado = false;
       perfil = await getSetting('perfil');
       ultima = await getSetting('ultima_seccion');
       estado = estadoInicial(perfil);
       historial = [];
       items = [];
       seccion = null;
+      diagTerminado = false;
       render();
+      if (destino.tipo === 'tema') {
+        const intentos = await getIntentos();
+        const dominadas = INDICE_V1.filter(s => seccionDominada(s.id, CONTENIDOS, intentos)).map(s => s.id);
+        const nuevo = alElegirTema(estado, destino.id, { dominadas, flojas: perfil?.flojas ?? [] });
+        if (nuevo !== estado) return abrirSeccion(nuevo.seccion, nuevo);
+      }
+      if (destino.tipo === 'seccion') {
+        const nuevo = alAbrirSeccion(estado, destino.id, Object.values(DATOS));
+        if (nuevo) return abrirSeccion(destino.id, nuevo);
+      }
       if (estado.seccion) await cargar(estado.seccion);
       return turno(nota(notaDeArranque(estado, ctx())), estado.modo === 'diagnostico' ? { etiqueta: `Pregunta 1 de ${DIAGNOSTICO.length}` } : {});
     },

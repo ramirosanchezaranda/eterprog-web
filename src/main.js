@@ -6,6 +6,9 @@ import { renderChallenge } from './ui/challenge.js';
 import { renderProgress } from './ui/progress.js';
 import { initEstudio } from './ui/estudio.js';
 import { initChat } from './ui/chat.js';
+import { initInicio } from './ui/inicio.js';
+import { transicion } from './ui/transicion.js';
+import { TEMAS } from './domain/sesion.js';
 
 const setupScreen = document.getElementById('setup-screen');
 const estudioScreen = document.getElementById('estudio-screen');
@@ -18,7 +21,8 @@ const iconMoon = document.getElementById('icon-moon');
 let ttsSpeed = 0.9;
 let vozProfe = true; // el profe lee en voz alta cada respuesta
 let estudio = null; // sesión de estudio (cartas y ejercicios)
-let chat = null; // pestaña Aprender: el chat con el profe
+let chat = null; // la sesión con el profe
+let inicio = null; // pantalla de Inicio
 
 // ── Theme ────────────────────────────────────────────
 function applyTheme(theme) {
@@ -134,22 +138,36 @@ function reiniciarCronometro() {
   arrancarCronometro();
 }
 
-// Muestra Aprender o Progreso; las dos barras de pestañas quedan sincronizadas.
-async function mostrarTab(tab) {
-  document.querySelectorAll('.setup-nav button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  document.querySelectorAll('.setup-tab').forEach(el => el.classList.add('hidden'));
-  document.getElementById(`pantalla-${tab}`).classList.remove('hidden');
-  if (tab === 'progreso') {
-    await renderProgress(document.getElementById('progress-panel'), { abrirSeccion: (id) => estudio.abrirSeccion(id) });
-    await renderChallenge(document.getElementById('challenge-grid'), document.getElementById('challenge-summary'));
-  }
+// Pantallas del setup: Inicio, la sesión con el profe y Progreso. La barra flotante no va en la sesión.
+const PANTALLAS = ['inicio', 'sesion', 'progreso'];
+async function ir(destino, { volver = false } = {}) {
+  await transicion(async () => {
+    showScreen(setupScreen);
+    PANTALLAS.forEach(p => document.getElementById(`pantalla-${p}`).classList.toggle('hidden', p !== destino));
+    document.getElementById('barra-flotante').classList.toggle('hidden', destino === 'sesion');
+    document.querySelectorAll('#barra-flotante button').forEach(b => b.classList.toggle('active', b.dataset.tab === destino));
+    if (destino === 'inicio') await inicio.render();
+    if (destino === 'progreso') {
+      await renderProgress(document.getElementById('progress-panel'), { abrirSeccion: (id) => estudio.abrirSeccion(id) });
+      await renderChallenge(document.getElementById('challenge-grid'), document.getElementById('challenge-summary'));
+    }
+  }, { volver });
+}
+
+// Abre una sesión con el profe anclada al diagnóstico, a un tema o a una sección
+async function abrirSesion(destino) {
+  document.getElementById('sesion-titulo').textContent = destino.tipo === 'diagnostico' ? 'Diagnóstico'
+    : destino.tipo === 'tema' ? TEMAS.find(t => t.id === destino.id).nombre : destino.id;
+  await ir('sesion');
+  return chat.arrancar(destino);
 }
 
 function initTabs() {
-  document.getElementById('setup-screen').addEventListener('click', (e) => {
-    const btn = e.target.closest('.setup-nav button[data-tab]');
-    if (btn) mostrarTab(btn.dataset.tab);
+  document.getElementById('barra-flotante').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-tab]');
+    if (btn) ir(btn.dataset.tab, { volver: btn.dataset.tab === 'inicio' });
   });
+  document.getElementById('btn-volver-inicio').addEventListener('click', () => { stopTTS(); ir('inicio', { volver: true }); });
 }
 
 // ── Initialize ───────────────────────────────────────
@@ -169,23 +187,37 @@ async function init() {
     stop: stopTTS,
     onPracticeDay,
     abrir: () => { stopTTS(); showScreen(estudioScreen); },
-    alSalir: (evento) => {
+    alSalir: async (evento) => {
       if (evento.tipo === 'terminar' || evento.tipo === 'progreso') reiniciarCronometro();
-      showScreen(setupScreen);
-      mostrarTab('aprender');
-      chat.volverDeEstudio(evento);
+      if (chat.iniciado()) {
+        await ir('sesion', { volver: true });
+        return chat.volverDeEstudio(evento);
+      }
+      // Se entró desde Progreso: no hay sesión con el profe a quien contarle el resultado
+      if (evento.tipo === 'progreso') return ir('progreso', { volver: true });
+      if (evento.tipo === 'terminar') return ir('inicio', { volver: true });
+      document.getElementById('sesion-titulo').textContent = evento.seccion;
+      await ir('sesion', { volver: true });
+      await chat.arrancar({ tipo: 'seccion', id: evento.seccion });
+      if (evento.tipo === 'preguntar') chat.volverDeEstudio(evento);
     },
   });
   chat = initChat(document.getElementById('chat'), {
     estudio,
     voz,
     alDiaDePractica: onPracticeDay,
-    irAProgreso: () => mostrarTab('progreso'),
+    alInicio: () => { stopTTS(); ir('inicio', { volver: true }); },
+    irAProgreso: () => ir('progreso'),
   });
   document.getElementById('btn-chat').addEventListener('click', () => estudio.volver());
   document.getElementById('btn-terminar').addEventListener('click', () => estudio.terminarSesion());
+  inicio = initInicio(document.getElementById('pantalla-inicio'), {
+    abrirDiagnostico: () => abrirSesion({ tipo: 'diagnostico' }),
+    abrirTema: (id) => abrirSesion({ tipo: 'tema', id }),
+    abrirSeccion: (id) => abrirSesion({ tipo: 'seccion', id }),
+  });
   arrancarCronometro();
-  chat.arrancar();
+  await inicio.render();
 }
 
 // ── Offline support ──────────────────────────────────
