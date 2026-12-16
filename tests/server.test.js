@@ -285,3 +285,62 @@ test('un pedido con X-Provider: local va a Groq', async () => {
     globalThis.fetch = realFetch;
   }
 });
+
+// ── clave propia cargada en Configuración ────────────
+
+const CLAVE_PROPIA = 'gsk_' + 'a'.repeat(52);
+
+test('sin clave en el servidor, el chat usa la clave propia de X-Groq-Key', async () => {
+  const realFetch = globalThis.fetch;
+  let auth;
+  globalThis.fetch = async (_url, init) => { auth = init.headers.Authorization; return new Response(JSON.stringify({ choices: [] }), { status: 200 }); };
+  try {
+    const res = mockRes();
+    await handleChat({ method: 'POST', headers: { 'x-groq-key': CLAVE_PROPIA }, body: chatBody(), ip: '6.6.6.6' }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(auth, `Bearer ${CLAVE_PROPIA}`);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('la clave del servidor tiene prioridad sobre la propia', async () => {
+  process.env.GROQ_API_KEY = 'server-key';
+  const realFetch = globalThis.fetch;
+  let auth;
+  globalThis.fetch = async (_url, init) => { auth = init.headers.Authorization; return new Response(JSON.stringify({ choices: [] }), { status: 200 }); };
+  try {
+    await handleChat({ method: 'POST', headers: { 'x-groq-key': CLAVE_PROPIA }, body: chatBody(), ip: '5.5.5.5' }, mockRes());
+    assert.equal(auth, 'Bearer server-key');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('una clave propia que no parece de Groq da 401 sin llamar a Groq', async () => {
+  const realFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return new Response('{}', { status: 200 }); };
+  try {
+    const res = mockRes();
+    await handleChat({ method: 'POST', headers: { 'x-groq-key': 'cualquier cosa' }, body: chatBody(), ip: '4.4.4.4' }, res);
+    assert.equal(res.statusCode, 401);
+    assert.equal(calls, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('el dictado también usa la clave propia', async () => {
+  const realFetch = globalThis.fetch;
+  let auth;
+  globalThis.fetch = async (_url, init) => { auth = init.headers.Authorization; return new Response(JSON.stringify({ text: 'hola' }), { status: 200 }); };
+  try {
+    const res = mockRes();
+    await handleStt({ method: 'POST', headers: { 'x-groq-key': CLAVE_PROPIA }, body: Buffer.alloc(2000), ip: '3.3.3.3' }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(auth, `Bearer ${CLAVE_PROPIA}`);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
