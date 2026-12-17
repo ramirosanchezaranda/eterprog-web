@@ -381,10 +381,11 @@ test('el dictado también pide la contraseña', async () => {
   assert.equal(res.statusCode, 403);
 });
 
-test('biblioteca: sin ACCESO_CODIGO en el servidor da 503', async () => {
+test('biblioteca: sin ACCESO_CODIGO en el servidor queda abierta', async () => {
   const res = mockRes();
-  await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'x' } }, res, { cargar: async () => [] });
-  assert.equal(res.statusCode, 503);
+  await handleBiblioteca({ method: 'GET', headers: {} }, res, { cargar: async () => [{ id: 'SD.001' }] });
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body, { articulos: [{ id: 'SD.001' }] });
 });
 
 test('biblioteca: contraseña mala 403, buena 200 con los artículos y sin caché pública', async () => {

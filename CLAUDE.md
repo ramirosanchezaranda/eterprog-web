@@ -35,5 +35,6 @@ Skills de la cuenta que se usan acá: `ponytail` (siempre que se escribe código
 - Los cambios van en una rama con PR. A `main` los fusiona Ramiro.
 - No se tocan el repo ni el deploy de eterIng: eterProg es una copia aparte.
 - El manual es la base de las Partes I, II, III y VIII; la biblioteca de System Design (ByteByteGo, `lib/biblioteca/`) es la base del profe de System Design. El profe no inventa ni contradice su fuente y cita de una sola por respuesta.
-- La biblioteca de ByteByteGo tiene derechos de autor: vive en `lib/` y se sirve solo con la contraseña (`ACCESO_CODIGO`). Nunca en `public/`, `contenido/` ni importada desde `src/`.
+- La biblioteca de ByteByteGo vive en `lib/` y la sirve `/api/biblioteca`. Desde el 2026-12-17, por decisión de Ramiro, está abierta (sin login de Vercel ni `ACCESO_CODIGO`), sabiendo que es material con derechos de autor publicado en una web abierta. Si se carga `ACCESO_CODIGO` en Vercel, vuelve a pedir la contraseña.
+- Si Ramiro escribe «TRADUCIR», usá la skill `traducir-biblioteca`.
 - Al cerrar una tarea del roadmap, tildala con fecha y evidencia.

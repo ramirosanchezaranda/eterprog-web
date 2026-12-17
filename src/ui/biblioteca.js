@@ -10,7 +10,6 @@ const MOSTRAR_SIN_BUSQUEDA = 40; // sin consulta se listan los primeros; el rest
 /** Por qué no se pudo bajar la biblioteca, dicho para el alumno. */
 function motivo(status) {
   if (status === 403) return 'Falta la contraseña de acceso o no es la correcta. Cargala en Configuración.';
-  if (status === 503) return 'Falta cargar ACCESO_CODIGO en Vercel.';
   return 'No pude bajar la biblioteca. Revisá la conexión y probá de nuevo.';
 }
 
