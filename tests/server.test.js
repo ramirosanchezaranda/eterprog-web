@@ -398,3 +398,11 @@ test('biblioteca: contraseña mala 403, buena 200 con los artículos y sin cach�
   assert.deepEqual(bien.body, { articulos });
   assert.match(bien.headers['cache-control'], /private/);
 });
+
+test('biblioteca: el endpoint real sirve los 213 artículos de lib/biblioteca', async () => {
+  process.env.ACCESO_CODIGO = 'secreta-larga';
+  const res = mockRes();
+  await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'secreta-larga' } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.articulos.length, 213);
+});
