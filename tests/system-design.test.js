@@ -23,3 +23,11 @@ test('biblioteca: todo artículo tiene título, y texto salvo que sea solo diagr
     if (!a.soloDiagrama) assert.ok(a.texto.length > 100, `${a.id} sin texto`);
   }
 });
+
+test('biblioteca: cada artículo tiene al menos un diagrama y el archivo existe', async () => {
+  const { existsSync } = await import('node:fs');
+  for (const a of articulos) {
+    assert.ok(a.diagramas.length >= 1, `${a.id} sin diagrama`);
+    for (const d of a.diagramas) assert.ok(existsSync(new URL(`../lib/biblioteca/diagramas/${d}`, import.meta.url)), d);
+  }
+});

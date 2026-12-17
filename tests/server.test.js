@@ -29,6 +29,7 @@ function mockRes() {
     headersSent: false,
     status(code) { this.statusCode = code; return this; },
     json(body) { this.body = body; this.headersSent = true; return this; },
+    send(body) { this.body = body; this.headersSent = true; return this; },
     setHeader(k, v) { this.headers[k.toLowerCase()] = v; },
     write() { this.headersSent = true; },
     end() { this.headersSent = true; return this; },
@@ -405,4 +406,25 @@ test('biblioteca: el endpoint real sirve los 213 artículos de lib/biblioteca', 
   await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'secreta-larga' } }, res);
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.articulos.length, 213);
+});
+
+test('biblioteca: un diagrama sale como imagen solo con la contraseña', async () => {
+  process.env.ACCESO_CODIGO = 'secreta-larga';
+  const sin = mockRes();
+  await handleBiblioteca({ method: 'GET', headers: {}, query: { diagrama: 'SD.001-1.webp' } }, sin);
+  assert.equal(sin.statusCode, 403);
+  const bien = mockRes();
+  await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'secreta-larga' }, query: { diagrama: 'SD.001-1.webp' } }, bien);
+  assert.equal(bien.statusCode, 200);
+  assert.equal(bien.headers['content-type'], 'image/webp');
+  assert.ok(Buffer.isBuffer(bien.body) && bien.body.length > 1000);
+});
+
+test('biblioteca: un nombre de diagrama raro (../) da 400', async () => {
+  process.env.ACCESO_CODIGO = 'secreta-larga';
+  for (const malo of ['../articulos.json', 'SD.001-1.png', 'x']) {
+    const res = mockRes();
+    await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'secreta-larga' }, query: { diagrama: malo } }, res);
+    assert.equal(res.statusCode, 400, malo);
+  }
 });
