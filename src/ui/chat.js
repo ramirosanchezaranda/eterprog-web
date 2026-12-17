@@ -7,7 +7,7 @@ import { DATOS, INDICE_V1, textoSeccion } from '../manual.js';
 import { construirSistema, normalizarTurno, citaVerificada, nota, historialParaEnviar } from '../domain/profe.js';
 import {
   DIAGNOSTICO, RESPUESTAS_PARA_DIA, estadoInicial, alEvaluar, alElegirTema, alAbrirSeccion,
-  notaDeArranque, notaFinDiagnostico, notaDeEstudio, respuestasAlProfeHoy,
+  notaDeArranque, notaFinDiagnostico, notaDeEstudio, respuestasAlProfeHoy, caminoSinProfe,
 } from '../domain/sesion.js';
 import { seccionDominada } from '../domain/avance.js';
 import { getIntentos, saveIntento, getSetting, setSetting } from '../db.js';
@@ -101,11 +101,15 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
   }
 
   function htmlAviso(it) {
-    // Sin conexión, las cartas y los ejercicios siguen andando: se ofrecen todas las secciones que hay.
-    const secciones = it.offline
-      ? Object.values(CONTENIDOS).map(s => botonChip('cartas', `data-id="${esc(s.id)}"`, `Abrir las cartas de ${esc(s.id)}`)).join('') : '';
-    if (it.sinReintentar) return `<div class="message aviso" role="alert">${esc(it.texto)}</div>`;
-    return `<div class="message aviso" role="alert">${esc(it.texto)}
+    // Sin profe, las cartas y los ejercicios siguen andando: los de esta sección o, sin sección, todos los que hay.
+    const camino = caminoSinProfe(it.seccion, CONTENIDOS);
+    const secciones = camino.tipo === 'cartas'
+      ? botonChip('cartas', `data-id="${esc(camino.seccion)}"`, `Abrir las cartas de ${esc(camino.seccion)}`, ' sugerido')
+      : camino.tipo === 'nada' && it.offline
+        ? Object.values(CONTENIDOS).map(s => botonChip('cartas', `data-id="${esc(s.id)}"`, `Abrir las cartas de ${esc(s.id)}`)).join('') : '';
+    const sinCartas = camino.tipo === 'sin-cartas' ? `<p class="aviso-extra">La sección ${esc(camino.seccion)} todavía no tiene cartas.</p>` : '';
+    if (it.sinReintentar) return `<div class="message aviso" role="alert">${esc(it.texto)}${sinCartas}</div>`;
+    return `<div class="message aviso" role="alert">${esc(it.texto)}${sinCartas}
       <div class="chat-chips">${botonChip('reintentar', '', 'Reintentar')}${secciones}</div></div>`;
   }
 
@@ -155,7 +159,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
     } catch (err) {
       if (miSesion !== sesionId) return;
       items = items.filter(x => x !== it);
-      items.push({ tipo: 'aviso', texto: err.message, etiqueta, offline: navigator.onLine === false || err.message === mensajeDeError('red') });
+      items.push({ tipo: 'aviso', texto: err.message, etiqueta, seccion: seccion?.id ?? null, offline: navigator.onLine === false || err.message === mensajeDeError('red') });
       ocupado = false;
       render();
       return;

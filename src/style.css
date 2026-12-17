@@ -1095,3 +1095,4 @@ button.chat-fuente::before { content: ''; position: absolute; inset: -10px -4px;
 
 /* campo de la clave de Groq en Configuración (el resto lo da .settings-group input) */
 .settings-clave { margin-top: 8px; font-family: var(--mono); }
+.aviso-extra { margin-top: 6px; font-size: 14px; color: var(--text-2); }
