@@ -1,6 +1,6 @@
 // ── eterProg: arranque, pestañas, configuración y copia de seguridad ──────────
 import { initTTS, speak, stop as stopTTS } from './tts.js';
-import { usarClave } from './api.js';
+import { usarClave, usarAcceso } from './api.js';
 import { setSetting, getSetting, recordPracticeDay, exportAll, importAll, siBloquea } from './db.js';
 import { toDateKey } from './domain/streak.js';
 import { renderChallenge } from './ui/challenge.js';
@@ -69,6 +69,7 @@ async function initSettings() {
     await setSetting('voz_velocidad', ttsSpeed);
   });
   initClave(await getSetting('groq_clave'));
+  initAcceso(await getSetting('acceso'));
   document.getElementById('btn-settings').addEventListener('click', openSettings);
   document.getElementById('btn-close-settings').addEventListener('click', closeSettings);
   settingsOverlay.addEventListener('click', (e) => { if (e.target === settingsOverlay) closeSettings(); });
@@ -98,6 +99,28 @@ function initClave(guardada) {
     usarClave('');
     campo.value = '';
     status.textContent = 'Clave borrada.';
+  });
+}
+
+// ── Contraseña de acceso (ACCESO_CODIGO en Vercel) ──
+function initAcceso(guardada) {
+  const campo = document.getElementById('settings-acceso');
+  const status = document.getElementById('acceso-status');
+  usarAcceso(guardada);
+  // el campo no muestra la contraseña: solo avisa si hay una guardada
+  status.textContent = guardada ? 'Hay una contraseña guardada.' : 'Sin contraseña guardada.';
+  document.getElementById('btn-guardar-acceso').addEventListener('click', async () => {
+    const nueva = campo.value;
+    if (!nueva) { status.textContent = 'Escribí la contraseña.'; return; }
+    await setSetting('acceso', nueva);
+    usarAcceso(nueva);
+    campo.value = '';
+    status.textContent = 'Contraseña guardada.';
+  });
+  document.getElementById('btn-borrar-acceso').addEventListener('click', async () => {
+    await setSetting('acceso', '');
+    usarAcceso('');
+    status.textContent = 'Contraseña borrada.';
   });
 }
 

@@ -76,3 +76,22 @@ test('con una clave propia cargada, enviar la manda en X-Groq-Key', async () => 
 test('sin clave (401) el mensaje lleva a Configuración', () => {
   assert.match(mensajeDeError(401), /Configuración/);
 });
+
+test('con la contraseña cargada, enviar la manda en X-Acceso', async () => {
+  const { usarAcceso } = await import('../src/api.js');
+  const original = globalThis.fetch;
+  let cabeceras;
+  globalThis.fetch = async (_url, init) => { cabeceras = init.headers; return sse(['{"reply":"ok"}']); };
+  try {
+    usarAcceso('secreta');
+    await enviar([{ role: 'user', content: 'hola' }]);
+    assert.equal(cabeceras['X-Acceso'], 'secreta');
+  } finally {
+    globalThis.fetch = original;
+    usarAcceso('');
+  }
+});
+
+test('sin contraseña (403) el mensaje lleva a Configuración', () => {
+  assert.match(mensajeDeError(403), /contraseña/);
+});

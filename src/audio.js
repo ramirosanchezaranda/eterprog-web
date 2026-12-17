@@ -48,6 +48,6 @@ export async function transcribe(blob) {
     headers: cabeceras({ 'Content-Type': 'application/octet-stream', 'X-Audio-Type': blob.type || 'audio/webm' }),
     body: blob,
   });
-  if (!res.ok) throw new Error(res.status === 401 ? 'Falta la clave de Groq: cargala en Configuración o escribí tu respuesta.' : res.status === 429 ? 'Hay muchas transcripciones ahora. Esperá un minuto o escribí.' : 'No pude entender el audio. Escribí tu respuesta.');
+  if (!res.ok) throw new Error(res.status === 403 ? 'Falta la contraseña de acceso: cargala en Configuración o escribí tu respuesta.' : res.status === 401 ? 'Falta la clave de Groq: cargala en Configuración o escribí tu respuesta.' : res.status === 429 ? 'Hay muchas transcripciones ahora. Esperá un minuto o escribí.' : 'No pude entender el audio. Escribí tu respuesta.');
   return (await res.json()).text || '';
 }

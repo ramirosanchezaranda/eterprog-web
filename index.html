@@ -54,6 +54,17 @@
             </button>
           </div>
           <div class="modal-body">
+            <!-- Contraseña de acceso: la misma que ACCESO_CODIGO en Vercel -->
+            <div class="settings-group">
+              <label for="settings-acceso">Contraseña de acceso</label>
+              <small class="settings-hint">La que cargaste en Vercel como ACCESO_CODIGO. Sin ella no andan el profe ni la biblioteca.</small>
+              <input id="settings-acceso" class="settings-clave" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" />
+              <div class="backup-actions">
+                <button type="button" class="btn-secondary" id="btn-guardar-acceso">Guardar</button>
+                <button type="button" class="btn-secondary" id="btn-borrar-acceso">Borrar</button>
+              </div>
+              <div id="acceso-status" class="backup-status" aria-live="polite"></div>
+            </div>
             <!-- Clave de Groq propia: se usa solo si el servidor no tiene una -->
             <div class="settings-group">
               <label for="settings-clave">Clave de Groq</label>

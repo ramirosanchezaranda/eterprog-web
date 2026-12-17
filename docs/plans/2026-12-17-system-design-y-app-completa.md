@@ -46,11 +46,12 @@
 ## Etapa 2 · Cerrar la web
 
 ### Tarea 2: probar Vercel Authentication en todo el proyecto
+> Descartada el 2026-12-17: Ramiro eligió contraseña; se hace la Tarea 3 (también cubre `/api/chat` y `/api/stt`).
 - [ ] Con el OK de Ramiro, pasar `ssoProtection` a `deploymentType: "all"`.
 - [ ] Verificar: sin sesión, eterprog-web.vercel.app pide login; con la sesión de Ramiro, la app y `/api/chat` andan en PC y en el celular (PWA incluida).
 - [ ] Si Vercel lo rechaza por el plan, volver a `all_except_custom_domains` y seguir con la Tarea 3.
 
-### Tarea 3 (solo si la 2 no se puede): puerta propia
+### Tarea 3: puerta propia con contraseña
 **Archivos:** `lib/handlers.js`, `api/biblioteca.js`, `src/api.js`, `src/main.js`, `index.html`, `tests/server.test.js`
 - Produce: `GET /api/biblioteca` → el JSON de artículos si `X-Acceso` coincide con `ACCESO_CODIGO` (comparación en tiempo constante); 401 si no; 503 si el servidor no tiene código.
 - [ ] Tests: código correcto → 200 con 213 artículos; incorrecto → 401; sin `ACCESO_CODIGO` → 503.
@@ -61,7 +62,7 @@
 ## Etapa 3 · Biblioteca de System Design
 
 ### Tarea 4: extraer los artículos
-**Archivos:** `scripts/extraer-bytebytego.py`, `contenido/system-design/articulos.json`, `tests/system-design.test.js`
+**Archivos:** `scripts/extraer-bytebytego.py`, `lib/biblioteca/articulos.json` (en `lib/` para que no quede público), `tests/system-design.test.js`
 - Produce: `[{id:'SD.001', titulo, paginas:[inicio, fin], texto, soloDiagrama:boolean}]`, en el orden del índice del PDF (páginas 1–8).
 - [ ] Test: 213 artículos, ids únicos y correlativos, páginas crecientes y sin solaparse, `texto` vacío solo si `soloDiagrama`.
 - [ ] Correr el script con el PDF desde fuera del repo; verlo pasar.

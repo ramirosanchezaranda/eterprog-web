@@ -232,6 +232,9 @@ Cómo (propuesta de Claude, a aprobar)
 - **Cartas y ejercicios por tandas** de 10 artículos, cada tanda en su PR, empezando por los de entrevistas.
 - **Que funcione sin el profe.** Si el profe no responde (sin clave o sin red), la sesión ofrece abrir las cartas de la sección; si la sección no tiene cartas todavía, lo dice.
 
+- **Cierre con contraseña propia [Ramiro, 2026-12-17].** Ramiro eligió contraseña. La de Vercel es paga, así que se usa la puerta propia: `ACCESO_CODIGO` en Vercel; sin ella no andan el profe (protege la clave de Groq) ni `/api/biblioteca`. La contraseña se carga una vez en Configuración.
+- **Orden del contenido [Ramiro, 2026-12-17]:** se alterna una tanda del manual y una de System Design.
+
 Lo que queda abierto
 - Orden entre las 57 secciones del manual que faltan (Fase 2) y las tandas de System Design.
 - Imágenes de los diagramas: se decide después de usar el lector solo con texto.
