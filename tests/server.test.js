@@ -11,9 +11,10 @@ import {
   handleChat,
   handleStt,
   withApi,
+  handleBiblioteca,
 } from '../lib/handlers.js';
 
-const ENV_KEYS = ['VERCEL', 'NODE_ENV', 'ALLOWED_ORIGINS', 'GROQ_API_KEY', 'RATE_MAX'];
+const ENV_KEYS = ['VERCEL', 'NODE_ENV', 'ALLOWED_ORIGINS', 'GROQ_API_KEY', 'RATE_MAX', 'ACCESO_CODIGO'];
 
 beforeEach(() => {
   for (const k of ENV_KEYS) delete process.env[k];
@@ -28,6 +29,7 @@ function mockRes() {
     headersSent: false,
     status(code) { this.statusCode = code; return this; },
     json(body) { this.body = body; this.headersSent = true; return this; },
+    send(body) { this.body = body; this.headersSent = true; return this; },
     setHeader(k, v) { this.headers[k.toLowerCase()] = v; },
     write() { this.headersSent = true; },
     end() { this.headersSent = true; return this; },
@@ -342,5 +344,87 @@ test('el dictado también usa la clave propia', async () => {
     assert.equal(auth, `Bearer ${CLAVE_PROPIA}`);
   } finally {
     globalThis.fetch = realFetch;
+  }
+});
+
+// ── contraseña de acceso (ACCESO_CODIGO) ─────────────
+
+const respuestaGroq = async () => new Response(JSON.stringify({ choices: [] }), { status: 200 });
+
+test('con ACCESO_CODIGO, el chat sin la contraseña da 403 y no llama a Groq', async () => {
+  process.env.GROQ_API_KEY = 'server-key';
+  process.env.ACCESO_CODIGO = 'secreta-larga';
+  const realFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return respuestaGroq(); };
+  try {
+    const sin = mockRes();
+    await handleChat({ method: 'POST', headers: {}, body: chatBody(), ip: '2.2.2.1' }, sin);
+    assert.equal(sin.statusCode, 403);
+    const mal = mockRes();
+    await handleChat({ method: 'POST', headers: { 'x-acceso': 'otra' }, body: chatBody(), ip: '2.2.2.2' }, mal);
+    assert.equal(mal.statusCode, 403);
+    assert.equal(calls, 0);
+    const bien = mockRes();
+    await handleChat({ method: 'POST', headers: { 'x-acceso': 'secreta-larga' }, body: chatBody(), ip: '2.2.2.3' }, bien);
+    assert.equal(bien.statusCode, 200);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('el dictado también pide la contraseña', async () => {
+  process.env.GROQ_API_KEY = 'server-key';
+  process.env.ACCESO_CODIGO = 'secreta-larga';
+  const res = mockRes();
+  await handleStt({ method: 'POST', headers: {}, body: Buffer.alloc(2000), ip: '2.2.2.4' }, res);
+  assert.equal(res.statusCode, 403);
+});
+
+test('biblioteca: sin ACCESO_CODIGO en el servidor da 503', async () => {
+  const res = mockRes();
+  await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'x' } }, res, { cargar: async () => [] });
+  assert.equal(res.statusCode, 503);
+});
+
+test('biblioteca: contraseña mala 403, buena 200 con los artículos y sin caché pública', async () => {
+  process.env.ACCESO_CODIGO = 'secreta-larga';
+  const articulos = [{ id: 'SD.001', titulo: 'Uno', paginas: [8, 11], texto: 't', soloDiagrama: false }];
+  const mal = mockRes();
+  await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'secreta-larg' } }, mal, { cargar: async () => articulos });
+  assert.equal(mal.statusCode, 403);
+  const bien = mockRes();
+  await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'secreta-larga' } }, bien, { cargar: async () => articulos });
+  assert.equal(bien.statusCode, 200);
+  assert.deepEqual(bien.body, { articulos });
+  assert.match(bien.headers['cache-control'], /private/);
+});
+
+test('biblioteca: el endpoint real sirve los 213 artículos de lib/biblioteca', async () => {
+  process.env.ACCESO_CODIGO = 'secreta-larga';
+  const res = mockRes();
+  await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'secreta-larga' } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.articulos.length, 213);
+});
+
+test('biblioteca: un diagrama sale como imagen solo con la contraseña', async () => {
+  process.env.ACCESO_CODIGO = 'secreta-larga';
+  const sin = mockRes();
+  await handleBiblioteca({ method: 'GET', headers: {}, query: { diagrama: 'SD.001-1.webp' } }, sin);
+  assert.equal(sin.statusCode, 403);
+  const bien = mockRes();
+  await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'secreta-larga' }, query: { diagrama: 'SD.001-1.webp' } }, bien);
+  assert.equal(bien.statusCode, 200);
+  assert.equal(bien.headers['content-type'], 'image/webp');
+  assert.ok(Buffer.isBuffer(bien.body) && bien.body.length > 1000);
+});
+
+test('biblioteca: un nombre de diagrama raro (../) da 400', async () => {
+  process.env.ACCESO_CODIGO = 'secreta-larga';
+  for (const malo of ['../articulos.json', 'SD.001-1.png', 'x']) {
+    const res = mockRes();
+    await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'secreta-larga' }, query: { diagrama: malo } }, res);
+    assert.equal(res.statusCode, 400, malo);
   }
 });

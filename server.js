@@ -2,7 +2,7 @@
 // The route logic is shared with the Vercel functions in api/ via lib/handlers.js.
 import 'dotenv/config';
 import express from 'express';
-import { handleChat, handleConfig, handleStt, withApi } from './lib/handlers.js';
+import { handleBiblioteca, handleChat, handleConfig, handleStt, withApi } from './lib/handlers.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -18,6 +18,7 @@ app.use(express.raw({ type: 'application/octet-stream', limit: '5mb' }));
 app.all('/api/config', withApi(handleConfig, ['GET']));
 app.all('/api/chat', withApi(handleChat, ['POST']));
 app.all('/api/stt', withApi(handleStt, ['POST']));
+app.all('/api/biblioteca', withApi(handleBiblioteca, ['GET']));
 
 app.listen(PORT, () => {
   console.log(`🟢 eterProg server running on http://localhost:${PORT}`);

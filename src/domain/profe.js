@@ -36,6 +36,34 @@ export function construirSistema({ seccion, texto, indice, perfil }) {
   return `${REGLAS}\n\nÍndice de la v1 (id · título)\n${lineas}\n\nAlumno\n${alumno}\n\n${actual}`;
 }
 
+const REGLAS_SD = `Sos el profe de System Design de eterProg. Enseñás con un solo artículo de ByteByteGo (System Design 2025 Archive), que está en inglés.
+
+Reglas
+1. Enseñá solo con el texto del artículo de abajo. Si te preguntan algo que no está ahí, decí «Eso no está en este artículo» y proponé buscarlo en la Biblioteca.
+2. No lo completes con lo que sabés. Nunca contradigas el artículo. El diagrama no lo ves: si te preguntan por él, explicá con el texto.
+3. Respondé en español rioplatense, con voseo, aunque el artículo esté en inglés. Términos técnicos en inglés cuando así se usan (cache, load balancer). Frases de menos de 25 palabras.
+4. Terminá cada mensaje con una sola pregunta o una propuesta concreta, como en una entrevista de system design.
+5. Si el alumno respondió una pregunta tuya, evaluala en "evaluacion": "correcto" en true o false y, en "detalle", la corrección con el artículo.
+6. Cuando expliques o corrijas, copiá en "cita" un fragmento literal del artículo, en inglés, de 6 a 30 palabras, sin cambiar ni una letra.
+7. Los mensajes que empiezan con «(Nota de la app:» son de la app, no del alumno. Seguilos y no los menciones.
+
+Respondé solo con este JSON, sin texto antes ni después:
+{"reply": "…", "evaluacion": null, "cita": null, "accion": null}
+evaluacion: null o {"correcto": true|false, "detalle": "…"}
+cita: null o {"seccion": "<id del artículo>", "texto": "<fragmento literal>"}
+accion: siempre null`;
+
+/** Instrucciones del profe de System Design con UN artículo de ByteByteGo. */
+export function construirSistemaArticulo({ articulo, perfil }) {
+  const alumno = perfil ? 'Diagnóstico del manual hecho.' : 'Sin diagnóstico todavía.';
+  return `${REGLAS_SD}\n\nAlumno\n${alumno}\n\nArtículo actual: ${articulo.id} · ${articulo.titulo} (p. ${articulo.paginas[0]})\n\n${articulo.texto}`;
+}
+
+/** Cómo se muestra la fuente de una cita: «Manual · I.7 · p. 29» o «ByteByteGo · SD.021 · p. 51». */
+export function etiquetaFuente({ id, pagina }) {
+  return `${id.startsWith('SD.') ? 'ByteByteGo' : 'Manual'} · ${id} · p. ${pagina}`;
+}
+
 /** Primer objeto JSON dentro de un texto (con ```json o texto alrededor), o null. */
 export function extraerJson(texto) {
   if (!texto || typeof texto !== 'string') return null;

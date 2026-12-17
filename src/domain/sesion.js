@@ -96,3 +96,9 @@ export function respuestasAlProfeHoy(intentos, hoy = new Date()) {
   const hoyKey = toDateKey(hoy);
   return intentos.filter(i => i.ejercicio.endsWith('-profe') && toDateKey(new Date(i.fecha)) === hoyKey).length;
 }
+
+/** Si el profe no responde: las cartas de la sección si las hay, o avisar que todavía no tiene. */
+export function caminoSinProfe(seccionId, contenidos) {
+  if (!seccionId) return { tipo: 'nada', seccion: null };
+  return { tipo: contenidos[seccionId]?.cartas?.length ? 'cartas' : 'sin-cartas', seccion: seccionId };
+}

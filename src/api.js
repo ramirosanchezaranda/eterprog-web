@@ -9,7 +9,16 @@ export function usarClave(nueva) {
   clave = String(nueva ?? '').trim();
 }
 
-/** Las cabeceras del pedido, con la clave propia si hay una. */
+// Contraseña de acceso de Ramiro (ACCESO_CODIGO en Vercel), cargada en Configuración.
+let acceso = '';
+export function usarAcceso(nuevo) {
+  acceso = String(nuevo ?? '');
+}
+
+/** Las cabeceras del pedido, con la clave propia y la contraseña si las hay. */
 export function cabeceras(extra = {}) {
-  return clave ? { ...extra, 'X-Groq-Key': clave } : extra;
+  const h = { ...extra };
+  if (clave) h['X-Groq-Key'] = clave;
+  if (acceso) h['X-Acceso'] = acceso;
+  return h;
 }

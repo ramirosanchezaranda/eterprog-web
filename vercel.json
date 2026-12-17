@@ -2,8 +2,18 @@
   "buildCommand": "npx vite build",
   "outputDirectory": "dist",
   "functions": {
-    "api/*.js": {
+    "api/chat.js": {
       "maxDuration": 30
+    },
+    "api/stt.js": {
+      "maxDuration": 30
+    },
+    "api/config.js": {
+      "maxDuration": 30
+    },
+    "api/biblioteca.js": {
+      "maxDuration": 30,
+      "includeFiles": "lib/biblioteca/**"
     }
   },
   "headers": [
