@@ -68,6 +68,9 @@
 - [ ] Correr el script con el PDF desde fuera del repo; verlo pasar.
 - [ ] Commit `feat(contenido): biblioteca de System Design (texto, sin el PDF)`.
 
+### Tarea 4b: diagramas
+> Pedido de Ramiro el 2026-12-17: 224 diagramas en WebP (16 MB) en `lib/biblioteca/diagramas/`, servidos por `/api/biblioteca?diagrama=` con la contraseña. Los rótulos de las imágenes quedan en inglés.
+
 ### Tarea 5: buscador
 **Archivos:** `src/domain/biblioteca.js`, `tests/biblioteca.test.js`
 - Produce: `buscar(articulos, consulta: string, limite = 20) -> [{id, titulo, paginas, fragmento}]`; el título pesa más que el texto; sin tildes ni mayúsculas; consulta vacía → `[]`.
@@ -85,6 +88,7 @@
 - [ ] Commit `feat(biblioteca): pantalla con buscador y lector`.
 
 ### Tarea 8: tema System Design y profe con dos fuentes
+> Hecha el 2026-12-17 con un cambio: el acceso a System Design es la pestaña Biblioteca (boceto aprobado), no una tarjeta más en Inicio. «Preguntar» en el lector abre al profe con ese artículo.
 **Archivos:** `src/domain/sesion.js`, `src/domain/profe.js`, `src/ui/chat.js`, `src/domain/inicio.js`, tests
 - Produce: `TEMAS` suma `{id:'system-design', nombre:'System Design', fuente:'bytebytego'}`; `instrucciones({fuente})` y la verificación de citas aceptan el texto de un artículo; la etiqueta sale como `ByteByteGo · p. N`.
 - [ ] Tests: una cita literal de un artículo pasa con su página; una inventada se descarta; el tema manual sigue citando `Manual · p. N`.

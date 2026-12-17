@@ -8,6 +8,7 @@ import { renderProgress } from './ui/progress.js';
 import { initEstudio } from './ui/estudio.js';
 import { initChat } from './ui/chat.js';
 import { initInicio } from './ui/inicio.js';
+import { initBiblioteca } from './ui/biblioteca.js';
 import { transicion } from './ui/transicion.js';
 import { TEMAS } from './domain/sesion.js';
 
@@ -24,6 +25,7 @@ let vozProfe = true; // el profe lee en voz alta cada respuesta
 let estudio = null; // sesión de estudio (cartas y ejercicios)
 let chat = null; // la sesión con el profe
 let inicio = null; // pantalla de Inicio
+let biblioteca = null; // Biblioteca de System Design y su lector
 
 // ── Theme ────────────────────────────────────────────
 function applyTheme(theme) {
@@ -190,14 +192,15 @@ function reiniciarCronometro() {
 }
 
 // Pantallas del setup: Inicio, la sesión con el profe y Progreso. La barra flotante no va en la sesión.
-const PANTALLAS = ['inicio', 'sesion', 'progreso'];
+const PANTALLAS = ['inicio', 'sesion', 'progreso', 'biblioteca', 'lector'];
 async function ir(destino, { volver = false } = {}) {
   await transicion(async () => {
     showScreen(setupScreen);
     PANTALLAS.forEach(p => document.getElementById(`pantalla-${p}`).classList.toggle('hidden', p !== destino));
-    document.getElementById('barra-flotante').classList.toggle('hidden', destino === 'sesion');
+    document.getElementById('barra-flotante').classList.toggle('hidden', destino === 'sesion' || destino === 'lector');
     document.querySelectorAll('#barra-flotante button').forEach(b => b.classList.toggle('active', b.dataset.tab === destino));
     if (destino === 'inicio') await inicio.render();
+    if (destino === 'biblioteca') await biblioteca.render();
     if (destino === 'progreso') {
       await renderProgress(document.getElementById('progress-panel'), { abrirSeccion: (id) => estudio.abrirSeccion(id) });
       await renderChallenge(document.getElementById('challenge-grid'), document.getElementById('challenge-summary'));
@@ -205,10 +208,15 @@ async function ir(destino, { volver = false } = {}) {
   }, { volver });
 }
 
-// Abre una sesión con el profe anclada al diagnóstico, a un tema o a una sección
+// Adónde lleva «Volver» desde la sesión: al lector si se abrió desde un artículo
+let volverDesdeSesion = 'inicio';
+
+// Abre una sesión con el profe anclada al diagnóstico, a un tema, a una sección o a un artículo
 async function abrirSesion(destino) {
+  volverDesdeSesion = destino.tipo === 'articulo' ? 'lector' : 'inicio';
   document.getElementById('sesion-titulo').textContent = destino.tipo === 'diagnostico' ? 'Diagnóstico'
-    : destino.tipo === 'tema' ? TEMAS.find(t => t.id === destino.id).nombre : destino.id;
+    : destino.tipo === 'tema' ? TEMAS.find(t => t.id === destino.id).nombre
+    : destino.tipo === 'articulo' ? destino.articulo.id : destino.id;
   await ir('sesion');
   return chat.arrancar(destino);
 }
@@ -216,9 +224,12 @@ async function abrirSesion(destino) {
 function initTabs() {
   document.getElementById('barra-flotante').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-tab]');
-    if (btn) ir(btn.dataset.tab, { volver: btn.dataset.tab === 'inicio' });
+    // hacia la izquierda de la barra la transición va "para atrás"
+    const orden = ['inicio', 'biblioteca', 'progreso'];
+    const actual = document.querySelector('#barra-flotante button.active')?.dataset.tab;
+    if (btn) ir(btn.dataset.tab, { volver: orden.indexOf(btn.dataset.tab) < orden.indexOf(actual) });
   });
-  document.getElementById('btn-volver-inicio').addEventListener('click', () => { stopTTS(); ir('inicio', { volver: true }); });
+  document.getElementById('btn-volver-inicio').addEventListener('click', () => { stopTTS(); ir(volverDesdeSesion, { volver: true }); });
 }
 
 // ── Initialize ───────────────────────────────────────
@@ -272,6 +283,10 @@ async function init() {
     abrirTema: (id) => abrirSesion({ tipo: 'tema', id }),
     abrirSeccion: (id) => abrirSesion({ tipo: 'seccion', id }),
   });
+  biblioteca = initBiblioteca(
+    { lista: document.getElementById('pantalla-biblioteca'), lector: document.getElementById('pantalla-lector') },
+    { ir, preguntar: (a) => abrirSesion({ tipo: 'articulo', articulo: a }) },
+  );
   arrancarCronometro();
   await inicio.render();
 }

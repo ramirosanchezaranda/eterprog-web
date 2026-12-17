@@ -4,7 +4,7 @@ import { escapeHtml as esc, textoAHtml } from './html.js';
 import { CONTENIDOS, ICONO_ESCUCHAR, ICONO_LIBRO } from './estudio.js';
 import { enviar, mensajeDeError } from '../chat.js';
 import { DATOS, INDICE_V1, textoSeccion } from '../manual.js';
-import { construirSistema, normalizarTurno, citaVerificada, nota, historialParaEnviar } from '../domain/profe.js';
+import { construirSistema, construirSistemaArticulo, etiquetaFuente, normalizarTurno, citaVerificada, nota, historialParaEnviar } from '../domain/profe.js';
 import {
   DIAGNOSTICO, RESPUESTAS_PARA_DIA, estadoInicial, alEvaluar, alElegirTema, alAbrirSeccion,
   notaDeArranque, notaFinDiagnostico, notaDeEstudio, respuestasAlProfeHoy, caminoSinProfe,
@@ -44,6 +44,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
   let perfil = null; // resultado del diagnóstico
   let ultima = null; // última sección abierta
   let seccion = null; // { id, titulo, pagina } de la sección que el profe tiene delante
+  let articulo = null; // artículo de ByteByteGo si la sesión es de System Design
   let texto = ''; // texto del manual de esa sección
   let historial = []; // lo que ve el modelo: solo mensajes, sin sistema
   let items = []; // lo que ve el alumno
@@ -57,7 +58,9 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
   let microBloqueado = false; // sin permiso o sin micrófono
 
   const ctx = () => ({ datos: DATOS, contenidos: CONTENIDOS, perfil });
-  const sistema = () => construirSistema({ seccion, texto, indice: INDICE_V1, perfil });
+  const sistema = () => articulo
+    ? construirSistemaArticulo({ articulo, perfil })
+    : construirSistema({ seccion, texto, indice: INDICE_V1, perfil });
   const sinAvisos = () => { items = items.filter(i => i.tipo !== 'aviso'); };
 
   // ── Pantalla ──
@@ -76,10 +79,10 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
 
   function lineaDeFuente(it, i) {
     if (it.fuente) {
-      return `<button type="button" class="chat-fuente" data-accion="cita" data-i="${i}" aria-expanded="${!!it.citaAbierta}">${ICONO_LIBRO}Manual · ${esc(it.fuente.id)} · p. ${it.fuente.pagina}</button>
+      return `<button type="button" class="chat-fuente" data-accion="cita" data-i="${i}" aria-expanded="${!!it.citaAbierta}">${ICONO_LIBRO}${esc(etiquetaFuente(it.fuente))}</button>
         ${it.citaAbierta ? `<blockquote class="chat-cita">«${esc(it.fuente.cita)}»</blockquote>` : ''}`;
     }
-    return it.sinCita ? `<span class="chat-fuente sin">${ICONO_LIBRO}Sin cita del manual</span>` : '';
+    return it.sinCita ? `<span class="chat-fuente sin">${ICONO_LIBRO}Sin cita ${String(it.seccionId).startsWith('SD.') ? 'del artículo' : 'del manual'}</span>` : '';
   }
 
   function htmlProfe(it, i, ultimo) {
@@ -159,7 +162,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
     } catch (err) {
       if (miSesion !== sesionId) return;
       items = items.filter(x => x !== it);
-      items.push({ tipo: 'aviso', texto: err.message, etiqueta, seccion: seccion?.id ?? null, offline: navigator.onLine === false || err.message === mensajeDeError('red') });
+      items.push({ tipo: 'aviso', texto: err.message, etiqueta, seccion: articulo ? null : seccion?.id ?? null, offline: navigator.onLine === false || err.message === mensajeDeError('red') });
       ocupado = false;
       render();
       return;
@@ -316,8 +319,17 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
       historial = [];
       items = [];
       seccion = null;
+      articulo = null;
       diagTerminado = false;
       render();
+      // System Design: el profe tiene delante un artículo de ByteByteGo y nada del manual
+      if (destino.tipo === 'articulo') {
+        articulo = destino.articulo;
+        texto = articulo.texto;
+        seccion = { id: articulo.id, titulo: articulo.titulo, pagina: articulo.paginas[0] };
+        estado = { ...estado, modo: 'articulo', seccion: null };
+        return turno(nota(`El alumno abrió el artículo «${articulo.titulo}». Presentalo en dos o tres frases, en español, y hacé una pregunta de entrevista sobre el tema.`));
+      }
       if (destino.tipo === 'tema') {
         const intentos = await getIntentos();
         const dominadas = INDICE_V1.filter(s => seccionDominada(s.id, CONTENIDOS, intentos)).map(s => s.id);
