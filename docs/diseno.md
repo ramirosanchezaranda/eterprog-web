@@ -216,6 +216,26 @@ Ramiro, al ver la PR #2: «eterProg tiene dentro la app de eterIng. Hay que saca
 
 **No cambia**: la lógica de `src/domain/`, el contrato JSON del profe, el servidor, el contenido, la voz y IndexedDB.
 
+## System Design de ByteByteGo y app completa (2026-12-17)
+
+Pedido de Ramiro: sumar el «System Design 2025 Archive» de ByteByteGo (442 páginas, 213 artículos) y que la app funcione de punta a punta.
+
+Decidido [Ramiro, 2026-12-17]
+- El documento va en el repo (privado) y la web se cierra: solo entra Ramiro. Es material con derechos de autor de ByteByteGo; no se publica en una web abierta.
+- Usos: tema «System Design» en Inicio, cartas y ejercicios, lector con buscador y preparación de entrevistas.
+
+Cómo (propuesta de Claude, a aprobar)
+- **Cierre de la web.** Primero, Vercel Authentication para todo el proyecto, producción incluida: entra solo quien tenga sesión en la cuenta de Vercel de Ramiro. Si el plan Hobby no lo permite, una puerta propia: el contenido de ByteByteGo no va en los archivos públicos sino detrás de `/api/biblioteca`, que pide un código de acceso guardado en Vercel (`ACCESO_CODIGO`) y cargado una vez en Configuración. La contraseña de Vercel (Password Protection) es paga y queda como última opción.
+- **Biblioteca.** El PDF se procesa una vez en la PC (no se sube el PDF) a `contenido/system-design/articulos.json`: id `SD.001`…`SD.213`, título, páginas y texto. Los diagramas quedan como referencia de página; no se suben imágenes en esta etapa.
+- **Dos fuentes, sin mezclar.** El manual sigue siendo la base de las Partes I, II, III y VIII. La biblioteca solo alimenta el tema System Design. El profe cita de una sola fuente por respuesta («Manual · p. N» o «ByteByteGo · p. N») y la cita se verifica contra el texto del artículo, igual que con el manual.
+- **Pantalla nueva: Biblioteca**, tercera pestaña de la barra flotante, con buscador y lector de artículos. Lleva boceto aprobado antes del código.
+- **Cartas y ejercicios por tandas** de 10 artículos, cada tanda en su PR, empezando por los de entrevistas.
+- **Que funcione sin el profe.** Si el profe no responde (sin clave o sin red), la sesión ofrece abrir las cartas de la sección; si la sección no tiene cartas todavía, lo dice.
+
+Lo que queda abierto
+- Orden entre las 57 secciones del manual que faltan (Fase 2) y las tandas de System Design.
+- Imágenes de los diagramas: se decide después de usar el lector solo con texto.
+
 ## Restricciones
 
 La más dura es el procesador del celular: tiene RAM de sobra para Gemma, pero es de gama de entrada y puede hacer lento al profe sin internet.
