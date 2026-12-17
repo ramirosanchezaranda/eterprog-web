@@ -15,3 +15,4 @@ android/local.properties
 !.vscode/extensions.json
 .idea
 .DS_Store
+lib/biblioteca/es/_lotes/

@@ -21,8 +21,9 @@ export function buscar(articulos, consulta, limite = 20) {
   if (!palabras.length) return [];
   return articulos
     .map((a) => {
-      const titulo = normal(a.titulo);
-      const texto = normal(a.texto);
+      // busca en el original y en la traducción, si la hay
+      const titulo = normal(`${a.titulo} ${a.es?.titulo ?? ''}`);
+      const texto = normal(`${a.texto} ${a.es?.texto ?? ''}`);
       let puntos = 0;
       for (const p of palabras) {
         // el título vale 10; cada aparición en el texto, 1 (tope 5 para que un artículo largo no gane solo)
@@ -34,5 +35,9 @@ export function buscar(articulos, consulta, limite = 20) {
     .filter(x => x.puntos > 0)
     .sort((x, y) => y.puntos - x.puntos)
     .slice(0, limite)
-    .map(({ a }) => ({ id: a.id, titulo: a.titulo, paginas: a.paginas, fragmento: fragmento(a.texto || a.titulo, palabras) }));
+    // se muestra en español cuando está traducido
+    .map(({ a }) => {
+      const t = a.es?.texto ? a.es : a;
+      return { id: a.id, titulo: a.es?.titulo || a.titulo, paginas: a.paginas, fragmento: fragmento(t.texto || t.titulo, palabras) };
+    });
 }

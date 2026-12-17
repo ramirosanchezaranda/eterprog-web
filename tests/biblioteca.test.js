@@ -31,3 +31,11 @@ test('buscar: respeta el límite y trae un fragmento con la palabra', () => {
   assert.match(r[0].fragmento.toLowerCase(), /kubernetes/);
   assert.deepEqual(Object.keys(r[0]).sort(), ['fragmento', 'id', 'paginas', 'titulo']);
 });
+
+test('buscar: también encuentra por el título y el texto en español', () => {
+  const traducidos = articulos.map(a => a.id === 'SD.021'
+    ? { ...a, es: { titulo: 'JWT 101: la clave de la autenticación sin estado', texto: 'Un estándar abierto para transmitir información.' } } : a);
+  const r = buscar(traducidos, 'autenticación sin estado');
+  assert.equal(r[0].id, 'SD.021');
+  assert.equal(r[0].titulo, 'JWT 101: la clave de la autenticación sin estado', 'muestra el título en español');
+});

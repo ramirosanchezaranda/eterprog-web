@@ -235,6 +235,10 @@ Cómo (propuesta de Claude, a aprobar)
 - **Cierre con contraseña propia [Ramiro, 2026-12-17].** Ramiro eligió contraseña. La de Vercel es paga, así que se usa la puerta propia: `ACCESO_CODIGO` en Vercel; sin ella no andan el profe (protege la clave de Groq) ni `/api/biblioteca`. La contraseña se carga una vez en Configuración.
 - **Orden del contenido [Ramiro, 2026-12-17]:** se alterna una tanda del manual y una de System Design.
 
+- **Seguridad sacada [Ramiro, 2026-12-17].** Se desactivó el login de Vercel (también en previews) y la biblioteca abre sin `ACCESO_CODIGO`. Ramiro lo decidió sabiendo que el libro de ByteByteGo queda público y que, con `GROQ_API_KEY` cargada, cualquiera puede usar el profe (sigue el límite por IP). Cargar `ACCESO_CODIGO` vuelve a cerrar el profe y la biblioteca.
+- **Diagramas [Ramiro, 2026-12-17].** Cada artículo muestra sus diagramas (224 en WebP). Los rótulos quedan en inglés.
+- **Traducción [Ramiro, 2026-12-17].** Toda la biblioteca al español con agentes Haiku (el modelo más barato de Claude) en una sola pasada, 11 lotes en paralelo. Se lanza escribiendo «TRADUCIR» (skill `traducir-biblioteca`, agente `traductor-biblioteca`). El lector abre en español con «Ver original»; el buscador busca en los dos idiomas; el profe sigue citando el original.
+
 Lo que queda abierto
 - Orden entre las 57 secciones del manual que faltan (Fase 2) y las tandas de System Design.
 - Imágenes de los diagramas: se decide después de usar el lector solo con texto.

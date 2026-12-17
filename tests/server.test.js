@@ -429,3 +429,18 @@ test('biblioteca: un nombre de diagrama raro (../) da 400', async () => {
     assert.equal(res.statusCode, 400, malo);
   }
 });
+
+test('biblioteca: si hay traducción en lib/biblioteca/es, el artículo la trae en es', async () => {
+  const { writeFileSync, unlinkSync } = await import('node:fs');
+  const archivo = new URL('../lib/biblioteca/es/SD.001.json', import.meta.url);
+  writeFileSync(archivo, JSON.stringify({ id: 'SD.001', titulo: 'Título de prueba', texto: 'Texto de prueba' }));
+  try {
+    const res = mockRes();
+    await handleBiblioteca({ method: 'GET', headers: {} }, res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.body.articulos[0].es, { titulo: 'Título de prueba', texto: 'Texto de prueba' });
+    assert.equal(res.body.articulos[1].es, undefined);
+  } finally {
+    unlinkSync(archivo);
+  }
+});
