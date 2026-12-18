@@ -122,3 +122,30 @@ test('historialParaEnviar descarta lo viejo pero nunca el último mensaje', () =
   const solo = historialParaEnviar('x'.repeat(200_000), [{ role: 'user', content: 'hola' }]);
   assert.equal(solo.at(-1).content, 'hola');
 });
+
+// ── Profe con un artículo de ByteByteGo ──────────────
+
+const ARTICULOS_SD = JSON.parse(fs.readFileSync('lib/biblioteca/articulos.json', 'utf8'));
+const JWT = ARTICULOS_SD.find(a => a.titulo.startsWith('JWT 101'));
+
+test('construirSistemaArticulo trae el artículo, su página y dice que la base es ByteByteGo', async () => {
+  const { construirSistemaArticulo } = await import('../src/domain/profe.js');
+  const s = construirSistemaArticulo({ articulo: JWT, perfil: null });
+  assert.match(s, /ByteByteGo/);
+  assert.ok(s.includes(`${JWT.id} · ${JWT.titulo} (p. ${JWT.paginas[0]})`));
+  assert.ok(s.includes(JWT.texto.slice(0, 200)));
+  assert.match(s, /español rioplatense/i);
+  assert.ok(!s.includes('Índice de la v1'), 'no mezcla el índice del manual');
+});
+
+test('una cita literal del artículo se verifica y una inventada no', () => {
+  const literal = JWT.texto.split(' ').slice(20, 30).join(' ');
+  assert.ok(citaVerificada({ seccion: JWT.id, texto: literal }, JWT.texto));
+  assert.ok(!citaVerificada({ seccion: JWT.id, texto: 'JWT tokens are always encrypted with a private symmetric key by default' }, JWT.texto));
+});
+
+test('etiquetaFuente: manual y ByteByteGo se distinguen', async () => {
+  const { etiquetaFuente } = await import('../src/domain/profe.js');
+  assert.equal(etiquetaFuente({ id: 'I.7', pagina: 29 }), 'Manual · I.7 · p. 29');
+  assert.equal(etiquetaFuente({ id: 'SD.021', pagina: 51 }), 'ByteByteGo · SD.021 · p. 51');
+});

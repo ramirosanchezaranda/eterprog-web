@@ -62,3 +62,12 @@ Plan: `docs/plans/2026-12-14-fase-1-estudio.md`. Se usa sin internet y sin clave
 - [ ] Gemma 4 en el teléfono (medir antes en el Reno12 F)
 - [ ] Partes IV a VII
 - [ ] Cursos de Lógica y Matemáticas de AutoCompleteHelp, marcados como fuera del manual
+
+## System Design de ByteByteGo (plan 2026-12-17)
+
+- [ ] Sin profe, la sesión lleva a las cartas
+- [ ] Web cerrada (Vercel Authentication o código de acceso)
+- [ ] Biblioteca: 213 artículos, buscador y lector
+- [ ] Tema System Design con citas de ByteByteGo
+- [ ] Cartas y ejercicios por tandas de 10
+- [ ] Preguntas de system design en la entrevista (con la Fase 4)

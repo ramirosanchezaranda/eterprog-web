@@ -7,6 +7,7 @@ export function mensajeDeError(motivo) {
   if (motivo === 'red') return 'Sin conexión: el profe necesita internet. Las cartas y los ejercicios siguen andando.';
   if (motivo === 'tiempo') return 'El profe tardó demasiado. Probá de nuevo.';
   if (motivo === 429) return 'El profe está con muchas preguntas. Esperá un minuto y probá de nuevo.';
+  if (motivo === 403) return 'Falta la contraseña de acceso o no es la correcta. Cargala en Configuración (la rueda de arriba a la derecha).';
   if (motivo === 401) return 'Falta la clave de Groq. Cargala en Configuración (la rueda de arriba a la derecha).';
   if (motivo === 413) return 'La charla quedó muy larga. Empezá de nuevo desde un tema.';
   return `El profe no está disponible ahora (error ${motivo}).`;

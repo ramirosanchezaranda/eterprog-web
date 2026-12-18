@@ -106,3 +106,11 @@ test('respuestasAlProfeHoy cuenta solo los intentos *-profe de hoy', () => {
   ];
   assert.equal(respuestasAlProfeHoy(intentos, hoy), 2);
 });
+
+test('sin profe: una sección con cartas lleva a las cartas, una sin cartas lo dice', async () => {
+  const { caminoSinProfe } = await import('../src/domain/sesion.js');
+  const contenidos = { 'I.7': { id: 'I.7', cartas: [{}] } };
+  assert.deepEqual(caminoSinProfe('I.7', contenidos), { tipo: 'cartas', seccion: 'I.7' });
+  assert.deepEqual(caminoSinProfe('I.9', contenidos), { tipo: 'sin-cartas', seccion: 'I.9' });
+  assert.deepEqual(caminoSinProfe(null, contenidos), { tipo: 'nada', seccion: null });
+});
