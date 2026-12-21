@@ -1,0 +1,98 @@
+[
+  {
+    "seccion": "I.2",
+    "tema": "tipos y conversiones",
+    "pregunta": "En JavaScript, ¿qué da \"1500\" + 500 y por qué?",
+    "respuesta": "Da \"1500500\": \"1500\" es texto por las comillas, y el + concatena si interviene texto.",
+    "claves": [
+      [
+        "1500500",
+        "concaten",
+        "junta",
+        "pega",
+        "une"
+      ]
+    ],
+    "cita": "En JavaScript, el operador + concatena si interviene texto."
+  },
+  {
+    "seccion": "I.4",
+    "tema": "funciones en JavaScript",
+    "pregunta": "En una función de JavaScript, ¿qué hace return?",
+    "respuesta": "return devuelve el resultado y termina esa ejecución de la función. No es lo mismo que console.log, que solo muestra.",
+    "claves": [
+      [
+        "devuelv",
+        "retorn",
+        "regres",
+        "da el resultado",
+        "manda el resultado"
+      ]
+    ],
+    "cita": "return devuelve el resultado y termina esa ejecución."
+  },
+  {
+    "seccion": "I.9",
+    "tema": "Python",
+    "pregunta": "En Python, ¿con qué palabra se declara una función y qué marca los bloques en lugar de las llaves?",
+    "respuesta": "Con def. Los bloques los marca la indentación (los espacios al comienzo de la línea; la convención son 4).",
+    "claves": [
+      [
+        "\\bdef\\b"
+      ],
+      [
+        "indent",
+        "sangr",
+        "espacio",
+        "tabul"
+      ]
+    ],
+    "cita": "Python usa indentación en lugar de llaves (la convención son 4 espacios)."
+  },
+  {
+    "seccion": "I.15",
+    "tema": "Git",
+    "pregunta": "En Git, ¿para qué sirven add y commit?",
+    "respuesta": "add prepara los cambios (staging) y commit registra una instantánea de esos cambios.",
+    "claves": [
+      [
+        "prepar",
+        "stag",
+        "agreg",
+        "añad",
+        "sum",
+        "selecc"
+      ],
+      [
+        "registr",
+        "guard",
+        "instant",
+        "snapshot",
+        "confirm",
+        "histor"
+      ]
+    ],
+    "cita": "add Prepara cambios (staging). commit Registra una instantánea."
+  },
+  {
+    "seccion": "II.3",
+    "tema": "prioridad en soporte",
+    "pregunta": "En soporte técnico, ¿qué dos cosas se combinan para decidir la prioridad de un caso?",
+    "respuesta": "El impacto (cuánto daño hace el caso) y la urgencia (qué tan rápido el daño crece o se vuelve irreversible).",
+    "claves": [
+      [
+        "impacto",
+        "dano",
+        "afecta",
+        "gravedad"
+      ],
+      [
+        "urgen",
+        "rapid",
+        "tiempo",
+        "apuro"
+      ]
+    ],
+    "cita": "la prioridad no la decide quién grita más fuerte, sino el impacto y la urgencia."
+  }
+]

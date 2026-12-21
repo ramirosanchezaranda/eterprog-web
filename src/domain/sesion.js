@@ -61,12 +61,8 @@ export function alAbrirSeccion(estado, id, indice) {
 
 const titulo = (datos, id) => `${id} · ${datos[id]?.titulo ?? ''}`;
 
-/** Mensaje de la app que arranca (o retoma) la charla, según el estado. */
+/** Mensaje de la app que arranca (o retoma) la charla con el profe. El diagnóstico no pasa por acá: sus preguntas son fijas. */
 export function notaDeArranque(estado, { datos, contenidos, perfil }) {
-  if (estado.modo === 'diagnostico') {
-    const saludo = estado.paso === 0 ? 'Saludá en una frase y contá que son 5 preguntas cortas para ver por dónde empezar. ' : '';
-    return `Diagnóstico, pregunta ${estado.paso + 1} de ${DIAGNOSTICO.length}, sobre ${titulo(datos, estado.seccion)}. ${saludo}Hacé una sola pregunta básica de esta sección y esperá la respuesta.`;
-  }
   if (estado.modo === 'tema') {
     const flojas = perfil?.flojas?.length ? ` En el diagnóstico quedaron flojas: ${perfil.flojas.join(', ')}.` : '';
     return `El alumno volvió. Saludalo en una frase y preguntale qué quiere aprender hoy.${flojas}`;
@@ -75,11 +71,6 @@ export function notaDeArranque(estado, { datos, contenidos, perfil }) {
   const c = contenidos[estado.seccion];
   return `Pasamos a ${titulo(datos, estado.seccion)}.${tema ? ` Tema: ${tema.nombre}.` : ''} Presentá la sección en dos o tres frases y hacé una pregunta para ver qué sabe.`
     + (c ? ` Esta sección tiene ${c.cartas.length} cartas y ${c.ejercicios.length} ejercicios listos en la app: ofrecé abrirlos.` : '');
-}
-
-export function notaFinDiagnostico(perfil, datos) {
-  const lineas = perfil.resultados.map(r => `${titulo(datos, r.seccion)}: ${r.correcto ? 'bien' : 'flojo'}`).join('\n');
-  return `Terminó el diagnóstico.\n${lineas}\nDecile en dos frases qué tiene firme y qué está flojo, y preguntale qué quiere aprender. Todavía no expliques contenido.`;
 }
 
 /** Mensaje de la app cuando el alumno vuelve de las cartas y ejercicios. */

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 import {
   TEMAS, DIAGNOSTICO, RESPUESTAS_PARA_DIA, estadoInicial, alEvaluar, siguienteSeccion, alElegirTema, alAbrirSeccion,
-  notaDeArranque, notaFinDiagnostico, notaDeEstudio, respuestasAlProfeHoy,
+  notaDeArranque, notaDeEstudio, respuestasAlProfeHoy,
 } from '../src/domain/sesion.js';
 import { PARTES_V1 } from '../src/domain/avance.js';
 
@@ -73,16 +73,6 @@ test('alAbrirSeccion ignora ids fuera de la v1', () => {
   assert.deepEqual([e.modo, e.seccion], ['estudio', 'I.16']);
 });
 
-test('notaDeArranque del diagnóstico: saluda solo en la primera pregunta', () => {
-  const primera = notaDeArranque(estadoInicial(null), { datos, contenidos, perfil: null });
-  assert.match(primera, /pregunta 1 de 5/);
-  assert.match(primera, /Saludá/);
-  assert.match(primera, /I\.2 · /);
-  const cuarta = notaDeArranque({ ...estadoInicial(null), paso: 3, seccion: 'I.15' }, { datos, contenidos, perfil: null });
-  assert.match(cuarta, /pregunta 4 de 5/);
-  assert.doesNotMatch(cuarta, /Saludá/);
-});
-
 test('notaDeArranque en estudio avisa que hay cartas y ejercicios', () => {
   const estado = { modo: 'estudio', paso: 5, seccion: 'I.7', tema: 'react', resultados: [] };
   const n = notaDeArranque(estado, { datos, contenidos, perfil: null });
@@ -97,14 +87,6 @@ test('notaDeArranque al volver sin sección nombra lo flojo', () => {
   const n = notaDeArranque(estadoInicial({ fecha: 'x', resultados: [], flojas: ['I.15'] }), { datos, contenidos, perfil: { flojas: ['I.15'] } });
   assert.match(n, /qué quiere aprender hoy/);
   assert.match(n, /quedaron flojas: I\.15/);
-});
-
-test('notaFinDiagnostico lista cada sección como bien o flojo', () => {
-  const perfil = { fecha: 'x', resultados: [{ seccion: 'I.2', correcto: true }, { seccion: 'I.4', correcto: false }], flojas: ['I.4'] };
-  const n = notaFinDiagnostico(perfil, datos);
-  assert.match(n, /Terminó el diagnóstico/);
-  assert.match(n, /I\.2 .*: bien/);
-  assert.match(n, /I\.4 .*: flojo/);
 });
 
 test('notaDeEstudio dice cuántos salieron bien y qué le costó', () => {

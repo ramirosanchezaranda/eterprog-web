@@ -98,6 +98,12 @@ test('sanitize: caps max_tokens, clamps temperature and drops unknown fields', (
   assert.equal(out.n, undefined);
 });
 
+test('sanitize: keeps only the JSON response_format', () => {
+  const cfg = getConfig();
+  assert.deepEqual(sanitizeChatBody(chatBody({ response_format: { type: 'json_object', extra: 1 } }), cfg).response_format, { type: 'json_object' });
+  assert.equal(sanitizeChatBody(chatBody({ response_format: { type: 'json_schema', json_schema: {} } }), cfg).response_format, undefined);
+});
+
 test('sanitize: rejects bad roles, too many messages and oversized input', () => {
   const cfg = getConfig();
   assert.throws(() => sanitizeChatBody(chatBody({ messages: [{ role: 'tool', content: 'x' }] }), cfg));

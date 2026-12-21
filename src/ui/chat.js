@@ -2,18 +2,28 @@
 // El flujo (qué pregunta sigue, qué sección toca) lo decide domain/sesion.js; acá solo hay entrada y salida.
 import { escapeHtml as esc, textoAHtml } from './html.js';
 import { CONTENIDOS, ICONO_ESCUCHAR, ICONO_LIBRO } from './estudio.js';
-import { enviar, mensajeDeError } from '../chat.js';
+import { enviar, pedirJson, mensajeDeError } from '../chat.js';
 import { DATOS, INDICE_V1, textoSeccion } from '../manual.js';
-import { construirSistema, construirSistemaArticulo, etiquetaFuente, normalizarTurno, citaVerificada, nota, historialParaEnviar } from '../domain/profe.js';
+import { construirSistema, construirSistemaArticulo, etiquetaFuente, normalizarTurno, citaVerificada, paginaDeCita, nota, historialParaEnviar } from '../domain/profe.js';
 import {
   DIAGNOSTICO, RESPUESTAS_PARA_DIA, estadoInicial, alEvaluar, alElegirTema, alAbrirSeccion,
-  notaDeArranque, notaFinDiagnostico, notaDeEstudio, respuestasAlProfeHoy, caminoSinProfe,
+  notaDeArranque, notaDeEstudio, respuestasAlProfeHoy, caminoSinProfe,
 } from '../domain/sesion.js';
+import { corregir, resumenDiagnostico } from '../domain/diagnostico.js';
+import BANCO from '../../contenido/diagnostico.json';
 import { seccionDominada } from '../domain/avance.js';
 import { getIntentos, saveIntento, getSetting, setSetting } from '../db.js';
 import { initAudio, startRecording, stopRecording, releaseAudio, transcribe } from '../audio.js';
 
 // El dictado corta solo a los 60 segundos.
+const SALUDO_DIAGNOSTICO = 'Son 5 preguntas cortas del manual para ver por dónde empezar. Respondé con tus palabras.';
+
+/** Lo que dice la voz de un mensaje del profe: la corrección completa, no solo el texto de arriba. */
+function textoParaLeer(it) {
+  const ev = it.evaluacion ? `${it.evaluacion.correcto ? 'Correcto.' : 'No exactamente.'} ` : '';
+  return [ev + (it.reply ?? ''), it.evaluacion?.detalle].filter(Boolean).join(' ');
+}
+
 const MAX_DICTADO_MS = 60_000;
 
 const ICONOS_ENTRADA = {
@@ -156,8 +166,17 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
     let t;
     try {
       if (navigator.onLine === false) throw new Error(mensajeDeError('red'));
-      const crudo = await enviar(historialParaEnviar(sistema(), historial), (parcial) => { it.reply = parcial; render(); });
+      const mostrar = (parcial) => { it.reply = parcial; render(); };
+      let crudo = await enviar(historialParaEnviar(sistema(), historial), mostrar);
       t = normalizarTurno(crudo);
+      if (!t.reply && miSesion === sesionId) {
+        // Un modelo flojo a veces manda JSON roto o vacío: se le pide una vez más, con lo que mandó a la vista.
+        it.reply = '';
+        const otraVez = [...historial, { role: 'assistant', content: String(crudo).slice(0, 1500) },
+          { role: 'user', content: nota('Tu respuesta no cumplió el formato. Respondé solo con el JSON pedido.') }];
+        crudo = await enviar(historialParaEnviar(sistema(), otraVez), mostrar);
+        t = normalizarTurno(crudo);
+      }
       if (!t.reply) throw new Error('El profe no respondió. Probá de nuevo.');
     } catch (err) {
       if (miSesion !== sesionId) return;
@@ -173,13 +192,13 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
     Object.assign(it, { reply: t.reply, escribiendo: false, evaluacion: t.evaluacion });
     // La cita cuenta solo si está literal en el texto de la sección que el profe tiene delante.
     if (t.cita && seccion && t.cita.seccion === seccion.id && citaVerificada(t.cita, texto)) {
-      it.fuente = { id: seccion.id, pagina: seccion.pagina, cita: t.cita.texto };
+      it.fuente = { id: seccion.id, pagina: paginaDeCita(texto, t.cita.texto, seccion.pagina), cita: t.cita.texto };
     }
     // Una pregunta o un saludo no necesitan fuente; una corrección o una cita que no se verificó, sí lo dicen.
     it.sinCita = !it.fuente && !!(t.evaluacion || t.cita);
     ocupado = false;
     render();
-    if (voz.activa()) voz.hablar(t.reply);
+    if (voz.activa()) voz.hablar(textoParaLeer(it));
     try {
       await despuesDelTurno(t);
     } catch (err) {
@@ -193,27 +212,66 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
         await saveIntento({ seccion: seccion.id, ejercicio: `${seccion.id}-profe`, correcto: t.evaluacion.correcto, fecha: new Date().toISOString() });
         await avisarDia();
       }
-      const era = estado.modo;
-      const r = alEvaluar(estado, t.evaluacion.correcto);
-      estado = r.estado;
-      if (r.perfil) {
-        perfil = r.perfil;
-        await setSetting('perfil', perfil);
-        diagTerminado = true;
-        seccion = null;
-        texto = '';
-        return turno(nota(notaFinDiagnostico(perfil, DATOS)));
-      }
-      if (era === 'diagnostico') {
-        await cargar(estado.seccion);
-        return turno(nota(notaDeArranque(estado, ctx())), { etiqueta: `Pregunta ${estado.paso + 1} de ${DIAGNOSTICO.length}` });
-      }
     }
     // Durante el diagnóstico el profe no cambia de sección.
     if (t.accion && estado.modo !== 'diagnostico') {
       const nuevo = alAbrirSeccion(estado, t.accion.seccion, Object.values(DATOS));
       if (nuevo) return abrirSeccion(t.accion.seccion, nuevo);
     }
+  }
+
+  // ── Diagnóstico: las preguntas, la respuesta esperada y la cita salen del manual (contenido/diagnostico.json).
+  // El modelo solo corrige; si falla, corrige la app. El resumen lo arma la app con los resultados.
+  const preguntaActual = () => BANCO.find(q => q.seccion === DIAGNOSTICO[estado.paso]);
+
+  // Muestra la pregunta que toca. `antes` es lo que la voz dice primero (la corrección de la anterior).
+  function mostrarPregunta({ saludo = false, antes = '' } = {}) {
+    const q = preguntaActual();
+    const dicho = saludo ? `${SALUDO_DIAGNOSTICO}\n\n${q.pregunta}` : q.pregunta;
+    historial.push({ role: 'assistant', content: dicho });
+    items.push({ tipo: 'profe', reply: dicho, etiqueta: `Pregunta ${estado.paso + 1} de ${DIAGNOSTICO.length}`, seccionId: null });
+    render();
+    if (voz.activa()) voz.hablar([antes, dicho].filter(Boolean).join(' '));
+  }
+
+  async function responderDiagnostico(dicho) {
+    ocupado = true;
+    const miSesion = sesionId;
+    const q = preguntaActual();
+    historial.push({ role: 'user', content: dicho });
+    const it = { tipo: 'profe', reply: '', escribiendo: true, seccionId: null };
+    items.push(it);
+    render();
+    // corregir no lanza: sin red o sin clave, corrige la app con las claves de la pregunta.
+    const r = await corregir(q, dicho, (m) => pedirJson(m));
+    const textoQ = await textoSeccion(q.seccion).catch(() => '');
+    if (miSesion !== sesionId) return;
+    Object.assign(it, {
+      reply: r.detalle,
+      escribiendo: false,
+      // Si estuvo mal, se muestra lo que dice el manual.
+      evaluacion: { correcto: r.correcto, detalle: r.correcto ? '' : `Según el manual: ${q.respuesta}` },
+      fuente: { id: q.seccion, pagina: paginaDeCita(textoQ, q.cita, DATOS[q.seccion].pagina), cita: q.cita },
+    });
+    historial.push({ role: 'assistant', content: textoParaLeer(it) });
+    ocupado = false;
+    try {
+      await saveIntento({ seccion: q.seccion, ejercicio: `${q.seccion}-profe`, correcto: r.correcto, fecha: new Date().toISOString() });
+      await avisarDia();
+    } catch (err) {
+      console.warn('No se pudo guardar la respuesta del diagnóstico', err);
+    }
+    const sig = alEvaluar(estado, r.correcto);
+    estado = sig.estado;
+    if (!sig.perfil) return mostrarPregunta({ antes: textoParaLeer(it) });
+    perfil = sig.perfil;
+    diagTerminado = true;
+    await setSetting('perfil', perfil);
+    const resumen = resumenDiagnostico(perfil.resultados, BANCO);
+    historial.push({ role: 'assistant', content: resumen });
+    items.push({ tipo: 'profe', reply: resumen, seccionId: null, chips: true });
+    render();
+    if (voz.activa()) voz.hablar(`${textoParaLeer(it)} ${resumen}`);
   }
 
   async function avisarDia() {
@@ -240,6 +298,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
     voz.callar();
     sinAvisos();
     items.push({ tipo: 'alumno', texto: dicho });
+    if (estado?.modo === 'diagnostico') return responderDiagnostico(dicho);
     return turno(dicho);
   }
 
@@ -297,7 +356,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
     if (!b) return;
     const { accion, id, i } = b.dataset;
     if (accion === 'cita') { items[Number(i)].citaAbierta = !items[Number(i)].citaAbierta; return render(); }
-    if (accion === 'escuchar') return voz.hablar(items[Number(i)].reply);
+    if (accion === 'escuchar') return voz.hablar(textoParaLeer(items[Number(i)]));
     if (accion === 'cartas') return estudio.activa() && estudio.seguir() ? undefined : estudio.abrirSeccion(id);
     if (accion === 'reintentar') {
       const aviso = items.findLast(x => x.tipo === 'aviso');
@@ -340,8 +399,8 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
         const nuevo = alAbrirSeccion(estado, destino.id, Object.values(DATOS));
         if (nuevo) return abrirSeccion(destino.id, nuevo);
       }
-      if (estado.seccion) await cargar(estado.seccion);
-      return turno(nota(notaDeArranque(estado, ctx())), estado.modo === 'diagnostico' ? { etiqueta: `Pregunta 1 de ${DIAGNOSTICO.length}` } : {});
+      if (estado.modo === 'diagnostico') return mostrarPregunta({ saludo: true });
+      return turno(nota(notaDeArranque(estado, ctx())));
     },
     // El alumno sale de las cartas y ejercicios hacia el chat.
     async volverDeEstudio(evento) {
