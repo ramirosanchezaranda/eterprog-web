@@ -66,8 +66,9 @@ Plan: `docs/plans/2026-12-14-fase-1-estudio.md`. Se usa sin internet y sin clave
 ## System Design de ByteByteGo (plan 2026-12-17)
 
 - [ ] Sin profe, la sesión lleva a las cartas
-- [ ] Web cerrada (Vercel Authentication o código de acceso)
-- [ ] Biblioteca: 213 artículos, buscador y lector
-- [ ] Tema System Design con citas de ByteByteGo
+- [x] ~~Web cerrada~~ Contraseña opcional (`ACCESO_CODIGO`); por decisión de Ramiro la web queda abierta (2026-12-17, PR #8 y rama `traduccion`)
+- [x] Biblioteca: 213 artículos, 224 diagramas, buscador y lector (2026-12-17, PR #8; `npm test` 153/153; recorrido en Chromium claro y oscuro)
+- [ ] Traducción al español (lista para lanzar con «TRADUCIR»)
+- [x] Profe de System Design con citas de ByteByteGo verificadas (2026-12-17, PR #8)
 - [ ] Cartas y ejercicios por tandas de 10
 - [ ] Preguntas de system design en la entrevista (con la Fase 4)

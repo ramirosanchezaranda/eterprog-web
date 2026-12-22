@@ -10,7 +10,6 @@ const MOSTRAR_SIN_BUSQUEDA = 40; // sin consulta se listan los primeros; el rest
 /** Por qué no se pudo bajar la biblioteca, dicho para el alumno. */
 function motivo(status) {
   if (status === 403) return 'Falta la contraseña de acceso o no es la correcta. Cargala en Configuración.';
-  if (status === 503) return 'Falta cargar ACCESO_CODIGO en Vercel.';
   return 'No pude bajar la biblioteca. Revisá la conexión y probá de nuevo.';
 }
 
@@ -22,6 +21,7 @@ export function initBiblioteca({ lista, lector }, { ir, preguntar }) {
   let articulos = null;
   let consulta = '';
   let abierto = null;
+  let original = false; // el lector muestra el inglés en vez de la traducción
   const imagenes = new Map(); // nombre del diagrama → URL local (se baja una vez por sesión)
 
   // La biblioteca vive detrás de la contraseña; la última copia queda en el dispositivo para usarla sin red.
@@ -51,7 +51,7 @@ export function initBiblioteca({ lista, lector }, { ir, preguntar }) {
     const cont = lista.querySelector('.biblio-resultados');
     const resultados = consulta.trim()
       ? buscar(articulos, consulta, 50)
-      : articulos.slice(0, MOSTRAR_SIN_BUSQUEDA).map(a => ({ id: a.id, titulo: a.titulo, paginas: a.paginas, fragmento: a.texto.slice(a.titulo.length, a.titulo.length + 140).trim() + '…' }));
+      : articulos.slice(0, MOSTRAR_SIN_BUSQUEDA).map(a => ({ id: a.id, titulo: a.es?.titulo || a.titulo, paginas: a.paginas, fragmento: (a.es?.texto || a.texto.slice(a.titulo.length)).slice(0, 140).trim() + '…' }));
     lista.querySelector('.biblio-cuenta').textContent = consulta.trim()
       ? `${resultados.length} ${resultados.length === 1 ? 'RESULTADO' : 'RESULTADOS'}`
       : `PRIMEROS ${MOSTRAR_SIN_BUSQUEDA} · BUSCÁ ENTRE LOS ${articulos.length}`;
@@ -88,12 +88,18 @@ export function initBiblioteca({ lista, lector }, { ir, preguntar }) {
     return url;
   }
 
-  async function abrir(id) {
+  /** Título y texto a mostrar: la traducción si existe, salvo que se pida el original. */
+  function version(a) {
+    if (a.es && !original) return { titulo: a.es.titulo, texto: a.es.texto };
+    // el texto del PDF repite el título al principio
+    return { titulo: a.titulo, texto: a.texto.slice(a.texto.startsWith(a.titulo) ? a.titulo.length : 0).trim() };
+  }
+
+  async function abrir(id, { mismaPantalla = false } = {}) {
     abierto = articulos.find(a => a.id === id);
     if (!abierto) return;
     const a = abierto;
-    // el texto del PDF repite el título al principio
-    const texto = a.texto.slice(a.texto.startsWith(a.titulo) ? a.titulo.length : 0).trim();
+    const { titulo, texto } = version(a);
     lector.innerHTML = `
       <div class="sesion-barra">
         <button type="button" class="btn-volver vidrio presionable" data-accion="volver" aria-label="Volver a la Biblioteca"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Volver</button>
@@ -101,18 +107,19 @@ export function initBiblioteca({ lista, lector }, { ir, preguntar }) {
         <button type="button" class="icon-btn presionable" data-accion="escuchar" aria-label="Escuchar el artículo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>
       </div>
       <article class="tarjeta lector-tarjeta">
-        <h2 class="lector-titulo">${esc(a.titulo)}</h2>
+        <h2 class="lector-titulo">${esc(titulo)}</h2>
         <span class="lector-fuente">ByteByteGo · p. ${a.paginas[0]}${a.paginas[1] > a.paginas[0] ? `–${a.paginas[1]}` : ''}</span>
+        ${a.es ? `<button type="button" class="lector-idioma presionable" data-accion="idioma">${original ? 'Ver en español' : 'Ver original'}</button>` : ''}
         ${a.diagramas.map(d => `<button type="button" class="lector-diagrama" data-diagrama="${esc(d)}" aria-label="Ampliar el diagrama"><span class="lector-cargando">Cargando diagrama…</span></button>`).join('')}
         ${texto ? `<p class="lector-texto">${esc(texto)}</p>` : ''}
       </article>
       <div class="lector-acciones">
         <button type="button" class="btn-lector vidrio presionable" data-accion="preguntar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Preguntar</button>
       </div>`;
-    await ir('lector');
+    if (!mismaPantalla) await ir('lector');
     for (const boton of lector.querySelectorAll('.lector-diagrama')) {
       urlDiagrama(boton.dataset.diagrama)
-        .then(url => { boton.innerHTML = `<img src="${url}" alt="Diagrama de «${esc(a.titulo)}»" loading="lazy" />`; boton.dataset.url = url; })
+        .then(url => { boton.innerHTML = `<img src="${url}" alt="Diagrama de «${esc(titulo)}»" loading="lazy" />`; boton.dataset.url = url; })
         .catch(() => { boton.innerHTML = `<span class="lector-cargando">No pude bajar el diagrama. Está en la página ${a.paginas[0]} del PDF.</span>`; });
     }
   }
@@ -129,7 +136,8 @@ export function initBiblioteca({ lista, lector }, { ir, preguntar }) {
     const b = ev.target.closest('button[data-accion]');
     if (!b) return;
     if (b.dataset.accion === 'volver') { stopTTS(); return ir('biblioteca', { volver: true }); }
-    if (b.dataset.accion === 'escuchar') return speak(abierto.texto);
+    if (b.dataset.accion === 'escuchar') return speak(version(abierto).texto);
+    if (b.dataset.accion === 'idioma') { stopTTS(); original = !original; return abrir(abierto.id, { mismaPantalla: true }); }
     if (b.dataset.accion === 'preguntar') { stopTTS(); return preguntar(abierto); }
   });
 

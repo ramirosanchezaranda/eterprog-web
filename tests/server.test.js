@@ -387,10 +387,11 @@ test('el dictado también pide la contraseña', async () => {
   assert.equal(res.statusCode, 403);
 });
 
-test('biblioteca: sin ACCESO_CODIGO en el servidor da 503', async () => {
+test('biblioteca: sin ACCESO_CODIGO en el servidor queda abierta', async () => {
   const res = mockRes();
-  await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'x' } }, res, { cargar: async () => [] });
-  assert.equal(res.statusCode, 503);
+  await handleBiblioteca({ method: 'GET', headers: {} }, res, { cargar: async () => [{ id: 'SD.001' }] });
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body, { articulos: [{ id: 'SD.001' }] });
 });
 
 test('biblioteca: contraseña mala 403, buena 200 con los artículos y sin caché pública', async () => {
@@ -432,5 +433,20 @@ test('biblioteca: un nombre de diagrama raro (../) da 400', async () => {
     const res = mockRes();
     await handleBiblioteca({ method: 'GET', headers: { 'x-acceso': 'secreta-larga' }, query: { diagrama: malo } }, res);
     assert.equal(res.statusCode, 400, malo);
+  }
+});
+
+test('biblioteca: si hay traducción en lib/biblioteca/es, el artículo la trae en es', async () => {
+  const { writeFileSync, unlinkSync } = await import('node:fs');
+  const archivo = new URL('../lib/biblioteca/es/SD.001.json', import.meta.url);
+  writeFileSync(archivo, JSON.stringify({ id: 'SD.001', titulo: 'Título de prueba', texto: 'Texto de prueba' }));
+  try {
+    const res = mockRes();
+    await handleBiblioteca({ method: 'GET', headers: {} }, res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.body.articulos[0].es, { titulo: 'Título de prueba', texto: 'Texto de prueba' });
+    assert.equal(res.body.articulos[1].es, undefined);
+  } finally {
+    unlinkSync(archivo);
   }
 });
