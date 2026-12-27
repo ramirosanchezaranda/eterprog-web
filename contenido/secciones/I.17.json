@@ -1,0 +1,190 @@
+{
+  "id": "I.17",
+  "titulo": "Testing moderno",
+  "cartas": [
+    {
+      "id": "I.17-c1",
+      "titulo": "Las pruebas son tu red",
+      "texto": "Una prueba automatizada es código que revisa a tu código. Te deja cambiar cosas y enterarte al toque si rompiste algo. La cobertura orienta, pero no asegura nada si las pruebas no verifican.",
+      "analogia": "Es como la red del trapecista: no te hace volar mejor, pero te animás a probar.",
+      "cita": "Las pruebas automatizadas son la red que permite cambiar código sin miedo, sea tuyo, de un compañero o de un agente de IA."
+    },
+    {
+      "id": "I.17-c2",
+      "titulo": "Probá lo que hace, no cómo lo hace",
+      "texto": "Verificá el resultado que devuelve la función o lo que ve la persona. Así podés reescribir el código por dentro y la prueba sigue sirviendo. En pantalla, buscá por rol, etiqueta o texto visible.",
+      "codigo": "// busca el botón como lo haría una persona\nscreen.getByRole(\"button\", { name: /sumar/i });",
+      "analogia": "Para saber si el horno anda, mirás si la pizza sale cocida. No desarmás el horno.",
+      "cita": "Probá comportamiento, no implementación: lo que ve y hace la persona o lo que devuelve la función, no cómo está escrita por dentro."
+    },
+    {
+      "id": "I.17-c3",
+      "titulo": "Los bordes son donde se rompe",
+      "texto": "Si una regla cambia a partir de 50 unidades, probá con 49 y con 50. Ahí se ven los errores de «mayor» contra «mayor o igual». Con 10 y con 1000 no te enterás.",
+      "codigo": "// con 49 todavía no hay descuento\nexpect(aplicarDescuento(1000, \"mayorista\", 49)).toBe(1000);\n// con 50 ya se aplica el 10 %\nexpect(aplicarDescuento(1000, \"mayorista\", 50)).toBe(900);",
+      "analogia": "Si el colectivo es gratis hasta los 3 años, la duda aparece con el nene de 3, no con el de 10.",
+      "cita": "el límite de 49 y 50 unidades es exactamente un caso de valores límite."
+    },
+    {
+      "id": "I.17-c4",
+      "titulo": "Rojo, verde, refactorizar",
+      "texto": "TDD es escribir la prueba antes que el código. Rojo: la prueba falla. Verde: escribís lo mínimo para que pase. Refactorizar: lo mejorás sin que la prueba se rompa.",
+      "codigo": "// 1. rojo: la prueba existe y la función todavía no\nexpect(esMayor(18)).toBe(true);\n// 2. verde: lo mínimo para que pase\nconst esMayor = edad => edad >= 18;",
+      "analogia": "Primero marcás en la pared dónde va el estante y después agujereás.",
+      "cita": "escribís una prueba que falla, escribís el mínimo código para que pase y después mejorás el código con la prueba como red."
+    },
+    {
+      "id": "I.17-c5",
+      "titulo": "Cuándo conviene TDD",
+      "texto": "No hace falta usarlo siempre. Rinde en lógica con reglas: cálculos, validaciones y estados. También al corregir errores: primero reproducís el error con una prueba y después lo arreglás.",
+      "analogia": "El mecánico primero hace que el auto haga el ruido. Si no lo escucha, no sabe si lo arregló.",
+      "cita": "No hace falta aplicarlo siempre, pero es muy útil para lógica con reglas"
+    },
+    {
+      "id": "I.17-c6",
+      "titulo": "Si falla, no toques la prueba",
+      "texto": "Un agente de IA puede poner todo en verde cambiando la prueba en vez del código. Si la prueba estaba bien, eso esconde el error. Revisá siempre qué archivos de prueba modificó.",
+      "analogia": "Es como bajar la térmica con cinta para que no salte: el problema sigue ahí.",
+      "cita": "Lo que nunca hay que aceptar es que un agente modifique una prueba para que pase"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "I.17-e1",
+      "tipo": "opcion",
+      "carta": "I.17-c1",
+      "pregunta": "Un proyecto tiene 100 % de cobertura, pero sus pruebas no verifican ningún resultado. ¿Qué te asegura eso?",
+      "opciones": [
+        "Que no hay errores en la lógica",
+        "Que las líneas se ejecutaron, y nada más",
+        "Que los flujos críticos funcionan",
+        "Que se puede refactorizar sin riesgo"
+      ],
+      "correcta": 1,
+      "explicacion": "La cobertura cuenta líneas ejecutadas. Sin verificaciones, un resultado mal calculado pasa igual.",
+      "cita": "La cobertura es un indicador, no un objetivo: un 100 % de cobertura con pruebas que no verifican nada no protege nada."
+    },
+    {
+      "id": "I.17-e2",
+      "tipo": "frase",
+      "carta": "I.17-c2",
+      "texto": "Una buena prueba verifica el ___ y no la ___.",
+      "huecos": [
+        "comportamiento",
+        "implementación"
+      ],
+      "fichas": [
+        "comportamiento",
+        "implementación",
+        "cobertura",
+        "nombre"
+      ],
+      "explicacion": "Si probás lo que hace, podés reescribir el código por dentro sin romper la prueba.",
+      "cita": "Probá comportamiento, no implementación: lo que ve y hace la persona o lo que devuelve la función"
+    },
+    {
+      "id": "I.17-e3",
+      "tipo": "opcion",
+      "carta": "I.17-c3",
+      "pregunta": "El descuento va desde 50 unidades, pero alguien escribió esto. ¿Con qué cantidad falla la prueba y te avisa?",
+      "codigo": "// calcula el porcentaje de descuento\nconst porcentaje = cantidad > 50 ? 0.1 : 0;",
+      "opciones": [
+        "Con 49",
+        "Con 100",
+        "Con 50"
+      ],
+      "correcta": 2,
+      "explicacion": "Con 49 y con 100 da bien igual. Solo en 50 se nota que falta el «o igual».",
+      "cita": "el límite de 49 y 50 unidades es exactamente un caso de valores límite."
+    },
+    {
+      "id": "I.17-e4",
+      "tipo": "codigo",
+      "carta": "I.17-c3",
+      "texto": "// un mayorista con 50 unidades paga 10 % ___\nexpect(aplicarDescuento(1000, \"mayorista\", 50)).___(900);",
+      "huecos": [
+        "menos",
+        "toBe"
+      ],
+      "fichas": [
+        "menos",
+        "más",
+        "toBe",
+        "toThrow"
+      ],
+      "resultado": "La prueba pasa: 1000 baja a 900",
+      "explicacion": "toBe compara el resultado con el valor esperado. toThrow se usa cuando esperás un error.",
+      "cita": "it(\"aplica 10 % a mayoristas desde 50 unidades\", () => { expect(aplicarDescuento(1000, \"mayorista\", 50)).toBe(900);"
+    },
+    {
+      "id": "I.17-e5",
+      "tipo": "frase",
+      "carta": "I.17-c4",
+      "texto": "Rojo: la prueba ___. Verde: escribís el ___ código para que pase. Después ___ con la prueba como red.",
+      "huecos": [
+        "falla",
+        "mínimo",
+        "refactorizás"
+      ],
+      "fichas": [
+        "falla",
+        "pasa",
+        "mínimo",
+        "mejor",
+        "refactorizás",
+        "borrás"
+      ],
+      "explicacion": "Ver fallar la prueba primero confirma que de verdad está probando algo.",
+      "cita": "El ciclo rojo, verde, refactorizar: escribís una prueba que falla, escribís el mínimo código para que pase"
+    },
+    {
+      "id": "I.17-e6",
+      "tipo": "codigo",
+      "carta": "I.17-c4",
+      "texto": "// verde: ___ de 5 letras o más es válido\nconst tituloValido = titulo => titulo.length ___ 5;",
+      "huecos": [
+        "título",
+        ">="
+      ],
+      "fichas": [
+        "título",
+        "número",
+        ">=",
+        ">",
+        "==="
+      ],
+      "resultado": "expect(tituloValido(\"Mouse\")).toBe(true) pasa",
+      "explicacion": "«Mouse» tiene justo 5 letras: con > la prueba seguiría en rojo.",
+      "cita": "escribís el mínimo código para que pase y después mejorás el código con la prueba como red."
+    },
+    {
+      "id": "I.17-e7",
+      "tipo": "opcion",
+      "carta": "I.17-c5",
+      "pregunta": "Te reportan que un pedido con cantidad 0 cobra igual. ¿Qué hacés primero?",
+      "opciones": [
+        "Escribís una prueba con cantidad 0 y la ves fallar",
+        "Corregís el cálculo y después lo probás a mano",
+        "Agregás pruebas para todas las demás cantidades"
+      ],
+      "correcta": 0,
+      "explicacion": "La prueba reproduce el error, demuestra que lo arreglaste y avisa si vuelve.",
+      "cita": "para corregir errores: primero la prueba que reproduce el error, después la corrección."
+    },
+    {
+      "id": "I.17-e8",
+      "tipo": "opcion",
+      "carta": "I.17-c6",
+      "pregunta": "La regla es 10 % de descuento. Tu agente cambió toBe(900) por toBe(1000) y ahora está todo en verde. ¿Qué hacés?",
+      "opciones": [
+        "Lo aceptás: las pruebas pasan",
+        "Borrás la prueba, porque quedó vieja",
+        "Pedís más cobertura antes de aceptarlo",
+        "Volvés la prueba a 900 y corregís el código"
+      ],
+      "correcta": 3,
+      "explicacion": "La regla no cambió, así que la prueba estaba bien. El que tiene que cambiar es el código.",
+      "cita": "si la prueba estaba bien, el que tiene que cambiar es el código"
+    }
+  ]
+}

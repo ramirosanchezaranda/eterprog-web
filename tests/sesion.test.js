@@ -60,6 +60,10 @@ test('siguienteSeccion prioriza lo flojo', () => {
   assert.equal(siguienteSeccion('react', { dominadas: ['I.7', 'I.8'], flojas: [] }), 'I.7');
 });
 
+test('Lógica termina con testing (I.17)', () => {
+  assert.equal(siguienteSeccion('logica', { dominadas: ['I.1', 'I.2', 'I.3', 'I.4', 'I.5'], flojas: [] }), 'I.17');
+});
+
 test('alElegirTema pasa a estudio con la sección elegida', () => {
   const e = alElegirTema(estadoInicial({ fecha: 'x', resultados: [], flojas: [] }), 'python', ctx);
   assert.deepEqual([e.modo, e.tema, e.seccion], ['estudio', 'python', 'I.9']);
