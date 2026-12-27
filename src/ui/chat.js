@@ -9,6 +9,7 @@ import {
   DIAGNOSTICO, RESPUESTAS_PARA_DIA, estadoInicial, alEvaluar, alElegirTema, alAbrirSeccion,
   notaDeArranque, notaDeEstudio, respuestasAlProfeHoy, caminoSinProfe,
 } from '../domain/sesion.js';
+import { esPropia } from '../domain/contenido.js';
 import { corregir, resumenDiagnostico } from '../domain/diagnostico.js';
 import BANCO from '../../contenido/diagnostico.json';
 import { seccionDominada } from '../domain/avance.js';
@@ -92,7 +93,7 @@ export function initChat(root, { estudio, voz, alDiaDePractica, irAProgreso, alI
       return `<button type="button" class="chat-fuente" data-accion="cita" data-i="${i}" aria-expanded="${!!it.citaAbierta}">${ICONO_LIBRO}${esc(etiquetaFuente(it.fuente))}</button>
         ${it.citaAbierta ? `<blockquote class="chat-cita">«${esc(it.fuente.cita)}»</blockquote>` : ''}`;
     }
-    return it.sinCita ? `<span class="chat-fuente sin">${ICONO_LIBRO}Sin cita ${String(it.seccionId).startsWith('SD.') ? 'del artículo' : 'del manual'}</span>` : '';
+    return it.sinCita ? `<span class="chat-fuente sin">${ICONO_LIBRO}Sin cita ${String(it.seccionId).startsWith('SD.') ? 'del artículo' : esPropia(it.seccionId) ? 'del apunte' : 'del manual'}</span>` : '';
   }
 
   function htmlProfe(it, i, ultimo) {

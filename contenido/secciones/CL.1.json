@@ -1,0 +1,190 @@
+{
+  "id": "CL.1",
+  "titulo": "Código limpio: nombres, funciones y refactor",
+  "cartas": [
+    {
+      "id": "CL.1-c1",
+      "titulo": "Nombres que se explican solos",
+      "texto": "El código se lee muchas más veces de las que se escribe. Un buen nombre te ahorra buscar qué guarda esa variable. Si necesita un comentario, probá primero con otro nombre.",
+      "codigo": "// no dice nada: ¿días de qué?\nconst d = 7;\n// se entiende sin mirar alrededor\nconst diasHastaVencer = 7;",
+      "analogia": "Es como los frascos de la cocina: «azúcar» sirve, «polvo blanco» no.",
+      "cita": "Un buen nombre dice qué guarda la variable o qué hace la función sin obligarte a buscar más pistas."
+    },
+    {
+      "id": "CL.1-c2",
+      "titulo": "Una función, una tarea",
+      "texto": "Si para describir la función decís «y», probablemente hace dos cosas. Separá el cálculo de los efectos, como guardar o mandar un mail. Así probás la cuenta sin base de datos ni red.",
+      "codigo": "// solo calcula: se prueba en una línea\nconst total = items => items.reduce((suma, i) => suma + i.precio, 0);\n// solo guarda: recibe el total ya calculado\nconst guardarPedido = (db, total) => db.insert({ total });",
+      "analogia": "En la pollería uno cobra y otro despacha. Si hay un error en la caja, sabés dónde mirar.",
+      "cita": "Una función se entiende y se prueba mejor cuando hace una sola tarea."
+    },
+    {
+      "id": "CL.1-c3",
+      "titulo": "Ponele nombre a los números",
+      "texto": "Un 0.1 perdido en una cuenta no dice si es descuento, impuesto o recargo. Con un nombre se entiende la regla y se cambia en un solo lugar. Tampoco exageres: contador + 1 ya es claro.",
+      "codigo": "// la regla tiene nombre y un solo lugar\nconst DESCUENTO_MAYORISTA = 0.1;\n// la cuenta se lee como una frase\nconst precioFinal = precio * (1 - DESCUENTO_MAYORISTA);",
+      "analogia": "Es la diferencia entre «poné 180» y «poné el horno a 180».",
+      "cita": "Ponerle nombre explica la regla y deja un solo lugar para cambiarla."
+    },
+    {
+      "id": "CL.1-c4",
+      "titulo": "Salí temprano",
+      "texto": "Resolvé primero los casos que cortan y devolvé ahí mismo. El camino principal queda abajo, sin if adentro de if. Se lee de corrido.",
+      "codigo": "// corta si no hay usuario\nif (!usuario) return \"Iniciá sesión\";\n// corta si no hay stock\nif (stock === 0) return \"Sin stock\";\n// camino principal, sin anidar\nreturn \"Comprado\";",
+      "analogia": "Como en la entrada de un recital: sin entrada no pasás, y nadie te revisa la mochila.",
+      "cita": "Cuando los casos que cortan se resuelven primero y salen temprano, el camino principal queda sin anidar."
+    },
+    {
+      "id": "CL.1-c5",
+      "titulo": "Comentá el porqué",
+      "texto": "El código ya muestra qué hace. El comentario vale cuando cuenta la razón: una regla del negocio o un límite de afuera. Acá comentás cada línea porque estás estudiando; en un equipo, eso es ruido.",
+      "codigo": "// el proveedor bloquea la cuenta después de 3 intentos por minuto\nconst MAX_INTENTOS = 3;",
+      "analogia": "En la heladera no pegás «esto es leche». Pegás «no tomar, es del bebé».",
+      "cita": "El código ya cuenta qué hace; un comentario útil cuenta por qué lo hace así."
+    },
+    {
+      "id": "CL.1-c6",
+      "titulo": "Refactor sin romper, y sin pasarse",
+      "texto": "Refactorizar cambia la forma, no el resultado. Andá de a pasos chicos, con pruebas que avisen (ver I.17). Y no partas todo: saltar entre tres funciones para leer tres líneas es peor.",
+      "analogia": "Es ordenar el cajón de herramientas: quedan las mismas, pero las encontrás.",
+      "cita": "Partir de más también molesta: si para entender tres líneas tenés que saltar entre tres funciones, la división no ayudó."
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "CL.1-e1",
+      "tipo": "opcion",
+      "carta": "CL.1-c1",
+      "pregunta": "¿Cuál es el mejor nombre para esta variable?",
+      "codigo": "// true si el cliente puede comprar en cuotas\nconst x = cliente.puntaje > 600;",
+      "opciones": [
+        "cuotas",
+        "puedeComprarEnCuotas",
+        "flagCliente",
+        "datosPuntaje"
+      ],
+      "correcta": 1,
+      "explicacion": "Es una pregunta de sí o no, y «puede» lo deja claro. «cuotas» parece una cantidad.",
+      "cita": "Las preguntas de sí o no se leen bien con es, tiene o puede adelante."
+    },
+    {
+      "id": "CL.1-e2",
+      "tipo": "opcion",
+      "carta": "CL.1-c2",
+      "pregunta": "procesarPedido calcula el total, lo guarda en la base y manda el mail. ¿Qué separás primero para poder probar la cuenta?",
+      "opciones": [
+        "El cálculo del total",
+        "El envío del mail",
+        "Nada: alcanza con renombrarla"
+      ],
+      "correcta": 0,
+      "explicacion": "El cálculo solo recibe datos y devuelve un número: se prueba sin base ni red.",
+      "cita": "Separar el cálculo de los efectos, como guardar o mandar un mail, te deja probar el cálculo sin base de datos ni red."
+    },
+    {
+      "id": "CL.1-e3",
+      "tipo": "frase",
+      "carta": "CL.1-c2",
+      "texto": "Si para describir una función necesitás decir «___», seguramente hace más de una ___.",
+      "huecos": [
+        "y",
+        "tarea"
+      ],
+      "fichas": [
+        "y",
+        "no",
+        "tarea",
+        "línea"
+      ],
+      "explicacion": "«Valida y guarda y avisa» son tres tareas. La cantidad de líneas no es lo que importa.",
+      "cita": "Una señal de que hace de más es que para describirla necesitás decir «y»."
+    },
+    {
+      "id": "CL.1-e4",
+      "tipo": "codigo",
+      "carta": "CL.1-c3",
+      "texto": "// envío ___ a partir de este monto\nconst MONTO_ENVIO_GRATIS = 50000;\n// compara contra la regla, no contra un número suelto\nconst envioGratis = total >= ___;",
+      "huecos": [
+        "gratis",
+        "MONTO_ENVIO_GRATIS"
+      ],
+      "fichas": [
+        "gratis",
+        "caro",
+        "MONTO_ENVIO_GRATIS",
+        "50000",
+        "total"
+      ],
+      "resultado": "Si cambia el monto, tocás una sola línea",
+      "explicacion": "Con 50000 escrito de nuevo también anda, pero el día que cambie hay que acordarse de los dos lugares.",
+      "cita": "Ponerle nombre explica la regla y deja un solo lugar para cambiarla."
+    },
+    {
+      "id": "CL.1-e5",
+      "tipo": "codigo",
+      "carta": "CL.1-c4",
+      "texto": "// sin stock, sale ___\nif (stock === 0) ___ \"Sin stock\";\n// camino principal\nreturn \"Comprado\";",
+      "huecos": [
+        "temprano",
+        "return"
+      ],
+      "fichas": [
+        "temprano",
+        "tarde",
+        "return",
+        "else",
+        "break"
+      ],
+      "resultado": "Con stock 0 devuelve «Sin stock»",
+      "explicacion": "El return corta la función ahí mismo, así que no hace falta un else.",
+      "cita": "Cuando los casos que cortan se resuelven primero y salen temprano, el camino principal queda sin anidar."
+    },
+    {
+      "id": "CL.1-e6",
+      "tipo": "opcion",
+      "carta": "CL.1-c5",
+      "pregunta": "En el código de un equipo, ¿qué comentario suma?",
+      "opciones": [
+        "// suma uno a intentos",
+        "// guarda el precio en la variable precio",
+        "// el banco acepta hasta 2 decimales; con más, rechaza el pago"
+      ],
+      "correcta": 2,
+      "explicacion": "Los otros dos repiten el código. Este cuenta una razón que el código no muestra.",
+      "cita": "El código ya cuenta qué hace; un comentario útil cuenta por qué lo hace así."
+    },
+    {
+      "id": "CL.1-e7",
+      "tipo": "frase",
+      "carta": "CL.1-c6",
+      "texto": "Refactorizar es cambiar la ___ del código sin cambiar lo que ___.",
+      "huecos": [
+        "forma",
+        "hace"
+      ],
+      "fichas": [
+        "forma",
+        "prueba",
+        "hace",
+        "dice"
+      ],
+      "explicacion": "Si cambia el resultado, no es un refactor: es una funcionalidad nueva o un error.",
+      "cita": "Refactorizar es cambiar la forma del código sin cambiar lo que hace."
+    },
+    {
+      "id": "CL.1-e8",
+      "tipo": "opcion",
+      "carta": "CL.1-c6",
+      "pregunta": "Un compañero partió una función clara de tres líneas en tres funciones de una línea que se usan una sola vez. ¿Qué le decís?",
+      "opciones": [
+        "Perfecto: cuanto más corta, mejor",
+        "Que las junte: ahora hay que saltar para entenderla",
+        "Que las parta más y les agregue comentarios",
+        "Que las pase a archivos separados"
+      ],
+      "correcta": 1,
+      "explicacion": "La regla era para entender mejor. Si obliga a saltar y nadie las reutiliza, no ayudó.",
+      "cita": "Estas reglas son criterios, no leyes: valen cuando el código queda más fácil de entender y de cambiar."
+    }
+  ]
+}

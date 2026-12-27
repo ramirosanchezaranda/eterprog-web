@@ -4,7 +4,8 @@ import fs from 'node:fs';
 
 import { PARTES_V1, CORRECTAS_PARA_DOMINAR, seccionCompleta, seccionDominada, resultadoDeCorrida, avancePorParte, aciertos, paraReforzar } from '../src/domain/avance.js';
 
-const indice = JSON.parse(fs.readFileSync('contenido/manual/indice.json', 'utf8'));
+const leer = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const indice = [...leer('contenido/manual/indice.json'), ...leer('contenido/propio/indice.json')];
 const seccion = {
   id: 'I.7',
   cartas: [{ id: 'I.7-c1', titulo: 'useState' }, { id: 'I.7-c2', titulo: 'Props' }],
@@ -15,14 +16,14 @@ const bien = (e, f = '2026-12-14T10:00') => intento(e, true, f);
 const mal = (e, f = '2026-12-14T10:00') => intento(e, false, f);
 const hoy = new Date('2026-12-14T12:00');
 
-test('la v1 son las Partes I, II, III y VIII', () => {
-  assert.deepEqual(PARTES_V1, ['I', 'II', 'III', 'VIII']);
+test('la v1 son las Partes I, II, III y VIII, más los apuntes propios', () => {
+  assert.deepEqual(PARTES_V1, ['I', 'II', 'III', 'VIII', 'CL']);
 });
 
 test('las secciones sin contenido cuentan en el total de su parte', () => {
   const avance = avancePorParte(indice, { 'I.7': seccion }, [bien('I.7-e1'), bien('I.7-e2')]);
   assert.deepEqual(avance[0], { parte: 'I', nombre: 'Fundamentos de programación', total: 18, completadas: 1, porcentaje: 6 });
-  assert.deepEqual(avance.map(p => [p.parte, p.total, p.completadas]), [['I', 18, 1], ['II', 18, 0], ['III', 11, 0], ['VIII', 11, 0]]);
+  assert.deepEqual(avance.map(p => [p.parte, p.total, p.completadas]), [['I', 18, 1], ['II', 18, 0], ['III', 11, 0], ['VIII', 11, 0], ['CL', 1, 0]]);
 });
 
 test('una sección a medias no cuenta como completa', () => {

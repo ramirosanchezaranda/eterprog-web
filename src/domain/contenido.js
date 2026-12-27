@@ -1,6 +1,12 @@
 // ── Contenido de una sección del manual: formato y validación ──────────────
 // El formato está en .claude/skills/contenido-seccion/SKILL.md.
 
+/** Las secciones CL.* son apuntes propios de eterProg: no salen del manual. */
+export const esPropia = (id) => String(id).startsWith('CL.');
+
+/** Dónde está el texto de una sección, dentro de `contenido/`. */
+export const rutaDeTexto = (id) => (esPropia(id) ? `propio/${id}.txt` : `manual/secciones/${id}.txt`);
+
 const HUECO = '___';
 const COMENTARIO = /^(\/\/|#|--|\/\*|\*|<!--|\{\/\*)/;
 
@@ -124,7 +130,7 @@ export function validarSeccion(seccion, textoManual) {
       const manual = normalizar(textoManual);
       for (const item of [...cartas, ...ejercicios]) {
         if (texto(item?.cita) && !manual.includes(normalizar(item.cita))) {
-          errores.push(`${item.id}: la cita no está en el manual: «${item.cita.slice(0, 60)}»`);
+          errores.push(`${item.id}: la cita no está en el texto de la sección: «${item.cita.slice(0, 60)}»`);
         }
       }
     }

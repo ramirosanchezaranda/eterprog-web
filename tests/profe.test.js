@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import {
-  construirSistema, extraerJson, normalizarTurno, citaVerificada, paginaDeCita, PALABRAS_MIN_CITA, nota, esNota, historialParaEnviar,
+  construirSistema, etiquetaFuente, extraerJson, normalizarTurno, citaVerificada, paginaDeCita, PALABRAS_MIN_CITA, nota, esNota, historialParaEnviar,
 } from '../src/domain/profe.js';
 
 const indice = JSON.parse(fs.readFileSync('contenido/manual/indice.json', 'utf8'));
@@ -15,6 +15,15 @@ test('construirSistema trae el índice de la v1, la sección y lo flojo', () => 
   assert.ok(!s.includes('IV.1 ·'));
   assert.ok(s.includes('TEXTO DE I.7'));
   assert.match(s, /Flojo en el diagnóstico: I\.15/);
+});
+
+test('un apunte propio no se presenta como el manual', () => {
+  const s = construirSistema({ seccion: { id: 'CL.1', titulo: 'Código limpio' }, texto: 'TEXTO DE CL.1', indice, perfil: null });
+  assert.match(s, /apunte propio de eterProg, no del manual/);
+  assert.ok(!s.includes('undefined'));
+  assert.ok(!construirSistema({ seccion: I7, texto: '', indice, perfil: null }).includes('apunte propio'));
+  assert.equal(etiquetaFuente({ id: 'CL.1' }), 'Apunte propio · CL.1');
+  assert.equal(etiquetaFuente(I7), 'Manual · I.7 · p. 29');
 });
 
 test('construirSistema sin sección pide no explicar contenido', () => {

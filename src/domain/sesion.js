@@ -14,6 +14,7 @@ export const TEMAS = [
   { id: 'python', nombre: 'Python', secciones: rango('I', 9, 11) },
   { id: 'soporte', nombre: 'Soporte IT', secciones: rango('II', 1, 17) },
   { id: 'logica', nombre: 'Lógica', secciones: [...rango('I', 1, 5), 'I.17'] },
+  { id: 'codigo-limpio', nombre: 'Código limpio', secciones: ['CL.1'] },
   { id: 'negocio', nombre: 'Problemas de negocio', secciones: rango('III', 1, 10) },
   { id: 'entrevista', nombre: 'Entrevista', secciones: rango('VIII', 1, 10) },
 ];

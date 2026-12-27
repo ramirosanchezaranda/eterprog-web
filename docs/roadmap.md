@@ -34,6 +34,8 @@ Plan: `docs/plans/2026-12-14-fase-1-estudio.md`. Se usa sin internet y sin clave
 ## Fase 2 · Contenido de la v1
 
 - [ ] Las 58 secciones de las Partes I, II, III y VIII
+  - [x] I.17 · Testing moderno, con TDD (2026-12-27, `verificar.mjs` OK)
+- [x] CL.1 · Código limpio, primer apunte propio (2026-12-27, `verificar.mjs` OK)
 - [ ] Tarjetas de repaso de las Partes II, III y VIII, sacadas del manual, en el repaso espaciado
 - [ ] «Para reforzar» conectado al repaso
 

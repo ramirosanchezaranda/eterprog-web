@@ -4,7 +4,8 @@ import { validarSeccion } from '../domain/contenido.js';
 import { corregir, separarEscrito } from '../domain/ejercicios.js';
 import { resultadoDeCorrida } from '../domain/avance.js';
 import { saveIntento } from '../db.js';
-import indice from '../../contenido/manual/indice.json';
+import { DATOS } from '../manual.js';
+import { etiquetaFuente } from '../domain/profe.js';
 
 const archivos = import.meta.glob('../../contenido/secciones/*.json', { eager: true, import: 'default' });
 // Una sección que no valida no se ofrece (el verificador ya la frena antes del commit).
@@ -17,7 +18,6 @@ export const CONTENIDOS = Object.fromEntries(
 );
 // Tiempo en que un toque después de «Comprobar» se ignora, para que un doble toque no saltee el panel.
 const PAUSA_MS = 400;
-const DATOS = Object.fromEntries(indice.map(s => [s.id, s]));
 
 export const ICONO_ESCUCHAR = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
 export const ICONO_LIBRO = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>';
@@ -85,7 +85,6 @@ export function initEstudio(sesionRoot, { speak, stop = () => {}, onPracticeDay,
   }
 
   function vistaCarta(c, { volver }) {
-    const d = DATOS[s.seccion.id];
     return `${barra()}
       <article class="estudio-carta">
         <span class="estudio-nivel" aria-hidden="true">${String(s.seccion.cartas.indexOf(c) + 1).padStart(2, '0')}</span>
@@ -95,7 +94,7 @@ export function initEstudio(sesionRoot, { speak, stop = () => {}, onPracticeDay,
         ${c.codigo ? `<pre class="estudio-codigo">${esc(c.codigo)}</pre>` : ''}
         ${c.analogia ? `<div class="estudio-analogia"><span class="estudio-rotulo">Analogía</span>${esc(c.analogia)}</div>` : ''}
         <div class="estudio-carta-pie">
-          <span class="estudio-fuente">${ICONO_LIBRO}Manual · ${esc(d.id)} · p. ${d.pagina}</span>
+          <span class="estudio-fuente">${ICONO_LIBRO}${esc(etiquetaFuente(DATOS[s.seccion.id]))}</span>
           <button type="button" class="estudio-escuchar" data-accion="escuchar">${ICONO_ESCUCHAR}Escuchar</button>
         </div>
       </article>
