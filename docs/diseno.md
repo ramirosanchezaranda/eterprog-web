@@ -266,6 +266,8 @@ Claude decidió: esquema híbrido; temas → partes; entrevista en español; cit
 
 2026-12-15 (más tarde), Ramiro decidió: sacar la charla libre y darle otro diseño, con tarjetas, sombras marcadas y animaciones estilo iOS hechas con View Transitions y CSS puro (sin librerías), y la paleta que ya tiene la app. Detalle y propuestas de Claude en «Rediseño: tarjetas, sombras y movimiento».
 
+2026-12-27, Ramiro decidió: sumar una tercera fuente, apuntes propios (`contenido/propio/`, ids `CL.*`), para temas que el manual no trae. La primera es CL.1, código limpio, como tema aparte. TDD va en I.17 porque el manual ya lo trae, y I.17 se suma al tema Lógica. Propuesta de Claude: en el progreso cuentan como una parte más, «CL · Código limpio».
+
 Para quien construya
 - El plugin para correr Gemma y el tamaño del modelo, después de medir en el celular.
 - El servicio de búsqueda para la información de empresas.

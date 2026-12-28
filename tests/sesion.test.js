@@ -8,7 +8,8 @@ import {
 } from '../src/domain/sesion.js';
 import { PARTES_V1 } from '../src/domain/avance.js';
 
-const indice = JSON.parse(fs.readFileSync('contenido/manual/indice.json', 'utf8'));
+const leer = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const indice = [...leer('contenido/manual/indice.json'), ...leer('contenido/propio/indice.json')];
 const datos = Object.fromEntries(indice.map(s => [s.id, s]));
 const I7 = JSON.parse(fs.readFileSync('contenido/secciones/I.7.json', 'utf8'));
 const contenidos = { 'I.7': I7 };
@@ -20,7 +21,7 @@ test('todas las secciones de TEMAS y DIAGNOSTICO existen y son de la v1', () => 
     assert.ok(datos[id], `${id} no está en el índice`);
     assert.ok(PARTES_V1.includes(datos[id].parte), `${id} no es de la v1`);
   }
-  assert.deepEqual(TEMAS.map(t => t.nombre), ['React', 'Python', 'Soporte IT', 'Lógica', 'Problemas de negocio', 'Entrevista']);
+  assert.deepEqual(TEMAS.map(t => t.nombre), ['React', 'Python', 'Soporte IT', 'Lógica', 'Código limpio', 'Problemas de negocio', 'Entrevista']);
   assert.equal(RESPUESTAS_PARA_DIA, 5);
 });
 
@@ -60,6 +61,10 @@ test('siguienteSeccion prioriza lo flojo', () => {
   assert.equal(siguienteSeccion('react', { dominadas: ['I.7', 'I.8'], flojas: [] }), 'I.7');
 });
 
+test('Lógica termina con testing (I.17)', () => {
+  assert.equal(siguienteSeccion('logica', { dominadas: ['I.1', 'I.2', 'I.3', 'I.4', 'I.5'], flojas: [] }), 'I.17');
+});
+
 test('alElegirTema pasa a estudio con la sección elegida', () => {
   const e = alElegirTema(estadoInicial({ fecha: 'x', resultados: [], flojas: [] }), 'python', ctx);
   assert.deepEqual([e.modo, e.tema, e.seccion], ['estudio', 'python', 'I.9']);
@@ -69,6 +74,7 @@ test('alAbrirSeccion ignora ids fuera de la v1', () => {
   const base = estadoInicial({ fecha: 'x', resultados: [], flojas: [] });
   assert.equal(alAbrirSeccion(base, 'IV.3', indice), null);
   assert.equal(alAbrirSeccion(base, 'I.99', indice), null);
+  assert.equal(alAbrirSeccion(base, 'CL.1', indice).seccion, 'CL.1');
   const e = alAbrirSeccion(base, 'I.16', indice);
   assert.deepEqual([e.modo, e.seccion], ['estudio', 'I.16']);
 });

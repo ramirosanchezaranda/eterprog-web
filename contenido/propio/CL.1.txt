@@ -1,0 +1,21 @@
+CL.1 · Código limpio: nombres, funciones y refactor
+
+Fuente propia de eterProg. No sale del Tech Career Manual ni reproduce ningún libro.
+
+Nombres
+El código se escribe una vez y se lee muchas, así que conviene escribirlo pensando en quien lo va a leer. Un buen nombre dice qué guarda la variable o qué hace la función sin obligarte a buscar más pistas. Si el nombre necesita un comentario para entenderse, casi siempre falta un nombre mejor. Las preguntas de sí o no se leen bien con es, tiene o puede adelante.
+
+Funciones
+Una función se entiende y se prueba mejor cuando hace una sola tarea. Una señal de que hace de más es que para describirla necesitás decir «y». Separar el cálculo de los efectos, como guardar o mandar un mail, te deja probar el cálculo sin base de datos ni red.
+
+Números sueltos
+Un número suelto en medio de una cuenta no dice de dónde sale ni qué significa. Ponerle nombre explica la regla y deja un solo lugar para cambiarla. No hace falta nombrar todo: sumar uno a un contador ya se entiende solo.
+
+Condiciones
+Cuando los casos que cortan se resuelven primero y salen temprano, el camino principal queda sin anidar. Tres if uno adentro del otro obligan a recordar tres condiciones a la vez.
+
+Comentarios
+El código ya cuenta qué hace; un comentario útil cuenta por qué lo hace así. Un comentario desactualizado es peor que ninguno, porque quien lo lee le cree. Cuando estás estudiando, comentar cada línea sirve para comprobar que la entendés, pero en un equipo ese detalle suma ruido.
+
+Refactor
+Refactorizar es cambiar la forma del código sin cambiar lo que hace. Se hace de a pasos chicos y con pruebas que avisen si algo se rompió. Partir de más también molesta: si para entender tres líneas tenés que saltar entre tres funciones, la división no ayudó. Estas reglas son criterios, no leyes: valen cuando el código queda más fácil de entender y de cambiar.

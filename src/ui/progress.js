@@ -4,7 +4,7 @@ import { getIntentos, getPracticeDates } from '../db.js';
 import { computeStreak, toDateKey } from '../domain/streak.js';
 import { avancePorParte, aciertos, paraReforzar } from '../domain/avance.js';
 import { CONTENIDOS } from './estudio.js';
-import indice from '../../contenido/manual/indice.json';
+import { INDICE } from '../manual.js';
 
 /**
  * Dibuja racha, secciones, aciertos, avance por parte y temas para reforzar.
@@ -23,7 +23,7 @@ export async function renderProgress(root, { abrirSeccion = () => {} } = {}) {
   }
 
   const racha = computeStreak(dates);
-  const partes = avancePorParte(indice, CONTENIDOS, intentos);
+  const partes = avancePorParte(INDICE, CONTENIDOS, intentos);
   const hechas = partes.reduce((a, p) => a + p.completadas, 0);
   const total = partes.reduce((a, p) => a + p.total, 0);
   const pct = aciertos(intentos);
@@ -44,7 +44,7 @@ export async function renderProgress(root, { abrirSeccion = () => {} } = {}) {
     </div>
 
     <div class="dash-bloque">
-      <span class="dash-titulo">Avance por parte del manual</span>
+      <span class="dash-titulo">Avance por parte</span>
       ${partes.map(p => `
         <div class="dash-parte tarjeta" style="--i:${n++}">
           <div class="dash-parte-fila">

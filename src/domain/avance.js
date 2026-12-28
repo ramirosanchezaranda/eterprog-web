@@ -1,13 +1,15 @@
 // ── Avance del estudio: por parte, aciertos y temas para reforzar ──────────
 // Un intento es { seccion, ejercicio, correcto, fecha } (fecha en ISO).
 
-export const PARTES_V1 = ['I', 'II', 'III', 'VIII'];
+// CL no es una parte del manual: son los apuntes propios (contenido/propio/).
+export const PARTES_V1 = ['I', 'II', 'III', 'VIII', 'CL'];
 
 export const NOMBRES_PARTE = {
   I: 'Fundamentos de programación',
   II: 'Soporte técnico, ITSM y Jira',
   III: 'Análisis y soporte funcional',
   VIII: 'Carrera',
+  CL: 'Código limpio',
 };
 
 /** Último intento de cada ejercicio, en orden de fecha. */
@@ -40,7 +42,7 @@ export function resultadoDeCorrida(intentos) {
   return { bien: primeros.size - fallados.length, total: primeros.size, fallados };
 }
 
-/** El total sale del índice del manual, así las secciones sin contenido también cuentan. */
+/** El total sale del índice, así las secciones sin contenido también cuentan. */
 export function avancePorParte(indice, contenidos, intentos, partes = PARTES_V1) {
   return partes.map(parte => {
     const ids = indice.filter(s => s.parte === parte).map(s => s.id);

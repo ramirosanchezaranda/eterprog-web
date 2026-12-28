@@ -1,6 +1,6 @@
 // ── El profe: instrucciones, contrato JSON y citas verificadas ─────────────
 // Todo es lógica pura: el pedido a Groq lo arma src/chat.js.
-import { normalizar } from './contenido.js';
+import { normalizar, esPropia } from './contenido.js';
 import { PARTES_V1 } from './avance.js';
 import { extractPartialReply } from './stream.js';
 
@@ -26,6 +26,9 @@ evaluacion: null o {"correcto": true|false, "detalle": "…"}
 cita: null o {"seccion": "<id>", "texto": "<fragmento literal>"}
 accion: null o {"tipo": "abrir_seccion", "seccion": "<id>"}`;
 
+// Las reglas hablan del manual: en un apunte propio la fuente es otra y el profe lo tiene que decir bien.
+const REGLA_PROPIA = 'Esta sección es un apunte propio de eterProg, no del manual. Donde las reglas dicen «el manual», vale este apunte. Si algo no está, decí «Eso no está en el apunte». Nunca digas que esto sale del manual.';
+
 /** Instrucciones del profe con el índice de la v1, lo flojo del alumno y el texto de UNA sección. */
 export function construirSistema({ seccion, texto, indice, perfil }) {
   const lineas = indice.filter(s => PARTES_V1.includes(s.parte)).map(s => `${s.id} · ${s.titulo}`).join('\n');
@@ -33,7 +36,7 @@ export function construirSistema({ seccion, texto, indice, perfil }) {
     : perfil.flojas.length ? `Flojo en el diagnóstico: ${perfil.flojas.join(', ')}`
     : 'Diagnóstico hecho: sin puntos flojos.';
   const actual = seccion
-    ? `Sección actual: ${seccion.id} · ${seccion.titulo} (p. ${seccion.pagina})\n\n${texto}`
+    ? `Sección actual: ${seccion.id} · ${seccion.titulo}${esPropia(seccion.id) ? `\n${REGLA_PROPIA}` : ` (p. ${seccion.pagina})`}\n\n${texto}`
     : 'Sección actual: ninguna todavía. No expliques contenido: ayudá a elegir un tema.';
   return `${REGLAS}\n\nÍndice de la v1 (id · título)\n${lineas}\n\nAlumno\n${alumno}\n\n${actual}`;
 }
@@ -61,8 +64,9 @@ export function construirSistemaArticulo({ articulo, perfil }) {
   return `${REGLAS_SD}\n\nAlumno\n${alumno}\n\nArtículo actual: ${articulo.id} · ${articulo.titulo} (p. ${articulo.paginas[0]})\n\n${articulo.texto}`;
 }
 
-/** Cómo se muestra la fuente de una cita: «Manual · I.7 · p. 29» o «ByteByteGo · SD.021 · p. 51». */
+/** Cómo se muestra la fuente: «Manual · I.7 · p. 29», «ByteByteGo · SD.021 · p. 51» o «Apunte propio · CL.1». */
 export function etiquetaFuente({ id, pagina }) {
+  if (esPropia(id)) return `Apunte propio · ${id}`;
   return `${id.startsWith('SD.') ? 'ByteByteGo' : 'Manual'} · ${id} · p. ${pagina}`;
 }
 
@@ -104,7 +108,7 @@ export function normalizarTurno(crudo) {
 }
 
 // Un modelo flojo pega «(II.3)» en el texto: la fuente ya la muestra la app.
-const sinIdsDeSeccion = (t) => t.replace(/\s*\(\s*(sección\s*)?[IVX0]+\.\d+[^)]*\)/gi, '').trim();
+const sinIdsDeSeccion = (t) => t.replace(/\s*\(\s*(sección\s*)?(?:[IVX0]+|CL)\.\d+[^)]*\)/gi, '').trim();
 
 // Para buscar una cita: mismo texto del PDF, sin importar mayúsculas ni comillas.
 const comparable = (t) => normalizar(t).toLowerCase().replace(/[«»“”"'‘’]/g, '').replace(/\s+/g, ' ').trim();

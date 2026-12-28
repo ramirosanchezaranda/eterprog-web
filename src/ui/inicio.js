@@ -4,7 +4,7 @@ import { CONTENIDOS } from './estudio.js';
 import { getIntentos, getPracticeDates, getSetting } from '../db.js';
 import { toDateKey } from '../domain/streak.js';
 import { resumenInicio } from '../domain/inicio.js';
-import indice from '../../contenido/manual/indice.json';
+import { INDICE } from '../manual.js';
 
 const barra = (pct) => `<div class="barra"><div class="barra-relleno" style="width:${pct}%"></div></div>`;
 
@@ -20,7 +20,7 @@ export function initInicio(root, { abrirDiagnostico, abrirTema, abrirSeccion }) 
     } catch (err) {
       console.warn('inicio: no pude leer los datos', err);
     }
-    const r = resumenInicio({ indice, contenidos: CONTENIDOS, intentos, fechas, perfil: perfil ?? null });
+    const r = resumenInicio({ indice: INDICE, contenidos: CONTENIDOS, intentos, fechas, perfil: perfil ?? null });
     const p = r.principal;
     const diag = p.tipo === 'diagnostico';
     // cada tarjeta entra con 40 ms más de demora que la anterior
