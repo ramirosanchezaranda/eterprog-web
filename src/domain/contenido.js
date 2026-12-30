@@ -1,8 +1,8 @@
 // ── Contenido de una sección del manual: formato y validación ──────────────
 // El formato está en .claude/skills/contenido-seccion/SKILL.md.
 
-/** Las secciones CL.* son apuntes propios de eterProg: no salen del manual. */
-export const esPropia = (id) => String(id).startsWith('CL.');
+/** Las secciones CL.* y AG.* son apuntes propios de eterProg: no salen del manual. */
+export const esPropia = (id) => /^(CL|AG)\./.test(String(id));
 
 /** Dónde está el texto de una sección, dentro de `contenido/`. */
 export const rutaDeTexto = (id) => (esPropia(id) ? `propio/${id}.txt` : `manual/secciones/${id}.txt`);

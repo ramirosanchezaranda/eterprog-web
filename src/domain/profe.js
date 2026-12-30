@@ -108,7 +108,7 @@ export function normalizarTurno(crudo) {
 }
 
 // Un modelo flojo pega «(II.3)» en el texto: la fuente ya la muestra la app.
-const sinIdsDeSeccion = (t) => t.replace(/\s*\(\s*(sección\s*)?(?:[IVX0]+|CL)\.\d+[^)]*\)/gi, '').trim();
+const sinIdsDeSeccion = (t) => t.replace(/\s*\(\s*(sección\s*)?(?:[IVX0]+|CL|AG)\.\d+[^)]*\)/gi, '').trim();
 
 // Para buscar una cita: mismo texto del PDF, sin importar mayúsculas ni comillas.
 const comparable = (t) => normalizar(t).toLowerCase().replace(/[«»“”"'‘’]/g, '').replace(/\s+/g, ' ').trim();

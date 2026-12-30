@@ -15,6 +15,7 @@ export const TEMAS = [
   { id: 'soporte', nombre: 'Soporte IT', secciones: rango('II', 1, 17) },
   { id: 'logica', nombre: 'Lógica', secciones: [...rango('I', 1, 5), 'I.17'] },
   { id: 'codigo-limpio', nombre: 'Código limpio', secciones: ['CL.1'] },
+  { id: 'ia', nombre: 'IA y agentes', secciones: ['VII.2', 'VII.3', 'VII.7', 'VII.8', 'VII.6', 'AG.1'] },
   { id: 'negocio', nombre: 'Problemas de negocio', secciones: rango('III', 1, 10) },
   { id: 'entrevista', nombre: 'Entrevista', secciones: rango('VIII', 1, 10) },
 ];

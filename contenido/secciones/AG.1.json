@@ -1,0 +1,138 @@
+{
+  "id": "AG.1",
+  "titulo": "Operar agentes: modo sombra, logs, Git y webhooks",
+  "cartas": [
+    {
+      "id": "AG.1-c1",
+      "titulo": "Modo sombra: practica sin tocar",
+      "texto": "El agente recibe casos reales y dice qué haría, pero nada de eso llega al cliente. Una persona sigue trabajando y después comparás.",
+      "analogia": "El conductor nuevo viaja de acompañante y dice cuándo frenaría.",
+      "cita": "En modo sombra el agente recibe los casos reales y decide qué haría, pero su respuesta no llega a nadie ni cambia nada."
+    },
+    {
+      "id": "AG.1-c2",
+      "titulo": "Soltarlo de a poco",
+      "texto": "Primero en sombra. Después propone y alguien aprueba. Solo queda suelto en los casos donde ya demostró que acierta.",
+      "analogia": "Rueditas, después alguien que te sostiene, y recién ahí la bici solo.",
+      "cita": "primero sombra, después con aprobación de una persona, y por último solo en los casos donde ya demostró acertar."
+    },
+    {
+      "id": "AG.1-c3",
+      "titulo": "Logs: la caja negra",
+      "texto": "Guardá qué recibió, qué herramienta usó, qué devolvió, cuánto tardó y cuánto costó. Sin eso no podés saber por qué decidió algo.",
+      "analogia": "La caja negra del avión: no evita la falla, pero te dice qué pasó.",
+      "cita": "Sin ese registro no se puede saber por qué el agente decidió algo, porque la misma entrada puede dar otra salida."
+    },
+    {
+      "id": "AG.1-c4",
+      "titulo": "Git también para el prompt",
+      "texto": "El agente cambia si tocás el prompt, el modelo o las herramientas. Versioná todo junto. Si empeora, mirás qué cambió y volvés atrás.",
+      "codigo": "# guarda el cambio con su motivo\ngit commit -m \"fix(prompt): pedir el número de pedido antes de buscar\"",
+      "cita": "Si el agente empeora, el historial muestra qué cambió y permite volver atrás."
+    },
+    {
+      "id": "AG.1-c5",
+      "titulo": "Webhooks: te avisan ellos",
+      "texto": "Un sistema le manda un pedido HTTP a otro apenas pasa algo. Así no preguntás cada minuto si hay novedades.",
+      "analogia": "El timbre: no te asomás a cada rato a ver si llegó el delivery.",
+      "cita": "Un webhook es un aviso que un sistema manda a otro apenas pasa algo"
+    },
+    {
+      "id": "AG.1-c6",
+      "titulo": "No le creas a cualquier aviso",
+      "texto": "La dirección es pública: verificá la firma antes de actuar. Y como el aviso puede llegar dos veces, anotá su identificador para no repetir el trabajo.",
+      "analogia": "Antes de abrir preguntás quién es, y no pagás dos veces la misma pizza.",
+      "cita": "Como la dirección es pública, hay que verificar la firma del mensaje antes de creerle."
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "AG.1-e1",
+      "tipo": "opcion",
+      "carta": "AG.1-c1",
+      "pregunta": "Tu agente en modo sombra le mandó un mail a un cliente. ¿Qué estuvo mal?",
+      "opciones": [
+        "Faltó avisarle al cliente",
+        "Tenía activa una herramienta de escritura",
+        "El mail tenía un error"
+      ],
+      "correcta": 1,
+      "explicacion": "En sombra solo se lee: el mail tenía que quedar como propuesta.",
+      "cita": "en modo sombra solo se lee, y toda acción se guarda como propuesta."
+    },
+    {
+      "id": "AG.1-e2",
+      "tipo": "opcion",
+      "carta": "AG.1-c2",
+      "pregunta": "En sombra, el agente acertó 95 % en consultas y 60 % en reembolsos. ¿Qué hacés?",
+      "opciones": [
+        "Lo descarto",
+        "Lo suelto en consultas y dejo los reembolsos con aprobación",
+        "Lo suelto en todo: el promedio es bueno"
+      ],
+      "correcta": 1,
+      "explicacion": "Se decide por tipo de caso, no por el promedio.",
+      "cita": "primero sombra, después con aprobación de una persona, y por último solo en los casos donde ya demostró acertar."
+    },
+    {
+      "id": "AG.1-e3",
+      "tipo": "frase",
+      "carta": "AG.1-c5",
+      "texto": "En vez de preguntar cada minuto si hay novedades, un ___ avisa apenas pasa algo con un pedido ___.",
+      "huecos": [
+        "webhook",
+        "HTTP"
+      ],
+      "fichas": [
+        "HTTP",
+        "webhook",
+        "log",
+        "SQL"
+      ],
+      "explicacion": "El aviso despierta al sistema justo cuando hace falta.",
+      "cita": "con un pedido HTTP a una dirección acordada. Evita preguntar cada minuto si hay novedades."
+    },
+    {
+      "id": "AG.1-e4",
+      "tipo": "opcion",
+      "carta": "AG.1-c6",
+      "pregunta": "El sistema de pagos te mandó dos veces el mismo aviso. ¿Qué evita que acredites dos veces?",
+      "opciones": [
+        "Cambiar la dirección",
+        "Responder más rápido",
+        "Guardar el identificador del aviso y no repetirlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que un aviso llegue repetido es normal: hay que estar preparado.",
+      "cita": "El mismo aviso puede llegar dos veces, así que el sistema guarda su identificador y no repite el trabajo."
+    },
+    {
+      "id": "AG.1-e5",
+      "tipo": "opcion",
+      "carta": "AG.1-c4",
+      "pregunta": "¿Qué NO va al repositorio?",
+      "opciones": [
+        "La clave de la API",
+        "El nombre del modelo",
+        "El prompt"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo demás se versiona para poder volver atrás.",
+      "cita": "Las claves nunca van al repositorio."
+    },
+    {
+      "id": "AG.1-e6",
+      "tipo": "opcion",
+      "carta": "AG.1-c3",
+      "pregunta": "¿Qué tapás antes de escribir un log?",
+      "opciones": [
+        "El nombre de la herramienta",
+        "El tiempo que tardó",
+        "Los datos personales y los tokens"
+      ],
+      "correcta": 2,
+      "explicacion": "El log lo lee más gente de la que pensás.",
+      "cita": "No se guardan contraseñas ni tokens, y los datos personales se tapan antes de escribir el log."
+    }
+  ]
+}

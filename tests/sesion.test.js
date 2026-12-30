@@ -21,7 +21,7 @@ test('todas las secciones de TEMAS y DIAGNOSTICO existen y son de la v1', () => 
     assert.ok(datos[id], `${id} no está en el índice`);
     assert.ok(PARTES_V1.includes(datos[id].parte), `${id} no es de la v1`);
   }
-  assert.deepEqual(TEMAS.map(t => t.nombre), ['React', 'Python', 'Soporte IT', 'Lógica', 'Código limpio', 'Problemas de negocio', 'Entrevista']);
+  assert.deepEqual(TEMAS.map(t => t.nombre), ['React', 'Python', 'Soporte IT', 'Lógica', 'Código limpio', 'IA y agentes', 'Problemas de negocio', 'Entrevista']);
   assert.equal(RESPUESTAS_PARA_DIA, 5);
 });
 

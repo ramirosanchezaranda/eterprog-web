@@ -4,5 +4,11 @@
     "parte": "CL",
     "titulo": "Código limpio: nombres, funciones y refactor",
     "archivo": "CL.1.txt"
+  },
+  {
+    "id": "AG.1",
+    "parte": "AG",
+    "titulo": "Operar agentes: modo sombra, logs, Git y webhooks",
+    "archivo": "AG.1.txt"
   }
 ]
