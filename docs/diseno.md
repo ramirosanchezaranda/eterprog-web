@@ -268,6 +268,8 @@ Claude decidió: esquema híbrido; temas → partes; entrevista en español; cit
 
 2026-12-27, Ramiro decidió: sumar una tercera fuente, apuntes propios (`contenido/propio/`, ids `CL.*`), para temas que el manual no trae. La primera es CL.1, código limpio, como tema aparte. TDD va en I.17 porque el manual ya lo trae, y I.17 se suma al tema Lógica. Propuesta de Claude: en el progreso cuentan como una parte más, «CL · Código limpio».
 
+2026-12-29, Ramiro decidió: sumar los conceptos de IA de un reel (MCP, ventana de contexto, memoria, subagentes, human in the loop, modo sombra, evals, logs, Git y webhooks) y cursos de Anthropic. Propuesta de Claude: tema «IA y agentes» con VII.2, VII.3, VII.7, VII.8 y VII.6 del manual, más el apunte AG.1 para lo que el manual no desarrolla; los cursos, como enlaces en Biblioteca. La Parte VII entra al progreso con sus 15 secciones.
+
 Para quien construya
 - El plugin para correr Gemma y el tamaño del modelo, después de medir en el celular.
 - El servicio de búsqueda para la información de empresas.

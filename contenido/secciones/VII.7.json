@@ -1,0 +1,116 @@
+{
+  "id": "VII.7",
+  "titulo": "Agentes",
+  "cartas": [
+    {
+      "id": "VII.7-c1",
+      "titulo": "Qué es un agente",
+      "texto": "El modelo decide qué paso dar, usa una herramienta, mira el resultado y vuelve a decidir. Sigue hasta cumplir el objetivo o llegar a un tope.",
+      "analogia": "No seguís una receta: probás la salsa y ves qué le falta.",
+      "cita": "Un agente es un sistema en el que el modelo decide, en un ciclo, qué pasos dar y qué herramientas usar para cumplir un objetivo, observando el resultado de cada paso."
+    },
+    {
+      "id": "VII.7-c2",
+      "titulo": "Empezá por lo simple",
+      "texto": "Primero probá con un solo pedido bien armado. Si no alcanza, un flujo con pasos fijos. El agente va cuando no se puede saber el camino de antemano.",
+      "analogia": "Para cruzar la calle no hace falta un GPS.",
+      "cita": "un agente solo cuando el camino no se puede definir de antemano y el valor justifica el costo y el riesgo."
+    },
+    {
+      "id": "VII.7-c3",
+      "titulo": "Orquestador y subagentes",
+      "texto": "Un agente reparte el trabajo y otros hacen cada parte por separado. Conviene si las tareas son independientes. También cuesta más y un error se puede contagiar.",
+      "analogia": "El jefe de obra reparte: uno la luz, otro el agua. Pero si los planos están mal, fallan los dos.",
+      "cita": "lo habitual es un orquestador que delega en subagentes con contextos limpios."
+    },
+    {
+      "id": "VII.7-c4",
+      "titulo": "Persona en el circuito",
+      "texto": "Human in the loop: antes de pagar, enviar, borrar o tocar producción, alguien aprueba. El agente propone y la persona decide.",
+      "analogia": "El cajero que llama al supervisor para anular una venta.",
+      "cita": "Persona en el circuito Aprobación antes de pagos, envíos, borrados o cambios en producción"
+    },
+    {
+      "id": "VII.7-c5",
+      "titulo": "Topes y freno",
+      "texto": "Ponele un máximo de vueltas, de tokens y de plata por tarea. Y tené una forma de pararlo y deshacer lo que hizo.",
+      "cita": "Máximo de vueltas, de tokens y de costo por tarea"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "VII.7-e1",
+      "tipo": "opcion",
+      "carta": "VII.7-c4",
+      "pregunta": "¿En cuál de estas acciones pedís aprobación de una persona?",
+      "opciones": [
+        "Resumir un ticket",
+        "Mandarle un reembolso a un cliente",
+        "Leer el estado de un pedido"
+      ],
+      "correcta": 1,
+      "explicacion": "Es plata que sale y cuesta volver atrás. Leer no cambia nada.",
+      "cita": "Persona en el circuito Aprobación antes de pagos, envíos, borrados o cambios en producción"
+    },
+    {
+      "id": "VII.7-e2",
+      "tipo": "opcion",
+      "carta": "VII.7-c2",
+      "pregunta": "Todos los días hay que leer un mail, sacar tres datos y cargarlos. ¿Qué armás?",
+      "opciones": [
+        "Un flujo con pasos fijos",
+        "Un agente libre",
+        "Cinco subagentes"
+      ],
+      "correcta": 0,
+      "explicacion": "El camino ya se conoce: un flujo es más barato y predecible.",
+      "cita": "un agente solo cuando el camino no se puede definir de antemano y el valor justifica el costo y el riesgo."
+    },
+    {
+      "id": "VII.7-e3",
+      "tipo": "frase",
+      "carta": "VII.7-c1",
+      "texto": "En un flujo, el camino lo define el ___. En un agente, lo decide el ___.",
+      "huecos": [
+        "código",
+        "modelo"
+      ],
+      "fichas": [
+        "código",
+        "servidor",
+        "modelo",
+        "usuario"
+      ],
+      "explicacion": "Por eso el agente es más flexible y menos predecible.",
+      "cita": "el código define el camino y el modelo resuelve cada paso) y agentes (el modelo decide el camino)."
+    },
+    {
+      "id": "VII.7-e4",
+      "tipo": "opcion",
+      "carta": "VII.7-c3",
+      "pregunta": "¿Cuándo conviene usar subagentes?",
+      "opciones": [
+        "Siempre: más agentes, mejor resultado",
+        "Cuando cada paso depende del anterior",
+        "Cuando hay tareas independientes que pueden ir en paralelo"
+      ],
+      "correcta": 2,
+      "explicacion": "Cada uno suma costo y otra posibilidad de falla.",
+      "cita": "Conviene cuando hay subtareas independientes que se pueden paralelizar"
+    },
+    {
+      "id": "VII.7-e5",
+      "tipo": "opcion",
+      "carta": "VII.7-c5",
+      "pregunta": "Un agente repite el mismo error y sigue gastando. ¿Qué control faltó?",
+      "opciones": [
+        "Más temperatura",
+        "Un tope de vueltas y de costo",
+        "Un prompt más largo"
+      ],
+      "correcta": 1,
+      "explicacion": "El error repetido y el presupuesto son condiciones de corte.",
+      "cita": "objetivo cumplido · máx. pasos · presupuesto · error repetido · pide aprobación humana"
+    }
+  ]
+}

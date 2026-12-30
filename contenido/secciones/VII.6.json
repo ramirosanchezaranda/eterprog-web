@@ -1,0 +1,115 @@
+{
+  "id": "VII.6",
+  "titulo": "Evaluaciones",
+  "cartas": [
+    {
+      "id": "VII.6-c1",
+      "titulo": "Evals: pruebas para IA",
+      "texto": "Una eval es un conjunto de casos con su resultado esperado y una forma de puntuar. Como las respuestas varían, se mide en porcentajes.",
+      "analogia": "No juzgás a un delantero por un tiro: mirás cuántos mete de cien.",
+      "cita": "como las salidas no son deterministas, se mide en porcentajes y se compara contra una línea de base."
+    },
+    {
+      "id": "VII.6-c2",
+      "titulo": "Sin evals, apostás",
+      "texto": "Cambiar el prompt o el modelo sin medir es tirar una moneda. Con evals sabés si mejoró, empeoró o quedó igual.",
+      "cita": "Sin evaluaciones, cada cambio de prompt o de modelo es una apuesta."
+    },
+    {
+      "id": "VII.6-c3",
+      "titulo": "Arrancá con pocos casos reales",
+      "texto": "Con 20 a 50 casos alcanza para empezar: típicos, raros y errores conocidos. Cada falla nueva se suma como caso.",
+      "analogia": "Como el cuaderno de errores para una prueba: lo que te salió mal, lo volvés a practicar.",
+      "cita": "Cada falla de producción se convierte en un caso nuevo."
+    },
+    {
+      "id": "VII.6-c4",
+      "titulo": "Un modelo como juez",
+      "texto": "Otro modelo puede puntuar textos con una lista de criterios. Preguntale por sí o por no y compará sus notas con las de personas.",
+      "analogia": "Un jurado con planilla se equivoca menos que uno que pone «un 7, porque sí».",
+      "cita": "Preferí criterios binarios y específicos antes que puntajes de 1 a 10"
+    },
+    {
+      "id": "VII.6-c5",
+      "titulo": "En producción, guardá trazas",
+      "texto": "Registrá qué entró, qué salió, qué herramientas usó, cuánto tardó y cuánto costó. Eso te deja investigar una falla.",
+      "cita": "En producción, guardá trazas de cada ejecución: entradas, salidas, herramientas usadas, tiempos y costo."
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "VII.6-e1",
+      "tipo": "opcion",
+      "carta": "VII.6-c2",
+      "pregunta": "Cambiaste el prompt y el ejemplo que probaste salió mejor. ¿Qué te falta?",
+      "opciones": [
+        "Nada: mejoró",
+        "Preguntarle al modelo si mejoró",
+        "Correr todos los casos y comparar con la versión anterior"
+      ],
+      "correcta": 2,
+      "explicacion": "Un caso solo no dice nada: pudo empeorar en otros.",
+      "cita": "comparación contra la línea de base."
+    },
+    {
+      "id": "VII.6-e2",
+      "tipo": "opcion",
+      "carta": "VII.6-c4",
+      "pregunta": "¿Cuál es el mejor criterio para un juez?",
+      "opciones": [
+        "¿Qué tan buena es, de 1 a 10?",
+        "¿Todo lo que afirma está en los documentos? Sí o no",
+        "¿Te gusta la respuesta?"
+      ],
+      "correcta": 1,
+      "explicacion": "Es concreto y se puede comparar con lo que diría una persona.",
+      "cita": "Fiel: ¿todo lo que afirma está respaldado por los documentos?"
+    },
+    {
+      "id": "VII.6-e3",
+      "tipo": "frase",
+      "carta": "VII.6-c3",
+      "texto": "Para empezar alcanzan entre ___ y 50 casos. Se separan los de desarrollo de los de ___ final.",
+      "huecos": [
+        "20",
+        "prueba"
+      ],
+      "fichas": [
+        "20",
+        "venta",
+        "prueba",
+        "5000"
+      ],
+      "explicacion": "Si ajustás con los mismos casos con que medís, te engañás.",
+      "cita": "Separá casos de desarrollo y casos de prueba final"
+    },
+    {
+      "id": "VII.6-e4",
+      "tipo": "opcion",
+      "carta": "VII.6-c1",
+      "pregunta": "Tu clasificador devuelve una categoría exacta. ¿Cómo lo puntuás?",
+      "opciones": [
+        "Comparando con la categoría esperada",
+        "Con un modelo como juez",
+        "Con una encuesta"
+      ],
+      "correcta": 0,
+      "explicacion": "Si hay una respuesta exacta, una regla simple alcanza y es más barata.",
+      "cita": "Igualdad, expresiones regulares, JSON válido, campos"
+    },
+    {
+      "id": "VII.6-e5",
+      "tipo": "opcion",
+      "carta": "VII.6-c4",
+      "pregunta": "¿Qué sesgo tienen los jueces automáticos?",
+      "opciones": [
+        "Prefieren respuestas cortas",
+        "Prefieren respuestas largas",
+        "Ninguno"
+      ],
+      "correcta": 1,
+      "explicacion": "También suelen preferir la primera opción o su propio estilo.",
+      "cita": "prefieren respuestas largas, la primera opción presentada o su propio estilo."
+    }
+  ]
+}

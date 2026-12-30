@@ -1,15 +1,17 @@
 // ── Avance del estudio: por parte, aciertos y temas para reforzar ──────────
 // Un intento es { seccion, ejercicio, correcto, fecha } (fecha en ISO).
 
-// CL no es una parte del manual: son los apuntes propios (contenido/propio/).
-export const PARTES_V1 = ['I', 'II', 'III', 'VIII', 'CL'];
+// CL y AG no son partes del manual: son los apuntes propios (contenido/propio/).
+export const PARTES_V1 = ['I', 'II', 'III', 'VII', 'VIII', 'CL', 'AG'];
 
 export const NOMBRES_PARTE = {
   I: 'Fundamentos de programación',
   II: 'Soporte técnico, ITSM y Jira',
   III: 'Análisis y soporte funcional',
+  VII: 'AI engineering',
   VIII: 'Carrera',
   CL: 'Código limpio',
+  AG: 'Operar agentes',
 };
 
 /** Último intento de cada ejercicio, en orden de fecha. */

@@ -36,6 +36,7 @@ Plan: `docs/plans/2026-12-14-fase-1-estudio.md`. Se usa sin internet y sin clave
 - [ ] Las 58 secciones de las Partes I, II, III y VIII
   - [x] I.17 · Testing moderno, con TDD (2026-12-27, `verificar.mjs` OK)
 - [x] CL.1 · Código limpio, primer apunte propio (2026-12-27, `verificar.mjs` OK)
+- [x] Tema «IA y agentes»: VII.2, VII.3, VII.6, VII.7, VII.8 y AG.1, y cursos de Anthropic en Biblioteca (2026-12-29, `npm test` verde)
 - [ ] Tarjetas de repaso de las Partes II, III y VIII, sacadas del manual, en el repaso espaciado
 - [ ] «Para reforzar» conectado al repaso
 

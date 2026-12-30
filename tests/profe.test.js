@@ -23,6 +23,7 @@ test('un apunte propio no se presenta como el manual', () => {
   assert.ok(!s.includes('undefined'));
   assert.ok(!construirSistema({ seccion: I7, texto: '', indice, perfil: null }).includes('apunte propio'));
   assert.equal(etiquetaFuente({ id: 'CL.1' }), 'Apunte propio · CL.1');
+  assert.equal(etiquetaFuente({ id: 'AG.1' }), 'Apunte propio · AG.1');
   assert.equal(etiquetaFuente(I7), 'Manual · I.7 · p. 29');
 });
 

@@ -1,0 +1,15 @@
+AG.1 · Operar agentes: modo sombra, logs, Git y webhooks
+
+Fuente propia de eterProg. No sale del Tech Career Manual ni reproduce ningún curso.
+
+Modo sombra
+En modo sombra el agente recibe los casos reales y decide qué haría, pero su respuesta no llega a nadie ni cambia nada. Una persona sigue haciendo el trabajo, y después se comparan las dos decisiones. Sirve para medir con casos de verdad sin que un error tenga consecuencias. El riesgo es que una herramienta de escritura quede activa: en modo sombra solo se lee, y toda acción se guarda como propuesta. Se sale de a poco: primero sombra, después con aprobación de una persona, y por último solo en los casos donde ya demostró acertar.
+
+Logs
+Un log de agente guarda cada paso: qué recibió, qué herramienta usó, con qué datos, qué devolvió, cuánto tardó y cuánto costó. Sin ese registro no se puede saber por qué el agente decidió algo, porque la misma entrada puede dar otra salida. No se guardan contraseñas ni tokens, y los datos personales se tapan antes de escribir el log. Un identificador común une todos los pasos de una misma tarea.
+
+Versionado con Git
+El comportamiento de un agente depende del prompt, del modelo, de las herramientas y de la configuración, así que todo eso se versiona junto con el código. Si el agente empeora, el historial muestra qué cambió y permite volver atrás. Cada log guarda qué versión respondió. Las claves nunca van al repositorio.
+
+Webhooks
+Un webhook es un aviso que un sistema manda a otro apenas pasa algo, con un pedido HTTP a una dirección acordada. Evita preguntar cada minuto si hay novedades. Como la dirección es pública, hay que verificar la firma del mensaje antes de creerle. El mismo aviso puede llegar dos veces, así que el sistema guarda su identificador y no repite el trabajo. Conviene responder enseguida que llegó y procesarlo después.

@@ -1,0 +1,116 @@
+{
+  "id": "VII.2",
+  "titulo": "Modelos de lenguaje: lo esencial",
+  "cartas": [
+    {
+      "id": "VII.2-c1",
+      "titulo": "Adivina la palabra que sigue",
+      "texto": "Un modelo de lenguaje predice el próximo pedacito de texto a partir de los anteriores. Con eso conversa, resume y programa. No consulta una verdad guardada.",
+      "analogia": "El teclado del celu que te sugiere la palabra, pero muchísimo mejor.",
+      "cita": "Predice el siguiente token a partir de los anteriores, con una arquitectura de tipo transformer basada en atención."
+    },
+    {
+      "id": "VII.2-c2",
+      "titulo": "Tokens: así se mide",
+      "texto": "El texto se corta en fragmentos llamados tokens. Los precios y los límites se cuentan en tokens, no en palabras.",
+      "analogia": "La luz se cobra por kilowatt, no por cuántas veces tocás la perilla.",
+      "cita": "Los tokens son fragmentos de palabras; en inglés rondan los cuatro caracteres por token y en español suele haber más tokens por palabra. Precios y límites se miden en tokens."
+    },
+    {
+      "id": "VII.2-c3",
+      "titulo": "La ventana de contexto",
+      "texto": "Es cuánto texto puede tener en cuenta a la vez, sumando lo que le das y lo que responde. Lo que no entra, para el modelo no existe.",
+      "analogia": "Un escritorio: si apoyás demasiados papeles, algunos se caen.",
+      "cita": "La ventana de contexto es cuánto texto (entrada y salida) puede considerar a la vez."
+    },
+    {
+      "id": "VII.2-c4",
+      "titulo": "Suena bien, pero puede ser falso",
+      "texto": "Cuando le falta información, a veces inventa algo creíble. Ayuda darle contexto, permitirle decir «no sé», pedirle citas y verificar.",
+      "analogia": "El que no sabe la dirección, pero igual te indica para no quedar mal.",
+      "cita": "genera texto plausible aunque sea falso, sobre todo cuando le falta información."
+    },
+    {
+      "id": "VII.2-c5",
+      "titulo": "Primero el grande, después el chico",
+      "texto": "Probá que la tarea se puede hacer con el modelo más capaz. Después fijate si uno más barato también pasa tus pruebas.",
+      "cita": "demostrá que la tarea es posible con el modelo más capaz y después probá modelos más chicos y baratos contra tus evaluaciones."
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "VII.2-e1",
+      "tipo": "opcion",
+      "carta": "VII.2-c3",
+      "pregunta": "Pegaste un documento larguísimo y el modelo ignora una parte. ¿Qué límite pudiste haber pasado?",
+      "opciones": [
+        "La fecha de corte",
+        "La temperatura",
+        "La ventana de contexto"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo que no entra en la ventana no se tiene en cuenta.",
+      "cita": "La ventana de contexto es cuánto texto (entrada y salida) puede considerar a la vez."
+    },
+    {
+      "id": "VII.2-e2",
+      "tipo": "opcion",
+      "carta": "VII.2-c4",
+      "pregunta": "Le preguntás por un cliente que no está en el texto y te da datos precisos. ¿Qué pasó, probablemente?",
+      "opciones": [
+        "Los buscó en tu base",
+        "Los recordó de otra charla tuya",
+        "Los inventó"
+      ],
+      "correcta": 2,
+      "explicacion": "Si no se los diste ni tiene herramientas para buscarlos, desconfiá.",
+      "cita": "genera texto plausible aunque sea falso, sobre todo cuando le falta información."
+    },
+    {
+      "id": "VII.2-e3",
+      "tipo": "frase",
+      "carta": "VII.2-c1",
+      "texto": "El modelo predice el siguiente ___. La misma pregunta puede dar respuestas ___.",
+      "huecos": [
+        "token",
+        "distintas"
+      ],
+      "fichas": [
+        "token",
+        "distintas",
+        "archivo",
+        "idénticas"
+      ],
+      "explicacion": "No es determinista: por eso se evalúa con muchos casos.",
+      "cita": "No es determinista: la misma pregunta puede dar respuestas distintas."
+    },
+    {
+      "id": "VII.2-e4",
+      "tipo": "opcion",
+      "carta": "VII.2-c1",
+      "pregunta": "Necesitás que responda con precios que cambian todos los días. ¿Qué usás primero?",
+      "opciones": [
+        "Recuperación o una herramienta de búsqueda",
+        "Ajuste fino",
+        "Más temperatura"
+      ],
+      "correcta": 0,
+      "explicacion": "El ajuste fino no sirve para datos que cambian.",
+      "cita": "Conocimiento propio o que cambia Recuperación"
+    },
+    {
+      "id": "VII.2-e5",
+      "tipo": "opcion",
+      "carta": "VII.2-c5",
+      "pregunta": "¿Cómo elegís entre dos modelos?",
+      "opciones": [
+        "Con el que tiene más parámetros",
+        "Con tus propias evaluaciones sobre tu tarea",
+        "Con el ranking más nuevo"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo que importa es cómo le va con tus casos.",
+      "cita": "¿Qué resultado da en tus evaluaciones, no en un ranking general?"
+    }
+  ]
+}

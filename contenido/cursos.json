@@ -1,0 +1,76 @@
+{
+  "verificado": "2026-12-29",
+  "catalogo": "https://academy.claude.com/courses",
+  "cursos": [
+    {
+      "titulo": "Claude Code 101",
+      "url": "https://academy.claude.com/courses/claude-code-101",
+      "duracion": "1,5 h · 12 lecciones",
+      "seccion": "VII.2",
+      "descripcion": "Usar Claude Code en un proyecto, desde cero."
+    },
+    {
+      "titulo": "Give Claude the right context",
+      "url": "https://academy.claude.com/courses/give-claude-the-right-context",
+      "duracion": "2 h · 11 lecciones",
+      "seccion": "VII.3",
+      "descripcion": "Contexto: qué darle al modelo y qué dejar afuera."
+    },
+    {
+      "titulo": "Introduction to subagents",
+      "url": "https://academy.claude.com/courses/introduction-to-subagents",
+      "duracion": "30 min · 4 lecciones · sin insignia",
+      "seccion": "VII.7",
+      "descripcion": "Repartir trabajo entre subagentes."
+    },
+    {
+      "titulo": "Building effective human-agent teams (beta)",
+      "url": "https://academy.claude.com/courses/building-effective-human-agent-teams",
+      "duracion": "45 min · 5 lecciones",
+      "seccion": "VII.7",
+      "descripcion": "Trabajo en equipo entre personas y agentes."
+    },
+    {
+      "titulo": "Introduction to Model Context Protocol",
+      "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+      "duracion": "1 h · 10 lecciones",
+      "seccion": "VII.8",
+      "descripcion": "Servidores y clientes MCP en Python."
+    },
+    {
+      "titulo": "Build an MCP server",
+      "url": "https://academy.claude.com/courses/build-an-mcp-server",
+      "duracion": "2,5 h · 13 lecciones",
+      "seccion": "VII.8",
+      "descripcion": "Armar un servidor MCP."
+    },
+    {
+      "titulo": "Introduction to evals",
+      "url": "https://academy.claude.com/courses/introduction-to-evals",
+      "duracion": "1 h · 4 lecciones",
+      "seccion": "VII.6",
+      "descripcion": "Evaluar un sistema con IA."
+    },
+    {
+      "titulo": "Claude Code in action",
+      "url": "https://academy.claude.com/courses/claude-code-in-action",
+      "duracion": "1 h · 9 lecciones",
+      "seccion": "AG.1",
+      "descripcion": "Trabajos largos con Claude Code."
+    },
+    {
+      "titulo": "Introduction to agent skills",
+      "url": "https://academy.claude.com/courses/introduction-to-agent-skills",
+      "duracion": "1 h · 6 lecciones · sin insignia",
+      "seccion": "VII.8",
+      "descripcion": "Crear y compartir skills."
+    },
+    {
+      "titulo": "Building with the Claude API",
+      "url": "https://academy.claude.com/courses/building-with-the-claude-api",
+      "duracion": "9 h · 67 lecciones",
+      "seccion": "VII.2",
+      "descripcion": "El más completo: la API de punta a punta."
+    }
+  ]
+}

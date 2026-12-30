@@ -1,0 +1,116 @@
+{
+  "id": "VII.3",
+  "titulo": "Ingeniería de contexto y prompts",
+  "cartas": [
+    {
+      "id": "VII.3-c1",
+      "titulo": "El contexto decide la respuesta",
+      "texto": "Importa qué le das, en qué orden y con qué instrucciones. En un agente también cuentan las herramientas, la memoria y el historial.",
+      "analogia": "El mejor cocinero no hace milagros con la heladera vacía.",
+      "cita": "La calidad de una respuesta depende casi siempre de la calidad del contexto"
+    },
+    {
+      "id": "VII.3-c2",
+      "titulo": "Más contexto no es mejor",
+      "texto": "A medida que el contexto crece sin control, el modelo trabaja peor. Dale en cada paso lo mínimo que necesita.",
+      "analogia": "Buscar las llaves en un cajón ordenado o en uno lleno de cosas.",
+      "cita": "el objetivo es darle el conjunto más chico de información relevante en cada paso."
+    },
+    {
+      "id": "VII.3-c3",
+      "titulo": "Memoria: anotar y volver a leer",
+      "texto": "El modelo no se acuerda solo de la charla de ayer. La memoria es información que el sistema guarda afuera, como un archivo de progreso, y le vuelve a dar.",
+      "analogia": "La libreta del turno: el que entra lee lo que dejó anotado el anterior.",
+      "cita": "El agente escribe un archivo de progreso y lo lee al retomar"
+    },
+    {
+      "id": "VII.3-c4",
+      "titulo": "Subagentes: contextos limpios",
+      "texto": "Una tarea acotada se manda a otro agente que arranca de cero. Ese trabaja aparte y devuelve solo un resumen, así el principal no se llena.",
+      "analogia": "Mandás a alguien a averiguar precios: volvés a escuchar tres números, no toda la recorrida.",
+      "cita": "Tareas acotadas en contextos limpios que devuelven solo un resumen"
+    },
+    {
+      "id": "VII.3-c5",
+      "titulo": "Un prompt es código",
+      "texto": "Se guarda en el repositorio y cada cambio pasa por las evaluaciones. Los datos del usuario van separados de las instrucciones.",
+      "cita": "Cada cambio de prompt pasa por las evaluaciones antes de llegar a producción"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "VII.3-e1",
+      "tipo": "opcion",
+      "carta": "VII.3-c3",
+      "pregunta": "¿Cuál es la diferencia entre memoria y ventana de contexto?",
+      "opciones": [
+        "La memoria se guarda afuera; la ventana es lo que ve ahora",
+        "Son lo mismo",
+        "La memoria es más grande, pero más lenta"
+      ],
+      "correcta": 0,
+      "explicacion": "Para usar algo de la memoria, primero tiene que volver a entrar en la ventana.",
+      "cita": "El agente escribe un archivo de progreso y lo lee al retomar"
+    },
+    {
+      "id": "VII.3-e2",
+      "tipo": "opcion",
+      "carta": "VII.3-c2",
+      "pregunta": "La charla con un agente ya es larguísima y empieza a fallar. ¿Qué técnica ayuda?",
+      "opciones": [
+        "Compactar: resumir el historial",
+        "Subir la temperatura",
+        "Repetirle todo desde el principio"
+      ],
+      "correcta": 0,
+      "explicacion": "Se queda con lo importante y libera lugar.",
+      "cita": "Compactación Resumir el historial cuando se acerca al límite"
+    },
+    {
+      "id": "VII.3-e3",
+      "tipo": "frase",
+      "carta": "VII.3-c4",
+      "texto": "Un subagente trabaja en un contexto ___ y devuelve un ___.",
+      "huecos": [
+        "limpio",
+        "resumen"
+      ],
+      "fichas": [
+        "historial",
+        "resumen",
+        "limpio",
+        "compartido"
+      ],
+      "explicacion": "El detalle de su trabajo no ocupa lugar en el principal.",
+      "cita": "Tareas acotadas en contextos limpios que devuelven solo un resumen"
+    },
+    {
+      "id": "VII.3-e4",
+      "tipo": "opcion",
+      "carta": "VII.3-c5",
+      "pregunta": "¿Por qué se separan los datos del usuario de las instrucciones?",
+      "opciones": [
+        "Para que un texto malicioso no se tome como una orden",
+        "Para que responda más rápido",
+        "Para ahorrar tokens"
+      ],
+      "correcta": 0,
+      "explicacion": "Es la puerta de entrada de la inyección de instrucciones.",
+      "cita": "Nunca mezcles datos del usuario con instrucciones sin delimitarlos"
+    },
+    {
+      "id": "VII.3-e5",
+      "tipo": "opcion",
+      "carta": "VII.3-c1",
+      "pregunta": "El modelo no hace lo que querías. ¿Qué prueba rápida le hacés a tu prompt?",
+      "opciones": [
+        "Si tiene más de cien palabras",
+        "Si un empleado nuevo podría hacerlo solo con ese texto",
+        "Si está en inglés"
+      ],
+      "correcta": 1,
+      "explicacion": "Si a una persona le falta información, al modelo también.",
+      "cita": "Si una persona competente, sin más contexto, no podría hacer la tarea con ese texto, el modelo tampoco."
+    }
+  ]
+}

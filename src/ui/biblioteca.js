@@ -3,9 +3,18 @@ import { escapeHtml as esc } from './html.js';
 import { apiUrl, cabeceras } from '../api.js';
 import { getSetting, setSetting } from '../db.js';
 import { buscar } from '../domain/biblioteca.js';
+import CURSOS from '../../contenido/cursos.json';
 import { speak, stop as stopTTS } from '../tts.js';
 
 const MOSTRAR_SIN_BUSQUEDA = 40; // sin consulta se listan los primeros; el resto aparece buscando
+
+// Cursos oficiales de Anthropic: están en la app, así que se ven aunque no baje la biblioteca.
+const htmlCursos = () => `<details class="tarjeta cursos">
+    <summary><span class="biblio-titulo">Cursos de Anthropic</span><span class="biblio-pag">${CURSOS.cursos.length} en orden</span></summary>
+    <p class="cursos-nota">Son de Claude Academy, en inglés, y se hacen en su sitio. Leé antes la sección que acompaña a cada uno.</p>
+    <ol>${CURSOS.cursos.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(c.titulo)}</strong><span>${esc(c.descripcion)}</span><small>${esc(c.duracion)} · va con ${esc(c.seccion)}</small></a></li>`).join('')}</ol>
+    <p class="cursos-nota"><a href="${esc(CURSOS.catalogo)}" target="_blank" rel="noopener noreferrer">Ver el catálogo completo</a> · verificado el ${new Date(`${CURSOS.verificado}T12:00`).toLocaleDateString('es-AR')}</p>
+  </details>`;
 
 /** Por qué no se pudo bajar la biblioteca, dicho para el alumno. */
 function motivo(status) {
@@ -61,13 +70,14 @@ export function initBiblioteca({ lista, lector }, { ir, preguntar }) {
   async function render() {
     const r = await cargar();
     if (r.error) {
-      lista.innerHTML = `<h2 class="inicio-saludo">Biblioteca</h2><div class="tarjeta aviso-bloqueo"><strong>${esc(r.error)}</strong></div>`;
+      lista.innerHTML = `<h2 class="inicio-saludo">Biblioteca</h2>${htmlCursos()}<div class="tarjeta aviso-bloqueo"><strong>${esc(r.error)}</strong></div>`;
       return;
     }
     if (lista.querySelector('.biblio-buscar')) return pintarResultados();
     lista.innerHTML = `
       <h2 class="inicio-saludo">Biblioteca</h2>
       <p class="inicio-sub">System Design · ByteByteGo · ${articulos.length} artículos</p>
+      ${htmlCursos()}
       <label class="biblio-buscar tarjeta">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <input type="search" placeholder="Buscar (cache, JWT, Kafka…)" aria-label="Buscar en la biblioteca" autocomplete="off" />
